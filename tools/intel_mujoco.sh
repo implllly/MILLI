@@ -38,7 +38,7 @@ if [[ -z "$framework" ]]; then
   exit 1
 fi
 lib="$framework/Versions/A/libmujoco.3.16.0.dylib"
-lipo -verify_arch x86_64 "$lib"
+lipo "$lib" -verify_arch x86_64
 # Do not place the mounted app itself on the import path.
 export MUJOCO_PATH="$(dirname "$framework")"
 plugins=$(find "$tmp/sdk" -type d -name mujoco_plugin -print -quit)
