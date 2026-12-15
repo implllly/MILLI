@@ -43,7 +43,9 @@ lipo "$lib" -verify_arch x86_64
 export MUJOCO_PATH="$(dirname "$framework")"
 plugins=$(find "$tmp/sdk" -type d -name mujoco_plugin -print -quit)
 export MUJOCO_PLUGIN_PATH="${plugins:-$tmp/plugins}"
-export MUJOCO_CMAKE_ARGS="-DCMAKE_INTERPROCEDURAL_OPTIMIZATION:BOOL=OFF -DCMAKE_OSX_ARCHITECTURES=x86_64"
+# The upstream post-build step adds @loader_path. Never carry the temporary
+# SDK mount in the wheel's runtime search paths.
+export MUJOCO_CMAKE_ARGS="-DCMAKE_INTERPROCEDURAL_OPTIMIZATION:BOOL=OFF -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_SKIP_BUILD_RPATH:BOOL=ON"
 export ARCHFLAGS="-arch x86_64" MACOSX_DEPLOYMENT_TARGET=11.0
 deps=(pip==25.3 setuptools==80.9.0 wheel==0.45.1 cmake==3.31.10)
 if command -v uv >/dev/null; then
@@ -58,6 +60,18 @@ export PATH="$tmp/build/bin:$PATH"
   --wheel-dir "$out" "$tmp/mujoco-3.16.0.tar.gz"
 wheel=("$out"/mujoco-3.16.0-cp310-cp310-macosx_*_x86_64.whl)
 [[ "${#wheel[@]}" == 1 && -f "${wheel[0]}" ]]
+hdiutil detach "$tmp/sdk" -quiet
+mounted=0
+"$py" - "${wheel[0]}" "$tmp/sdk" <<'CHECK'
+import os
+import sys
+import zipfile
+
+with zipfile.ZipFile(sys.argv[1]) as z:
+    for name in z.namelist():
+        if name.endswith(('.so', '.dylib')) and os.fsencode(sys.argv[2]) in z.read(name):
+            raise SystemExit(f'Unexpected SDK link in {name}')
+CHECK
 if command -v uv >/dev/null; then
   uv pip install --python "$py" --no-deps "${wheel[0]}"
 else
