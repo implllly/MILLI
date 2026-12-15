@@ -6,15 +6,15 @@
 
 | Download | Local prerequisites |
 | --- | --- |
-| [Windows x64 ZIP](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-windows-x64.zip) | [uv](https://docs.astral.sh/uv/). Includes source, assets, 28 compiled observers and a hash manifest. |
-| [Source ZIP](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-source.zip) or Git checkout | uv, Visual Studio 2022 with Desktop development with C++, x64 MSVC and a Windows SDK. The Build Tools edition suffices. |
+| [Windows x64 ZIP](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip) | [uv](https://docs.astral.sh/uv/). Includes source, assets, 28 compiled observers and a hash manifest. |
+| [Source ZIP](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) or Git checkout | uv, Visual Studio 2022 with Desktop development with C++, x64 MSVC and a Windows SDK. The Build Tools edition suffices. |
 
-Use 64-bit Windows on an x86-64 CPU. Tested on Windows 11 in a Chinese locale. No WSL, Bash, Visual Studio IDE or GPU is required by the Windows ZIP. Keep several GB free for packages, caches and your data. The package release is v1.1.0. The underlying MILLI v1.0 registry, task IDs, instruction patch and `milli-1.0.0` scoring protocol remain unchanged.
+Use 64-bit Windows on an x86-64 CPU. Tested on Windows 11 in a Chinese locale. No WSL, Bash, Visual Studio IDE or GPU is required by the Windows ZIP. Keep several GB free for packages, caches and your data. The package release is v1.2.0. The underlying MILLI v1.0 registry, task IDs, instruction patch and `milli-1.0.0` scoring protocol remain unchanged.
 
 ## Install and run
 
 1. If needed, install uv with `winget install --id astral-sh.uv -e` and open a **new** terminal. Alternatively, use the Python launcher `py` with Python 3.10 x64 for simulation plus 3.11 x64 for camera rendering, both with pip and venv.
-2. Download the named ZIP above. Compare `Get-FileHash .\MILLI-v1.1.0-windows-x64.zip -Algorithm SHA256` with the [published SHA-256 file](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-SHA256SUMS.txt). The automatic GitHub source snapshots contain only source and assets.
+2. Download the named ZIP above. Compare `Get-FileHash .\MILLI-v1.2.0-windows-x64.zip -Algorithm SHA256` with the [published SHA-256 file](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt). The automatic GitHub source snapshots contain only source and assets.
 3. Extract to a short writable path. Open PowerShell inside the extracted folder containing `install.cmd`. Use a fresh folder instead of overwriting a previous installation.
 
 ```powershell
@@ -34,7 +34,7 @@ The first install obtains pinned wheels and may download the Python interpreters
 
 The default Windows demo verifies the source file hash, executes fixed commands from the recorded start and saves a new `episode.npz`. It runs the original exact audit again on that local file. The top-level verdict is computed from the local run. `replay` describes the local audit. `compared_to_archive` separately compares actions, checks, rewards and observation hashes with the historical Linux example. A different CPU, compiler or math library can change the least significant bits, contact evolution or even the outcome. A disagreement stays visible. The demo never substitutes the archived score. Fixed actions have no policy score.
 
-Choose `--mode archive` to require the original byte-level comparisons on either OS, or `--mode native` to generate and audit a native trace. Auto uses archive on Linux and native on Windows. Normal `audit` of your own recording always retains the exact checks. Perform it in the recording environment.
+Choose `--mode archive` to require the original byte-level comparisons on any supported OS, or `--mode native` to generate and audit a native trace. Auto uses archive on Linux x86-64 and native on Linux ARM64, macOS and Windows. Normal `audit` of your own recording always retains the exact checks. Perform it in the recording environment.
 
 ## Work with your own policy
 

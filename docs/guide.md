@@ -4,9 +4,11 @@
 
 ## Installation
 
-The simulator runs on Windows x64 and Linux x86-64. [Native Windows instructions](windows.md) cover PowerShell, installation without a compiler, and building from source. This guide uses Linux commands. Use a writable local filesystem. Python 3.10 runs MuJoCo 3.16, the controller interface and HDF5. A separate Python 3.11 worker provides Blender 4.5 LTS for CPU RGB. Use [uv](https://docs.astral.sh/uv/getting-started/installation/) or put both Python versions on PATH with venv and pip. If available, uv fetches missing interpreters. Allow several GB for the two environments, the package cache and output.
+See [Linux and macOS prerequisites](platforms.md) for x86-64 Linux, ARM64 Linux, Apple Silicon and Intel Macs. [Windows x64 instructions](windows.md) cover PowerShell and the prebuilt package. The examples below use Bash. Use a writable local filesystem.
 
-On Ubuntu 24.04, a minimal installation may need these packages. Install only the ones you lack.
+Python 3.10 runs MuJoCo 3.16, the controller interface and HDF5. Linux x86-64, Windows x64 and macOS use a separate Python 3.11 process with Blender 4.5.3 for CPU RGB. Linux ARM64 uses a native Blender process. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) or supply the required Python versions with venv and pip. Allow several GB for the environments, package cache and output.
+
+A minimal Ubuntu 24.04 x86-64 installation may need these packages. Install only the ones you lack.
 
 ```bash
 sudo apt-get update
@@ -23,7 +25,7 @@ bash milli --help
 
 ### Reference replay
 
-`demo --mode archive` requires an exact match with the supplied Linux recording. In `--mode native`, verify the reference NPZ, execute commands in a fresh native environment and audit the resulting trace against a second local run. Check `compared_to_archive` for platform differences. Only the native report determines the verdict in that mode. The default is archive on Linux and native on Windows. User-submitted trajectories always use the original strict audit.
+`demo --mode archive` requires an exact match with the supplied Linux recording. In `--mode native`, verify the reference NPZ, execute commands in a fresh native environment and audit the resulting trace against a second local run. Check `compared_to_archive` for platform differences. Only the native report determines the verdict in that mode. The default is archive on Linux x86-64 and native on Linux ARM64, macOS and Windows. User-submitted trajectories always use the original strict audit.
 
 ## Cases, starts and cameras
 
@@ -111,6 +113,7 @@ The scorecard checks the files and coverage. The native audit re-simulates the t
 bash milli verify --engine
 bash milli smoke
 bash milli check-tasks
+bash milli python tools/check_piper.py
 bash milli python scorecard/test_score.py
 bash milli python diagnostics/failures/failures.py verify
 bash milli python diagnostics/rj45/read_feed.py

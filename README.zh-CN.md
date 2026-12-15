@@ -4,15 +4,15 @@
 
 **机器人能否掌握最后一毫米？** MILLI 把精密安装、插接、锁紧、松脱和检验分成五项能力。即使网线插到底并留在端口里，推进途中一根手指失去接触也会触发失败。每项任务都能查看对应的物理检查。
 
-[English](README.md) · [工位图册](https://milli-project.github.io/?lang=zh) · [下载 v1.1.0](https://github.com/milli-project/MILLI/releases/tag/v1.1.0) · [任务清单](docs/tasks.md) · [接口与评测说明](docs/guide.md)
+[English](README.md) · [工位图册](https://milli-project.github.io/?lang=zh) · [下载 v1.2.0](https://github.com/milli-project/MILLI/releases/tag/v1.2.0) · [任务清单](docs/tasks.md) · [接口与评测说明](docs/guide.md)
 
 ## 在自己的电脑上运行
 
-MILLI 支持原生 Windows x64 和 Linux x86-64，物理仿真和机载相机渲染都能用 CPU 完成。首次安装需要联网获取依赖，无需 GPU、显示器、ROS、实机、私有服务器或模型权重。
+MILLI 支持Linux（x86-64、ARM64）、macOS（Apple 芯片、Intel）和 Windows x64，物理仿真和机载相机渲染都能用 CPU 完成。首次安装需要联网获取依赖，无需 GPU、显示器、ROS、实机、私有服务器或模型权重。
 
 ### Windows x64
 
-下载 [**Windows 版压缩包，含模型与 28 个预编译动态库**](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-windows-x64.zip)，解压到可写目录。准备好 [uv](https://docs.astral.sh/uv/) 后，在能看到 `install.cmd` 的文件夹里打开 PowerShell。
+下载 [**Windows 版压缩包，含模型与 28 个预编译动态库**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip)，解压到可写目录。准备好 [uv](https://docs.astral.sh/uv/) 后，在能看到 `install.cmd` 的文件夹里打开 PowerShell。
 
 ```powershell
 .\install.cmd
@@ -22,9 +22,14 @@ MILLI 支持原生 Windows x64 和 Linux x86-64，物理仿真和机载相机渲
 
 这个包无需 WSL 和 C++ 编译器。从 Git 克隆源码时需要安装 Visual Studio 2022 的 C++ x64 工具，运行命令相同。文中其他 Bash 示例在 PowerShell 下可将 `bash milli` 换成 `.\milli.cmd`。[Windows 中文指南](docs/windows.zh-CN.md)包含详细安装方式、回放差异、接入模型和计分命令。
 
-### Linux x86-64
+### Linux 和 macOS
 
-在 Ubuntu 24.04 上验证过。请准备 Bash、GCC、G++ 和 [uv](https://docs.astral.sh/uv/)。如果已经下载[源码包](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-source.zip)，解压后进入包含 `install.sh` 的文件夹，从第三行开始。
+准备好 [uv](https://docs.astral.sh/uv/)。两个系统共用[**含本体和工位资产的源码包**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip)。解压后在包含 `install.sh` 的目录打开终端，从第三行开始执行。
+
+- **Linux x86-64 和 ARM64** 均需 GCC 和 G++。Ubuntu 24.04 ARM64 可自动在项目内准备 Blender 相机环境。
+- **Apple 芯片和 Intel Mac** 均需 Apple 命令行工具。首次可用 `xcode-select --install` 安装。Apple 芯片请使用原生 arm64 终端。
+
+[Linux 和 macOS 安装指南](docs/platforms.zh-CN.md)列出了环境要求、相机差异以及回放判决的读法。
 
 ```bash
 git clone --depth 1 https://github.com/milli-project/MILLI.git
@@ -67,7 +72,7 @@ bash milli python diagnostics/failures/failures.py compare 2 runner
 
 - 15 个工位共 33 项任务，覆盖 45 种任务与本体组合。AC-One 覆盖全部任务，PiPER、L5 和 Panda 覆盖网线、USB-C、USB-A 和 ICSP 排针。
 - 948 条注册配置中有 934 条可启动，14 条因视野或逆运动学条件排除。基础部分的 688 条配置按物理起点归并为 388 组。扩展部分包含 49 个四本体共用布局以及额外的排针案例。
-- 33 份 AC-One 固定参考动作中有 32 份严格通过。失败包中有 33 个任务标签、32 组不同动作，部分为截段。请将这些示例与新策略的评测结果分开报告。
+- Linux x86-64 原始记录中，33 份 AC-One 固定参考动作有 32 份严格通过。失败包中有 33 个任务标签、32 组不同动作，部分为截段。请将这些示例与新策略的评测结果分开报告。
 
 ## 接入自己的方法
 

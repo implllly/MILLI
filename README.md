@@ -6,15 +6,15 @@
 
 **Can robots master the last millimeter?** MILLI tests mounting, insertion, locking, loosening and inspection in robotic assembly. A connector can stay in its socket yet fail the test because a finger lost contact during insertion. MILLI records the physical checks behind each verdict.
 
-[中文快速开始](README.zh-CN.md) · [Explore the workcells](https://milli-project.github.io/) · [Download v1.1.0](https://github.com/milli-project/MILLI/releases/tag/v1.1.0) · [Python and evaluation guide](docs/guide.md) · [Task catalog](docs/tasks.md)
+[中文快速开始](README.zh-CN.md) · [Explore the workcells](https://milli-project.github.io/) · [Download v1.2.0](https://github.com/milli-project/MILLI/releases/tag/v1.2.0) · [Python and evaluation guide](docs/guide.md) · [Task catalog](docs/tasks.md)
 
 ## Run your first case
 
-MILLI runs on CPU on native Windows x64 and Linux x86-64. The first installation downloads Python dependencies. It requires no GPU, display, ROS, physical robot, private service or model weights.
+MILLI runs on CPU on Linux (x86-64 and ARM64), macOS (Apple Silicon and Intel) and Windows x64. The first installation downloads Python dependencies. It requires no GPU, display, ROS, physical robot, private service or model weights.
 
 ### Windows x64
 
-Download the [**Windows ZIP with models and prebuilt DLLs**](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-windows-x64.zip). Extract it to a writable folder. With [uv](https://docs.astral.sh/uv/) installed, open PowerShell beside `install.cmd`.
+Download the [**Windows ZIP with models and prebuilt DLLs**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip). Extract it to a writable folder. With [uv](https://docs.astral.sh/uv/) installed, open PowerShell beside `install.cmd`.
 
 ```powershell
 .\install.cmd
@@ -24,9 +24,14 @@ Download the [**Windows ZIP with models and prebuilt DLLs**](https://github.com/
 
 The Windows ZIP runs without WSL or a compiler. Building a Git checkout uses the same commands with Visual Studio 2022 C++ x64 tools installed. See [Windows setup and troubleshooting](docs/windows.md), including the physics-only option and the inspection of native replays. For other commands on this page replace `bash milli` with `.\milli.cmd`.
 
-### Linux x86-64
+### Linux and macOS
 
-Use Bash, GCC, G++ and [uv](https://docs.astral.sh/uv/). We tested on Ubuntu 24.04. If you have the [source ZIP](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-source.zip), extract it and start at the third command.
+Use [uv](https://docs.astral.sh/uv/) and a native terminal. The [**source ZIP with robot models and workcells**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) works on both systems. If you extracted it, open the project folder and start at `bash install.sh`.
+
+- **Linux x86-64 or ARM64**. Install GCC and G++. For ARM cameras the installer can prepare a local Blender runtime on Ubuntu 24.04.
+- **Apple Silicon or Intel Mac**. Install the Apple Command Line Tools with `xcode-select --install` if needed. Use a native arm64 shell on Apple Silicon.
+
+See [Linux and macOS setup](docs/platforms.md) for prerequisites, replay modes and camera differences.
 
 ```bash
 git clone --depth 1 https://github.com/milli-project/MILLI.git
@@ -39,7 +44,7 @@ bash milli demo runs/first
 
 The installation test holds an RJ45 plug still for two actions. Expect `strict: false` followed by `Physics and capture OK`. The demo replays 1,963 AC-One commands to lift a bridge plate and hold it clear of the fixture. Look for `strict: true` and 11 checks in `runs/first/verdict.json`. These are fixed commands. Only user submissions count toward policy scores.
 
-Use `--physics-only` on either installer for a smaller setup. Run the full installer later to add RGB. Choose a new output folder for each run. [Linux package list and replay guide](docs/guide.md#installation).
+Use `--physics-only` on either installer for a smaller setup. Run the full installer later to add RGB. Choose a new output folder for each run. [Package list and replay guide](docs/guide.md#installation).
 
 ## See what the policy sees
 

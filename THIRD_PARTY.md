@@ -14,7 +14,15 @@ The [MIT license](LICENSE) applies to MILLI's original code, documentation and o
 * The two tessellated connector meshes under `engine/experiments/h235/` derive from the KiCad 3D library contributors' [USB models](https://gitlab.com/kicad/libraries/kicad-packages3D/-/tree/master/Connector_USB.3dshapes). The original files are `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step` and `USB_A_Molex_67643_Horizontal.step`. The adaptations contain vertex coordinates, face indices and shape IDs. See the [KiCad library terms and exception](docs/licenses/KICAD_LICENSE.md) and [CC BY-SA 4.0](docs/licenses/cc-by-sa-4.0.txt).
 * Board features and surface layers in `engine/experiments/tht/` are adapted for simulation from the [Arduino UNO Rev3](https://docs.arduino.cc/hardware/uno-rev3/) EAGLE board by Arduino and its contributors. The [extraction source](engine/throughhole/eagle.py) records the original Rev3e board digest. MILLI changes orientation, silkscreen, appearance and collision primitives. We distribute these adaptations under [CC BY-SA 4.0](docs/licenses/cc-by-sa-4.0.txt). Get the original electronics design from Arduino. See [Arduino hardware licensing](https://support.arduino.cc/hc/en-us/articles/4415094490770-Licensing-for-products-based-on-Arduino).
 
-The installer obtains MuJoCo, Blender's Python package and other dependencies from the package index. They keep their own licenses. No Python runtime, CAD application or binary renderer is bundled in the source archive.
+The registered PiPER fingertip vertices in `engine/toolspace/piper_hulls_v1.json` derive from the same [AgileX PiPER meshes and license](engine/references/menagerie/agilex_piper/LICENSE) as the contact model.
+
+## Native runtime dependencies
+
+The source ZIP does not bundle a Python runtime, CAD application or binary renderer. Installed dependencies keep their own terms.
+
+* [MuJoCo 3.16.0](https://github.com/google-deepmind/mujoco/releases/tag/3.16.0) by Google DeepMind and contributors. The Intel Mac installer uses the universal macOS SDK and [upstream Python source](https://pypi.org/project/mujoco/3.16.0/#files). Retain the [Apache 2.0 license](https://github.com/google-deepmind/mujoco/blob/3.16.0/LICENSE) and third-party notices supplied with the software.
+* [Blender](https://www.blender.org/about/license/) and Cycles run in a separate process. The standard installer uses [bpy 4.5.3](https://pypi.org/project/bpy/4.5.3/). On Linux ARM64, the installer can use a local executable or retrieve [Ubuntu Blender packages](https://packages.ubuntu.com/noble/blender). Their package metadata and notices remain under the local runtime.
+* Linux ARM64 uses the CPU libraries of [Open Image Denoise](https://www.openimagedenoise.org/) 2.4.1 from [conda-forge](https://anaconda.org/conda-forge/openimagedenoise). The unmodified downloaded archive includes its notices. Keep the license files when distributing the runtime.
 
 ## Font
 
