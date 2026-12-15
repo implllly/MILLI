@@ -25,10 +25,16 @@ jobs:
           persist-credentials: false
       - name: Identify the host and install uv
         shell: bash
+        env:
+          RUNNER_NAME_OS: ${{ inputs.runner }}
         run: |
           set -eu
           sw_vers
           uname -m
+          case "$RUNNER_NAME_OS/$(uname -m)" in
+            macos-15/arm64|macos-15-intel/x86_64) ;;
+            *) echo "Unexpected runner architecture"; exit 2 ;;
+          esac
           clang --version
           python3 -m venv "$RUNNER_TEMP/bootstrap"
           "$RUNNER_TEMP/bootstrap/bin/python" -m pip install --only-binary=:all: uv==0.13.6
@@ -40,6 +46,7 @@ jobs:
           set -euo pipefail
           mkdir -p runs/native
           bash milli check-tasks | tee runs/native/cases.txt
+          bash milli python tools/check_piper.py
           bash milli python scorecard/test_score.py
           bash milli python diagnostics/failures/failures.py verify
           bash milli python link/check_link.py runner --workcell engine > runs/native/link.json
@@ -56,6 +63,7 @@ jobs:
           MILLI_POLICY_CONFIG="$PWD/link/example.json" bash milli run usb_c/common/00/piper runs/native/piper --agent milli_link:make --observation rgb_proprio --hz 50 --frames 2 --stride 2 --record
           bash milli frames runs/native/piper
           bash milli render runs/native/header --key icsp/centre/00/ac
+          bash milli render runs/native/bench --key base/31-ac-n00
       - name: Save only test evidence and any locally compiled Intel wheel
         if: always()
         shell: bash

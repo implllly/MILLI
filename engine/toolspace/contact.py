@@ -3,6 +3,8 @@
 from dataclasses import dataclass, replace
 from functools import lru_cache
 import hashlib
+import json
+from pathlib import Path
 
 import mujoco as mj
 import numpy as np
@@ -60,6 +62,25 @@ class Extra:
     local: np.ndarray
     grip: bool
     bounds: dict
+
+
+@lru_cache(maxsize=1)
+def piper_reference():
+    """Identical finger-local vertices to the v1.1.0 Linux x86-64 reference, in mm."""
+    data = Path(__file__).with_name('piper_hulls_v1.json').read_bytes()
+    if hashlib.sha256(data).hexdigest() != '8a77b3f2f3f5cf595d82bded468fc6bb96877c23b187ee8d8a26d74132d2aacc':
+        raise ValueError('PiPER reference contact mesh changed')
+    return json.loads(data)
+
+
+def registered_vertices(label, live):
+    # Keep the physical mesh and the model signature byte-identical. The
+    # transform through world coordinates has platform-dependent roundoff.
+    points = np.asarray(piper_reference()[label], dtype=np.float64)
+    if (points.shape != live.shape or not np.isfinite(live).all()
+            or np.max(np.abs(points - live)) > 1e-10):
+        raise ValueError('PiPER contact mesh differs from the registered geometry: ' + label)
+    return points
 
 
 @lru_cache(maxsize=3)
@@ -135,6 +156,9 @@ def surfaces(arm):
                 continue
             world = shape @ frame.T + center
             local = (world - b.xpos * 1000.0) @ b.xmat.reshape(3, 3)
+            label = 'detail_' + f + '_' + tag
+            if arm == 'piper':
+                local = registered_vertices(label, local)
             inner = float((sign * shape[:, 1]).min() - STANDARD / 2)
             rec = dict(
                 replaces=removed,
@@ -146,7 +170,9 @@ def surfaces(arm):
                 source_triangles=len(v),
                 sha256=hashlib.sha256(local.astype('<f8').tobytes()).hexdigest(),
             )
-            result.append(Extra(f, 'detail_' + f + '_' + tag, local, grip, rec))
+            result.append(Extra(f, label, local, grip, rec))
+    if arm == 'piper' and {p.label for p in result} != set(piper_reference()):
+        raise ValueError('Incomplete PiPER finger hull set')
     return tuple(result)
 
 
@@ -212,8 +238,6 @@ class Detailed(Single):
 
 
 def contract_with_mesh(e, base):
-    import json
-
     data = dict(source=base.calibration_sha256, detail=e.a.detail, aperture=e.a.calibration)
     h = hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()
     return replace(base, calibration_sha256=h, calibration_type='open-usb-detail-2')

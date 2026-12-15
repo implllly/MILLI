@@ -5,14 +5,16 @@ from pathlib import Path
 import sys,ctypes as ct,hashlib
 import numpy as np
 sys.path.insert(0,str(Path('optics/exr').resolve()))
-import OpenEXR
 P=ct.c_void_p;I=ct.c_int;Z=ct.c_size_t;S=ct.c_char_p
 class Denoiser:
     def __init__(self,b):
-        lib=Path(b.__file__).resolve()
-        name={'darwin':'lib/libOpenImageDenoise.dylib',
-              'win32':'OpenImageDenoise.dll'}.get(sys.platform,'lib/libOpenImageDenoise.so.2')
-        lib=next(v/name for v in lib.parents if (v/name).is_file())
+        if b is None:
+            lib=Path(__file__).resolve().parents[1] / 'optics/arm/lib/libOpenImageDenoise.so.2.4.1'
+        else:
+            lib=Path(b.__file__).resolve()
+            name={'darwin':'lib/libOpenImageDenoise.dylib',
+                  'win32':'OpenImageDenoise.dll'}.get(sys.platform,'lib/libOpenImageDenoise.so.2')
+            lib=next(v/name for v in lib.parents if (v/name).is_file())
         self.oidn=ct.CDLL(str(lib))
         for name,ret,args in [
             ('NewDevice',P,[I]),('SetDeviceInt',None,[P,S,I]),('CommitDevice',None,[P]),
@@ -49,6 +51,7 @@ class Denoiser:
             return result
         finally:self.ReleaseFilter(f)
 def load_linear(path):
+    import OpenEXR
     data=OpenEXR.File(str(path),separate_channels=True).channels()
     def rgb(name,order='RGB'):
         a=np.stack([data['ViewLayer.'+name+'.'+k].pixels for k in order],axis=2)
@@ -63,14 +66,27 @@ def close():
     if dev is not None:dev.close();dev=None
 def record(b,s,folder,x):
     global dev
-    if dev is None:dev=Denoiser(b)
+    external=getattr(sys, '_milli_external_oidn', False)
+    if not external and dev is None:dev=Denoiser(b)
     path=folder/'linear.exr'
     s.render.image_settings.file_format='OPEN_EXR_MULTILAYER'
     s.render.image_settings.color_depth='16'
     s.render.filepath=str(path)
     b.ops.render.render(write_still=True)
-    layers=load_linear(path)
-    image=dev(*layers)
+    if external:
+        # On Linux ARM Blender and the packaged CPU denoiser use different
+        # allocators. Only files cross this process boundary.
+        import subprocess,json
+        python=Path(__file__).resolve().parents[2]/'.venv/bin/python'
+        subprocess.run([str(python),'-IB',str(Path(__file__).resolve()),str(path)],check=True)
+        image=np.load(folder/'filtered.npy',allow_pickle=False)
+        meta=json.loads((folder/'filtered.json').read_bytes())
+        if meta['filtered']!=hashlib.sha256(image.data).hexdigest():
+            raise ValueError('Invalid filtered image')
+    else:
+        layers=load_linear(path)
+        image=dev(*layers)
+        meta=receipt(layers,image)
     h,w=image.shape[:2]
     output=np.ones((h,w,4),np.float32);output[:,:,:3]=image[::-1]
     s.render.image_settings.file_format='PNG'
@@ -82,4 +98,27 @@ def record(b,s,folder,x):
         film.update()
         film.save_render(filepath=s.render.filepath,scene=s)
     finally:b.data.images.remove(film)
+    return meta
+
+
+def receipt(layers,image):
     return dict(process='linear-1',layers=[hashlib.sha256(a.data).hexdigest()for a in layers],filtered=hashlib.sha256(image.data).hexdigest())
+
+
+if __name__=='__main__':
+    import json
+    if len(sys.argv)!=2:
+        raise SystemExit('Expected --check or a multilayer EXR.')
+    d=Denoiser(None)
+    try:
+        if sys.argv[1]=='--check':
+            frame=np.full((48,64,3),0.5,np.float32)
+            d(frame,frame,frame)
+        else:
+            path=Path(sys.argv[1])
+            layers=load_linear(path)
+            image=d(*layers)
+            np.save(path.with_name('filtered.npy'),image,allow_pickle=False)
+            path.with_name('filtered.json').write_text(json.dumps(receipt(layers,image)))
+    finally:
+        d.close()

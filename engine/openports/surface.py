@@ -44,6 +44,10 @@ def attach(G):
                         'use_smooth', np.ones(len(o.data.polygons), dtype=np.bool_)
                     )
                     o.data.set_sharp_from_angle(angle=0.56)
+                elif hasattr(o.data, 'use_auto_smooth'):
+                    o.data.polygons.foreach_set('use_smooth', np.ones(len(o.data.polygons), dtype=np.bool_))
+                    o.data.use_auto_smooth = True
+                    o.data.auto_smooth_angle = 0.56
             elif g['kind'] == 6:
                 o = block(name, g['sz'], mat, 0.13)
             else:

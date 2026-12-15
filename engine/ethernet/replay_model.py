@@ -35,6 +35,10 @@ def attach(G,hw):
                 if hasattr(o.data,'set_sharp_from_angle'):
                     o.data.polygons.foreach_set('use_smooth',np.ones(len(f),dtype=np.bool_))
                     o.data.set_sharp_from_angle(angle=.56)
+                elif hasattr(o.data,'use_auto_smooth'):
+                    o.data.polygons.foreach_set('use_smooth',np.ones(len(f),dtype=np.bool_))
+                    o.data.use_auto_smooth=True
+                    o.data.auto_smooth_angle=.56
             else:bevel(o,.034,3)
         elif ty==6:
             rad=.059

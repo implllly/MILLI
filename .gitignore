@@ -1,6 +1,7 @@
 .venv/
 .venv-*/
 engine/optics/cpu/
+engine/optics/arm/
 engine/optics/exr/
 engine/env/
 engine/results/

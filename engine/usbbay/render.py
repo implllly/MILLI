@@ -16,11 +16,13 @@ from bpy_extras.object_utils import world_to_camera_view
 
 W=cfg['width'];H=W*3//4
 s.render.engine='CYCLES'
-s.cycles.device='CPU';s.cycles.denoiser='OPENIMAGEDENOISE'
+s.cycles.device='CPU'
+external_oidn=getattr(sys,'_milli_external_oidn',False)
+if not external_oidn:s.cycles.denoiser='OPENIMAGEDENOISE'
 s.cycles.samples=cfg['spp'];s.cycles.max_bounces=8
 s.cycles.transmission_bounces=7;s.cycles.diffuse_bounces=3;s.cycles.glossy_bounces=3
 s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.045
-s.cycles.sample_clamp_indirect=3.5;s.cycles.use_denoising=True
+s.cycles.sample_clamp_indirect=3.5;s.cycles.use_denoising=not external_oidn
 s.render.threads_mode='FIXED';s.render.threads=cfg['threads'];s.render.use_persistent_data=True
 s.render.resolution_x=W;s.render.resolution_y=H;s.render.resolution_percentage=100
 s.render.film_transparent=False
@@ -34,7 +36,7 @@ bg.inputs['Strength'].default_value=.5*cfg['light']
 s.render.filepath=str(folder/'output.png')
 film=cfg.get('film','cycles')
 if film not in ('cycles','half-guides-v1'):raise ValueError(film)
-if film=='half-guides-v1':
+if external_oidn or film=='half-guides-v1':
     import steady
     s.cycles.use_denoising=False
     s.view_layers[0].cycles.denoising_store_passes=True
@@ -141,7 +143,7 @@ def assemble():
             path=root/f if (root/f).is_file() else data/f
             b.ops.wm.stl_import(filepath=str(path.resolve()),global_scale=1000.)
             o=b.context.object
-            b.ops.object.transform_apply(location=False,rotation=False,scale=True)
+            bake_scale(o)
             is_finger=nm in ('right_link17','right_link18','left_link7','left_link8')
             k=jaw if is_finger else pale if nm in ('base_white','right_link13','left_link3')else base
             apply(o,k)
@@ -187,7 +189,7 @@ def render(x):
     if cfg.get('task')=='terminal' and x.get('terminal_visibility'):
         from springwire.sight import inspect
         return dict(projection=max(errs),seq=x['seq'],audit=inspect(globals(),x))
-    if film=='half-guides-v1':
+    if external_oidn or film=='half-guides-v1':
         media=steady.record(b,s,folder,x)
     else:
         b.ops.render.render(write_still=True)
@@ -197,4 +199,4 @@ print('PRECISIONCELL READY {}',flush=True)
 for line in sys.stdin:
     if line.strip()=='quit':break
     print('PRECISIONCELL FRAME '+json.dumps(render(json.loads(line))),flush=True)
-if film=='half-guides-v1':steady.close()
+if external_oidn or film=='half-guides-v1':steady.close()

@@ -50,7 +50,22 @@ def mesh(name,vs,fs,mat):
     obj=b.data.objects.new(name,data)
     s.collection.objects.link(obj)
     return apply(obj,mat)
+def bake_scale(o):
+    # Blender 4.0 STL imports can retain extra mesh users. Apply the exact
+    # scale only to the newly imported visual, never to other selected links.
+    if b.app.version[:2] == (4,0):
+        if o.data.users>1:
+            o.data=o.data.copy()
+        o.data.transform(Matrix.Diagonal((*o.scale,1.)))
+        o.scale=(1.,1.,1.)
+        o.data.update()
+    else:
+        b.ops.object.transform_apply(location=False,rotation=False,scale=True)
+
+
 def bevel(o,w,segments=3):
+    if hasattr(o.data,'use_auto_smooth'):
+        o.data.use_auto_smooth=True
     mod=o.modifiers.new('Edge break','BEVEL')
     mod.width=w
     mod.segments=segments

@@ -74,7 +74,7 @@ bash ./milli smoke
 if [[ "$full" == 1 ]]; then
   mkdir -p engine/optics
   if [[ "$system" == Linux && "$arch" != x86_64 ]]; then
-    bash tools/arm_camera.sh
+    "$root/.venv/bin/python" tools/arm_camera.py
   else
     install_env "$root/engine/optics/cpu" 3.11 requirements-rgb.txt
     engine/optics/cpu/bin/python -c 'import bpy, OpenEXR; print("Blender", bpy.app.version_string)'

@@ -44,7 +44,7 @@ class RayEyes:
         self.spec.update(width=width,spp=int(spp),threads=int(threads))
         (self.dd/'scene.json').write_text(json.dumps(self.spec))
         here=Path(__file__).resolve().parent
-        preferred=here.parents[1]/'optics/cpu'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+        from runtime_paths import RGB_PYTHON as preferred
         exe=os.getenv('PRECISIONCELL_CYCLES_PYTHON',str(preferred)if preferred.is_file()else sys.executable)
         env={**os.environ,'CUDA_VISIBLE_DEVICES':'','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','PYTHONNOUSERSITE':'1'}
         env.pop('PYTHONPATH',None)
