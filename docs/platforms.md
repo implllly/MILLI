@@ -32,7 +32,7 @@ The first install downloads dependencies. It builds 28 CPU libraries, checks the
 
 - `runs/first/verdict.json` shows the local outcome for 1,963 fixed commands. The bridge lift should pass all 11 checks. Run `bash milli demo runs/cable --number 1` to inspect a contrasting RJ45 example. The plug stays in the port and the terminal reward is 1, but the grasp loses controlled contact. Inspect `strict` and `failed`.
 - `runs/usb/observations.h5` stores two synchronized exposures for each mounted camera, before and after a hold. Open `runs/usb/frames/` to see the head and left wrist images. A hold is a capture test.
-- `bash milli check-tasks` checks resets, one step and verdicts for the 33 base objectives and four additional cases. `bash milli python tools/check_piper.py` checks the example PiPER model signature and rejects altered contact geometry. Neither command measures policy success.
+- `bash milli check-tasks` checks resets, one step and verdicts for the 33 base objectives and four additional cases. `bash milli python tools/check_grippers.py` compares three USB-C model signatures against the Linux x86-64 reference and rejects altered contact geometry. Neither command measures policy success.
 
 ## Platform details
 

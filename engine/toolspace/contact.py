@@ -65,22 +65,36 @@ class Extra:
 
 
 @lru_cache(maxsize=1)
-def piper_reference():
-    """Identical finger-local vertices to the v1.1.0 Linux x86-64 reference, in mm."""
-    data = Path(__file__).with_name('piper_hulls_v1.json').read_bytes()
-    if hashlib.sha256(data).hexdigest() != '8a77b3f2f3f5cf595d82bded468fc6bb96877c23b187ee8d8a26d74132d2aacc':
-        raise ValueError('PiPER reference contact mesh changed')
+def registered_hulls():
+    """Finger-local vertices and pad heights from the v1.1.0 Linux x86-64 models, in mm."""
+    data = Path(__file__).with_name('finger_hulls_v1.json').read_bytes()
+    if hashlib.sha256(data).hexdigest() != 'ff7af2fca18749b65a8803495ba210b643dad2338ba6b0dece1aa0ae99826aab':
+        raise ValueError('Registered finger hull data changed')
     return json.loads(data)
 
 
-def registered_vertices(label, live):
-    # Keep the physical mesh and the model signature byte-identical. The
-    # transform through world coordinates has platform-dependent roundoff.
-    points = np.asarray(piper_reference()[label], dtype=np.float64)
+def registered_hull(arm, label, live, bottom):
+    # World-to-finger transformations differ by a few ulps across CPU types.
+    # Verify the live mesh first, then use the same inputs for both the physics
+    # and the contract. No rounding or tolerance is applied to model signatures.
+    ref = registered_hulls()[arm][label]
+    points = np.asarray(ref['vertices'], dtype=np.float64)
+    height = ref['lower_pad_mm']
     if (points.shape != live.shape or not np.isfinite(live).all()
+            or not np.isfinite(bottom) or abs(height - bottom) > 1e-10
             or np.max(np.abs(points - live)) > 1e-10):
-        raise ValueError('PiPER contact mesh differs from the registered geometry: ' + label)
-    return points
+        raise ValueError(f'{arm} contact mesh differs from the registered geometry: {label}')
+    return points, height
+
+
+def registered_bounds(arm, label, live):
+    # Clipping on a plane may serialize its zero as either +0.0 or -0.0.
+    # Require exact numeric equality at the hull's native resolution, then
+    # preserve the v1.1.0 sign in the serialized calibration record.
+    expected = registered_hulls()[arm][label]['aabb']
+    if not np.array_equal(live, expected):
+        raise ValueError(f'{arm} bounds differ from the registered geometry: {label}')
+    return [row.copy() for row in expected]
 
 
 @lru_cache(maxsize=3)
@@ -157,22 +171,21 @@ def surfaces(arm):
             world = shape @ frame.T + center
             local = (world - b.xpos * 1000.0) @ b.xmat.reshape(3, 3)
             label = 'detail_' + f + '_' + tag
-            if arm == 'piper':
-                local = registered_vertices(label, local)
+            local, pad_bottom = registered_hull(arm, label, local, bottom)
             inner = float((sign * shape[:, 1]).min() - STANDARD / 2)
             rec = dict(
                 replaces=removed,
                 role='distal' if grip else 'sidewall',
-                aabb=[shape.min(0).tolist(), shape.max(0).tolist()],
+                aabb=registered_bounds(arm, label, [shape.min(0), shape.max(0)]),
                 inner_mm=inner,
                 vertices=len(shape),
-                lower_pad_mm=float(bottom),
+                lower_pad_mm=pad_bottom,
                 source_triangles=len(v),
                 sha256=hashlib.sha256(local.astype('<f8').tobytes()).hexdigest(),
             )
             result.append(Extra(f, label, local, grip, rec))
-    if arm == 'piper' and {p.label for p in result} != set(piper_reference()):
-        raise ValueError('Incomplete PiPER finger hull set')
+    if {p.label for p in result} != set(registered_hulls()[arm]):
+        raise ValueError(f'Incomplete {arm} finger hull set')
     return tuple(result)
 
 

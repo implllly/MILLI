@@ -46,7 +46,7 @@ jobs:
           set -euo pipefail
           mkdir -p runs/native
           bash milli check-tasks | tee runs/native/cases.txt
-          bash milli python tools/check_piper.py
+          bash milli python tools/check_grippers.py
           bash milli python scorecard/test_score.py
           bash milli python diagnostics/failures/failures.py verify
           bash milli python link/check_link.py runner --workcell engine > runs/native/link.json

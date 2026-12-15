@@ -113,7 +113,7 @@ The scorecard checks the files and coverage. The native audit re-simulates the t
 bash milli verify --engine
 bash milli smoke
 bash milli check-tasks
-bash milli python tools/check_piper.py
+bash milli python tools/check_grippers.py
 bash milli python scorecard/test_score.py
 bash milli python diagnostics/failures/failures.py verify
 bash milli python diagnostics/rj45/read_feed.py

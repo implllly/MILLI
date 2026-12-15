@@ -32,7 +32,7 @@ bash milli record-info runs/usb
 
 - 打开 `runs/first/verdict.json` 查看双销检具桥板提起的判决。示例执行 1,963 条固定动作，预期通过 11 项检查。运行 `bash milli demo runs/cable --number 1` 可查看网线反例。插头仍留在端口，终局奖励为 1，但推进时失去有效夹持。请查看 `strict` 和 `failed`。
 - `runs/usb/observations.h5` 保存一次保持动作前后同步采集的两组画面。打开 `runs/usb/frames/` 可看到头部和左腕相机原图。这里的保持动作只检查采集。
-- `bash milli check-tasks` 检查 33 项基础任务和 4 个附加用例的重置、单步执行与判决。`bash milli python tools/check_piper.py` 核对 PiPER 示例模型的标定摘要，验证程序会拒绝改动过的接触几何。这两项检查都不统计策略成功率。
+- `bash milli check-tasks` 检查 33 项基础任务和 4 个附加用例的重置、单步执行与判决。`bash milli python tools/check_grippers.py` 核对 PiPER、L5 和 Panda 的 USB-C 标定摘要，并检查能否拒绝对指端接触几何的修改。这两项检查都不统计策略成功率。
 
 ## 不同平台的注意事项
 

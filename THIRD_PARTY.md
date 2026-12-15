@@ -14,7 +14,7 @@ The [MIT license](LICENSE) applies to MILLI's original code, documentation and o
 * The two tessellated connector meshes under `engine/experiments/h235/` derive from the KiCad 3D library contributors' [USB models](https://gitlab.com/kicad/libraries/kicad-packages3D/-/tree/master/Connector_USB.3dshapes). The original files are `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step` and `USB_A_Molex_67643_Horizontal.step`. The adaptations contain vertex coordinates, face indices and shape IDs. See the [KiCad library terms and exception](docs/licenses/KICAD_LICENSE.md) and [CC BY-SA 4.0](docs/licenses/cc-by-sa-4.0.txt).
 * Board features and surface layers in `engine/experiments/tht/` are adapted for simulation from the [Arduino UNO Rev3](https://docs.arduino.cc/hardware/uno-rev3/) EAGLE board by Arduino and its contributors. The [extraction source](engine/throughhole/eagle.py) records the original Rev3e board digest. MILLI changes orientation, silkscreen, appearance and collision primitives. We distribute these adaptations under [CC BY-SA 4.0](docs/licenses/cc-by-sa-4.0.txt). Get the original electronics design from Arduino. See [Arduino hardware licensing](https://support.arduino.cc/hc/en-us/articles/4415094490770-Licensing-for-products-based-on-Arduino).
 
-The registered PiPER fingertip vertices in `engine/toolspace/piper_hulls_v1.json` derive from the same [AgileX PiPER meshes and license](engine/references/menagerie/agilex_piper/LICENSE) as the contact model.
+The registered PiPER, L5 and Panda fingertip vertices in `engine/toolspace/finger_hulls_v1.json` derive from the corresponding Menagerie meshes above. Keep each model's license and attribution.
 
 ## Native runtime dependencies
 
