@@ -1,5 +1,6 @@
 """Compile an independent six-pin observer without changing the source used in the base set."""
 
+from runtime_paths import native_name
 from pathlib import Path
 import tempfile
 import subprocess
@@ -21,7 +22,7 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def build():
+def generated():
     original = Path('throughhole/measure.c').read_text()
     # AC-One and the open arms use the same seven-coordinate free header.
     # All other movable coordinates must precede the header, with only the
@@ -29,8 +30,8 @@ def build():
     code = replace_once(
         original,
         'm->nq!=23||m->nu!=16||n<1)return -1;',
-        """n<1)return -1;
- const int j0=m->nq-7;
+        """n<1||m->nq<7||m->nq>INT_MAX)return -1;
+ const int j0=(int)m->nq-7;
  if(m->njnt<1 || m->jnt_type[m->njnt-1]!=mjJNT_FREE ||
     m->jnt_qposadr[m->njnt-1]!=j0 || j0!=m->njnt-1)return -1;
  if(m->nu==16){if(j0!=16 || m->neq)return -1;}
@@ -39,6 +40,11 @@ def build():
     )
     code = replace_once(code, 'd->qpos[16+j]', 'd->qpos[j0+j]')
     assert original.split('    mj_step', 1)[1] == code.split('    mj_step', 1)[1]
+    return original, '#include <limits.h>\n' + code
+
+
+def build():
+    original, code = generated()
     p = Path(mj.__file__).resolve().parent
     (lib,) = p.glob('libmujoco.so.*')
     OUT.mkdir(exist_ok=True)
@@ -84,7 +90,7 @@ class Meter(Observer):
         self.labels = np.array(list(map(lab, s.names)), dtype=np.int32)
         assert s.j + 7 == s.m.nq and s.j == s.m.joint('component').qposadr.item()
         assert np.sum(np.isin(self.labels, [10, 11])) == 2
-        f = self.fn = ct.CDLL(str(OUT / 'readout.so')).trace
+        f = self.fn = ct.CDLL(str(OUT / native_name('readout'))).trace
         f.argtypes = [ct.c_void_p] * 3 + [ct.c_int, ct.c_void_p]
         f.restype = ct.c_int
 

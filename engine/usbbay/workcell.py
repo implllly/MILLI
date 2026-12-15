@@ -1,6 +1,7 @@
 """Two independent interfaces. Passive compression of the insulating seat, full articulated lead.
 All design values below in millimetres, radians or explicit SI units. Logged at solver frequency.
 """
+from runtime_paths import native_name
 from .station import *
 from . import typea
 from .seat import Push,OUT,asdict,json
@@ -128,7 +129,7 @@ class Walker(Push):
     if c.invert and c.item=='c':
         eligible=(self.labels2>=1)&(self.labels2<=16)
         self.labels2[eligible]=17-self.labels2[eligible]
-    self.fn=ct.CDLL(str((OUT.parent/'log.so').resolve())).measure
+    self.fn=ct.CDLL(str((OUT.parent/native_name('log')).resolve())).measure
     self.fn.argtypes=[ct.c_void_p]*3+[ct.c_int,ct.c_void_p];self.fn.restype=ct.c_int
  def advance(self,m,d,nstep=1):
     k=self.cursor

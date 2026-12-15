@@ -15,3 +15,8 @@ The [MIT license](LICENSE) applies to MILLI's original code, documentation and o
 * Board features and surface layers in `engine/experiments/tht/` are adapted for simulation from the [Arduino UNO Rev3](https://docs.arduino.cc/hardware/uno-rev3/) EAGLE board by Arduino and its contributors. The [extraction source](engine/throughhole/eagle.py) records the original Rev3e board digest. MILLI changes orientation, silkscreen, appearance and collision primitives. We distribute these adaptations under [CC BY-SA 4.0](docs/licenses/cc-by-sa-4.0.txt). Get the original electronics design from Arduino. See [Arduino hardware licensing](https://support.arduino.cc/hc/en-us/articles/4415094490770-Licensing-for-products-based-on-Arduino).
 
 The installer obtains MuJoCo, Blender's Python package and other dependencies from the package index. They keep their own licenses. No Python runtime, CAD application or binary renderer is bundled in the source archive.
+
+## Font
+
+The cable jacket uses the unmodified [DejaVu Sans Mono](https://dejavu-fonts.github.io/) typeface.
+The [Bitstream Vera permission notice](engine/fonts/LICENSE-DejaVu.txt) is included with the font.

@@ -1,4 +1,5 @@
 """Regenerate the trajectories and require them to match the stored states sample for sample."""
+from runtime_paths import native_name
 import ctypes as ct
 import hashlib,sys
 from .seat import *
@@ -18,7 +19,7 @@ def run(src,settings):
  N=round(source['time'][-1]/step)
  out=np.zeros((N,32),float)
  i=0
- fn=ct.CDLL(str((OUT.parent/'log.so').resolve())).measure
+ fn=ct.CDLL(str((OUT.parent/native_name('log')).resolve())).measure
  fn.argtypes=[ct.c_void_p]*3+[ct.c_int,ct.c_void_p];fn.restype=ct.c_int
  def stepfn(m,d,nstep=1):
     nonlocal i

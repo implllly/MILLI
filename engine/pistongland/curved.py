@@ -1,4 +1,5 @@
 """Refine the rest surface independently of the material integration mesh."""
+from runtime_paths import native_name
 from .station import *
 from .clearance import throat
 import copy
@@ -48,7 +49,7 @@ class ArcMeter(Meter):
         for i in range(m.ngeom):
             k=m.geom(i).name
             if k.startswith('nose'):self.tag[i]=int(k[4:])+1
-        self.dll=OUT/'curved.so';self.fn=ct.CDLL(str(self.dll.resolve())).simulate
+        self.dll=OUT/native_name('curved');self.fn=ct.CDLL(str(self.dll.resolve())).simulate
         self.fn.argtypes=[ct.c_void_p]*6+[ct.c_int]*2+[ct.c_void_p];self.fn.restype=ct.c_int
         assert m.nv==self.v+6*c.n and m.nq==self.q+7*c.n
         assert [m.geom(label(i,j)).id for i in range(c.n)for j in range(c.subarc)]==list(range(self.g,self.g+c.n*c.subarc))
@@ -88,7 +89,7 @@ class ArcMachine(Production):
         return maxdev
 def curve_sources():
     return {**rate_sources(),**{k:sha(k)for k in ['pistongland/curved.py','pistongland/compile_curved.py',
-        'pistongland/clearance.py','pistongland/station.py','pistongland/grade.py','railmount/grade.py',str(OUT/'curved.so')]}}
+        'pistongland/clearance.py','pistongland/station.py','pistongland/grade.py','railmount/grade.py',str(OUT/native_name('curved'))]}}
 def verify():
     c=Cell();base=Production(c);m=base.m;v=[]
     for count in (1,2,3,5):

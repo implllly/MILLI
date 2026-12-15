@@ -1,5 +1,6 @@
 """Independent clearance audit on the real fixture collision shapes and dual-arm hulls."""
 
+from runtime_paths import native_name
 import ctypes as ct
 import itertools
 from pathlib import Path
@@ -129,7 +130,7 @@ def candidates(v, names, groups, side, scene):
 
 
 def sweep(v, q, pairs):
-    f = ct.CDLL(str(Path(__file__).with_name('clearance.so').resolve())).sweep
+    f = ct.CDLL(str(Path(__file__).with_name(native_name('clearance')).resolve())).sweep
     P = ct.c_void_p
     N = ct.c_int
     f.restype = N

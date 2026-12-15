@@ -1,4 +1,5 @@
 """Independent monitoring of through-bores, three rests and a passive gauge."""
+from runtime_paths import native_name
 from .cell import *
 from spindlering.drive import save_observer
 import ctypes as ct,hashlib
@@ -19,7 +20,7 @@ class Monitor:
             if t&GRIP and name.endswith("face"):self.tag[i]=1
         assert sorted(self.tag[m.geom_contype==TRAY])==list(range(4))
         assert self.tag[m.geom_contype==PART].sum()==1 and self.tag[(m.geom_contype&GRIP)>0].sum()==(8 if c.distributed else 2)
-        self.fn=ct.CDLL(str((OUT/"monitor.so").resolve())).run_gauge
+        self.fn=ct.CDLL(str((OUT/native_name('monitor')).resolve())).run_gauge
         self.fn.argtypes=[ct.c_void_p]*4+[ct.c_int,ct.c_int,ct.c_void_p,ct.c_void_p];self.fn.restype=ct.c_int
         self.rates=np.zeros(81)
     def advance(self,d,z):

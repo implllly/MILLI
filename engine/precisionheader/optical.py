@@ -1,5 +1,6 @@
 """Isolated CPU rendering. Six bore radii, supply orientation and all robot poses come from the same model."""
 
+from runtime_paths import RGB_PYTHON
 from dataclasses import asdict
 import json
 import os
@@ -52,7 +53,13 @@ def board_assets(folder, diameter):
     np.savez(folder / 'surface.npz', **src)
     (folder / 'board.json').write_text(json.dumps(d))
     for n in ('coat1.png', 'coat16.png', 'relief1.png', 'relief16.png'):
-        (folder / n).symlink_to((data / n).resolve(strict=True))
+        # Ordinary Windows accounts do not need symlink privileges.
+        texture = (data / n).resolve(strict=True)
+        if os.name == 'nt':
+            import shutil
+            shutil.copyfile(texture, folder / n)
+        else:
+            (folder / n).symlink_to(texture)
     return dict(
         diameter_mm=diameter,
         movable_vertices=int(changed.sum()),
@@ -143,7 +150,7 @@ class Optics(Reader):
         src = worker(self.dd)
         env = dict(os.environ, CUDA_VISIBLE_DEVICES='', PYTHONNOUSERSITE='1', OMP_NUM_THREADS='1')
         self.proc = subprocess.Popen(
-            ['optics/cpu/bin/python', '-u', str(src), str(self.dd)],
+            [str(RGB_PYTHON), '-u', str(src), str(self.dd)],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

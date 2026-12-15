@@ -1,6 +1,7 @@
 """CPU Cycles replay from actual MuJoCo q positions. Only calibrated robot-associated cameras.
 No future action, critic or reward buffer is passed to the image renderer.
 """
+from runtime_paths import RGB_PYTHON
 from .roll import *
 from .cord import segments
 import sys,os,subprocess,tempfile,shutil,hashlib
@@ -75,7 +76,7 @@ class Frame:
         self.bodies.append('utp%d'%(c.cord-1))
         self.spec['endLength']=self.end
     (self.dd/'scene.json').write_text(json.dumps(self.spec))
-    self.proc=subprocess.Popen(['optics/cpu/bin/python','-u','ethernet/renderer.py',str(self.dd)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONNOUSERSITE':'1','OMP_NUM_THREADS':'1'})
+    self.proc=subprocess.Popen([str(RGB_PYTHON),'-u','ethernet/renderer.py',str(self.dd)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONNOUSERSITE':'1','OMP_NUM_THREADS':'1'})
     self.read('READY')
  def capture(self,qpos,name,path):
     a,c,m,d=self.a,self.c,self.m,self.d

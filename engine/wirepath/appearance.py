@@ -240,7 +240,7 @@ def sheath():
     bs.inputs['Coat Weight'].default_value=.18;bs.inputs['Coat Roughness'].default_value=.367
     w,H=4096,384
     tex=Raster.new('L',(w,H),0)
-    font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',38)
+    font=ImageFont.truetype('fonts/DejaVuSansMono.ttf',38)
     draw=ImageDraw.Draw(tex)
     text='PUR   3x0.25 mm2   /   B03   -   24 AWG     '
     for j in range(4):

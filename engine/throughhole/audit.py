@@ -1,4 +1,5 @@
 """Independent replay. Includes negative controls and physical checks at substep resolution."""
+from runtime_paths import native_name
 from .model import *
 import ctypes as ct
 import sys
@@ -14,7 +15,7 @@ class Meter:
  def __init__(self,s):
     self.s=s
     self.labels=np.array(list(map(lab,s.names)),dtype=np.int32)
-    f=self.fn=ct.CDLL(str((ROOT/'observer.so').absolute())).trace
+    f=self.fn=ct.CDLL(str((ROOT/native_name('observer')).absolute())).trace
     f.argtypes=[ct.c_void_p]*3+[ct.c_int,ct.c_void_p];f.restype=ct.c_int
  def interval(self,v):
     assert v.ndim==2 and v.shape[1]==32 and v.flags.c_contiguous and v.dtype==np.float64
@@ -105,7 +106,7 @@ def replay(tag,record=True):
     assert err==0.
     a=grade(s,r)
     a.update(tag=tag,replay_error=err,source_sha256=meta['trace'],
-        scorer=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),observer=hashlib.sha256((ROOT/'observer.so').read_bytes()).hexdigest())
+        scorer=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),observer=hashlib.sha256((ROOT/native_name('observer')).read_bytes()).hexdigest())
     if record:
         with (path/'meter.npz').open('xb')as f:np.savez_compressed(f,ticks=r[:,:28])
         with (path/'audit.json').open('x')as f:json.dump(a,f,indent=2,allow_nan=False)

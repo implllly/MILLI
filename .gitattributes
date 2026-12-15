@@ -10,3 +10,4 @@
 *.npy binary
 *.h5 binary
 *.jpg binary
+*.cmd -text whitespace=cr-at-eol

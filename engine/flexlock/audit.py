@@ -1,4 +1,5 @@
 """All-step checks. The proof load measures the force applied by jaws, not the servo command."""
+from runtime_paths import native_name
 from .stage import *
 import ctypes as ct
 from pathlib import Path
@@ -11,7 +12,7 @@ class Observer:
     self.code=np.array([label(s) for s in self.names],np.int32)
     self.axis=np.ascontiguousarray(axis,dtype=np.float64)
     assert self.axis.shape==(3,) and abs(np.linalg.norm(self.axis)-1.)<1.e-8
-    self.fn=ct.CDLL(str((OUT.parent/'watch.so').resolve())).witness
+    self.fn=ct.CDLL(str((OUT.parent/native_name('watch')).resolve())).witness
     self.fn.argtypes=[ct.c_void_p]*3+[ct.c_int,ct.c_void_p]+[ct.c_int]*4+[ct.c_void_p]
     self.fn.restype=ct.c_int
     self.address=[m.joint(k).qposadr[0]for k in ('freeFFC','swing','bend0')]

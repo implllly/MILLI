@@ -1,5 +1,6 @@
 """Read-only CPU Cycles rendering from exactly two robot-mounted cameras."""
 
+from runtime_paths import RGB_PYTHON
 import json
 import os
 from pathlib import Path
@@ -81,7 +82,7 @@ class Optics:
         source.write_text(program())
         env = dict(os.environ, CUDA_VISIBLE_DEVICES='', PYTHONNOUSERSITE='1', OMP_NUM_THREADS='1')
         self.proc = subprocess.Popen(
-            ['optics/cpu/bin/python', '-u', str(source), str(self.dd)],
+            [str(RGB_PYTHON), '-u', str(source), str(self.dd)],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

@@ -60,7 +60,7 @@ def main(conn):
                     skills=list(k for k in models if k is not None),
                     python=sys.version.split()[0],
                     numpy=np.__version__,
-                    pid=os.getpid(),
+                    pid=os.getpid(), parent_pid=os.getppid(),
                 )
             elif op == 'reset':
                 invoke_all(models, 'reset')
@@ -99,6 +99,10 @@ def main(conn):
 
 
 if __name__ == '__main__':
-    with socket.socket(fileno=int(sys.argv[1])) as link:
+    if sys.argv[1] == 'share' and os.name == 'nt':
+        transport = socket.fromshare(sys.stdin.buffer.read(4096))
+    else:
+        transport = socket.socket(fileno=int(sys.argv[1]))
+    with transport as link:
         link.set_inheritable(False)
         main(link)

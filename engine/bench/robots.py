@@ -54,9 +54,9 @@ def inventory(key):
     assert pins['commit']==REV
     for p in paths:
         assert p.is_file() and p.resolve().is_relative_to(base.resolve())
-        assert digest(p)==pins['files'][str(p.relative_to(PATH))], str(p)
+        assert digest(p)==pins['files'][p.relative_to(PATH).as_posix()], str(p)
     return dict(model=key,licence=spec.license,source=f'{REPO}/tree/{REV}/{spec.folder}',
-                hashes={str(p.relative_to(PATH)):digest(p) for p in paths})
+                hashes={p.relative_to(PATH).as_posix():digest(p) for p in paths})
 
 class Rig:
     def __init__(self,name,mode='precision'):

@@ -1,6 +1,7 @@
 """Sweep an isolated test machine along a real trajectory. One SI physics step per recorded input.
 The encoders, axial reaction, actuator force and corresponding contacts have separate records.
 """
+from runtime_paths import native_name
 from .coupon import *
 from pathlib import Path
 import ctypes as ct
@@ -31,7 +32,7 @@ class Device:
             mask=(self.tag>0)&(self.tag<17);self.tag[mask]=17-self.tag[mask]
         self.ids=[]
         self.hop=max(1,int(round(hop/m.opt.timestep)))
-        self.fn=ct.CDLL(str((ROOT/'meter.so').resolve())).stroke
+        self.fn=ct.CDLL(str((ROOT/native_name('meter')).resolve())).stroke
         P,I,D=ct.c_void_p,ct.c_int,ct.c_double
         self.fn.argtypes=[P,P,P,I,I,D,D,I,I,I,P];self.fn.restype=I
         self.vel=vel

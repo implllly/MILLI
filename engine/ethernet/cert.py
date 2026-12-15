@@ -2,6 +2,7 @@
 The native observer does not command actions. The policy continues during release and retreat.
 A separate destructive mechanical test acts on a copy of the final simulation state.
 """
+from runtime_paths import native_name
 from .trial import *
 import ctypes as ct
 import traceback
@@ -11,7 +12,7 @@ BASE=Path('experiments/rj45')
 FIELDS='time x y z tab f0 f1 f2 f3 f4 f5 f6 f7 wrong ears finger1 finger2 arm_env arm_self adjacent fixture peak geom1 geom2 mating env_a env_b stop grip iterations gate contacts'.split()
 class Scope:
  def __init__(self,a):
-    lib=ct.CDLL(str((BASE/'scope.so').resolve()))
+    lib=ct.CDLL(str((BASE/native_name('scope')).resolve()))
     self.f=lib.sweep
     self.f.argtypes=[ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_int,ct.c_int,ct.c_int,ct.c_int,ct.c_int,ct.c_void_p]
     self.f.restype=ct.c_int

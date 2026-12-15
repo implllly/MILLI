@@ -4,7 +4,7 @@
 
 ## Installation
 
-MILLI 1.0 targets x86-64 Linux. Use a writable local filesystem. Python 3.10 runs MuJoCo 3.16, the controller interface and HDF5. A separate Python 3.11 worker provides Blender 4.5 LTS for CPU RGB. Use [uv](https://docs.astral.sh/uv/getting-started/installation/) or put both Python versions on PATH with venv and pip. If available, uv fetches missing interpreters. Allow several GB for the two environments, the package cache and output.
+The simulator runs on Windows x64 and Linux x86-64. [Native Windows instructions](windows.md) cover PowerShell, installation without a compiler, and building from source. This guide uses Linux commands. Use a writable local filesystem. Python 3.10 runs MuJoCo 3.16, the controller interface and HDF5. A separate Python 3.11 worker provides Blender 4.5 LTS for CPU RGB. Use [uv](https://docs.astral.sh/uv/getting-started/installation/) or put both Python versions on PATH with venv and pip. If available, uv fetches missing interpreters. Allow several GB for the two environments, the package cache and output.
 
 On Ubuntu 24.04, a minimal installation may need these packages. Install only the ones you lack.
 
@@ -18,8 +18,12 @@ bash milli --help
 * The first download uses the configured Python package index. To select a local mirror, set `UV_DEFAULT_INDEX` for uv or `PIP_INDEX_URL` for pip. After successful setup, the supplied cases need no network. There are no submodules or Git LFS pointers.
 * If you only need physical control and scoring, use `bash install.sh --physics-only`. The default camera commands require the full install. Use `proprio` for the small installation.
 * Keep assertions enabled. Use the repo launchers to avoid resolving a different MuJoCo or Blender. If moving the project, extract a fresh copy and reinstall at the new location so virtual environments and linked libraries have valid paths.
-* The engine expects case-sensitive filenames. Avoid Git line-ending rewrites. Use a new output path for every run.
+* Keep original filename spelling, case and line endings. The source tree is compatible with the default Windows filesystem. Use a new output path for every run.
 * A floating-point or compiler change can break exact replay. Retain the captured report, platform and exact package versions when reporting a mismatch.
+
+### Reference replay
+
+`demo --mode archive` requires an exact match with the supplied Linux recording. In `--mode native`, verify the reference NPZ, execute commands in a fresh native environment and audit the resulting trace against a second local run. Check `compared_to_archive` for platform differences. Only the native report determines the verdict in that mode. The default is archive on Linux and native on Windows. User-submitted trajectories always use the original strict audit.
 
 ## Cases, starts and cameras
 
@@ -93,7 +97,7 @@ Use an explicit plan before evaluating a method. A minimal partial submission fo
 ```bash
 bash milli score plan dev runs/plan --task 31 --arm ac --observation proprio
 bash milli run base/31-ac-n00 runs/entries/first --agent hold_policy:make --plugins examples --label hold-v1 --record
- bash milli audit runs/entries/first >runs/entries/first/audit.json
+bash milli audit runs/entries/first >runs/entries/first/audit.json
 bash milli score report runs/plan runs/entries runs/scores --require-receipts
 ```
 

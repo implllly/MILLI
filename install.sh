@@ -11,7 +11,7 @@ case "${1:-}" in
   *) echo 'Usage: bash install.sh [--physics-only]' >&2; exit 2 ;;
 esac
 if [[ "$(uname -s)" != Linux || "$(uname -m)" != x86_64 ]]; then
-  echo "MILLI 1.0 targets Linux x86-64. On Windows use Ubuntu in WSL2." >&2
+  echo "This Bash installer targets Linux x86-64. On Windows x64 run install.cmd in PowerShell." >&2
   exit 2
 fi
 for c in gcc g++ sha256sum; do

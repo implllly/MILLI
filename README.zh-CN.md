@@ -4,11 +4,27 @@
 
 **机器人能否掌握最后一毫米？** MILLI 把精密安装、插接、锁紧、松脱和检验分成五项能力。即使网线插到底并留在端口里，推进途中一根手指失去接触也会触发失败。每项任务都能查看对应的物理检查。
 
-[English](README.md) · [工位图册](https://milli-project.github.io/?lang=zh) · [下载含资产的 ZIP](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [任务清单](docs/tasks.md) · [接口与评测说明](docs/guide.md)
+[English](README.md) · [工位图册](https://milli-project.github.io/?lang=zh) · [下载 v1.1.0](https://github.com/milli-project/MILLI/releases/tag/v1.1.0) · [任务清单](docs/tasks.md) · [接口与评测说明](docs/guide.md)
 
 ## 在自己的电脑上运行
 
-使用 x86-64 Linux，已在 Ubuntu 24.04 的 CPU 环境验证。安装 Bash、GCC、G++ 和 [uv](https://docs.astral.sh/uv/)。首次安装需要联网获取 Python 和依赖包。仿真运行无需 GPU、显示器、ROS、实机、私有服务器或模型权重。Windows 可使用 WSL2 中的 Ubuntu，建议将工程解压到 Linux 文件系统。
+MILLI 支持原生 Windows x64 和 Linux x86-64，物理仿真和机载相机渲染都能用 CPU 完成。首次安装需要联网获取依赖，无需 GPU、显示器、ROS、实机、私有服务器或模型权重。
+
+### Windows x64
+
+下载 [**Windows 版压缩包，含模型与 28 个预编译动态库**](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-windows-x64.zip)，解压到可写目录。准备好 [uv](https://docs.astral.sh/uv/) 后，在能看到 `install.cmd` 的文件夹里打开 PowerShell。
+
+```powershell
+.\install.cmd
+.\milli.cmd demo runs\first
+.\milli.cmd render runs\cameras
+```
+
+这个包无需 WSL 和 C++ 编译器。从 Git 克隆源码时需要安装 Visual Studio 2022 的 C++ x64 工具，运行命令相同。文中其他 Bash 示例在 PowerShell 下可将 `bash milli` 换成 `.\milli.cmd`。[Windows 中文指南](docs/windows.zh-CN.md)包含详细安装方式、回放差异、接入模型和计分命令。
+
+### Linux x86-64
+
+在 Ubuntu 24.04 上验证过。请准备 Bash、GCC、G++ 和 [uv](https://docs.astral.sh/uv/)。如果已经下载[源码包](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-source.zip)，解压后进入包含 `install.sh` 的文件夹，从第三行开始。
 
 ```bash
 git clone --depth 1 https://github.com/milli-project/MILLI.git
@@ -17,9 +33,11 @@ bash install.sh
 bash milli demo runs/first
 ```
 
-如果下载了 ZIP，解压并进入含有 `install.sh` 的目录，从第三行开始。只跑物理和计分可用 `bash install.sh --physics-only`，之后再执行完整安装添加相机渲染。
+### 第一次运行应该看到什么
 
-安装时会让夹爪保持不动两步，RJ45 应显示 `strict: false`。看到 `Physics and capture OK` 说明物理和采集自检通过。接着，默认示例让 AC-One 从料架提起双销检具的桥板，保持悬空。打开 `runs/first/verdict.json` 应能看到 11 项判据和 `strict: true`。每次运行选择新的输出目录。
+安装自检让 RJ45 夹爪保持不动两步，预期看到 `strict: false` 和 `Physics and capture OK`。默认示例则让 AC-One 从料架提起双销检具的桥板并稳定悬停，共执行 1,963 步。打开 `runs/first/verdict.json`，检查 11 项判据和 `strict: true`。示例执行固定指令，不计入策略成绩。
+
+两个安装入口都接受 `--physics-only`。只装物理和计分后，重新完整安装即可添加相机渲染。每次运行选择新的输出目录。
 
 ## 查看工位和机器人视野
 

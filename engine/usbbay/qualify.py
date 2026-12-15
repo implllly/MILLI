@@ -1,6 +1,7 @@
 """Terminal acceptance based entirely on contacts and coordinates, with a fresh joint replay.
 The criteria are simulation screening limits. No USB protocol transactions or hardware tests.
 """
+from runtime_paths import native_name
 import hashlib,json,sys
 from .workcell import Live,plan,label,BOARD,ct,OUT,mj,np,Rot
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -16,7 +17,7 @@ class Witness:
     self.back=m.joint('compression').qposadr.item()if c.block_k else -1
     self.formed=getattr(c,'shield',None)=='formed4'
     if self.formed:self.width=64
-    self.library=OUT.parent/('formed.so'if self.formed else'witness.so')
+    self.library=OUT.parent/(native_name('formed') if self.formed else native_name('witness'))
     f=self.fn=getattr(ct.CDLL(str(self.library.absolute())),'formed_witness'if self.formed else'witness')
     f.argtypes=[ct.c_void_p]*3+[ct.c_int,ct.c_void_p,ct.c_int,ct.c_int];f.restype=ct.c_int
  def interval(self,v):

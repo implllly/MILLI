@@ -11,7 +11,7 @@ from .supply import ORIGIN
 from .audit import AuditCell
 
 @lru_cache(None)
-def load():
+def _linux_binary():
     root=Path(mj.__file__).resolve().parent
     binary=next(root.glob('libmujoco.so.*'))
     src=Path(__file__).with_suffix('.c')
@@ -24,6 +24,14 @@ def load():
                         str(src),'-I'+str(root/'include'),str(binary),'-lm','-Wl,-rpath,'+str(root),
                         '-o',str(tmp)],check=True)
         tmp.replace(out)
+    return out
+
+@lru_cache(None)
+def load():
+    if os.name == 'nt':
+        out = Path(__file__).resolve().parents[1] / 'results/native/sensors.dll'
+    else:
+        out = _linux_binary()
     lib=ct.CDLL(str(out))
     assert lib.sensor_header()==lib.sensor_version()==mj.mj_version()
     lib.monitor.argtypes=[ct.c_void_p,ct.c_void_p,ct.c_int]+[ct.c_void_p]*8

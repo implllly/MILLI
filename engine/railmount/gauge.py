@@ -1,4 +1,5 @@
 """Mechanical test stand. Only the external carriers and fingers have actuators."""
+from runtime_paths import native_name
 from .geometry import *
 from time import perf_counter
 from edgekey.grade import Watch as Passive
@@ -14,7 +15,7 @@ class Watch(Passive):
         self.names=[m.geom(i).name for i in range(m.ngeom)]
         self.code=np.array([classify(k)for k in self.names],np.int32)
         self.pos=np.array([m.joint(n).qposadr.item()for n in ('free_base','flexure')]+[m.geom(n).id for n in ('grip10','grip11','grip20','grip21')],np.int32)
-        self.lib=OUT/'watch.so'
+        self.lib=OUT/native_name('watch')
         self.fn=ct.CDLL(str(self.lib.resolve())).collect
         self.fn.argtypes=[ct.c_void_p]*4+[ct.c_int]*2+[ct.c_void_p];self.fn.restype=ct.c_int
 def bench(c):

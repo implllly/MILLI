@@ -1,4 +1,5 @@
 """Per-integration-step glass pose, fixture clearances, AC joint limits, surface touches and contact loads."""
+from runtime_paths import native_name
 from .cell import *
 from spindlering.drive import save_observer
 import ctypes as ct,hashlib
@@ -23,7 +24,7 @@ class Monitor:
                 elif 'ledge'in name:self.tag[i]=2
         assert list(self.tag[m.geom_contype==GLASS])==list(range(n)) and self.tag[m.geom_contype==RAIL].sum()==1
         assert np.sum(self.tag[(m.geom_contype&PINCH)>0]==1)==2 and self.tag[m.geom_contype==RACK].sum()==6
-        self.fn=ct.CDLL(str((OUT/'monitor.so').resolve())).run_stage
+        self.fn=ct.CDLL(str((OUT/native_name('monitor')).resolve())).run_stage
         self.fn.argtypes=[ct.c_void_p]*4+[ct.c_int,ct.c_int,ct.c_void_p,ct.c_void_p];self.fn.restype=ct.c_int
         self.rates=np.zeros(81)
     def advance(self,d,z):

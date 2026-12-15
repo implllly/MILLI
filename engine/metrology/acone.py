@@ -35,9 +35,12 @@ def report(r,rate):
     r['failed']=[key for key,v in r['checks'].items()if not v]
     r['passed']=not r['failed']
     return r
+from runtime_paths import LIB_SUFFIX
+
 def attach(w,lib=None):
     validate(w.m)
     if lib is None:lib=w.lib.parent/'monitor.so'
+    lib=lib.with_suffix(LIB_SUFFIX)
     w.lib=lib;old=w.fn;p=ct.c_void_p
     fn=ct.CDLL(str(lib.resolve())).tracked;fn.argtypes=list(old.argtypes)+[p];fn.restype=ct.c_int
     w.rates=np.zeros(81,dtype=np.float64)

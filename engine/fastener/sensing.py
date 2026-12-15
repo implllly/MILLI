@@ -1,4 +1,5 @@
 """On Grus. No actuator is attached to the loose screw or the loose hex key."""
+from runtime_paths import native_name
 from pathlib import Path
 import ctypes as ct, hashlib,json
 import mujoco as mj
@@ -34,7 +35,7 @@ class Native:
         self.tag=np.array([tags.index(k)for k in label(m)],np.int32)
         self.tag[m.geom_bodyid==self.ids[4]]=12
         assert all(j in self.tag for j in range(1,13))
-        self.fn=ct.CDLL(str((ROOT/'measure.so').resolve())).observe_key
+        self.fn=ct.CDLL(str((ROOT/native_name('measure')).resolve())).observe_key
         self.fn.argtypes=[ct.c_void_p]*4+[ct.c_int,ct.c_int,ct.c_void_p,ct.c_void_p]
         self.fn.restype=ct.c_int
     def reset(self,d):

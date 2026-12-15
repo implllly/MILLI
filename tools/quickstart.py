@@ -1,11 +1,13 @@
 """Small runnable demos, public camera export and bounded installation tests."""
 import argparse
+from hashlib import sha256
+import tempfile
 import json
 from pathlib import Path
 import subprocess
 import sys
 
-from milli_sim import ROOT, session
+from milli_sim import RGB_PYTHON, ROOT, session
 
 
 def run_cli(*args):
@@ -33,8 +35,8 @@ def frames(directory):
 
 
 def render(args):
-    if not (ROOT / "engine/optics/cpu/bin/python").exists():
-        raise SystemExit("Run bash install.sh without --physics-only to install RGB support.")
+    if not RGB_PYTHON.is_file():
+        raise SystemExit("Run install.cmd on Windows or bash install.sh on Linux without --physics-only.")
     run_cli("run", args.key, args.directory, "--agent", "hold", "--frames", 1,
             "--observation", "rgb_proprio", "--samples", args.samples,
             "--width", args.width, "--record", "--language", "en")
@@ -82,17 +84,39 @@ def demo(args):
     item = json.loads((data / "examples.json").read_text())[key]
     tape = data / item["archive"]
     original = args.number == 5
+    output = args.directory.resolve()
+    if output.exists():
+        raise FileExistsError("Choose an unused demo directory: " + str(output))
+    pins = json.loads((ROOT / "runner/inventory.json").read_bytes())
+    for path in (data / "examples.json", tape):
+        entry = path.relative_to(ROOT / "runner").as_posix()
+        if sha256(path.read_bytes()).hexdigest() != pins[entry]:
+            raise ValueError("Reference file changed: " + entry)
     with np.load(tape, allow_pickle=False) as f:
         report = json.loads(str(f["report"]))
         reward = f["rewards"][-1]
-    print(f"Replaying {report['steps']} commands for {item['task']} in the reference layout.", flush=True)
-    with session(legacy_instruction=original):
-        import precisionbench as pb
-        verified = pb.replay(tape)
-    result = dict(reference=key, task=item["task"], seed=report["seed"], replay=verified,
-                  **milli.result(report, reward))
-    args.directory.mkdir(parents=True, exist_ok=False)
-    (args.directory / "verdict.json").write_text(json.dumps(result, indent=2) + "\n")
+    mode = args.mode
+    if mode == "auto":
+        mode = "native" if sys.platform == "win32" else "archive"
+    print(f"Replaying {report['steps']} commands for {item['task']} ({mode}).", flush=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix="milli-demo-") as folder:
+        local = Path(folder) / "episode.npz"
+        with session(legacy_instruction=original):
+            import precisionbench as pb
+            if mode == "native":
+                from native_reference import execute
+                report, reward, verified, comparison = execute(tape, local)
+            else:
+                verified = pb.replay(tape)
+        result = dict(reference=key, task=item["task"], seed=report["seed"], mode=mode,
+                      replay=verified, **milli.result(report, reward))
+        if mode == "native":
+            result["compared_to_archive"] = comparison
+        output.mkdir(exist_ok=False)
+        if mode == "native":
+            local.replace(output / local.name)
+        (output / "verdict.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     print("Historical fixed-action replay. Excluded from policy scores.")
 
@@ -103,6 +127,9 @@ def main():
     d = actions.add_parser("demo", help="replay an archived AC-One action sequence")
     d.add_argument("directory", type=Path)
     d.add_argument("--number", type=int, choices=range(1,34), default=31)
+    d.add_argument("--mode", choices=("auto", "archive", "native"), default="auto",
+                   help="archive audits every bit of the Linux record; native runs the commands, "
+                        "audits a fresh trace and compares to the archive. Auto uses native on Windows.")
     d.set_defaults(func=demo)
     r = actions.add_parser("render", help="run a one-action camera probe and export RGB PNGs")
     r.add_argument("directory", type=Path)

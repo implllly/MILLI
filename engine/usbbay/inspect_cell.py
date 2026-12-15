@@ -3,6 +3,7 @@ import sys,os,json,subprocess,hashlib,tempfile,time
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path('.').resolve()))
+from runtime_paths import RGB_PYTHON
 from sight235 import m,d,ik,mj
 from precisioncell.rays import RayEyes,matrix,CAMERAS
 from PIL import Image
@@ -58,7 +59,7 @@ class Rack(RayEyes):
     light=.92,warm=.018,A=A,C=C.tolist(),P=P.tolist())
   if extra:self.spec.update(extra)
   (self.dd/'scene.json').write_text(json.dumps(self.spec))
-  self.proc=subprocess.Popen(['optics/cpu/bin/python','-u','usbbay/render.py',str(self.dd)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=1,text=True,env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONNOUSERSITE':'1'})
+  self.proc=subprocess.Popen([str(RGB_PYTHON),'-u','usbbay/render.py',str(self.dd)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=1,text=True,env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONNOUSERSITE':'1'})
   self.read('READY')
 def apply(t):
  if len(t)==8:

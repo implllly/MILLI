@@ -1,4 +1,5 @@
 """Record time-coherent cable sections, loads and rates. The monitor never consults the reference trajectory."""
+from runtime_paths import native_name
 from .cell import *
 from spindlering.drive import save_observer
 class Monitor:
@@ -19,7 +20,7 @@ class Monitor:
             if name.startswith('ear')and m.geom_contype[i]&LIPS:self.tag[i]=int(name[3])
         assert list(self.tag[m.geom_contype==CORD])==list(range(c.n))
         assert np.all(self.tag[np.isin(m.geom_contype,[LIP0,LIP1,SADDLE])]>=0)
-        self.fn=ct.CDLL(str((OUT/'monitor.so').resolve())).run_wire
+        self.fn=ct.CDLL(str((OUT/native_name('monitor')).resolve())).run_wire
         self.fn.argtypes=[ct.c_void_p]*6+[ct.c_int,ct.c_int,ct.c_void_p,ct.c_void_p];self.fn.restype=ct.c_int
         self.rates=np.zeros(81)
     def advance(self,d,z):

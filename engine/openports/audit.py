@@ -1,5 +1,6 @@
 """Cold mechanical preflight and the same per-MuJoCo-step meter as the AC-One cable cells."""
 
+from runtime_paths import native_name
 import ctypes as ct
 import itertools
 from functools import lru_cache
@@ -28,7 +29,7 @@ class Meter(Witness):
         self.back = m.joint('compression').qposadr.item()
         self.formed = getattr(v.c, 'shield', None) == 'formed4'
         self.width = 64 if self.formed else 56
-        self.library = LIB / ('shell.so' if self.formed else 'meter.so')
+        self.library = LIB / (native_name('shell') if self.formed else native_name('meter'))
         self.fn = getattr(ct.CDLL(str(self.library)), 'formed_witness' if self.formed else 'witness')
         self.fn.argtypes = [ct.c_void_p] * 3 + [ct.c_int, ct.c_void_p, ct.c_int, ct.c_int]
         self.fn.restype = ct.c_int
@@ -36,7 +37,7 @@ class Meter(Witness):
 
 @lru_cache(maxsize=1)
 def native():
-    f = ct.CDLL(str(LIB / 'range.so')).sweep
+    f = ct.CDLL(str(LIB / native_name('range'))).sweep
     P = ct.c_void_p
     N = ct.c_int
     f.argtypes = [P, P, N, P, N, P, P, P]

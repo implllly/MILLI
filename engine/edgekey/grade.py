@@ -1,4 +1,5 @@
 """All-tick checks for the M-key component stand and robot. Requires no controller annotations."""
+from runtime_paths import native_name
 from .gauge import OUT,gauge,Design,Motion,path,controls,np,mj,Rot,SLOT,sys,Path,json,hashlib,perf_counter,PINS
 import ctypes as ct
 def sha(f):return hashlib.sha256(Path(f).read_bytes()).hexdigest()
@@ -17,7 +18,7 @@ class Watch:
         def addr(n):return int(m.joint(n).qposadr[0])
         self.pos=np.array([addr(n)for n in ('free_card','turn','leaf_cam')]+[addr('leaf%02d'%n)if n!=c.missing else -1 for n,*_ in PINS],np.int32)
         assert self.pos.shape==(70,)
-        self.lib=OUT.parent/'watch.so'
+        self.lib=OUT.parent/native_name('watch')
         self.fn=ct.CDLL(str(self.lib.resolve())).collect
         self.fn.argtypes=[ct.c_void_p]*4+[ct.c_int]*2+[ct.c_void_p];self.fn.restype=ct.c_int
     def advance(self,d,v):

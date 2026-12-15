@@ -1,4 +1,5 @@
 """Force and geometry trace acquired beside the physics solver, never exposed to image or proprioceptive agents."""
+from runtime_paths import native_name
 from .armfit import *
 from edgekey.grade import Watch as Passive
 import ctypes as ct
@@ -21,7 +22,7 @@ class Watch(Passive):
         self.pos=np.array([addr('floating'),*[addr(p+k)for p in ('','plus1_','minus1_')for k in ('open','push')],
               *[m.site(k).id for k in ('clip0','clip1','vertex','end')],addr('tail0')],np.int32)
         assert self.pos.shape==(12,)and self.pos[-1]+44==m.nq
-        self.lib=OUT/'sense.so'
+        self.lib=OUT/native_name('sense')
         self.fn=ct.CDLL(str(self.lib.resolve())).collect
         self.fn.argtypes=[ct.c_void_p]*4+[ct.c_int]*2+[ct.c_void_p];self.fn.restype=ct.c_int
 def position(c,q):

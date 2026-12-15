@@ -1,4 +1,5 @@
 """Onboard-only views with uniform stripe paint or plain printed serials."""
+from runtime_paths import RGB_PYTHON
 from benchview.cameras import Sensors,SimpleNamespace,cams,matrix,Image,Path,json,tempfile,subprocess,os
 from .preview import Image as Printing,compiled,asdict,math
 class LabelSensors(Sensors):
@@ -16,7 +17,7 @@ class LabelSensors(Sensors):
         self.spec.update(spec)
         (self.dd/'scene.json').write_text(json.dumps(self.spec))
         self.diagnostic=False
-        command=['optics/cpu/bin/python','-u','microstage/label_worker.py',str(self.dd)]
+        command=[str(RGB_PYTHON),'-u','microstage/label_worker.py',str(self.dd)]
         self.proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=1,text=True,
             env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONNOUSERSITE':'1'})
         try:self.read('READY')

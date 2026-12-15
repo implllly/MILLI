@@ -23,10 +23,8 @@ def replace_once(text, anchor, replacement):
     return text.replace(anchor, replacement)
 
 
-def build():
-    LIB.mkdir(exist_ok=True)
-    mj = Path(mujoco.__file__).resolve().parent
-    (so,) = mj.glob('libmujoco.so.*')
+def generated():
+    """Use the same guarded USB-C and USB-A sources for both compilers."""
     observer = Path('usbbay/witness.c')
     before = observer.read_text()
     after = replace_once(
@@ -43,9 +41,20 @@ def build():
     if before[before.index(core) :] != after[after.index(core) :]:
         raise ValueError('the measurement loop changed')
     guard = Path('workpose/clearance.cpp')
-    dist = replace_once(guard.read_text(), 'm->nq!=16', 'm->nq<9')
+    dist = '#include <climits>\n' + replace_once(
+        guard.read_text(), 'm->nq!=16', 'm->nq<9||m->nq>INT_MAX'
+    )
     dist = replace_once(dist, 'q+=16', 'q+=m->nq')
-    dist = replace_once(dist, 'd->qpos,q,16', 'd->qpos,q,m->nq')
+    dist = replace_once(dist, 'd->qpos,q,16', 'd->qpos,q,static_cast<int>(m->nq)')
+
+    return observer, guard, core, after, dist
+
+
+def build():
+    LIB.mkdir(exist_ok=True)
+    mj = Path(mujoco.__file__).resolve().parent
+    (so,) = mj.glob('libmujoco.so.*')
+    observer, guard, core, after, dist = generated()
 
     def compile_one(source, name, symbol, flags):
         lang = 'g++' if source.suffix == '.cpp' else 'gcc'

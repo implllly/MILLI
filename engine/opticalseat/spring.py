@@ -1,4 +1,5 @@
 """Passive six-pad retaining ring and optical assembly. No commands beyond the AC-One joints."""
+from runtime_paths import native_name
 from .record import *
 import opticalseat.record as old
 @dataclass(frozen=True)
@@ -60,11 +61,11 @@ class PadMeter(Meter):
         assert all(m.geom('seat'+str(j)).id==j+self.ids[-2]for j in range(3))
         assert all(m.geom('tip'+str(j)).id==j+self.ids[-1]for j in range(6))
         assert list(m.jnt_qposadr)==[*range(16),16,23,*range(30,36)]and list(m.jnt_dofadr)==[*range(16),16,22,*range(28,34)]
-        self.rates=np.zeros(81);fn=self.fn=ct.CDLL(str((OUT/'spring.so').resolve())).padstep
+        self.rates=np.zeros(81);fn=self.fn=ct.CDLL(str((OUT/native_name('spring')).resolve())).padstep
         ptr=ct.c_void_p;fn.restype=ct.c_int;fn.argtypes=[ptr,ptr,ptr,ct.c_int,ct.c_int,ptr,ptr]
         self.q=[];self.at=[]
 def version():
-    files=[str(OUT/'spring.so')]+['opticalseat/'+k for k in ('spring.py','flexmeter.c','build_flex.sh')]
+    files=[str(OUT/native_name('spring'))]+['opticalseat/'+k for k in ('spring.py','flexmeter.c','build_flex.sh')]
     return {**old.sources(),**{k:sha(k)for k in files}}
 def routine(**kw):
     ref=Route(mode='assemble',strokes=3,twist=99.,ramp=.731,takeup=.016,grip=.247,drop=.049,press=.075)

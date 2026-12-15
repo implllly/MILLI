@@ -31,3 +31,7 @@ desktop/widget/*.exe
 engine/optics/cpu
 engine/env
 desktop/widget/source/bin/
+
+# Windows native build outputs
+engine/**/*.dll
+engine/native-windows.json

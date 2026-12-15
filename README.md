@@ -6,11 +6,27 @@
 
 **Can robots master the last millimeter?** MILLI tests mounting, insertion, locking, loosening and inspection in robotic assembly. A connector can stay in its socket yet fail the test because a finger lost contact during insertion. MILLI records the physical checks behind each verdict.
 
-[中文快速开始](README.zh-CN.md) · [Explore the workcells](https://milli-project.github.io/) · [Download source and assets](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [Python and evaluation guide](docs/guide.md) · [Task catalog](docs/tasks.md)
+[中文快速开始](README.zh-CN.md) · [Explore the workcells](https://milli-project.github.io/) · [Download v1.1.0](https://github.com/milli-project/MILLI/releases/tag/v1.1.0) · [Python and evaluation guide](docs/guide.md) · [Task catalog](docs/tasks.md)
 
 ## Run your first case
 
-Use x86-64 Linux with GCC, G++, Bash and [uv](https://docs.astral.sh/uv/). We tested on Ubuntu 24.04. The simulator runs on CPU without a display, ROS, a GPU, a robot, private services or model weights. The first install downloads pinned Python packages. GitHub's ZIP works too. Extract it, enter the extracted directory and start at the installation command.
+MILLI runs on CPU on native Windows x64 and Linux x86-64. The first installation downloads Python dependencies. It requires no GPU, display, ROS, physical robot, private service or model weights.
+
+### Windows x64
+
+Download the [**Windows ZIP with models and prebuilt DLLs**](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-windows-x64.zip). Extract it to a writable folder. With [uv](https://docs.astral.sh/uv/) installed, open PowerShell beside `install.cmd`.
+
+```powershell
+.\install.cmd
+.\milli.cmd demo runs\first
+.\milli.cmd render runs\cameras
+```
+
+The Windows ZIP runs without WSL or a compiler. Building a Git checkout uses the same commands with Visual Studio 2022 C++ x64 tools installed. See [Windows setup and troubleshooting](docs/windows.md), including the physics-only option and the inspection of native replays. For other commands on this page replace `bash milli` with `.\milli.cmd`.
+
+### Linux x86-64
+
+Use Bash, GCC, G++ and [uv](https://docs.astral.sh/uv/). We tested on Ubuntu 24.04. If you have the [source ZIP](https://github.com/milli-project/MILLI/releases/download/v1.1.0/MILLI-v1.1.0-source.zip), extract it and start at the third command.
 
 ```bash
 git clone --depth 1 https://github.com/milli-project/MILLI.git
@@ -19,24 +35,26 @@ bash install.sh
 bash milli demo runs/first
 ```
 
-The installer builds the native observers and tests an RJ45 hold command. **The smoke test expects `strict: false`** because nothing was assembled. The demo then replays 1,963 AC-One commands to lift a bridge plate and hold it clear of the fixture. Look for `strict: true` and eleven checks in `runs/first/verdict.json`.
+### Check the result
 
-For a smaller install use `bash install.sh --physics-only`. Running the full installation later adds onboard RGB. See [system packages and troubleshooting](docs/guide.md#installation) for an Ubuntu setup, Python without uv and troubleshooting. Choose a fresh output directory for each run.
+The installation test holds an RJ45 plug still for two actions. Expect `strict: false` followed by `Physics and capture OK`. The demo replays 1,963 AC-One commands to lift a bridge plate and hold it clear of the fixture. Look for `strict: true` and 11 checks in `runs/first/verdict.json`. These are fixed commands. Only user submissions count toward policy scores.
+
+Use `--physics-only` on either installer for a smaller setup. Run the full installer later to add RGB. Choose a new output folder for each run. [Linux package list and replay guide](docs/guide.md#installation).
 
 ## See what the policy sees
 
 ```bash
 bash milli tasks
 bash milli station 2
-bash milli render runs/cameras --key base/02-ac-n00
-bash milli record-info runs/cameras
+bash milli render runs/usb-c --key base/02-ac-n00
+bash milli record-info runs/usb-c
 ```
 
 | AC-One head | AC-One left wrist |
 |:--:|:--:|
 | ![USB-C workcell](docs/media/usb-c-head.png) | ![USB-C plug at the feeder](docs/media/usb-c-left_wrist.png) |
 
-These are actual 320 × 240 frames from the capture stream. `render` exports the mounted views to `runs/cameras/frames/`. Different robots have different mounts. [Camera map](runner/data/camera-map.csv).
+These are actual 320 × 240 frames from the capture stream. `render` exports the mounted views to `runs/usb-c/frames/`. Different robots have different mounts. [Camera map](runner/data/camera-map.csv).
 
 ## Reproduce, inspect, then evaluate
 

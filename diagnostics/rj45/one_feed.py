@@ -19,6 +19,8 @@ HAND = '42649c98f8cdd912e7bb06795f8b44f2626b0a5f1c1b7c5c020d4106b328f8ef'
 
 
 def sha(f):
+    if sys.platform == 'win32' and str(f).endswith('.so'):
+        f = Path(f).with_suffix('.dll')
     return hashlib.sha256(Path(f).read_bytes()).hexdigest()
 
 

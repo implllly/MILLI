@@ -1,4 +1,5 @@
 """Passive sampling at MuJoCo's physics rate. Hidden from public observations and motor control."""
+from runtime_paths import native_name
 from .path import *
 import ctypes as ct
 from time import perf_counter
@@ -45,7 +46,7 @@ class Watch:
         assert self.pos.shape==(15,) and addr('inner_race')==m.nq-1 and addr('ring')==18
         order=[m.joint('arc'+s+str(j)).id for s in 'pm'for j in range(1,c.n+1)]
         assert order==list(range(self.pos[10],self.pos[10]+2*c.n))
-        self.lib=OUT/'sense.so';self.fn=ct.CDLL(str(self.lib.resolve())).collect
+        self.lib=OUT/native_name('sense');self.fn=ct.CDLL(str(self.lib.resolve())).collect
         self.fn.argtypes=[ct.c_void_p]*5+[ct.c_int]*2+[ct.c_void_p];self.fn.restype=ct.c_int
     def advance(self,d,r):
         assert r.dtype==np.float64 and r.flags['C_CONTIGUOUS']and r.flags['WRITEABLE']and r.shape==(len(r),self.width)and len(r)>0

@@ -4,6 +4,8 @@ from pathlib import Path
 import os
 import sys
 
+from engine.runtime_paths import RGB_PYTHON
+
 ROOT = Path(__file__).resolve().parent
 WORKCELL = ROOT / "engine"
 
@@ -36,8 +38,8 @@ def environment(key, **settings):
     with session() as wc:
         case = wc.index()[key]
         if settings.get('observation', 'rgb_proprio').startswith('rgb'):
-            if not (WORKCELL / 'optics/cpu/bin/python').exists():
-                raise RuntimeError('Install camera support with bash install.sh')
+            if not RGB_PYTHON.is_file():
+                raise RuntimeError('Run install.cmd on Windows or bash install.sh on Linux for camera support.')
         env = case.open(**settings)
         try:
             yield case, env

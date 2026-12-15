@@ -4,7 +4,7 @@ from .verify import *
 from .surface import sweep
 def provenance_rgb():
     return {**view.sources(),**{k:sha(k)for k in ['wirepath/appearance.py','wirepath/surface.py','wirepath/preview.py',
-        'wirepath/capture.py','contactgeo.py','/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf','usbbay/bimanual.py']}}
+        'wirepath/capture.py','contactgeo.py','fonts/DejaVuSansMono.ttf','usbbay/bimanual.py']}}
 def restored(k):
     cfg,ref=record(k)
     a=Rig(Plate(**cfg['trial']['design']))

@@ -1,4 +1,5 @@
 """Record a scheduled trial. Controls, material states and witness rows are stored; scoring is a separate pass."""
+from runtime_paths import native_name
 from .path import *
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -7,7 +8,7 @@ def files():
     names=['datumplate/'+n for n in ('layout.py','cell.py','meter.py','monitor.cpp','shape.py','path.py','record.py','build.sh')]
     names+=['opticalseat/reach.py','springwire/layout.py','usbbay/bimanual.py','usbbay/station.py',
             'edgekey/form.py','edgekey/dynamics.py','precisionbench/servo.py','pistongland/arm.py','pistongland/model.py','spindlering/drive.py',
-            'metrology/acone.h','metrology/acone.py',str(ac.URDF),str(OUT/'monitor.so')]
+            'metrology/acone.h','metrology/acone.py',str(ac.URDF),str(OUT/native_name('monitor'))]
     from usbbay.station import DATA
     names.append(str((DATA/'dual.xml').relative_to(Path.cwd())))
     return {j:sha(j)for j in names}

@@ -1,4 +1,5 @@
 """Sealed, onboard-only view. The simulation never sees a diagnostic rendering pass."""
+from runtime_paths import RGB_PYTHON
 from usbbay.bimanual import cams,Rack,matrix,Image
 from types import SimpleNamespace
 from pathlib import Path
@@ -18,7 +19,7 @@ class Sensors(Rack):
         self.spec.update(spec)
         (self.dd/'scene.json').write_text(json.dumps(self.spec))
         self.diagnostic=diagnostic
-        command=['optics/cpu/bin/python','-u','stationview/worker.py',str(self.dd)]
+        command=[str(RGB_PYTHON),'-u','stationview/worker.py',str(self.dd)]
         if diagnostic:command.append('sight')
         self.proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=1,text=True,
             env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONNOUSERSITE':'1'})

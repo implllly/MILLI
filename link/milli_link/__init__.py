@@ -65,6 +65,12 @@ class Link:
             HF_HUB_OFFLINE='1',
             TRANSFORMERS_OFFLINE='1',
         )
+        if os.name == 'nt':
+            # A fresh environment must allow the Windows loader to find system DLLs.
+            for name in ('SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'USERPROFILE', 'LOCALAPPDATA'):
+                if name in os.environ:
+                    env[name] = os.environ[name]
+            env['PATH'] = os.pathsep.join((str(exe.parent), str(Path(env['SYSTEMROOT']) / 'System32')))
         self.serial = 0
         self.closed = False
         self.ready = False
@@ -80,16 +86,21 @@ class Link:
                     '-B',
                     '-u',
                     str(Path(__file__).with_name('worker.py').resolve()),
-                    str(peer.fileno()),
+                    'share' if os.name == 'nt' else str(peer.fileno()),
                 ]
                 self.proc = subprocess.Popen(
                     cmd,
-                    stdin=subprocess.DEVNULL,
+                    stdin=subprocess.PIPE if os.name == 'nt' else subprocess.DEVNULL,
                     stdout=sys.stderr,
                     env=env,
-                    pass_fds=(peer.fileno(),),
+                    pass_fds=() if os.name == 'nt' else (peer.fileno(),),
                     cwd=script.parent,
                 )
+                if os.name == 'nt':
+                    # Only the new process receives the socket duplication data.
+                    channel = self.proc.stdin
+                    with channel:
+                        channel.write(peer.share(self.proc.pid))
             meta, arrays = self.call(
                 'open',
                 dict(port=p, settings=cfg.get('settings', {}), script=str(script), sha256=sha),
@@ -97,9 +108,13 @@ class Link:
                 startup,
             )
             names = meta['skills']
+            # Windows venv launchers may start python.exe as a child. The private
+            # pipe goes only to our worker, whose PID or immediate parent must match.
+            own_worker = (meta['pid'] == self.proc.pid or
+                          (os.name == 'nt' and meta['parent_pid'] == self.proc.pid))
             require(
                 not arrays
-                and meta['pid'] == self.proc.pid
+                and own_worker and meta['pid'] != os.getpid()
                 and type(names) is list
                 and len(names) <= 64
                 and all(valid_name(n) for n in names)
