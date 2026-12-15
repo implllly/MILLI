@@ -130,7 +130,7 @@ def main():
     d.add_argument("--number", type=int, choices=range(1,34), default=31)
     d.add_argument("--mode", choices=("auto", "archive", "native"), default="auto",
                    help="archive audits every bit of the Linux record; native runs the commands, "
-                        "audits a fresh trace and compares to the archive. Auto uses native on Windows.")
+                        "audits a fresh trace and compares to the archive. Auto uses native on macOS, Linux ARM64 and Windows.")
     d.set_defaults(func=demo)
     r = actions.add_parser("render", help="run a one-action camera probe and export RGB PNGs")
     r.add_argument("directory", type=Path)

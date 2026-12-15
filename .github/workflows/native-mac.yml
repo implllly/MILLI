@@ -1,5 +1,5 @@
 name: Native Mac check
-run-name: Native check on ${{ inputs.runner }}
+run-name: Native ${{ inputs.scope }} check on ${{ inputs.runner }}
 on:
   workflow_dispatch:
     inputs:
@@ -10,6 +10,14 @@ on:
         options:
           - macos-15
           - macos-15-intel
+      scope:
+        description: Check scope
+        type: choice
+        required: true
+        default: full
+        options:
+          - full
+          - grippers
 
 permissions:
   contents: read
@@ -41,27 +49,39 @@ jobs:
           echo "$RUNNER_TEMP/bootstrap/bin" >> "$GITHUB_PATH"
       - name: Install the checked-out revision
         run: bash install.sh
-      - name: Check the task and scoring interfaces
+      - name: Verify all three USB-C calibration signatures
         run: |
           set -euo pipefail
           mkdir -p runs/native
+          bash milli python tools/check_grippers.py | tee runs/native/calibration.txt
+      - name: Check the task and scoring interfaces
+        if: inputs.scope == 'full'
+        run: |
+          set -euo pipefail
           bash milli check-tasks | tee runs/native/cases.txt
-          bash milli python tools/check_grippers.py
           bash milli python scorecard/test_score.py
           bash milli python diagnostics/failures/failures.py verify
           bash milli python link/check_link.py runner --workcell engine > runs/native/link.json
       - name: Replay two references and retain the actual local verdicts
+        if: inputs.scope == 'full'
         run: |
           set -eu
           bash milli demo runs/native/bridge
           bash milli demo runs/native/cable --number 1
       - name: Capture the mounted cameras
+        env:
+          SCOPE: ${{ inputs.scope }}
         run: |
           set -eu
-          bash milli render runs/native/usb
-          bash milli record-info runs/native/usb
           MILLI_POLICY_CONFIG="$PWD/link/example.json" bash milli run usb_c/common/00/piper runs/native/piper --agent milli_link:make --observation rgb_proprio --hz 50 --frames 2 --stride 2 --record
           bash milli frames runs/native/piper
+          if [[ "$SCOPE" == grippers ]]; then
+            bash milli render runs/native/l5 --key usb_c/common/00/l5
+            bash milli render runs/native/panda --key usb_c/common/00/panda
+            exit 0
+          fi
+          bash milli render runs/native/usb
+          bash milli record-info runs/native/usb
           bash milli render runs/native/header --key icsp/centre/00/ac
           bash milli render runs/native/bench --key base/31-ac-n00
       - name: Save only test evidence and any locally compiled Intel wheel
@@ -72,7 +92,7 @@ jobs:
           sw_vers > runs/native/host.txt
           uname -m >> runs/native/host.txt
           git rev-parse HEAD >> runs/native/host.txt
-          if [[ -d .venv/milli-wheels ]]; then
+          if compgen -G ".venv/milli-wheels/*.whl" >/dev/null; then
             cp .venv/milli-wheels/*.whl runs/native/
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
