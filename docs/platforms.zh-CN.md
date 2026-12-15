@@ -40,7 +40,9 @@ bash milli record-info runs/usb
 
 已有 Blender 时，可用 `MILLI_BLENDER=/path/to/blender bash install.sh`。需要带 Cycles 和 Python 3.11 或 3.12 的 Blender 4.x。相机会输出线性颜色、反照率和法线，由单独的 CPU 进程降噪。也可将 `MILLI_OIDN_ARCHIVE` 指向本地的 [Open Image Denoise 2.4.1](https://conda.anaconda.org/conda-forge/linux-aarch64/openimagedenoise-2.4.1-h2543447_1.conda) 文件，安装器同样会核对摘要。各平台共用相机安装位姿、名称和采集时刻。不同 Blender 版本的像素值可能有差异。
 
-**Intel Mac**　安装器使用 [MuJoCo 3.16.0 的 macOS SDK](https://github.com/google-deepmind/mujoco/releases/tag/3.16.0) 和 [Python 源码包](https://pypi.org/project/mujoco/3.16.0/#files) 构建 Python 3.10 绑定。核验两个下载文件后，只读挂载 SDK，使用 Apple Clang 编译，卸载磁盘映像后再安装。首次安装需留出编译时间。Apple 芯片直接使用上游的 arm64 Python 包。
+**Intel Mac**　安装器默认下载 MILLI 为 Intel Mac 编译的 MuJoCo 3.16.0 Python 绑定并校验 SHA-256。也可将 `MILLI_INTEL_WHEEL` 指向[同一文件](https://github.com/milli-project/MILLI/releases/download/v1.2.0/mujoco-3.16.0-cp310-cp310-macosx_11_0_x86_64.whl)的本地副本。校验失败时安装会停止。
+
+若预编译包无法下载，或显式执行 `MILLI_MUJOCO_SOURCE=1 bash install.sh`，安装器会核验 [MuJoCo 3.16.0 的 macOS SDK](https://github.com/google-deepmind/mujoco/releases/tag/3.16.0) 和 [Python 源码包](https://pypi.org/project/mujoco/3.16.0/#files)，只读挂载 SDK，使用 Apple Clang 编译，卸载磁盘映像后再安装。Apple 芯片直接使用上游的 arm64 Python 包。
 
 **回放方式**　Linux x86-64 默认用 `--mode archive` 和原始 Linux 记录逐步比对。Linux ARM64、macOS 和 Windows 默认用 `--mode native`，先核对原文件摘要，再在本机执行固定动作并保存新轨迹，最后按相同的严格判据重新回放本机轨迹。`compared_to_archive` 单列动作、观测、奖励和判决与历史记录的差异。架构变化可能影响浮点结果，自己的轨迹请在采集环境执行 `audit`。示例动作不计入策略成绩。
 

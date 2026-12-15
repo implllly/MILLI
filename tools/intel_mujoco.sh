@@ -18,6 +18,35 @@ finish() {
   if [[ -d "$tmp" && "$tmp" == */milli-intel.* ]]; then rm -rf -- "$tmp"; fi
 }
 trap finish EXIT
+# The Intel binding is built from the same pinned sources below. Its hash is
+# checked before pip sees it. A failed integrity check always stops the install.
+wheel_name=mujoco-3.16.0-cp310-cp310-macosx_11_0_x86_64.whl
+wheel_sha=e2d66a43f224037658250643a9b038667f6809641895e1019c8dc76943cbe2db
+install_wheel() {
+  if command -v uv >/dev/null; then
+    uv pip install --python "$py" --no-deps "$1"
+  else
+    "$py" -m pip install --no-deps "$1"
+  fi
+}
+if [[ "${MILLI_MUJOCO_SOURCE:-0}" != 1 ]]; then
+  if [[ -n "${MILLI_INTEL_WHEEL:-}" ]]; then
+    cp "$MILLI_INTEL_WHEEL" "$tmp/$wheel_name"
+  elif curl --fail --location --retry 2 --connect-timeout 12 --max-time 120 \
+       --silent --show-error --proto '=https' --proto-redir '=https' \
+       -o "$tmp/$wheel_name.part" \
+       "https://github.com/milli-project/MILLI/releases/download/v1.2.0/$wheel_name"; then
+    mv "$tmp/$wheel_name.part" "$tmp/$wheel_name"
+  else
+    echo 'Intel wheel unavailable. Trying the verified MuJoCo sources.' >&2
+  fi
+  if [[ -f "$tmp/$wheel_name" ]]; then
+    printf '%s  %s\n' "$wheel_sha" "$tmp/$wheel_name" | shasum -a 256 -c -
+    echo 'Installing the verified MILLI build of MuJoCo 3.16.0 for Intel Mac.'
+    install_wheel "$tmp/$wheel_name"
+    exit 0
+  fi
+fi
 fetch() {
   curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' -o "$1" "$2"
   printf '%s  %s\n' "$3" "$1" | shasum -a 256 -c -
@@ -72,8 +101,4 @@ with zipfile.ZipFile(sys.argv[1]) as z:
         if name.endswith(('.so', '.dylib')) and os.fsencode(sys.argv[2]) in z.read(name):
             raise SystemExit(f'Unexpected SDK link in {name}')
 CHECK
-if command -v uv >/dev/null; then
-  uv pip install --python "$py" --no-deps "${wheel[0]}"
-else
-  "$py" -m pip install --no-deps "${wheel[0]}"
-fi
+install_wheel "${wheel[0]}"

@@ -18,8 +18,13 @@ on:
         options:
           - full
           - grippers
+      intel_wheel_run:
+        description: Optional run ID for testing a pinned Intel wheel before release
+        required: false
+        type: string
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -47,6 +52,17 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/bootstrap"
           "$RUNNER_TEMP/bootstrap/bin/python" -m pip install --only-binary=:all: uv==0.13.6
           echo "$RUNNER_TEMP/bootstrap/bin" >> "$GITHUB_PATH"
+      - name: Stage a candidate wheel for the installer's mandatory SHA-256 check
+        if: inputs.runner == 'macos-15-intel' && inputs.intel_wheel_run != ''
+        env:
+          WHEEL_RUN: ${{ inputs.intel_wheel_run }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          [[ "$WHEEL_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$WHEEL_RUN" --name native-macos-15-intel --dir "$RUNNER_TEMP/bindings"
+          echo "MILLI_INTEL_WHEEL=$RUNNER_TEMP/bindings/mujoco-3.16.0-cp310-cp310-macosx_11_0_x86_64.whl" >> "$GITHUB_ENV"
       - name: Install the checked-out revision
         run: bash install.sh
       - name: Verify all three USB-C calibration signatures
