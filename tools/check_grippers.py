@@ -33,6 +33,24 @@ def main():
                     raise ValueError('Calibration mismatch for ' + arm)
                 if arm == 'piper':
                     match(port, config)
+                if arm == 'l5':
+                    from scipy.spatial.transform import Rotation
+                    wrist = env.a.m.camera('wrist_cam')
+                    # Independent check of the fixed Menagerie angles in radians.
+                    expected_axes = Rotation.from_euler('XYZ', [0, -1.1, -1.5708]).as_matrix()
+                    axes = Rotation.from_quat(np.roll(wrist.quat, -1)).as_matrix()
+                    np.testing.assert_allclose(axes, expected_axes, rtol=0, atol=2e-15)
+                # A real shift of the mounted camera must still change the signature.
+                # Panda checks its hand against the URDF before hashing, so use its head.
+                cam = env.a.m.camera('head' if arm == 'panda' else port['cameras'][1])
+                before = cam.pos.copy()
+                try:
+                    cam.pos[0] += 1e-6
+                    changed = signature(public(describe(env, case)))['calibration_sha256']
+                    if changed == digest:
+                        raise ValueError('Accepted changed camera position on ' + arm)
+                finally:
+                    cam.pos[:] = before
             finally:
                 env.close()
 

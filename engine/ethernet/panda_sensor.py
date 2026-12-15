@@ -32,10 +32,16 @@ def attach(doc,hand):
     # Verify this is the matched fixed hand and jaw pair before replacing the imager.
     _,proof=calibration('panda')
     assert proof['link']==hand and proof['source_link']=='panda_hand'
-    p,R=local()
+    # Use the registered fixed transform as the model input. Check it against
+    # the source URDF chain before use so a changed mount cannot be concealed.
+    position = (0.04649814682549144, -0.020001065430429277, 0.0360011077581396)
+    quat = (3.405824262709957e-05, 0.7071395375983911, 0.7070740216168465, 3.405508715483644e-05)
+    p, axes = local()
+    np.testing.assert_allclose(p, position, rtol=0, atol=2e-16)
+    np.testing.assert_allclose(axes, Rotation.from_quat(np.roll(quat, -1)).as_matrix(), rtol=0, atol=2e-15)
     old.attrib.clear()
-    old.attrib.update(name=NAME,mode='fixed',pos=numbers(p),
-       quat=numbers(np.roll(Rotation.from_matrix(R).as_quat(),1)),
+    old.attrib.update(name=NAME,mode='fixed',pos=numbers(position),
+       quat=numbers(quat),
        resolution=numbers(NATIVE),fovy='90')
     assert len(doc.findall('.//camera'))==2
 def verify(model):

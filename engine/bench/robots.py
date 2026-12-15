@@ -59,6 +59,20 @@ def inventory(key):
     return dict(model=key,licence=spec.license,source=f'{REPO}/tree/{REV}/{spec.folder}',
                 hashes={p.relative_to(PATH).as_posix():digest(p) for p in paths})
 
+def l5_wrist_pose(root):
+    """Express the registered Menagerie wrist in its original compiled coordinates."""
+    camera = root.find(".//body[@name='link6']/camera[@name='wrist_cam']")
+    compiler = root.find('compiler')
+    # The same Euler angles produced a one-ulp difference in two quaternion
+    # components on macOS. Use the v1.1.0 MuJoCo quaternion in the model itself.
+    # Only translate this exact source orientation and angle convention.
+    if (camera is None or camera.get('euler') != '0 -1.1 -1.5708'
+            or compiler.get('angle') != 'radian' or compiler.get('eulerseq', 'xyz') != 'xyz'):
+        raise ValueError('Unregistered L5 wrist orientation')
+    camera.attrib.pop('euler')
+    camera.set('quat', '0.6028247635235479 0.3695963628162275 -0.3695950052154748 -0.6028269778266124')
+
+
 class Rig:
     def __init__(self,name,mode='precision'):
         self.name=name
@@ -70,6 +84,8 @@ class Rig:
         spec=self.spec
         root=ET.parse(PATH/spec.folder/spec.xml).getroot()
         root.find('compiler').set('meshdir',model_path((PATH/spec.folder/'assets').resolve()))
+        if self.name == 'l5':
+            l5_wrist_pose(root)
         opt=root.find('option')
         for k,v in dict(timestep=dt,integrator='implicitfast',cone='elliptic',impratio=10,
                         iterations=55,tolerance=1.e-10,gravity='0 0 -9.81').items():opt.set(k,str(v))
