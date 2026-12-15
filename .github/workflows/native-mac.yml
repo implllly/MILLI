@@ -1,0 +1,81 @@
+name: Native Mac check
+run-name: Native check on ${{ inputs.runner }}
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS host
+        type: choice
+        required: true
+        options:
+          - macos-15
+          - macos-15-intel
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    if: inputs.runner == 'macos-15' || inputs.runner == 'macos-15-intel'
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Identify the host and install uv
+        shell: bash
+        run: |
+          set -eu
+          sw_vers
+          uname -m
+          clang --version
+          python3 -m venv "$RUNNER_TEMP/bootstrap"
+          "$RUNNER_TEMP/bootstrap/bin/python" -m pip install --only-binary=:all: uv==0.13.6
+          echo "$RUNNER_TEMP/bootstrap/bin" >> "$GITHUB_PATH"
+      - name: Install the checked-out revision
+        run: bash install.sh
+      - name: Check the task and scoring interfaces
+        run: |
+          set -euo pipefail
+          mkdir -p runs/native
+          bash milli check-tasks | tee runs/native/cases.txt
+          bash milli python scorecard/test_score.py
+          bash milli python diagnostics/failures/failures.py verify
+          bash milli python link/check_link.py runner --workcell engine > runs/native/link.json
+      - name: Replay two references and retain the actual local verdicts
+        run: |
+          set -eu
+          bash milli demo runs/native/bridge
+          bash milli demo runs/native/cable --number 1
+      - name: Capture the mounted cameras
+        run: |
+          set -eu
+          bash milli render runs/native/usb
+          bash milli record-info runs/native/usb
+          MILLI_POLICY_CONFIG="$PWD/link/example.json" bash milli run usb_c/common/00/piper runs/native/piper --agent milli_link:make --observation rgb_proprio --hz 50 --frames 2 --stride 2 --record
+          bash milli frames runs/native/piper
+          bash milli render runs/native/header --key icsp/centre/00/ac
+      - name: Save only test evidence and any locally compiled Intel wheel
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p runs/native
+          sw_vers > runs/native/host.txt
+          uname -m >> runs/native/host.txt
+          git rev-parse HEAD >> runs/native/host.txt
+          if [[ -d .venv/milli-wheels ]]; then
+            cp .venv/milli-wheels/*.whl runs/native/
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-${{ inputs.runner }}
+          path: |
+            runs/native/*.txt
+            runs/native/*.json
+            runs/native/*.whl
+            runs/native/*/verdict.json
+            runs/native/*/result.json
+            runs/native/*/frames/*.png
+          retention-days: 5
