@@ -1,0 +1,77 @@
+{
+  "key": "A2",
+  "source": "experiments/fastener/runs/A2/audit.json",
+  "source_sha256": "ad69d58658420981c5c8cf7a60b39aa509746e39123debf0a56b00108c7d9659",
+  "type": "开发记录",
+  "note": "动作超过速度约束。",
+  "failed_record": {
+    "mode": "undo",
+    "passed": false,
+    "failed": [
+      "speed"
+    ],
+    "checks": {
+      "no_incident": true,
+      "solver": true,
+      "jaw_penetration": true,
+      "socket": true,
+      "thread": true,
+      "guide": true,
+      "head": true,
+      "feeder": true,
+      "speed": false,
+      "effort": true,
+      "travel": true,
+      "undo.angle": true,
+      "undo.pitch": true,
+      "undo.tool_engaged": true,
+      "undo.grasp_motion": true,
+      "undo.driven": true,
+      "undo.starts_near_target": true,
+      "undo.depth": true,
+      "undo.tilt": true,
+      "undo.drift": true,
+      "undo.bearing": true,
+      "undo.key_removed": true
+    },
+    "detail": {
+      "dt": 0.000125,
+      "ticks": 722000,
+      "peak_speed": 1.3570786669192114,
+      "peak_effort": 0.29716250171394315,
+      "peak_overlap_um": [
+        0.0,
+        0.0,
+        32.15331974900835,
+        32.278737485786365,
+        6.98348016353063,
+        8.988262325909979,
+        6.069848874245518,
+        4.367690038050991,
+        1.5812954990285233,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_solver": 20,
+      "undo": {
+        "turns": 11.994129585786933,
+        "pitch_mm": 0.49910148550394234,
+        "first_engagement": 7144,
+        "gripped_motion": 0.9987642358482394,
+        "loaded_motion": 0.9826501170401192,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 6.090660122319395,
+        "tilt_deg": 0.9357278644969674,
+        "end_range_um": 0.024172701319713497,
+        "tip_offset_mm": 0.031872516627749696,
+        "load_average_N": 0.01422450028109998,
+        "unloaded_ticks": 1600,
+        "min_seat_N": 0.0,
+        "key_clearance_mm": 7.036112475695651,
+        "opening": 0.002494433441662427
+      }
+    }
+  }
+}

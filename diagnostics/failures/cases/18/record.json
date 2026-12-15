@@ -1,0 +1,161 @@
+{
+  "number": 18,
+  "station": "活塞 O 形圈",
+  "target": "装入环槽",
+  "task": "hydraulics.seal.install/v2",
+  "mode": "install",
+  "key": "H05",
+  "note": "胶圈只到导锥，未压入环槽。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "eaae4fd5d342a22cfe8227fc089badb103ccf1f45c681bc0b4f2f38a7a22e14b",
+    "source": "47ce50d0bb9d40dd3c39dbbeeac832b57d40cfe880d333071ffc72b9c34a4a64",
+    "source_file": "47ce50d0bb9d40dd3c39dbbeeac832b57d40cfe880d333071ffc72b9c34a4a64",
+    "source_type": "file",
+    "observer": "",
+    "witness": "b3c9fb6fc893844b486ce30fd66cf40801384348ac3d3f230957cc817b958612",
+    "trace": "7a8a1bdf00f9beb256989a9c6e53e23d524c3e0fad9ef8f374086d24a8a59ef4"
+  },
+  "phases": [
+    [
+      "reset",
+      0,
+      80
+    ],
+    [
+      "approach",
+      80,
+      356
+    ],
+    [
+      "capture",
+      356,
+      586
+    ],
+    [
+      "settle",
+      586,
+      634
+    ],
+    [
+      "extract",
+      634,
+      851
+    ],
+    [
+      "lift",
+      851,
+      1185
+    ],
+    [
+      "carry",
+      1185,
+      2052
+    ],
+    [
+      "lower",
+      2052,
+      2419
+    ],
+    [
+      "place",
+      2419,
+      2659
+    ],
+    [
+      "held",
+      2659,
+      2711
+    ],
+    [
+      "let_go",
+      2711,
+      2921
+    ],
+    [
+      "free",
+      2921,
+      3040
+    ],
+    [
+      "leave",
+      3040,
+      3354
+    ],
+    [
+      "inspect",
+      3354,
+      3508
+    ],
+    [
+      "return_left",
+      3508,
+      4156
+    ],
+    [
+      "park_left",
+      4156,
+      4400
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 4400,
+  "start": "feed",
+  "seconds": 4.4,
+  "step_us": 10.0,
+  "ticks": 440000,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "293db572277b7a71cc52fe4c45f6ab274c571b0c3caf8d56d379225f9d8bc293",
+  "action_sha256": "6164198fbfdaa0ab89a86ed0b4bd4cdf5a68a8c706f759eef2d4211094027188",
+  "source_run": "pistongland/runs/H05",
+  "planned_steps": 4400,
+  "failed": [
+    "press",
+    "pass_shoulder",
+    "snap",
+    "compression",
+    "all_sectors",
+    "continuous_support",
+    "gravity"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "jitter",
+      "variant": "nominal",
+      "subarc": 3
+    },
+    "file_sha256": "4ea7d093b70876b6902a0c4983ce409f2beed4fb493cbda419d52714340260ad",
+    "action_sha256": "df59069748db77df6ae07929ad12e462332d43b0f5cdc0327d6a779b134ea845",
+    "steps": 7835,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

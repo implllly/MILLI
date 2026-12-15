@@ -1,0 +1,195 @@
+{
+  "number": 10,
+  "station": "FFC 翻盖排线",
+  "target": "锁紧排线",
+  "task": "electronics.ffc.flip_lock/v2",
+  "mode": "lock",
+  "key": "B1missing",
+  "note": "缺失接触，正确接通与回拉均未通过。",
+  "strict": false,
+  "warning": "缺少触点的开发件。",
+  "source": {
+    "original": "0a38503b4e5fcd984af466eae7d3df53562bcff1423c5f58bddc1d6de8b2c98a",
+    "source": "5b515c7f2ce16c214aefa0d8d3a003cbb6d00c22b2219189b21b5b28429ea6ff",
+    "source_file": "5b515c7f2ce16c214aefa0d8d3a003cbb6d00c22b2219189b21b5b28429ea6ff",
+    "source_type": "file",
+    "observer": "",
+    "witness": "033c75bc4a9fc36d47eff04e39b680e4d9ae60c981cafdbbcb4e34999fcce4fb",
+    "trace": "adb1107f120b0e45f698bb8a72aafad6eaeae79b1485db17a34b4f2f9403d5cd"
+  },
+  "phases": [
+    [
+      "ready",
+      0,
+      55
+    ],
+    [
+      "low",
+      55,
+      275
+    ],
+    [
+      "level",
+      275,
+      328
+    ],
+    [
+      "clamp",
+      328,
+      470
+    ],
+    [
+      "settle",
+      470,
+      513
+    ],
+    [
+      "open",
+      513,
+      783
+    ],
+    [
+      "confirm",
+      783,
+      837
+    ],
+    [
+      "take",
+      837,
+      1021
+    ],
+    [
+      "carry",
+      1021,
+      1391
+    ],
+    [
+      "align",
+      1391,
+      1578
+    ],
+    [
+      "dwell",
+      1578,
+      1622
+    ],
+    [
+      "insert",
+      1622,
+      2017
+    ],
+    [
+      "contact",
+      2017,
+      2064
+    ],
+    [
+      "behind",
+      2064,
+      2223
+    ],
+    [
+      "close",
+      2223,
+      2587
+    ],
+    [
+      "lock",
+      2587,
+      2684
+    ],
+    [
+      "clear",
+      2684,
+      2881
+    ],
+    [
+      "unload",
+      2881,
+      2932
+    ],
+    [
+      "tug",
+      2932,
+      3057
+    ],
+    [
+      "check",
+      3057,
+      3127
+    ],
+    [
+      "restore",
+      3127,
+      3203
+    ],
+    [
+      "release",
+      3203,
+      3335
+    ],
+    [
+      "withdraw",
+      3335,
+      3564
+    ],
+    [
+      "terminal",
+      3564,
+      3682
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 3682,
+  "start": "feed",
+  "seconds": 3.682,
+  "step_us": 10.0,
+  "ticks": 368200,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "38993477f3f5c22a644745c17087c0cf2f43af24ca71f063b153377dd49b298e",
+  "action_sha256": "3749753731d420d78af6a39885d2b4cc9536429913390c7d857730c0ee965a0e",
+  "source_run": "flexlock/dual/B1missing",
+  "planned_steps": null,
+  "failed": [
+    "correct",
+    "proof"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "jitter",
+      "variant": "nominal"
+    },
+    "file_sha256": "9200742a7f60fcb315c0002e478c4d30a08779e59c74d0e85aafc60ddb4b897d",
+    "action_sha256": "3463377e371d449fea47e423849703de90d26ef6ce42087b1e299397a880edfa",
+    "steps": 5124,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

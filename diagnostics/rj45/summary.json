@@ -1,0 +1,74 @@
+{
+  "registered_split": false,
+  "learned": false,
+  "source": "single fixed AC-One original fixture",
+  "feed_lift": true,
+  "strict": false,
+  "retained": true,
+  "fault": "",
+  "commands": 307,
+  "sim_seconds": 6.14,
+  "step_us": 25,
+  "physics_steps": 245600,
+  "reward": 1.0,
+  "insertion_steps": 31824,
+  "minimum_normal_N": 0.0,
+  "loss_steps": 9,
+  "loss_ms": 0.225,
+  "loss_per_finger": [
+    0,
+    9
+  ],
+  "first_loss_depth_mm": 11.056586468654968,
+  "last_loss_depth_mm": 11.592608745935019,
+  "release_depth_mm": 12.8018349,
+  "checks": {
+    "control": false,
+    "pins": true,
+    "lock": true,
+    "released": true,
+    "free": true,
+    "quality": true,
+    "pull": true
+  },
+  "native_pull_min_mm": 12.100096358174513,
+  "loss_runs": 9,
+  "loss_intervals_start_inclusive_end_exclusive": [
+    [
+      165698,
+      165699
+    ],
+    [
+      165830,
+      165831
+    ],
+    [
+      165921,
+      165922
+    ],
+    [
+      166041,
+      166042
+    ],
+    [
+      166143,
+      166144
+    ],
+    [
+      166178,
+      166179
+    ],
+    [
+      166297,
+      166298
+    ],
+    [
+      166417,
+      166418
+    ],
+    [
+      166739,
+      166740
+    ]
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "number": 16,
+  "station": "轴承与挡圈",
+  "target": "轴承落座",
+  "task": "machine.spindle.seat/v2",
+  "mode": "bearing",
+  "key": "V01",
+  "note": "孔配合越限，提前终止。",
+  "strict": false,
+  "warning": "触发孔配合限制，只收录中止前已执行指令。",
+  "source": {
+    "original": "e58fd65d4695f8746e29fcb9e8aa444b70fabb7d7d7251d6d4492cf067348d52",
+    "source": "b66f0da0705ad4d29397ad999653530261f0e48f7736226411fb5e0c87fedf3c",
+    "source_file": "b66f0da0705ad4d29397ad999653530261f0e48f7736226411fb5e0c87fedf3c",
+    "source_type": "file",
+    "observer": "",
+    "witness": "e42c21905bede2e40846067054bdd78cf99ea6429344892e73e40a5537515d64",
+    "trace": "3f434235700cb4b68ada2e29a004dd2014ffb065f81613702d896bbd2aab834f"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      83
+    ],
+    [
+      "approach",
+      83,
+      407
+    ],
+    [
+      "land",
+      407,
+      565
+    ],
+    [
+      "pre_grip",
+      565,
+      697
+    ],
+    [
+      "touch_grip",
+      697,
+      882
+    ],
+    [
+      "grip",
+      882,
+      1019
+    ],
+    [
+      "grasp",
+      1019,
+      1091
+    ],
+    [
+      "lift",
+      1091,
+      1434
+    ],
+    [
+      "carry",
+      1434,
+      2154
+    ],
+    [
+      "near",
+      2154,
+      2410
+    ],
+    [
+      "guide",
+      2410,
+      2516
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "cutoff",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 2516,
+  "start": "feed",
+  "seconds": 2.516,
+  "step_us": 20.0,
+  "ticks": 125800,
+  "command": "joint",
+  "fault": "bore_limit",
+  "controls_sha256": "d3378cbc99ebce592bd69cf937b7b809e78d7072c61ba04c9700d54db976c645",
+  "action_sha256": "2f3f998e2f85204043b235d66543e3a10c02694bb00a19013eb772c871062ced",
+  "source_run": "spindlering/runs/V01",
+  "planned_steps": 5250,
+  "failed": [
+    "bore",
+    "delivery",
+    "seat",
+    "weight",
+    "stable",
+    "bearing_load",
+    "fingers"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "6dc8df27ce96040c63ff073679ca33a382fa505351bdba4b31a59fb06897d538",
+    "action_sha256": "5fc5ad087a7314fee024c5c276f52b4b64e9335b24801d641562416a868091f7",
+    "steps": 5347,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

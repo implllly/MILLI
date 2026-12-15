@@ -1,0 +1,10 @@
+{
+  "finished": true,
+  "fault": "",
+  "steps": 8318,
+  "ticks": 332720,
+  "wall": 24.14343562797876,
+  "trace": "7168a93b20ba383e3e465c5f4031405de8e2475919046fc2c30d5e84e40a76e5",
+  "witness": "2eb9904bf87eff48bdf55db559b9b5a88e7eec22ee04e28d3fbdd0f408241dc6",
+  "config": "5a9064845f0ceeea86892128adde1c12ecb4a815466b2e500a286a771543a2bb"
+}

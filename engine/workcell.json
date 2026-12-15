@@ -1,0 +1,35 @@
+{
+  "version": "workcell-2",
+  "parent": "d3af22cdf42a8515a557195e8282a9eedb4c6d982bd2a632001cf3dac3c0eeb1",
+  "files": {
+    "openports/bay.py": "acb579c7a68aa1dda46e16a08a3f0c18e6c954bf0d8cf51c7d6fee748323aa49",
+    "openports/scene.py": "c263c2678d69b4cfaf7618d1a623c07b9621b54dadffffe74807ab92287247de",
+    "precisionbench/assembly.py": "fa700cde70de63eb0b202867056586fa3882cd25877f616905e1290c5535970e",
+    "precisionheader/__init__.py": "2b55dc2a2c3a070a3543554783a5c93c5f8ac850f2280664db65e628875cbc8b",
+    "precisionheader/bay.py": "0f57d0a587ef43a59765ff498d479721cefb557c5c90fb56f14ed16b2f420a95",
+    "precisionheader/build.py": "46c6d36792ebf272a43e7a8eae24fb4881fde7fa6570a36888205e6be660bc2a",
+    "precisionheader/corridor.py": "9e91938bafaeb18256799323d5d3edba9ff4df065e866ab22e11dd288e839f5f",
+    "precisionheader/design.py": "5c05dbfa9b04949d74d5d2b37e2a43e92618def110dd6281b554afcbac66d8bb",
+    "precisionheader/optical.py": "7d4124c187c55524303bc4a2607fbe8fa150fec6deeac5daf486bbde73856378",
+    "precisionheader/planning.py": "5a152e5a2a8a6f8b81a3d0815bc23db4516091af46fe6ae89599a7333de6544c",
+    "precisionheader/post.py": "28084b332866faa24eecdd9be22b70b406ba040daf0362031426ef059a0fbac8",
+    "precisionheader/scene.py": "21cba71da8d941e07003b6994c7bf760f5d29f33ea7b5115c4697744276ceb7a",
+    "precisionheader/senses.py": "b77e078355e065e1f051b7c8874dca962407bad1552443740cd3d2dd73f6219b",
+    "precisionheader/space.py": "42d9692c249e6ed2e1436a83f00c11baae42f0c244d102ffd29acc9bf04d0ca9",
+    "precisionheader/surface.py": "3fd0afae3e4cbb1cf21e9dab52915c6a5c8ca75c209c0aa7342bb79bdc3eae30",
+    "precisionheader/tool.py": "e8e78faf6750dd59d5eb2691966aae07af3c62da934aedc6bf0b8602a59ebcbe",
+    "precisionheader/worktop.py": "de176b3daf164825283d9fe6391f1782215eaef61707d3f1d9c4f7062de8654a",
+    "toolspace/__init__.py": "2020e0ad53bba030d42e75b7c263cc2a8ce7cc3f0d4dbad1a282c4d4f5de490f",
+    "toolspace/contact.py": "938213eb6e99b7aed2ba1702abdfa97a2668d31066622f8e71ae855c04e48873",
+    "toolspace/envelope.py": "1c227fb748720d9d84895dbab85742dda014669db9ef77fadfd59e23ba7d0b6a",
+    "toolspace/install.py": "cea1b3768af7e120259daea87ead9a572ef5e45bf2139f8e64ea139947e7d942",
+    "toolspace/probes.py": "6d987c16d9f91d6a70b894794330a602c82cec6057f803cc9916f3109981e6aa",
+    "toolspace/proposal.py": "4a170c85316f854409a64f7e93a99397e2840f5350acd47224b5eb5bd44a7354"
+  },
+  "observer": {
+    "mujoco": "3.16.0",
+    "base": "2bd499293975b7b665467217d80642d6b2f76809b9734c993a590c4df1857564",
+    "built": "11a4076f678c0195e355f68c318bfcbd4a9d6636438d109dd7a39ed6adf89a0b",
+    "contacts": "0b77a5ccb84405cac1635fa7770e851e3b3aa004c279339f8412ecf2d0b7dd66"
+  }
+}

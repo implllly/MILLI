@@ -1,0 +1,118 @@
+# Running MILLI
+
+[Home](../README.md) · [中文](../README.zh-CN.md) · [Task catalog](tasks.md) · [Third-party notices](../THIRD_PARTY.md)
+
+## Installation
+
+MILLI 1.0 targets x86-64 Linux. Use a writable local filesystem. Python 3.10 runs MuJoCo 3.16, the controller interface and HDF5. A separate Python 3.11 worker provides Blender 4.5 LTS for CPU RGB. Use [uv](https://docs.astral.sh/uv/getting-started/installation/) or put both Python versions on PATH with venv and pip. If available, uv fetches missing interpreters. Allow several GB for the two environments, the package cache and output.
+
+On Ubuntu 24.04, a minimal installation may need these packages. Install only the ones you lack.
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git build-essential ca-certificates libgl1 libegl1 libglib2.0-0t64 libsm6 libxrender1 libxfixes3 libxi6 libxkbcommon0 libxext6 libxxf86vm1 libgomp1 libxrandr2 libxinerama1 libxcursor1
+bash install.sh
+bash milli --help
+```
+
+* The first download uses the configured Python package index. To select a local mirror, set `UV_DEFAULT_INDEX` for uv or `PIP_INDEX_URL` for pip. After successful setup, the supplied cases need no network. There are no submodules or Git LFS pointers.
+* If you only need physical control and scoring, use `bash install.sh --physics-only`. The default camera commands require the full install. Use `proprio` for the small installation.
+* Keep assertions enabled. Use the repo launchers to avoid resolving a different MuJoCo or Blender. If moving the project, extract a fresh copy and reinstall at the new location so virtual environments and linked libraries have valid paths.
+* The engine expects case-sensitive filenames. Avoid Git line-ending rewrites. Use a new output path for every run.
+* A floating-point or compiler change can break exact replay. Retain the captured report, platform and exact package versions when reporting a mismatch.
+
+## Cases, starts and cameras
+
+```bash
+bash milli tasks --capability inspection
+bash milli cases --number 2 --arm piper
+bash milli cases --excluded
+bash milli starts --station 4
+bash milli cameras base/02-ac-n00
+bash milli example 1 --failure
+```
+
+The [registry](../runner/data/index.csv) includes exclusions. The basic track has 688 cases grouped into [388 starts](../runner/data/MILLI-starts-388.csv). Several objectives can start from the same physical setup. The expansion adds 196 cases on 49 common four-robot layouts, 30 robot-specific ICSP cases, 12 tolerance changes and 8 faults. There are 14 further rows with a visibility or IK exclusion. Do not include exclusions in the denominator. The seeds are public.
+
+Use the full key. A task ID alone does not specify robot, start, workcell track, variant or seed. A feed run begins at the supply fixture. A handoff starts from a specified intermediate state. A recorded reset prefix only establishes that start. The policy owns subsequent commands in registered evaluations. Keep feed and handoff results separate. M3 uses distinct insertion, drive, undo, return and full-cycle objectives. Case 5 uses corrected instruction order by default. `--original` selects its historical instruction.
+
+## Integrating a policy
+
+```python
+from milli_sim import environment
+
+with environment("base/31-ac-n00", observation="proprio", command="joint",
+                 language="en", horizon=3) as (case, env):
+    from precisionbench.catalog import hold
+    observation, info = env.reset(seed=case.seed)
+    while True:
+        action = hold(observation)  # replace with your policy
+        observation, reward, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            print(env.report())
+            break
+```
+
+See [the runnable version](../examples/environment.py). Use `bash milli python my_script.py`. The session sets a working directory for relative model paths and restores it at exit. Resolve your own output paths first. Use separate worker processes for independent simulations and instruction revisions.
+
+To enumerate valid rows in code, open `with milli_sim.session() as wc` and iterate over `wc.schedule(arm="panda").values()`. Use `wc.index()` to see every row including exclusions.
+
+| Option | Contract |
+|---|---|
+| `--observation` | `rgb` or `rgb_proprio` uses the registered cameras. `proprio` omits images. Label `state` runs as privileged. |
+| `--action` | `joint`, `pose_base`, `delta_base` or `delta_tool`. Inspect the actual port dimensions and limits per robot. |
+| `--hz`, `--stride` | Control frequency and control ticks between camera exposures. The last image may be reused between exposures. |
+| `--chunk` | Upper bound on commands from one policy call. Use finite arrays of shape `(D,)` or `(K,D)`. |
+| `--plugins`, `--agent` | A local trusted module directory and a `module:factory` entry point. Functions receive a read-only observation snapshot. |
+| `--record` | Enables HDF5 recording with observation timestamps, action stream, distinct images, camera indices and audit data. |
+
+[hold_policy.py](../examples/hold_policy.py) demonstrates a direct callable and named dispatch with `Invoke`. These hold the previous targets to exercise the interface. Real policies supply every action. The runner validates dimensions, bounds, timing and chunk sizes. Do not run untrusted code. The in-process API and local model worker are not security sandboxes.
+
+```bash
+bash milli run base/31-ac-n00 runs/agent --agent hold_policy:routed --plugins examples --frames 3 --record
+bash milli audit runs/agent
+bash milli record-info runs/agent
+bash milli python link/check_link.py runner --workcell engine
+```
+
+The [worker example](../link/example.py) is a local process with a pinned interface signature. Use an absolute path to your configuration, which names an adapter script and optionally a different Python executable. The example holds its input position and includes no learned weights. The default worker runs on CPU. With the included configuration use the exact sensor pair, control mode and frequency below.
+
+```bash
+MILLI_POLICY_CONFIG="$PWD/link/example.json" bash milli run usb_c/common/00/piper runs/link --agent milli_link:make --observation rgb_proprio --hz 50 --frames 2 --stride 2 --record
+bash milli frames runs/link
+```
+
+For AC-One USB workcells that use the left wrist, you can additionally inspect an alternative jaw finish. Use `bash milli material run base/02-ac-n00 runs/finish --agent hold --frames 1 --observation rgb_proprio --record` followed by `bash milli frames runs/finish`. Its separate version marker keeps it out of standard scores.
+
+## Recording and scoring
+
+Each run produces a launch description, `episode.npz`, a native report and a result JSON file. `--record` also writes `observations.h5`. Use `bash milli record-info DIR` for an integrity check or `bash milli frames DIR` to export exposed camera frames. The [reader](../runner/capture.py) maps observation indices to the corresponding image sets. The original [two-step PiPER capture](../runner/sample/demo) is a file-format example. Its historical launch fingerprint predates this public packaging.
+
+Use an explicit plan before evaluating a method. A minimal partial submission for task 31 follows. The included hold policy intentionally never lifts the part. Use this example to check the mechanics of scoring, then change the method, label and output paths.
+
+```bash
+bash milli score plan dev runs/plan --task 31 --arm ac --observation proprio
+bash milli run base/31-ac-n00 runs/entries/first --agent hold_policy:make --plugins examples --label hold-v1 --record
+ bash milli audit runs/entries/first >runs/entries/first/audit.json
+bash milli score report runs/plan runs/entries runs/scores --require-receipts
+```
+
+Use one subdirectory per episode. Keep receipts in the corresponding run directory. `--require-complete` enforces full coverage. Record the predeclared suite, observations, frequency, language, checkpoint, missing entries, variants and number of eligible cases. Avoid pooling stress conditions with nominal cases or interpreting repeated objectives as independent layouts.
+
+The scorecard checks the files and coverage. The native audit re-simulates the trajectory and checks the exact build. A receipt alone is not a cryptographic proof of execution. A positive terminal reward can coexist with `strict=false`. Use the strict verdict and inspect individual required checks. A run with `--frames` is diagnostic and the scorecard rejects it.
+
+## Verification
+
+```bash
+bash milli verify --engine
+bash milli smoke
+bash milli check-tasks
+bash milli python scorecard/test_score.py
+bash milli python diagnostics/failures/failures.py verify
+bash milli python diagnostics/rj45/read_feed.py
+bash milli demo runs/two-pins --number 33
+```
+
+The first command checks the runner manifest and matches all registry rows with the engine. The bounded task check opens all 33 base objectives plus four cross-track cases. It requests one stationary step per case and checks that the native verdict is Boolean. This checks integration, without estimating success rates.
+
+For a slower replay use `bash milli demo runs/power --number 2`. Its 4,088 commands replay at an 800 Hz control clock with many smaller physics steps. A simulation second may take substantially longer than a wall-clock second. The M3 full cycle has 209,820 commands. Prefer the short demo for setup. Use `bash milli example 2 --json` to inspect the archived result without running physics.

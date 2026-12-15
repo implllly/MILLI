@@ -1,0 +1,175 @@
+{
+  "key": "A2",
+  "mode": "undo",
+  "passed": false,
+  "physics": "b6acd34fa43291a8bb975b06d9879c86882f4a1dbe264e9849be5187543f9b96",
+  "source": "608f559ac98a6e9efc3d5a37e5a842a104c4d55827e28f827359fb1024ec25ca",
+  "observed": 722000,
+  "impulse": {
+    "screw": {
+      "peak_Ns": 5.3986186517299225e-08,
+      "sum_Ns": 1.3274024220260087e-05,
+      "rms_Ns": 8.1259768761661e-09
+    },
+    "L_key": {
+      "peak_Ns": 3.375790539971281e-08,
+      "sum_Ns": -1.5611107435498445e-06,
+      "rms_Ns": 1.2778855648705665e-09
+    }
+  },
+  "grade": {
+    "mode": "undo",
+    "passed": false,
+    "failed": [
+      "speed"
+    ],
+    "checks": {
+      "no_incident": true,
+      "solver": true,
+      "jaw_penetration": true,
+      "socket": true,
+      "thread": true,
+      "guide": true,
+      "head": true,
+      "feeder": true,
+      "speed": false,
+      "effort": true,
+      "travel": true,
+      "undo.angle": true,
+      "undo.pitch": true,
+      "undo.tool_engaged": true,
+      "undo.grasp_motion": true,
+      "undo.driven": true,
+      "undo.starts_near_target": true,
+      "undo.depth": true,
+      "undo.tilt": true,
+      "undo.drift": true,
+      "undo.bearing": true,
+      "undo.key_removed": true
+    },
+    "detail": {
+      "dt": 0.000125,
+      "ticks": 722000,
+      "peak_speed": 1.3570786669192114,
+      "peak_effort": 0.29716250171394315,
+      "peak_overlap_um": [
+        0.0,
+        0.0,
+        32.15331974900835,
+        32.278737485786365,
+        6.98348016353063,
+        8.988262325909979,
+        6.069848874245518,
+        4.367690038050991,
+        1.5812954990285233,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_solver": 20,
+      "undo": {
+        "turns": 11.994129585786933,
+        "pitch_mm": 0.49910148550394234,
+        "first_engagement": 7144,
+        "gripped_motion": 0.9987642358482394,
+        "loaded_motion": 0.9826501170401192,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 6.090660122319395,
+        "tilt_deg": 0.9357278644969674,
+        "end_range_um": 0.024172701319713497,
+        "tip_offset_mm": 0.031872516627749696,
+        "load_average_N": 0.01422450028109998,
+        "unloaded_ticks": 1600,
+        "min_seat_N": 0.0,
+        "key_clearance_mm": 7.036112475695651,
+        "opening": 0.002494433441662427
+      }
+    }
+  },
+  "validation": 4512,
+  "delta": 1.545430450278218e-13,
+  "sample": {
+    "depth": 6.090660122319395,
+    "turns": -11.994129585786933,
+    "gap_um": 270.296579380119,
+    "max_tilt": 0.9357278644969674,
+    "min_load": 0.0,
+    "missing": 1600,
+    "penetration": [
+      0.0,
+      0.0,
+      32.15331974900835,
+      32.278737485786365,
+      6.98348016353063,
+      8.988262325909979,
+      6.069848874245518,
+      4.367690038050991,
+      1.5812954990285233,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "speed_ratio": 1.3570786669192114,
+    "effort_ratio": 0.29716250171394315,
+    "warn": 0
+  },
+  "ctrl": {
+    "ticks": 722000,
+    "qvel": [
+      0.1453013737759173,
+      0.23669772554770313,
+      0.4256532425284977,
+      0.2820830971496978,
+      0.013760829924690259,
+      5.8722759576494195,
+      0.07188325769398934,
+      0.0719251693467182
+    ],
+    "velocity_tick": [
+      17179,
+      705963,
+      705891,
+      683851,
+      25455,
+      659083,
+      622563,
+      473363
+    ],
+    "effort": [
+      0.3950292047770745,
+      0.8243401827980961,
+      0.6478493377771883,
+      0.1895610384642623,
+      0.11761222926744896,
+      2.080137511997602,
+      1.025830162411737,
+      1.1380782628806583
+    ],
+    "effort_tick": [
+      15664,
+      26921,
+      683440,
+      17199,
+      467229,
+      658760,
+      670717,
+      585582
+    ],
+    "travel": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "speed_ratio": 1.3570786669192114,
+    "effort_ratio": 0.29716250171394315,
+    "travel_excess": 0.0
+  },
+  "reference": "2e7cf843dcd460779a630ff58cdf3f03907a06d969a969224e99b595a10b21bf",
+  "audit": "73d6c6587a779447110c7630e6cfee9ee5db7b2ad8e1aa5d9ee97521777fe8bc"
+}

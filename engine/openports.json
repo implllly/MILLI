@@ -1,0 +1,30 @@
+{
+  "base": "eb1ee120d110b414f2a6b89225c446aa47efa305d124b942d98c33d086f48d52",
+  "version": "openports-1",
+  "files": {
+    "openports/__init__.py": "ad5ca801cec821d17f4e295b9d3f3630b71d2b60a0a0cb49823a331d1b9a7a6b",
+    "openports/audit.py": "2b804605f9481256049a8d7c5f87f7ea8c56b813945b1cebeb109180f2e7464e",
+    "openports/bay.py": "7f18271e08324282ed0e2cbf0c073764590a30c9c90f75c26896f77d574b02d0",
+    "openports/build.py": "2d14749a81a684434e92ce05a23ede59db48d7ffdfd695ad3533772ac5dd7a8f",
+    "openports/install.py": "6625f23722c58261413dfa2523907a47d2d87b5c8b2358e3d1c7d681840e95ad",
+    "openports/optical.py": "7267262836eb1d76ac5bf4d1a2a9db90cca271a941d941d7fa6231c5131c1655",
+    "openports/reach.py": "6ed3a14eb43d16b5222656a31d4d545d7040f65294b722e53b165cfd986ace9c",
+    "openports/scene.py": "eab5a5328a8e861cf47bd8527111368d18f52df6723b9782ded3963666c7c318",
+    "openports/sensors.py": "6e789aee5ca1d37a0e1a300431fa55d02eb7ac46be4b824347187fe28f238435",
+    "openports/servo.py": "3091adf1fbd9f3bdb4018515c429b4cce993a98c7a0f6da42bc687904203617e",
+    "openports/surface.py": "bbb94ebc8778e307b044e2d1844c565ce02968ed884d3fc95bb91285c60c97a2",
+    "precisionbench/assembly.py": "6b45be9429aa87d319fab849ce87ec38448e08664dd560fa775b807c7e2e6caa"
+  },
+  "native": {
+    "mujoco": "3.16.0",
+    "templates": {
+      "usbbay/witness.c": "1975e236169e712ab7f4eff747e778ae43e0adb3ad5761d0457a4b9380fe0236",
+      "workpose/clearance.cpp": "b2367c14f2b2d98737c70aa54eb9776ca3c3e9460f7371cebc82a97a64611f0a"
+    },
+    "built": {
+      "meter.c": "1cb34d26931238dfca8183446c1dc51558739d109b1e0bd6551276d645c8d0ae",
+      "range.cpp": "20d95040a41012699f190578dd734d37fedee4bf01e804d9d505896e84267ed0"
+    },
+    "loop": "d55a10427c57a1d9683f406373d0a1a901931f9e0e7030bbe76167cab8a19b64"
+  }
+}

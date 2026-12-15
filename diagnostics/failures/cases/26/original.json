@@ -1,0 +1,30 @@
+{
+  "key": "C05",
+  "source": "reports/PrecisionBench-MS14-regrade.csv",
+  "source_sha256": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+  "type": "既有记录重判",
+  "note": "归还时未形成合格的料匣承重交接。",
+  "failed_record": {
+    "key": "C05",
+    "condition": "cycle",
+    "task": "cycle",
+    "before": "True",
+    "revised": "False",
+    "extract": "False",
+    "seat": "False",
+    "guided": "False",
+    "cycle": "False",
+    "revised_failures": "rack_overlap|gripped_to_rack",
+    "first_s": "1.2926",
+    "supported_ms": "41.8",
+    "until_open_ms": "0.45",
+    "stable": "True",
+    "carried": "True",
+    "return_ms": "0.15",
+    "return_to_open_ms": "",
+    "returned": "False",
+    "carried_back": "False",
+    "loss_before_exit_ms": "0.75",
+    "loss_outside_ms": "0.0"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "number": 14,
+  "station": "弹簧端子",
+  "target": "接入与拆线",
+  "task": "cabinet.terminal.service/v2",
+  "mode": "service",
+  "key": "H08",
+  "note": "直接拉出，未正确解锁，夹持与工件载荷越限。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "22f6fea76903796f6babd8faf7ac3bdeef62f0fdf53ba55856be9e2362bdad66",
+    "source": "9e839afab3ebc29472baef94b6b4ab0923b52b4d5ee4eafa5c29c0fce364b085",
+    "source_file": "9e839afab3ebc29472baef94b6b4ab0923b52b4d5ee4eafa5c29c0fce364b085",
+    "source_type": "file",
+    "observer": "",
+    "witness": "280cc2007744bf4b6baeb5192bc749de3942faf587b7128771cbe3dad8c1179d",
+    "trace": "34bd40720b02c4d3acc07ea56a47a66d2de0324f47cbcb3a12885052c2c596b0"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      170
+    ],
+    [
+      "descend",
+      170,
+      490
+    ],
+    [
+      "align",
+      490,
+      613
+    ],
+    [
+      "grip",
+      613,
+      817
+    ],
+    [
+      "bite",
+      817,
+      903
+    ],
+    [
+      "take",
+      903,
+      1097
+    ],
+    [
+      "lift",
+      1097,
+      1434
+    ],
+    [
+      "carry",
+      1434,
+      2298
+    ],
+    [
+      "near",
+      2298,
+      2619
+    ],
+    [
+      "touch",
+      2619,
+      2742
+    ],
+    [
+      "press",
+      2742,
+      2897
+    ],
+    [
+      "dwell",
+      2897,
+      2959
+    ],
+    [
+      "lead",
+      2959,
+      3199
+    ],
+    [
+      "throat",
+      3199,
+      3473
+    ],
+    [
+      "spring",
+      3473,
+      3733
+    ],
+    [
+      "seat",
+      3733,
+      3860
+    ],
+    [
+      "settle",
+      3860,
+      3915
+    ],
+    [
+      "close",
+      3915,
+      4072
+    ],
+    [
+      "up",
+      4072,
+      4213
+    ],
+    [
+      "loaded",
+      4213,
+      4278
+    ],
+    [
+      "pull",
+      4278,
+      4438
+    ],
+    [
+      "check",
+      4438,
+      4563
+    ],
+    [
+      "relax",
+      4563,
+      4695
+    ],
+    [
+      "mid_release",
+      4695,
+      4887
+    ],
+    [
+      "mid_clear",
+      4887,
+      4951
+    ],
+    [
+      "mid_withdraw",
+      4951,
+      5281
+    ],
+    [
+      "mid_leave",
+      5281,
+      5698
+    ],
+    [
+      "installed",
+      5698,
+      5883
+    ],
+    [
+      "return_prep",
+      5883,
+      6308
+    ],
+    [
+      "realign",
+      6308,
+      6670
+    ],
+    [
+      "regrip",
+      6670,
+      6866
+    ],
+    [
+      "restored",
+      6866,
+      6931
+    ],
+    [
+      "extract",
+      6931,
+      7271
+    ],
+    [
+      "out",
+      7271,
+      7561
+    ],
+    [
+      "back",
+      7561,
+      7881
+    ],
+    [
+      "return",
+      7881,
+      8751
+    ],
+    [
+      "place",
+      8751,
+      9182
+    ],
+    [
+      "deposit",
+      9182,
+      9319
+    ],
+    [
+      "release",
+      9319,
+      9511
+    ],
+    [
+      "clear",
+      9511,
+      9575
+    ],
+    [
+      "withdraw",
+      9575,
+      9905
+    ],
+    [
+      "leave",
+      9905,
+      10322
+    ],
+    [
+      "verify",
+      10322,
+      10567
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 10567,
+  "start": "feed",
+  "seconds": 10.567,
+  "step_us": 20.0,
+  "ticks": 528350,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "e0af6827a5b498bac12de611ad91d64cd096a94ccccbb0a29aa1c370f2324d62",
+  "action_sha256": "b46f8423e92d9d386d9caa95391d02ca1b00647ac8c1c44910737d28b70c40f1",
+  "source_run": "springwire/runs/H08",
+  "planned_steps": 10567,
+  "failed": [
+    "grip_limit",
+    "part_limit",
+    "unlock"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal",
+      "choice": "centre"
+    },
+    "file_sha256": "754fbf5ceac43f29a9c8b61b880fddf08a653a658d5388086e826ad17beee34b",
+    "action_sha256": "d239182aafc62f96f0c31a41c5045426e600b69b08cb04a32478b50c2bb711f1",
+    "steps": 11308,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

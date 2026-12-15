@@ -1,0 +1,34 @@
+﻿task_number,task_id,station,workcell,workcell_zh,task,task_zh,mounting,insertion,locking,loosening,inspection,preparation,snapshot
+1,industrial.rj45.port5/v1,1,RJ45 Ethernet cable,RJ45 网线,Connect port 5,接入 5 号口,0,1,1,0,1,0,pb-15-20261215.1
+2,electronics.power.type_c/v2,2,USB-C power,USB-C 供电,Power the board,连接板端电源,0,1,0,0,0,0,pb-15-20261215.1
+3,instrument.daq.type_a/v1,3,USB-A instrument port,USB-A 仪器接线,Connect the instrument,连接采集仪,0,1,0,0,0,0,pb-15-20261215.1
+4,mechanical.m3.half/v1,4,M3 screw and hex key,M3 螺钉与扳手,Half insertion,半插,0,1,0,0,0,0,pb-15-20261215.1
+5,mechanical.m3.drive/v1,4,M3 screw and hex key,M3 螺钉与扳手,Drive,拧紧,0,1,1,0,0,0,pb-15-20261215.1
+6,mechanical.m3.undo/v1,4,M3 screw and hex key,M3 螺钉与扳手,Loosen,反拧,0,0,0,1,0,0,pb-15-20261215.1
+7,mechanical.m3.store/v1,4,M3 screw and hex key,M3 螺钉与扳手,Return parts,归位,1,0,0,0,0,0,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,M3 screw and hex key,M3 螺钉与扳手,Full cycle,完整装拆,1,1,1,1,0,0,pb-15-20261215.1
+9,electronics.uno.icsp/v1,5,ICSP pin header,ICSP 排针,Seat all six pins,六针穿孔,1,1,0,0,0,0,pb-15-20261215.1
+10,electronics.ffc.flip_lock/v2,6,FFC flip lock,FFC 翻盖排线,Lock a ribbon cable,锁紧排线,0,1,1,0,1,0,pb-15-20261215.1
+11,electronics.storage.m2_2280/v2,7,M.2 storage module,M.2 存储模组,Mount an M.2 2280,安装存储模组,1,1,1,0,0,0,pb-15-20261215.1
+12,cabinet.relay.ns35/v3,8,DIN rail relay,DIN 导轨继电器,Mount relay K05,安装 K05 继电器,1,0,1,0,1,0,pb-15-20261215.1
+13,cabinet.terminal.wire/v2,9,Spring terminal,弹簧端子,Connect a ferrule,端子接线,0,1,1,0,1,0,pb-15-20261215.1
+14,cabinet.terminal.service/v2,9,Spring terminal,弹簧端子,Connect and disconnect,接入与拆线,0,1,1,1,1,0,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Bearing and circlip,轴承与挡圈,"Seat, lock and pull",落座、锁止与拉验,1,1,1,0,1,0,pb-15-20261215.1
+16,machine.spindle.seat/v2,10,Bearing and circlip,轴承与挡圈,Seat the bearing,轴承落座,1,1,0,0,0,0,pb-15-20261215.1
+17,machine.spindle.retain/v2,10,Bearing and circlip,轴承与挡圈,Fit the circlip,安装挡圈,1,1,1,0,0,0,pb-15-20261215.1
+18,hydraulics.seal.install/v2,11,Piston O-ring,活塞 O 形圈,Install the seal,装入环槽,1,0,0,0,0,0,pb-15-20261215.1
+19,hydraulics.seal.transfer/v2,11,Piston O-ring,活塞 O 形圈,Transfer to cone,转移到导锥,1,0,0,0,0,0,pb-15-20261215.1
+20,hydraulics.seal.offset/v1,11,Piston O-ring,活塞 O 形圈,Offset installation,偏置装配,1,0,0,0,0,0,pb-15-20261215.1
+21,optics.lens.retain/v1,12,Lens and retaining ring,镜片与压圈,Mount and preload,安装与预紧,1,0,1,0,0,0,pb-15-20261215.1
+22,optics.lens.seat/v1,12,Lens and retaining ring,镜片与压圈,Seat the lens,镜片落座,1,0,0,0,0,0,pb-15-20261215.1
+23,panel.branch.pull/v1,13,Wiring harness,线束走线,Route and pull,走线与拉验,1,0,1,0,1,0,pb-15-20261215.1
+24,panel.branch.retain/v1,13,Wiring harness,线束走线,Secure three clips,固定三扣,1,0,1,0,0,0,pb-15-20261215.1
+25,panel.branch.ordered/v1,13,Wiring harness,线束走线,Route in order,按顺序走线,1,0,1,0,0,0,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Calibration slide,标定玻片,Load and return,上片与归还,1,1,1,1,0,0,pb-15-20261215.1
+27,metrology.slide.extract/v2,14,Calibration slide,标定玻片,Extract one slide,单片取出,1,0,0,0,0,1,pb-15-20261215.1
+28,metrology.slide.seat/v2,14,Calibration slide,标定玻片,Place on stage,放入载台,1,0,0,0,0,0,pb-15-20261215.1
+29,metrology.slide.guided/v2,14,Calibration slide,标定玻片,Guide under clamp,压夹导入,1,1,1,0,0,0,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Two-pin gauge,双销检具,Seat and probe,定位与触测,1,1,0,0,1,0,pb-15-20261215.1
+31,metrology.bridge.lift/v1,15,Two-pin gauge,双销检具,Lift the bridge,提起桥板,1,0,0,0,0,1,pb-15-20261215.1
+32,metrology.bridge.first/v1,15,Two-pin gauge,双销检具,Engage the tall pin,套入长销,0,1,0,0,0,0,pb-15-20261215.1
+33,metrology.bridge.seat/v1,15,Two-pin gauge,双销检具,Seat on both pins,双销落座,1,1,0,0,0,0,pb-15-20261215.1

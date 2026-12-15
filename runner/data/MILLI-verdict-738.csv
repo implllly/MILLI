@@ -1,0 +1,739 @@
+﻿编号,工位,任务,本体,原生检查键,条件简述,此项,整条动作,末步原始奖励,参考动作,任务ID,评分源码,评分摘要
+1,RJ45 网线,接入 5 号口,AC-One,control,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,失败,失败,1.0,01-ac,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,6d5407c31793fd201f34d3ccb2c0b08e18c810ae5a373ef1dbb5f1fa69308765
+1,RJ45 网线,接入 5 号口,AC-One,pins,八路触点受力与错接限制,通过,失败,1.0,01-ac,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,6d5407c31793fd201f34d3ccb2c0b08e18c810ae5a373ef1dbb5f1fa69308765
+1,RJ45 网线,接入 5 号口,AC-One,lock,锁舌压下并回弹且末段插深大于 11.705 mm、不超过 12.90 mm,通过,失败,1.0,01-ac,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,6d5407c31793fd201f34d3ccb2c0b08e18c810ae5a373ef1dbb5f1fa69308765
+1,RJ45 网线,接入 5 号口,AC-One,released,张爪、离开及残余接触,通过,失败,1.0,01-ac,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,6d5407c31793fd201f34d3ccb2c0b08e18c810ae5a373ef1dbb5f1fa69308765
+1,RJ45 网线,接入 5 号口,AC-One,free,禁止接触的部位受力低于限值,通过,失败,1.0,01-ac,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,6d5407c31793fd201f34d3ccb2c0b08e18c810ae5a373ef1dbb5f1fa69308765
+1,RJ45 网线,接入 5 号口,AC-One,quality,几何穿透和求解器状态,通过,失败,1.0,01-ac,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,6d5407c31793fd201f34d3ccb2c0b08e18c810ae5a373ef1dbb5f1fa69308765
+1,RJ45 网线,接入 5 号口,AC-One,pull,分支回拉时锁止、插深、八路接触与物理质量,通过,失败,1.0,01-ac,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,6d5407c31793fd201f34d3ccb2c0b08e18c810ae5a373ef1dbb5f1fa69308765
+1,RJ45 网线,接入 5 号口,PiPER,control,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,失败,失败,1.0,01-piper,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,ab067e8831adc7ee22480633c021aa26360b98f0fa188da24c11f592a88543fb
+1,RJ45 网线,接入 5 号口,PiPER,pins,八路触点受力与错接限制,通过,失败,1.0,01-piper,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,ab067e8831adc7ee22480633c021aa26360b98f0fa188da24c11f592a88543fb
+1,RJ45 网线,接入 5 号口,PiPER,lock,锁舌压下并回弹且末段插深大于 11.705 mm、不超过 12.90 mm,通过,失败,1.0,01-piper,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,ab067e8831adc7ee22480633c021aa26360b98f0fa188da24c11f592a88543fb
+1,RJ45 网线,接入 5 号口,PiPER,released,张爪、离开及残余接触,通过,失败,1.0,01-piper,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,ab067e8831adc7ee22480633c021aa26360b98f0fa188da24c11f592a88543fb
+1,RJ45 网线,接入 5 号口,PiPER,free,禁止接触的部位受力低于限值,通过,失败,1.0,01-piper,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,ab067e8831adc7ee22480633c021aa26360b98f0fa188da24c11f592a88543fb
+1,RJ45 网线,接入 5 号口,PiPER,quality,几何穿透和求解器状态,通过,失败,1.0,01-piper,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,ab067e8831adc7ee22480633c021aa26360b98f0fa188da24c11f592a88543fb
+1,RJ45 网线,接入 5 号口,PiPER,pull,分支回拉时锁止、插深、八路接触与物理质量,通过,失败,1.0,01-piper,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,ab067e8831adc7ee22480633c021aa26360b98f0fa188da24c11f592a88543fb
+1,RJ45 网线,接入 5 号口,L5,control,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,失败,失败,1.0,01-l5,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,c6eac4c5585665b69cbcf96b609b743f77f1c7bc03ef5a718afa560597c2faa9
+1,RJ45 网线,接入 5 号口,L5,pins,八路触点受力与错接限制,通过,失败,1.0,01-l5,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,c6eac4c5585665b69cbcf96b609b743f77f1c7bc03ef5a718afa560597c2faa9
+1,RJ45 网线,接入 5 号口,L5,lock,锁舌压下并回弹且末段插深大于 11.705 mm、不超过 12.90 mm,通过,失败,1.0,01-l5,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,c6eac4c5585665b69cbcf96b609b743f77f1c7bc03ef5a718afa560597c2faa9
+1,RJ45 网线,接入 5 号口,L5,released,张爪、离开及残余接触,通过,失败,1.0,01-l5,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,c6eac4c5585665b69cbcf96b609b743f77f1c7bc03ef5a718afa560597c2faa9
+1,RJ45 网线,接入 5 号口,L5,free,禁止接触的部位受力低于限值,通过,失败,1.0,01-l5,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,c6eac4c5585665b69cbcf96b609b743f77f1c7bc03ef5a718afa560597c2faa9
+1,RJ45 网线,接入 5 号口,L5,quality,几何穿透和求解器状态,通过,失败,1.0,01-l5,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,c6eac4c5585665b69cbcf96b609b743f77f1c7bc03ef5a718afa560597c2faa9
+1,RJ45 网线,接入 5 号口,L5,pull,分支回拉时锁止、插深、八路接触与物理质量,通过,失败,1.0,01-l5,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,c6eac4c5585665b69cbcf96b609b743f77f1c7bc03ef5a718afa560597c2faa9
+1,RJ45 网线,接入 5 号口,Panda,control,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,失败,失败,1.0,01-panda,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,155dcc7b8611e3329814aa7af07483c99661470426fbaa0f3a505d873dd48216
+1,RJ45 网线,接入 5 号口,Panda,pins,八路触点受力与错接限制,通过,失败,1.0,01-panda,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,155dcc7b8611e3329814aa7af07483c99661470426fbaa0f3a505d873dd48216
+1,RJ45 网线,接入 5 号口,Panda,lock,锁舌压下并回弹且末段插深大于 11.705 mm、不超过 12.90 mm,通过,失败,1.0,01-panda,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,155dcc7b8611e3329814aa7af07483c99661470426fbaa0f3a505d873dd48216
+1,RJ45 网线,接入 5 号口,Panda,released,张爪、离开及残余接触,通过,失败,1.0,01-panda,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,155dcc7b8611e3329814aa7af07483c99661470426fbaa0f3a505d873dd48216
+1,RJ45 网线,接入 5 号口,Panda,free,禁止接触的部位受力低于限值,通过,失败,1.0,01-panda,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,155dcc7b8611e3329814aa7af07483c99661470426fbaa0f3a505d873dd48216
+1,RJ45 网线,接入 5 号口,Panda,quality,几何穿透和求解器状态,通过,失败,1.0,01-panda,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,155dcc7b8611e3329814aa7af07483c99661470426fbaa0f3a505d873dd48216
+1,RJ45 网线,接入 5 号口,Panda,pull,分支回拉时锁止、插深、八路接触与物理质量,通过,失败,1.0,01-panda,industrial.rj45.port5/v1,precisionbench/ethernet.py ethernet/cert.py,155dcc7b8611e3329814aa7af07483c99661470426fbaa0f3a505d873dd48216
+2,USB-C 供电,连接板端电源,AC-One,carry,双指持续提起并搬运至少 250 ms，抬升大于 9 mm,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,retained,止挡与定位簧片保持,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,contacts,有效接触对数量与错接力,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,depth,末段插深相对目标的最大绝对误差小于 0.040 mm,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,alignment,横移小于 0.18 mm 且转角小于 1.5 度,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,released,夹具离件超过 20 mm 且残余力小于 0.0001 N,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,stationary,保持窗口完整且位移小于 20 μm,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,no_strike,非预期接触力小于 0.001 N,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,force,止挡峰值及夹爪限力,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,travel,背托行程小于 0.19 mm,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,resolution,内部、触点与全局穿透限值,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,solver,求解器未用尽迭代次数,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,isolated,屏蔽壳未碰导电区,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+2,USB-C 供电,连接板端电源,AC-One,backed,后排支撑弹片最小力大于 0.005 N,通过,通过,1.0,02-ac,electronics.power.type_c/v2,usbbay/qualify.py precisionbench/assembly.py,56b30d5bab631075296159d182612f0234a63669f4ab64d833f58f2140601348
+3,USB-A 仪器接线,连接采集仪,AC-One,carry,双指持续提起并搬运至少 250 ms，抬升大于 9 mm,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,retained,止挡与定位簧片保持,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,contacts,有效接触对数量与错接力,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,depth,末段插深相对目标的最大绝对误差小于 0.040 mm,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,alignment,横移小于 0.18 mm 且转角小于 1.5 度,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,released,夹具离件超过 20 mm 且残余力小于 0.0001 N,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,stationary,保持窗口完整且位移小于 20 μm,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,no_strike,非预期接触力小于 0.001 N,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,force,止挡峰值及夹爪限力,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,travel,背托行程小于 0.19 mm,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,resolution,内部、触点与全局穿透限值,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+3,USB-A 仪器接线,连接采集仪,AC-One,solver,求解器未用尽迭代次数,通过,通过,1.0,03-ac,instrument.daq.type_a/v1,usbbay/qualify.py precisionbench/assembly.py,513421d37a562c83581903c36ace4e6561fafd0900351dd9343de6bdca1ae345
+4,M3 螺钉与扳手,半插,AC-One,no_incident,无禁碰事件,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,solver,求解器迭代,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,jaw_penetration,夹爪穿透,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,socket,内六角接触穿透不超过 20 μm,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,thread,螺纹穿透不超过 20 μm,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,guide,导孔穿透不超过 14 μm,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,head,螺钉头穿透不超过 50 μm,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,feeder,供料座穿透不超过 50 μm,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,speed,执行速度,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,effort,执行器出力,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,travel,关节行程,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.pocket,搬运与入孔 / 螺钉起始在供料座,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.cap_clamp,搬运与入孔 / 夹紧钉头,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.airlift,搬运与入孔 / 夹持提起,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.arrived,搬运与入孔 / 到达孔口,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.engaged,搬运与入孔 / 开始入孔,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.held_across,搬运与入孔 / 离开支承期间保持夹持,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.controlled_entry,搬运与入孔 / 受控进入导孔,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,transport.unsupported_by_gripper,搬运与入孔 / 松手后自行稳定支承至少 200 ms,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,half.maintained,半插 / 最后 200 ms 持续半插在 5.97 至 6.50 mm 等支承条件,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,half.part_still,半插 / 末段深度极差小于 10 μm,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,half.tool_in_rack,半插 / 扳手保留在工具座,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,half.no_full_insertion,半插 / 在孔轴附近没有提前全插,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+4,M3 螺钉与扳手,半插,AC-One,withdrawn,末端退出到至少 14 mm,通过,通过,1.0,04-ac,mechanical.m3.half/v1,fastener/grade.py precisionbench/fasten.py,4af173dcb969717617e147f19de58995f6626bbee2fc3bf3111370136d1a147c
+5,M3 螺钉与扳手,拧紧,AC-One,no_incident,无禁碰事件,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,solver,求解器迭代,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,jaw_penetration,夹爪穿透,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,socket,内六角接触穿透不超过 20 μm,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,thread,螺纹穿透不超过 20 μm,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,guide,导孔穿透不超过 14 μm,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,head,螺钉头穿透不超过 50 μm,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,feeder,供料座穿透不超过 50 μm,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,speed,执行速度,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,effort,执行器出力,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,travel,关节行程,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.pocket,搬运与入孔 / 螺钉起始在供料座,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.cap_clamp,搬运与入孔 / 夹紧钉头,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.airlift,搬运与入孔 / 夹持提起,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.arrived,搬运与入孔 / 到达孔口,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.engaged,搬运与入孔 / 开始入孔,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.held_across,搬运与入孔 / 离开支承期间保持夹持,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.controlled_entry,搬运与入孔 / 受控进入导孔,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,transport.unsupported_by_gripper,搬运与入孔 / 松手后自行稳定支承至少 200 ms,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.angle,拧紧 / 转动 11.6 至 12.4 圈,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.pitch,拧紧 / 螺距与 0.50 mm 每圈相差至多 0.003 mm,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.tool_engaged,拧紧 / 内六角工具啮合,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.grasp_motion,拧紧 / 旋转由夹持动作带动,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.driven,拧紧 / 受力旋转份额和周向覆盖,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.starts_near_target,拧紧 / 旋转前的深度和横向偏差,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.tool_lift,拧紧 / 从工具座拿起扳手并进入内六角,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.depth,拧紧 / 本阶段末段深度在许可范围,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.tilt,拧紧 / 螺钉倾角小于 1.5 度,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.drift,拧紧 / 末段深度漂移,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.bearing,拧紧 / 本阶段的受载状态,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+5,M3 螺钉与扳手,拧紧,AC-One,drive.key_removed,拧紧 / 拔离扳手,通过,通过,1.0,05-ac,mechanical.m3.drive/v1,fastener/grade.py precisionbench/fasten.py,15bad3d7d6a4ec9e3ee137d7e0a3fb732a193d694f79a6d73ebec3690001c1ee
+6,M3 螺钉与扳手,反拧,AC-One,no_incident,无禁碰事件,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,solver,求解器迭代,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,jaw_penetration,夹爪穿透,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,socket,内六角接触穿透不超过 20 μm,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,thread,螺纹穿透不超过 20 μm,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,guide,导孔穿透不超过 14 μm,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,head,螺钉头穿透不超过 50 μm,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,feeder,供料座穿透不超过 50 μm,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,speed,执行速度,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,effort,执行器出力,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,travel,关节行程,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.angle,反拧 / 转动 11.6 至 12.4 圈,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.pitch,反拧 / 螺距与 0.50 mm 每圈相差至多 0.003 mm,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.tool_engaged,反拧 / 内六角工具啮合,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.grasp_motion,反拧 / 旋转由夹持动作带动,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.driven,反拧 / 受力旋转份额和周向覆盖,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.starts_near_target,反拧 / 旋转前的深度和横向偏差,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.depth,反拧 / 本阶段末段深度在许可范围,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.tilt,反拧 / 螺钉倾角小于 1.5 度,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.drift,反拧 / 末段深度漂移,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.bearing,反拧 / 本阶段的受载状态,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+6,M3 螺钉与扳手,反拧,AC-One,undo.key_removed,反拧 / 拔离扳手,通过,通过,1.0,06-ac,mechanical.m3.undo/v1,fastener/grade.py precisionbench/fasten.py,29a27724e0b6a2ef5e67310d5bec4593bf5013aa5ab5745fe7447511e852333b
+7,M3 螺钉与扳手,归位,AC-One,no_incident,无禁碰事件,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,solver,求解器迭代,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,jaw_penetration,夹爪穿透,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,socket,内六角接触穿透不超过 20 μm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,thread,螺纹穿透不超过 20 μm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,guide,导孔穿透不超过 14 μm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,head,螺钉头穿透不超过 50 μm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,feeder,供料座穿透不超过 50 μm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,speed,执行速度,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,effort,执行器出力,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,travel,关节行程,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.start_on_fixture,归位 / 开始回料时螺钉位于夹具,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.held_key_at_start,归位 / 开始回料时仍夹着扳手,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.stored_key,归位 / 扳手放回并释放,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.pocket_clearance,归位 / 螺钉提离并到达料位,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.carry,归位 / 搬运螺钉保持夹持,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.transfer,归位 / 回料时安全交接,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.location,归位 / 回料偏差小于 0.8 mm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.depth,归位 / 本阶段末段深度在许可范围,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.upright,归位 / 归位后轴线直立,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.steady_key,归位 / 扳手漂移小于 15 μm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.steady_bolt,归位 / 螺钉漂移小于 15 μm,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.loaded,归位 / 供料座真实支承,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+7,M3 螺钉与扳手,归位,AC-One,store.free,归位 / 松开并保留观察窗口,通过,通过,1.0,07-ac,mechanical.m3.store/v1,fastener/grade.py precisionbench/fasten.py,06ac7b2218b1bfb716f4322a9bc6c9795cefd92c9a4aa1d9762879dca836e860
+8,M3 螺钉与扳手,完整装拆,AC-One,no_incident,无禁碰事件,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,solver,求解器迭代,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,jaw_penetration,夹爪穿透,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,socket,内六角接触穿透不超过 20 μm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,thread,螺纹穿透不超过 20 μm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,guide,导孔穿透不超过 14 μm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,head,螺钉头穿透不超过 50 μm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,feeder,供料座穿透不超过 50 μm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,speed,执行速度,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,effort,执行器出力,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,travel,关节行程,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.pocket,搬运与入孔 / 螺钉起始在供料座,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.cap_clamp,搬运与入孔 / 夹紧钉头,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.airlift,搬运与入孔 / 夹持提起,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.arrived,搬运与入孔 / 到达孔口,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.engaged,搬运与入孔 / 开始入孔,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.held_across,搬运与入孔 / 离开支承期间保持夹持,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.controlled_entry,搬运与入孔 / 受控进入导孔,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,transport.unsupported_by_gripper,搬运与入孔 / 松手后自行稳定支承至少 200 ms,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,fully_driven,完成拧紧并持续承载,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,back_at_thread_start,退回螺纹起始位置,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.angle,拧紧 / 转动 11.6 至 12.4 圈,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.pitch,拧紧 / 螺距与 0.50 mm 每圈相差至多 0.003 mm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.tool_engaged,拧紧 / 内六角工具啮合,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.grasp_motion,拧紧 / 旋转由夹持动作带动,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.driven,拧紧 / 受力旋转份额和周向覆盖,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.starts_near_target,拧紧 / 旋转前的深度和横向偏差,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.tool_lift,拧紧 / 从工具座拿起扳手并进入内六角,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.depth,拧紧 / 本阶段末段深度在许可范围,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.tilt,拧紧 / 螺钉倾角小于 1.5 度,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.drift,拧紧 / 末段深度漂移,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.bearing,拧紧 / 本阶段的受载状态,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,drive.key_removed,拧紧 / 拔离扳手,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.angle,反拧 / 转动 11.6 至 12.4 圈,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.pitch,反拧 / 螺距与 0.50 mm 每圈相差至多 0.003 mm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.tool_engaged,反拧 / 内六角工具啮合,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.grasp_motion,反拧 / 旋转由夹持动作带动,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.driven,反拧 / 受力旋转份额和周向覆盖,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.starts_near_target,反拧 / 旋转前的深度和横向偏差,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.depth,反拧 / 本阶段末段深度在许可范围,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.tilt,反拧 / 螺钉倾角小于 1.5 度,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.drift,反拧 / 末段深度漂移,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.bearing,反拧 / 本阶段的受载状态,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,undo.key_removed,反拧 / 拔离扳手,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.start_on_fixture,归位 / 开始回料时螺钉位于夹具,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.held_key_at_start,归位 / 开始回料时仍夹着扳手,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.stored_key,归位 / 扳手放回并释放,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.pocket_clearance,归位 / 螺钉提离并到达料位,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.carry,归位 / 搬运螺钉保持夹持,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.transfer,归位 / 回料时安全交接,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.location,归位 / 回料偏差小于 0.8 mm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.depth,归位 / 本阶段末段深度在许可范围,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.upright,归位 / 归位后轴线直立,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.steady_key,归位 / 扳手漂移小于 15 μm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.steady_bolt,归位 / 螺钉漂移小于 15 μm,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.loaded,归位 / 供料座真实支承,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+8,M3 螺钉与扳手,完整装拆,AC-One,store.free,归位 / 松开并保留观察窗口,通过,通过,1.0,08-ac,mechanical.m3.cycle/v1,fastener/grade.py precisionbench/fasten.py,7f9952c1c10501fcefe0ee35f79e587a6e1eb6d7a92103cf22ecfa236ee2b933
+9,ICSP 排针,六针穿孔,AC-One,carry,提起超过 4 mm、夹持超过 0.25 s 且无中断,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,through_all,每根针均穿出,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,complete,六根针均在位,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,tilt,最大倾角小于 1.5 度,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,flush,塑料底座贴合板面,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,stable,最后 200 ms 内位移小于 12 μm,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,supported,支承最小力大于 0.0015 N,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,release,松爪且工具离开,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,no_incident,非预期碰撞力小于 0.001 N,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,peak_pin,针脚穿透不超过 12 μm,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,all_contacts,最大穿透小于 45 μm,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,load,六针法向力之和的峰值小于 0.8 N,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+9,ICSP 排针,六针穿孔,AC-One,solver,求解器迭代,通过,通过,1.0,09-ac,electronics.uno.icsp/v1,throughhole/audit.py precisionbench/assembly.py,06c9fdd5ded83c2259823aa92caea887f1e8213cfd0bfcc68e8bd5a2401711c6
+10,FFC 翻盖排线,锁紧排线,AC-One,start,开始时翻盖关闭且排线未插入,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,open,先开盖再送入,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,level,保持水平,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,depth,插入深度、侧向误差及角度,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,locked,闭盖并由凸轮压紧,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,correct,触点正确且无错接,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,proof,到位后有有效拉验,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,release,松开排线和压具,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,stable,末段位移小于 15 μm,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,tools,工具无违规碰撞,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,flex,弯折小于 28 度且扭转小于 25 度,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,numeric,穿透和求解质量,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,carry,持续搬运至少 120 ms 且夹持未断,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,continuity,从取件到带载拉验都未断夹,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,loaded_proof,至少 20 ms 连续有效拉验,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,paddle,拨盖工具的接触力和峰值,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,no_tool_overload,夹持载荷小于 8 N,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,ac_speed,关节速度,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,ac_effort,执行器出力,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+10,FFC 翻盖排线,锁紧排线,AC-One,ac_travel,关节行程,通过,通过,1.0,10-ac,electronics.ffc.flip_lock/v2,flexlock/audit.py flexlock/bench.py precisionbench/actuation.py,37ad68ecffe35de986e7dba9ee7630f6ca4fbe12dd8beb2f57fd3a840d1edbbc
+11,M.2 存储模组,安装存储模组,AC-One,feed,模组起点与料架支承,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,carry,连续搬运到槽前,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,angle,首次进入时倾角 20 至 30 度,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,order,送入、接合、压平、转扣、锁定有序,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,key,键与轴接触力限制,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,alignment,角度和槽口对齐,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,depth,插入深度与尾部偏差不超过 0.25 mm 等,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,cam,锁扣角 106 至 112 度及柱顶接触力,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,support,支柱与锁片稳定承载,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,contacts,67 路接触和误接限制,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,released,两工具离开,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,steady,末段漂移不超过 15 μm,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,loads,壳体、弹片、夹具和非预期载荷,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,numeric,接触穿透及求解质量,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,ac_speed,关节速度,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,ac_effort,执行器出力,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+11,M.2 存储模组,安装存储模组,AC-One,ac_travel,关节行程,通过,通过,1.0,11-ac,electronics.storage.m2_2280/v2,edgekey/grade.py edgekey/station.py precisionbench/actuation.py,be4fb5e0f97e0bda89a8a30affa1f17389f7d5d6c9f65d64fbe1117d9b5f5a27
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,from_rack,从料位抓起,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,tilted_entry,斜入并挂住再压动,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,snap,挂钩压开和回弹,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,two_sided_pull,有效双侧拉验至少 30 ms,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,continuous_grip,夹持中断短于 0.41 ms,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,unload,解除夹具载荷,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,withdraw,工具撤离,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,both_undercuts,上下两处均咬合,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,bearing,导轨承载与行程,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,row,相对目标在导轨方向偏差不超过 0.55 mm,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,pose,继电器末段位姿,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,settled,位移与回弹稳定,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,no_interference,无超限干涉,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,forces,接触力与夹具载荷,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,overlap,穿透限制,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,numerics,求解器与状态质量,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,ac_speed,关节速度,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,ac_effort,执行器出力,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,ac_travel,关节行程,通过,通过,1.0,12-ac,cabinet.relay.ns35/v3,railmount/grade.py precisionbench/actuation.py,4a2f20fa4fd41747bfef1abb353e4693dc5af4db218fc97f17f310f4dbc85d49
+13,弹簧端子,端子接线,AC-One,take,先夹后提,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,seat,进入端子后锁定,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,pull,有效拉验至少 40 ms,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,hold,夹持中断短于 0.41 ms,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,released,拉验后松开,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,withdraw,工具撤离,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,settled,接线后稳定,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,correct_port,邻位受力及误按钮行程限制,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,no_insulation_pinch,避免夹住绝缘层,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,clearance,工具避让,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,grip_limit,夹爪受力限值,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,part_limit,零件受力限值,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,overlap,接触穿透限值,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,tail,线尾方向,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,numerics,求解质量,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,ac_speed,关节速度,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,ac_effort,执行器出力,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+13,弹簧端子,端子接线,AC-One,ac_travel,关节行程,通过,通过,1.0,13-ac,cabinet.terminal.wire/v2,springwire/grade.py precisionbench/actuation.py,8fd582297d9ae064500d41f1bff38a311187b459e210dbdeb6c18f1c68ca6a6c
+14,弹簧端子,接入与拆线,AC-One,take,先夹后提,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,seat,进入端子后锁定,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,pull,有效拉验至少 40 ms,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,hold,夹持中断短于 0.41 ms,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,released,拉验后松开,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,withdraw,工具撤离,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,settled,接线后稳定,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,correct_port,邻位受力及误按钮行程限制,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,no_insulation_pinch,避免夹住绝缘层,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,clearance,工具避让,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,grip_limit,夹爪受力限值,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,part_limit,零件受力限值,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,overlap,接触穿透限值,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,tail,线尾方向,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,numerics,求解质量,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,regrip,稳定后再次夹持,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,unlock,按住对应按钮并保持到退出,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,extract,拔出直到回料不中断夹持,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,return_seat,端头在料座承载且撤爪,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,return_still,回料后位置与倾角稳定,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,ac_speed,关节速度,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,ac_effort,执行器出力,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+14,弹簧端子,接入与拆线,AC-One,ac_travel,关节行程,通过,通过,1.0,14-ac,cabinet.terminal.service/v2,springwire/grade.py precisionbench/actuation.py,317c42337b8eb1f1ff3c057b13fea80b5cae1bba77e5aef1d17b8484e921a654
+15,轴承与挡圈,落座、锁止与拉验,AC-One,take,夹取后提起,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,bore,依次悬停、入轴和落座,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,delivery,送轴时夹持中断短于 0.45 ms,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,seat,落座、释放与空闲时序,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,weight,轴肩承重,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,stable,轴承位移及倾角稳定,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,accidental,非预期接触上限,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,bearing_load,轴承受载限制,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,fingers,指尖受力限值,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,overlap,几何穿透限制,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,numerics,求解质量,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,pins,轴承释放后钳针进入并张开,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,ring_lift,扩张、提圈和越轴,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,installation,越过轴端后按序入槽,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,transport,输送挡圈时断触短于 0.42 ms,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,groove,槽缘几何余量,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,release_ring,释放挡圈并撤针,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,final_clip,末段挡圈保持入槽,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,settled,挡圈姿态稳定,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,ring_load,挡圈载荷限制,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,equal_pins,双钳针载荷与间距,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,uninterrupted_support,挡圈安装中轴承仍受支承,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,regrasp,关节速度,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,proof,执行器出力,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,retained,关节行程,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,reseat,撤离后再次夹持,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,upper_travel,有效拉验至少 50 ms,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,ac_speed,拉验期间持续保持入槽,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,ac_effort,轴承复位并稳定,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+15,轴承与挡圈,落座、锁止与拉验,AC-One,ac_travel,轴承抬起量小于 0.30 mm,通过,通过,1.0,15-ac,machine.spindle.prove/v2,spindlering/grade.py precisionbench/actuation.py,a0c05840339362ecd39c58cf72b10f63b0d2732bbf8a3684005fdc28c25ed9f3
+16,轴承与挡圈,轴承落座,AC-One,take,夹取后提起,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,bore,依次悬停、入轴和落座,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,delivery,送轴时夹持中断短于 0.45 ms,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,seat,落座、释放与空闲时序,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,weight,轴肩承重,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,stable,轴承位移及倾角稳定,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,accidental,非预期接触上限,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,bearing_load,轴承受载限制,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,fingers,指尖受力限值,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,overlap,几何穿透限制,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,numerics,求解质量,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,ac_speed,拉验期间持续保持入槽,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,ac_effort,轴承复位并稳定,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+16,轴承与挡圈,轴承落座,AC-One,ac_travel,轴承抬起量小于 0.30 mm,通过,通过,1.0,16-ac,machine.spindle.seat/v2,spindlering/grade.py precisionbench/actuation.py,d445114ee9137563d4fa74c3f6439565c3985c59cd909859af8728393df7ea27
+17,轴承与挡圈,安装挡圈,AC-One,take,夹取后提起,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,bore,依次悬停、入轴和落座,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,delivery,送轴时夹持中断短于 0.45 ms,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,seat,落座、释放与空闲时序,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,weight,轴肩承重,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,stable,轴承位移及倾角稳定,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,accidental,非预期接触上限,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,bearing_load,轴承受载限制,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,fingers,指尖受力限值,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,overlap,几何穿透限制,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,numerics,求解质量,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,pins,轴承释放后钳针进入并张开,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,ring_lift,扩张、提圈和越轴,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,installation,越过轴端后按序入槽,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,transport,输送挡圈时断触短于 0.42 ms,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,groove,槽缘几何余量,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,release_ring,释放挡圈并撤针,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,final_clip,末段挡圈保持入槽,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,settled,挡圈姿态稳定,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,ring_load,挡圈载荷限制,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,equal_pins,双钳针载荷与间距,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,uninterrupted_support,挡圈安装中轴承仍受支承,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,ac_speed,拉验期间持续保持入槽,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,ac_effort,轴承复位并稳定,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+17,轴承与挡圈,安装挡圈,AC-One,ac_travel,轴承抬起量小于 0.30 mm,通过,通过,1.0,17-ac,machine.spindle.retain/v2,spindlering/grade.py precisionbench/actuation.py,58a40f2522d4ae04d547a34728bc7daa3c015aef50a18c4353d68ca164239ad0
+18,活塞 O 形圈,装入环槽,AC-One,feed,从供料位抓起,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,transport,搬运夹持中断短于 0.81 ms,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,transfer,交接到导锥,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,held_then_released,抓取后松开且保持脱离,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,tools_clear,工具净空,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,unassisted,无工具支承保持,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,duration,观察持续时间,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,quiet,末段形变稳定,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,no_collision,禁止碰撞,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,overlap,最大及末段穿透,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,material,材料拉伸、压缩和截面朝向限值,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,force,接触力限值,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,iterations,求解迭代,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,speeds_and_effort,运行速度与出力,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,press,交接后压套动作并扩圈,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,pass_shoulder,越过轴肩进入槽底,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,snap,入槽后撤离,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,compression,槽深、槽宽及径向压缩,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,all_sectors,全部离散扇区落座,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,winding,整圈绕数和截面方向,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,continuous_support,持续入槽并脱离工具,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+18,活塞 O 形圈,装入环槽,AC-One,gravity,竖直支承与自重相符,通过,通过,1.0,18-ac,hydraulics.seal.install/v2,pistongland/grade.py,4a40ed4ca80363f04aa73decea8c03402288aa06d191db357144d9e1ab9139dd
+19,活塞 O 形圈,转移到导锥,AC-One,feed,从供料位抓起,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,transport,搬运夹持中断短于 0.81 ms,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,transfer,交接到导锥,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,held_then_released,抓取后松开且保持脱离,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,tools_clear,工具净空,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,unassisted,无工具支承保持,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,duration,观察持续时间,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,quiet,末段形变稳定,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,no_collision,禁止碰撞,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,overlap,最大及末段穿透,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,material,材料拉伸、压缩和截面朝向限值,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,force,接触力限值,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,iterations,求解迭代,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,speeds_and_effort,运行速度与出力,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,guide,留在导锥上,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,no_press,未提前压装,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+19,活塞 O 形圈,转移到导锥,AC-One,gravity,竖直支承与自重相符,通过,通过,1.0,19-ac,hydraulics.seal.transfer/v2,pistongland/grade.py,3a5f37b6b2f5d421e76edc927f0e400117136c13af1195570429edf5caeddfe6
+20,活塞 O 形圈,偏置装配,AC-One,feed,从供料位抓起,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,transport,搬运夹持中断短于 0.81 ms,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,transfer,交接到导锥,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,held_then_released,抓取后松开且保持脱离,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,tools_clear,工具净空,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,unassisted,无工具支承保持,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,duration,观察持续时间,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,quiet,末段形变稳定,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,no_collision,禁止碰撞,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,overlap,最大及末段穿透,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,material,材料拉伸、压缩和截面朝向限值,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,force,接触力限值,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,iterations,求解迭代,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,speeds_and_effort,运行速度与出力,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,press,交接后压套动作并扩圈,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,pass_shoulder,越过轴肩进入槽底,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,snap,入槽后撤离,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,compression,槽深、槽宽及径向压缩,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,all_sectors,全部离散扇区落座,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,winding,整圈绕数和截面方向,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,continuous_support,持续入槽并脱离工具,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+20,活塞 O 形圈,偏置装配,AC-One,gravity,竖直支承与自重相符,通过,通过,1.0,20-ac,hydraulics.seal.offset/v1,pistongland/grade.py,62064a82ff0a02ff2140c5b156cead6016b1f4b7d764dd503f2de87f6c5c2f09
+21,镜片与压圈,安装与预紧,AC-One,start,开始由料架支承,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,lift,抓持并提起,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,carry,搬运中断短于 0.81 ms,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,seated_without_drive,装压圈前已落座,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,final_seat,末段持续落座,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,face_up,镜片正反朝向,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,clear_zone,通光区留空,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,edge_loading,边缘夹持及玻璃受载,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,glass_balance,竖直载荷平衡,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,glass_quiet,镜片静止,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,free,工具离开并释放,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,settled,末段观察窗口完整,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,rated,执行器额定限制,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,impact,撞击载荷,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,penetration,穿透深度,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,integration,积分与求解器,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,ring_supply,压圈从料位取出,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,ring_transfer,压圈转移,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,order,安装时序,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,turned,转过要求角度,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,driven,受力旋入,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,helix,螺旋进给及载荷时间,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,pressure,预压力在限值内,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,six_tips,六个触点各自预紧与行程,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,threaded,牙面啮合承载,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,ring_balance,压圈受力平衡,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,ring_pose,压圈偏心倾角和漂移,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+21,镜片与压圈,安装与预紧,AC-One,ring_quiet,压圈稳定,通过,通过,1.0,21-ac,optics.lens.retain/v1,opticalseat/grade.py,5877a3ad3ee8e2a645b0e6fe134bf4b0ca71aaacead9e5d1e721fb1f6c4eb46a
+22,镜片与压圈,镜片落座,AC-One,start,开始由料架支承,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,lift,抓持并提起,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,carry,搬运中断短于 0.81 ms,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,seated_without_drive,装压圈前已落座,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,final_seat,末段持续落座,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,face_up,镜片正反朝向,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,clear_zone,通光区留空,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,edge_loading,边缘夹持及玻璃受载,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,glass_balance,竖直载荷平衡,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,glass_quiet,镜片静止,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,free,工具离开并释放,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,settled,末段观察窗口完整,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,rated,执行器额定限制,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,impact,撞击载荷,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,penetration,穿透深度,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,integration,积分与求解器,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,no_clamp,没有安装压圈,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+22,镜片与压圈,镜片落座,AC-One,parked,压圈仍停放在位,通过,通过,1.0,22-ac,optics.lens.seat/v1,opticalseat/grade.py,1d5aeab00ee9d50c5d689bb67f6d8689a374fa9795de9379162a65f6cb1801a4
+23,线束走线,走线与拉验,AC-One,feed,自料座起步,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,grip,抓住护套,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,lift,抬起并离开料座,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,transfer,保持夹持搬运,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,routed,经过规定导向区域,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,arc_order,沿线缆弧长的空间顺序,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,all_housed,三个卡口均入位,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,locked,三扣持续保持,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,retreat,释放并退出,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,terminal,线端停放,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,free_time,至少 150 ms 末段观察,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,settled,线体及线端静止,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,no_snag,避免挂碰,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,tools,工具接触限制,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,forces,卡口与端头受力限制,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,motion_radius,运动弯曲半径至少 36 mm,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,final_radius,末段弯曲半径至少 18 mm,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,rated,速度、行程和出力,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,numerical,求解器及穿透,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,opening,三处均记录穿过事件,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,passage,依次穿过 K1、K2、K3 且均已回扣,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,reclosure,三处回弹锁定,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,placed_before_pull,拉验前先停放,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,lift_challenge,执行上拉挑战,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,loaded_clip,实际负载落在目标扣,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+23,线束走线,走线与拉验,AC-One,return_after_test,拉验后再停放并保持扣合,通过,通过,1.0,23-ac,panel.branch.pull/v1,wirepath/grade.py,a20e262e665b87c31f7e0ef8f4f6d094f574b4297223b84995a11bf74a29a517
+24,线束走线,固定三扣,AC-One,feed,自料座起步,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,grip,抓住护套,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,lift,抬起并离开料座,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,transfer,保持夹持搬运,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,routed,经过规定导向区域,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,arc_order,沿线缆弧长的空间顺序,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,all_housed,三个卡口均入位,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,locked,三扣持续保持,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,retreat,释放并退出,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,terminal,线端停放,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,free_time,至少 150 ms 末段观察,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,settled,线体及线端静止,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,no_snag,避免挂碰,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,tools,工具接触限制,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,forces,卡口与端头受力限制,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,motion_radius,运动弯曲半径至少 36 mm,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,final_radius,末段弯曲半径至少 18 mm,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,rated,速度、行程和出力,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+24,线束走线,固定三扣,AC-One,numerical,求解器及穿透,通过,通过,1.0,24-ac,panel.branch.retain/v1,wirepath/grade.py,cf601b3763a9089d0be0f9b48417d922f72ef8c9ff67c99c43dd56a20937cb85
+25,线束走线,按顺序走线,AC-One,feed,自料座起步,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,grip,抓住护套,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,lift,抬起并离开料座,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,transfer,保持夹持搬运,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,routed,经过规定导向区域,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,arc_order,沿线缆弧长的空间顺序,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,all_housed,三个卡口均入位,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,locked,三扣持续保持,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,retreat,释放并退出,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,terminal,线端停放,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,free_time,至少 150 ms 末段观察,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,settled,线体及线端静止,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,no_snag,避免挂碰,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,tools,工具接触限制,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,forces,卡口与端头受力限制,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,motion_radius,运动弯曲半径至少 36 mm,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,final_radius,末段弯曲半径至少 18 mm,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,rated,速度、行程和出力,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,numerical,求解器及穿透,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,opening,三处均记录穿过事件,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,passage,依次穿过 K1、K2、K3 且均已回扣,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+25,线束走线,按顺序走线,AC-One,reclosure,三处回弹锁定,通过,通过,1.0,25-ac,panel.branch.ordered/v1,wirepath/grade.py,a824ec90cbb82c7e0758ed82e052838534718eb3f121834f153f3816b3f5fa17
+26,标定玻片,上片与归还,AC-One,feed,料匣供片状态,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,label_at_pick,取到指令指定编号,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,extracted,水平取出,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,lifted,取出后提起,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,held_together,持续夹持到提起,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,only_target,只带出指定玻片,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,protected_area,保护刻度区域,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,edge_only,仅以允许的边缘夹持,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,tool_clear,工具避免误碰,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,off_base,底座间隙,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,travel_limit,行程约束,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,loading,接触载荷,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,joint_limits,关节额定限制,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,numerical,数值稳定,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,transfer,保持夹持至转移,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,arrival,到达载台,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,let_go,手指释放,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,spring_and_rail,弹簧与导轨约束,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,aligned,对齐并稳定,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,supported,承载后稳定,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,held_free,脱离夹持后保持,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,lever_first,先开弹簧夹再到达,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,guide_entry,进入导轨,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,guided,受导向侧移,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,sequence,先导入、再松手、再合夹,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,open_again,再次开夹,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,pick_again,再次夹住同一片,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,remove,取离载台,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,aligned_return,对准原槽,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,under_lips,送到槽唇之下,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,returned,回到原槽并保持,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,stage_overlap,载台与夹爪共同支承至少 10 ms，结束距松手至多 2 ms,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,gripped_to_seat,夹持连续到载台接管,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,rack_overlap,回料架共同支承及松手时机,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+26,标定玻片,上片与归还,AC-One,gripped_to_rack,夹持连续到料匣接管,通过,通过,1.0,26-ac,metrology.slide.cycle/v2,microstage/grade.py microstage/handover.py,6137677bd595be27d03ee52293c8584e8ff378a4935b58f0705fea451e4f232c
+27,标定玻片,单片取出,AC-One,feed,料匣供片状态,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,label_at_pick,取到指令指定编号,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,extracted,水平取出,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,lifted,取出后提起,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,held_together,持续夹持到提起,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,only_target,只带出指定玻片,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,protected_area,保护刻度区域,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,edge_only,仅以允许的边缘夹持,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,tool_clear,工具避免误碰,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,off_base,底座间隙,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,travel_limit,行程约束,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,loading,接触载荷,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,joint_limits,关节额定限制,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,numerical,数值稳定,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,still_holding,最后 95 ms 持片稳定,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+27,标定玻片,单片取出,AC-One,clear_of_source,悬在原料位上方,通过,通过,1.0,27-ac,metrology.slide.extract/v2,microstage/grade.py microstage/handover.py,325393ae56881ee04172fd8d6b2de1664dcb73aefbc20a934bfd2344361f4fae
+28,标定玻片,放入载台,AC-One,feed,料匣供片状态,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,label_at_pick,取到指令指定编号,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,extracted,水平取出,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,lifted,取出后提起,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,held_together,持续夹持到提起,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,only_target,只带出指定玻片,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,protected_area,保护刻度区域,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,edge_only,仅以允许的边缘夹持,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,tool_clear,工具避免误碰,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,off_base,底座间隙,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,travel_limit,行程约束,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,loading,接触载荷,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,joint_limits,关节额定限制,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,numerical,数值稳定,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,transfer,保持夹持至转移,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,arrival,到达载台,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,let_go,手指释放,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,spring_and_rail,弹簧与导轨约束,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,aligned,对齐并稳定,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,supported,承载后稳定,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,held_free,脱离夹持后保持,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,end_installed,释放后末段保持装好,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,stage_overlap,载台与夹爪共同支承至少 10 ms，结束距松手至多 2 ms,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+28,标定玻片,放入载台,AC-One,gripped_to_seat,夹持连续到载台接管,通过,通过,1.0,28-ac,metrology.slide.seat/v2,microstage/grade.py microstage/handover.py,9ca2cc3b77a17b5d45ae9ccf9aa380a8312957450964f6418003e468ad521051
+29,标定玻片,压夹导入,AC-One,feed,料匣供片状态,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,label_at_pick,取到指令指定编号,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,extracted,水平取出,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,lifted,取出后提起,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,held_together,持续夹持到提起,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,only_target,只带出指定玻片,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,protected_area,保护刻度区域,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,edge_only,仅以允许的边缘夹持,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,tool_clear,工具避免误碰,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,off_base,底座间隙,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,travel_limit,行程约束,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,loading,接触载荷,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,joint_limits,关节额定限制,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,numerical,数值稳定,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,transfer,保持夹持至转移,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,arrival,到达载台,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,let_go,手指释放,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,spring_and_rail,弹簧与导轨约束,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,aligned,对齐并稳定,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,supported,承载后稳定,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,held_free,脱离夹持后保持,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,end_installed,释放后末段保持装好,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,lever_first,先开弹簧夹再到达,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,guide_entry,进入导轨,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,guided,受导向侧移,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,sequence,先导入、再松手、再合夹,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,stage_overlap,载台与夹爪共同支承至少 10 ms，结束距松手至多 2 ms,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+29,标定玻片,压夹导入,AC-One,gripped_to_seat,夹持连续到载台接管,通过,通过,1.0,29-ac,metrology.slide.guided/v2,microstage/grade.py microstage/handover.py,f94047f105598c86439ceec31208cd9cc06125e91a570ea60305a20f44db540c
+30,双销检具,定位与触测,AC-One,source,料位起点,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,proper_face,桥板面朝向,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,took,完成夹取,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,lifted,提起桥板,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,held_out,提起期间未掉落,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,tool_clear,工具无禁碰,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,joint_limits,关节速度、出力和行程,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,stroke,触针行程,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,loads,接触载荷,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,numerical,求解及穿透,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,primary,长销先接合,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,carried,持件至长销接合,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,both_locators,两根定位销均已接合,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,handover,落座前共同支承,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,supported_to_open,支承持续到张爪,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,let_go,释放,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,settled,撤手后稳定,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,three_rests,三处支承平衡,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,datum,靠近基准面,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,in_tolerance,几何配合在公差内,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,gauge_after_stability,稳定后才开始触测,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,gauge_addresses,访问指定三个点,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,ordered,按规定顺序触测,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,gauge_settled,测点停留与稳定,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,stylus_force,测头峰值力限制,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+30,双销检具,定位与触测,AC-One,gauge_retracted,测头退出,通过,通过,1.0,30-ac,metrology.bridge.inspect/v1,datumplate/grade.py,d066d4d85b14546d9ec8db9c787cc4c31fe58f86aec56fb5c7de8d8d6b633043
+31,双销检具,提起桥板,AC-One,source,料位起点,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,proper_face,桥板面朝向,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,took,完成夹取,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,lifted,提起桥板,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,held_out,提起期间未掉落,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,tool_clear,工具无禁碰,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,joint_limits,关节速度、出力和行程,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,stroke,触针行程,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,loads,接触载荷,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,numerical,求解及穿透,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+31,双销检具,提起桥板,AC-One,held,持件到结束,通过,通过,1.0,31-ac,metrology.bridge.lift/v1,datumplate/grade.py,f502ade5d28d40123862cc3d4b9e83704ec52f78c7b5244c7c8bc36bbd41e662
+32,双销检具,套入长销,AC-One,source,料位起点,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,proper_face,桥板面朝向,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,took,完成夹取,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,lifted,提起桥板,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,held_out,提起期间未掉落,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,tool_clear,工具无禁碰,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,joint_limits,关节速度、出力和行程,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,stroke,触针行程,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,loads,接触载荷,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,numerical,求解及穿透,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,primary,长销先接合,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,carried,持件至长销接合,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+32,双销检具,套入长销,AC-One,waiting,仅长销稳定接合并持件,通过,通过,1.0,32-ac,metrology.bridge.first/v1,datumplate/grade.py,bcbf9aa4396dd13f94f9573cd53dce0235d10c64d3fa9fdae9631a1e9736f044
+33,双销检具,双销落座,AC-One,source,料位起点,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,proper_face,桥板面朝向,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,took,完成夹取,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,lifted,提起桥板,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,held_out,提起期间未掉落,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,tool_clear,工具无禁碰,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,joint_limits,关节速度、出力和行程,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,stroke,触针行程,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,loads,接触载荷,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,numerical,求解及穿透,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,primary,长销先接合,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,carried,持件至长销接合,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,both_locators,两根定位销均已接合,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,handover,落座前共同支承,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,supported_to_open,支承持续到张爪,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,let_go,释放,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,settled,撤手后稳定,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,three_rests,三处支承平衡,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,datum,靠近基准面,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4
+33,双销检具,双销落座,AC-One,in_tolerance,几何配合在公差内,通过,通过,1.0,33-ac,metrology.bridge.seat/v1,datumplate/grade.py,eb2a2a2136acb2c41a02899eeb6794dcc101930e7e5a5635806a256e531c5ca4

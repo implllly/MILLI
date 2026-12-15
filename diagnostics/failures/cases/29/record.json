@@ -1,0 +1,215 @@
+{
+  "number": 29,
+  "station": "标定玻片",
+  "target": "压夹导入",
+  "task": "metrology.slide.guided/v2",
+  "mode": "guided",
+  "key": "Q12",
+  "note": "共同支承结束距松手 5.35 ms，超出 2 ms。",
+  "strict": false,
+  "warning": "采用承重交接修订判据。",
+  "source": {
+    "original": "4f4bc24b898da64b3f7e7ee953f6a3b78117cfd244bb7ca04143519fca5621b9",
+    "source": "bc12a9245c8d6496263f836fe8c92371922a2798ff3ad556063f50faebcb9cbd",
+    "source_file": "bc12a9245c8d6496263f836fe8c92371922a2798ff3ad556063f50faebcb9cbd",
+    "source_type": "file",
+    "observer": "",
+    "witness": "92a3f5a622e1398ae31c617071482a9b0f08ecbd96bde5b85d95634702fdee3a",
+    "trace": "4ca065d5376bffc5235c75e8e3ffe69852ee3a2e0c0b44c7d4415fd06965300c"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      94
+    ],
+    [
+      "select",
+      94,
+      572
+    ],
+    [
+      "lower",
+      572,
+      899
+    ],
+    [
+      "approach",
+      899,
+      1055
+    ],
+    [
+      "feel",
+      1055,
+      1231
+    ],
+    [
+      "grip",
+      1231,
+      1463
+    ],
+    [
+      "loaded",
+      1463,
+      1551
+    ],
+    [
+      "extract",
+      1551,
+      1824
+    ],
+    [
+      "lift",
+      1824,
+      2225
+    ],
+    [
+      "precontact",
+      2225,
+      2451
+    ],
+    [
+      "preload",
+      2451,
+      2638
+    ],
+    [
+      "open",
+      2638,
+      2997
+    ],
+    [
+      "cross",
+      2997,
+      3886
+    ],
+    [
+      "deviate",
+      3886,
+      4192
+    ],
+    [
+      "above",
+      4192,
+      4272
+    ],
+    [
+      "align",
+      4272,
+      4586
+    ],
+    [
+      "present",
+      4586,
+      4988
+    ],
+    [
+      "lower_stage",
+      4988,
+      5223
+    ],
+    [
+      "slide",
+      5223,
+      5515
+    ],
+    [
+      "land",
+      5515,
+      5691
+    ],
+    [
+      "let_go",
+      5691,
+      5872
+    ],
+    [
+      "left_clear",
+      5872,
+      6203
+    ],
+    [
+      "ease",
+      6203,
+      6524
+    ],
+    [
+      "release",
+      6524,
+      7069
+    ],
+    [
+      "relax",
+      7069,
+      7304
+    ],
+    [
+      "settle",
+      7304,
+      7441
+    ],
+    [
+      "withdraw",
+      7441,
+      7955
+    ],
+    [
+      "free",
+      7955,
+      8285
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 8285,
+  "start": "feed",
+  "seconds": 8.285,
+  "step_us": 50.0,
+  "ticks": 165700,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "017c3f64d8e61bff4bac3d6d7d597270020a7c7a44c633fe7040ec619c0f861f",
+  "action_sha256": "b4ae93eea4eb0463c30912fb9cfb822f9012cc38c432162b55db35fedc37e2a8",
+  "source_run": "microstage/transfer/Q12",
+  "planned_steps": 8285,
+  "failed": [
+    "stage_overlap"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "jitter",
+      "variant": "nominal",
+      "marking": "plain"
+    },
+    "file_sha256": "55d5a6b51be55785f5c6b5529026106c3922f4bc423095f3c28a718c21fe3330",
+    "action_sha256": "6c2707cd1a0f6f41ba545b5495ee860c22a999f09d5a5405fe03c0d875407d8f",
+    "steps": 8285,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

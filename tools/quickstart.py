@@ -1,0 +1,122 @@
+"""Small runnable demos, public camera export and bounded installation tests."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from milli_sim import ROOT, session
+
+
+def run_cli(*args):
+    subprocess.run([sys.executable, str(ROOT / "runner/milli.py"), *map(str, args)], check=True)
+
+
+def frames(directory):
+    import h5py
+    from PIL import Image
+    from capture import check_file
+    summary = check_file(directory)
+    if not summary["image_sets"]:
+        raise ValueError("No camera data. Use --observation rgb_proprio and --record.")
+    output = directory / "frames"
+    output.mkdir(exist_ok=False)
+    with h5py.File(directory / "observations.h5", "r") as f:
+        ticks = f["data/image_tick"]
+        for name, data in f["data/images"].items():
+            if not name.isidentifier():
+                raise ValueError("Unexpected camera label")
+            for i, tick in enumerate(ticks):
+                dest = output / f"{name}-{int(tick):06d}.png"
+                Image.fromarray(data[i]).save(dest)
+    print("Exported", summary["image_sets"], "exposures per camera to", output)
+
+
+def render(args):
+    if not (ROOT / "engine/optics/cpu/bin/python").exists():
+        raise SystemExit("Run bash install.sh without --physics-only to install RGB support.")
+    run_cli("run", args.key, args.directory, "--agent", "hold", "--frames", 1,
+            "--observation", "rgb_proprio", "--samples", args.samples,
+            "--width", args.width, "--record", "--language", "en")
+    frames(args.directory)
+
+
+def smoke():
+    with session() as wc:
+        from precisionbench.catalog import hold
+        rows = {}
+        for case in wc.schedule(track="base").values():
+            rows.setdefault(case.task, case)
+        assert len(rows) == 33
+        selected = list(rows.values())
+        for arm in ("piper", "l5", "panda"):
+            selected.append(next(t for t in wc.schedule(arm=arm).values() if t.track == "usb"))
+        selected.append(next(t for t in wc.schedule().values() if t.track == "icsp"))
+        errors = []
+        for n, case in enumerate(selected, 1):
+            print(f"[{n}/{len(selected)}] {case.key}  {case.task}", flush=True)
+            env = None
+            try:
+                env = case.open(observation="proprio", command="joint", horizon=1)
+                obs, _ = env.reset(seed=case.seed)
+                _, _, done, timeout, _ = env.step(hold(obs))
+                if not (done or timeout) or type(env.report()["strict"]) is not bool:
+                    raise RuntimeError("Missing terminal verdict")
+            except Exception as exc:
+                import traceback
+                traceback.print_exc()
+                errors.append((case.key, str(exc)))
+            finally:
+                if env is not None:
+                    env.close()
+        if errors:
+            raise RuntimeError(errors)
+        print("All tasks passed reset, one step and verdict checks. No assembly result inferred.")
+
+
+def demo(args):
+    import numpy as np
+    from runner import milli
+    key = f"{args.number:02}"
+    data = ROOT / "runner/examples"
+    item = json.loads((data / "examples.json").read_text())[key]
+    tape = data / item["archive"]
+    original = args.number == 5
+    with np.load(tape, allow_pickle=False) as f:
+        report = json.loads(str(f["report"]))
+        reward = f["rewards"][-1]
+    print(f"Replaying {report['steps']} commands for {item['task']} in the reference layout.", flush=True)
+    with session(legacy_instruction=original):
+        import precisionbench as pb
+        verified = pb.replay(tape)
+    result = dict(reference=key, task=item["task"], seed=report["seed"], replay=verified,
+                  **milli.result(report, reward))
+    args.directory.mkdir(parents=True, exist_ok=False)
+    (args.directory / "verdict.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+    print("Historical fixed-action replay. Excluded from policy scores.")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    actions = p.add_subparsers(dest="command", required=True)
+    d = actions.add_parser("demo", help="replay an archived AC-One action sequence")
+    d.add_argument("directory", type=Path)
+    d.add_argument("--number", type=int, choices=range(1,34), default=31)
+    d.set_defaults(func=demo)
+    r = actions.add_parser("render", help="run a one-action camera probe and export RGB PNGs")
+    r.add_argument("directory", type=Path)
+    r.add_argument("--key", default="base/02-ac-n00")
+    r.add_argument("--samples", default=4, type=int)
+    r.add_argument("--width", type=int, default=320)
+    r.set_defaults(func=render)
+    e = actions.add_parser("frames", help="export recorded exposures from a rollout")
+    e.add_argument("directory", type=Path)
+    e.set_defaults(func=lambda a: frames(a.directory))
+    actions.add_parser("check-tasks").set_defaults(func=lambda a: smoke())
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

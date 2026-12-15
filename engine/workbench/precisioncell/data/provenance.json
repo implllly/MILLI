@@ -1,0 +1,100 @@
+{
+  "scan": "a40cb26e1c44e83208fb35859b415a627c332b55e656122df86ff4c67aa53ce1",
+  "calibration": "7c23546a89595b45c491f2dd320127f6c261a8456170bd3604c655aa74d39bd1",
+  "surfaces": "2247a5499eaaced6966d1b5fbc09aef6354eeea0e098794b7aaa02cddbae5f57",
+  "urdf": "779204e9f4f7ed81deacaf9d81414978d110786debbaaba50119112ebe6068a4",
+  "stack": "6aeac10d0890497f61431dcb130de5044a7ca4a1039d44d855007b71ca4e1390",
+  "meshes": {
+    "base_white.STL": {
+      "source": "059905df553be5137c24363afb3638471dff1626397d8d1e67c37bdb279add9e",
+      "tris": 17193,
+      "visual": 1450
+    },
+    "base_black.STL": {
+      "source": "f947e5cd2f4a8fc84fab338d843459818aeec19ec6f05eb71705b00395abafac",
+      "tris": 23001,
+      "visual": 3489
+    },
+    "left_link1.STL": {
+      "source": "784faa571a5c96fc218f68768f556d254fb26715f5a77044d3fe96fa21351d01",
+      "tris": 3242,
+      "visual": 1450
+    },
+    "left_link2.STL": {
+      "source": "8fd14352e1074e28af4d2a0f81b6c069c2029d1c1e90f888357f63e1d9c9a3c9",
+      "tris": 48756,
+      "visual": 4412
+    },
+    "left_link3.STL": {
+      "source": "1178d2c2a176d643722209e839e2497874c0d807c71f44c07119fe7d8068dbfd",
+      "tris": 20780,
+      "visual": 1482
+    },
+    "left_link4.STL": {
+      "source": "32557a8e7ae21d1e2f0ba43d339b2e9626bc21a614e1ed8b56ed7a6ee8bb34cd",
+      "tris": 2848,
+      "visual": 1450
+    },
+    "left_link5.STL": {
+      "source": "71f365821b4914cfe37541b497d36568cb7d02d9a291c93e047df7967c0453e6",
+      "tris": 15408,
+      "visual": 1448
+    },
+    "left_link6.STL": {
+      "source": "07a5153ca15aaf6db69f3b3b27d276fec46069c2eb036e4917c99983dbb62bb8",
+      "tris": 22976,
+      "visual": 1450
+    },
+    "left_link7.STL": {
+      "source": "ee9f678ad60315c462be54a1108e8a770c1c57bafb22faa7d0484bae78eff2aa",
+      "tris": 7500,
+      "visual": 1450
+    },
+    "left_link8.STL": {
+      "source": "3888ecc590e0b1a1a34a824105909b1f9fb0d4de5f7905497d677d6dbd042496",
+      "tris": 7672,
+      "visual": 1450
+    },
+    "right_link11.STL": {
+      "source": "404faac7c7d86a582dcbf4c2830cb58e9425ecbde73707213b80bdd0b4132768",
+      "tris": 3242,
+      "visual": 1449
+    },
+    "right_link12.STL": {
+      "source": "dd70c86ec1d244dea0906210384add981621126f67d503f7d6aa2841f3fbebb2",
+      "tris": 48756,
+      "visual": 4412
+    },
+    "right_link13.STL": {
+      "source": "0c9c7346df26a9500be9311440daba749f73dd1ee79c1eb96756933fc36efe76",
+      "tris": 20780,
+      "visual": 1482
+    },
+    "right_link14.STL": {
+      "source": "505bdd119cf9e0ff327507c14b9d7de5be56c94373c620fd6fbafaf89902dfa5",
+      "tris": 2848,
+      "visual": 1449
+    },
+    "right_link15.STL": {
+      "source": "b974b5779506fee03e4c5807593a3926f426bb299af5b87280386f8d4340f5e9",
+      "tris": 15408,
+      "visual": 1448
+    },
+    "right_link16.STL": {
+      "source": "8580dc2d57b01f10edc254baffb8cf7c3f1f3ef0a72e3cfc4c1e7bed95567735",
+      "tris": 22976,
+      "visual": 1450
+    },
+    "right_link17.STL": {
+      "source": "2aacd931634b2be36129cbad9f79a43e2c9f5cf42c1e8c3d1d539b266ae98b9c",
+      "tris": 7500,
+      "visual": 3200
+    },
+    "right_link18.STL": {
+      "source": "93da17d33a82df271ad3eaaf88bd3fc9140aa171fa5f8773aece070b2e367705",
+      "tris": 7672,
+      "visual": 3199
+    }
+  },
+  "source": "AC-One internal site, desk_tidy_grouped / stack200"
+}

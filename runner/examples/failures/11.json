@@ -1,0 +1,32 @@
+{
+  "key": "N04",
+  "source": "experiments/edgekey/dual/N04/metrics.json",
+  "source_sha256": "7cf5402a061f9ee174f1b3acc537648a8deed162a33247a7c444a5b9e7d746e0",
+  "type": "开发记录",
+  "note": "装配顺序与接触条件未通过。",
+  "failed_record": {
+    "passed": false,
+    "failed": [
+      "order",
+      "contacts"
+    ],
+    "checks": {
+      "feed": true,
+      "carry": true,
+      "angle": true,
+      "order": false,
+      "key": true,
+      "alignment": true,
+      "depth": true,
+      "cam": true,
+      "support": true,
+      "contacts": false,
+      "released": true,
+      "steady": true,
+      "loads": true,
+      "numeric": true
+    },
+    "trace": "664440b7b1603307c6a0569ab46d0addaf6b56ba30b17fa71c10ff51c1d4fefc",
+    "witness": "ad936ef773b4e2d5599b5d60074a9487d2994810d56b75bad7d827a787a4c489"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "finished": false,
+  "fault": "bore_limit",
+  "steps": 2516,
+  "ticks": 125800,
+  "wall": 19.143538281990914,
+  "solve": 16.295265895983903,
+  "elapsed": 2.516,
+  "trace": "3f434235700cb4b68ada2e29a004dd2014ffb065f81613702d896bbd2aab834f",
+  "witness": "e42c21905bede2e40846067054bdd78cf99ea6429344892e73e40a5537515d64",
+  "config": "c6167b2c166ebafcb895cd21ceab47a974feebd77925e23dc5c1bfa18674d5fa",
+  "raw": "1feedf38953f7e9682101560311929c125264d131302e1a9c4af17a1097a2346"
+}

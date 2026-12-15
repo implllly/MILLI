@@ -1,0 +1,269 @@
+{
+  "number": 31,
+  "station": "双销检具",
+  "target": "提起桥板",
+  "task": "metrology.bridge.lift/v1",
+  "mode": "lift",
+  "key": "C01",
+  "note": "越过要求的持板终点，已松开。",
+  "strict": false,
+  "warning": "与 32 号共享动作，按提板目标判定。",
+  "source": {
+    "original": "1f81e9336d18483c73a2ca005beb2e4f53fedd01dd1bda20d4ba9580f2719bb7",
+    "source": "1fa34d8d974679437349bd40aaa899d313794bff78c8629d7c3d3b077feca4be",
+    "source_file": "1fa34d8d974679437349bd40aaa899d313794bff78c8629d7c3d3b077feca4be",
+    "source_type": "file",
+    "observer": "",
+    "witness": "405ff07974374b972eded17a4ee878cfa575b3c131ee03e3bcf39e88d99fafb4",
+    "trace": "173312e121c857d9aa690fc9c7f80aa3b52e43701f4f89010aaabbd16056d81b"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      92
+    ],
+    [
+      "select",
+      92,
+      539
+    ],
+    [
+      "approach",
+      539,
+      784
+    ],
+    [
+      "feel",
+      784,
+      900
+    ],
+    [
+      "grip",
+      900,
+      1122
+    ],
+    [
+      "loaded",
+      1122,
+      1210
+    ],
+    [
+      "lift",
+      1210,
+      1678
+    ],
+    [
+      "travel",
+      1678,
+      2527
+    ],
+    [
+      "above",
+      2527,
+      2622
+    ],
+    [
+      "present",
+      2622,
+      3043
+    ],
+    [
+      "leader",
+      3043,
+      3477
+    ],
+    [
+      "guide",
+      3477,
+      4040
+    ],
+    [
+      "land",
+      4040,
+      4263
+    ],
+    [
+      "observe",
+      4263,
+      4378
+    ],
+    [
+      "relax",
+      4378,
+      4602
+    ],
+    [
+      "open",
+      4602,
+      4838
+    ],
+    [
+      "clear",
+      4838,
+      5273
+    ],
+    [
+      "withdraw",
+      5273,
+      6102
+    ],
+    [
+      "settle",
+      6102,
+      6347
+    ],
+    [
+      "locate0",
+      6347,
+      6978
+    ],
+    [
+      "lower0",
+      6978,
+      7316
+    ],
+    [
+      "touch0",
+      7316,
+      7591
+    ],
+    [
+      "sample0",
+      7591,
+      7729
+    ],
+    [
+      "back0",
+      7729,
+      7958
+    ],
+    [
+      "raise0",
+      7958,
+      8322
+    ],
+    [
+      "locate1",
+      8322,
+      8520
+    ],
+    [
+      "lower1",
+      8520,
+      8858
+    ],
+    [
+      "touch1",
+      8858,
+      9133
+    ],
+    [
+      "sample1",
+      9133,
+      9271
+    ],
+    [
+      "back1",
+      9271,
+      9500
+    ],
+    [
+      "raise1",
+      9500,
+      9864
+    ],
+    [
+      "locate2",
+      9864,
+      10517
+    ],
+    [
+      "lower2",
+      10517,
+      10855
+    ],
+    [
+      "touch2",
+      10855,
+      11130
+    ],
+    [
+      "sample2",
+      11130,
+      11268
+    ],
+    [
+      "back2",
+      11268,
+      11497
+    ],
+    [
+      "raise2",
+      11497,
+      11861
+    ],
+    [
+      "return",
+      11861,
+      12522
+    ],
+    [
+      "end",
+      12522,
+      12798
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 12798,
+  "start": "feed",
+  "seconds": 12.798,
+  "step_us": 50.0,
+  "ticks": 255960,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "8c087d220ea67c179605497ee3d87e36ea43b4f21c06795fed781f34beb20ed7",
+  "action_sha256": "e33321b12a4efa26099134e371f13428f83add5334bb2e5c2bf07dc35f7044d5",
+  "source_run": "datumplate/runs/C01",
+  "planned_steps": 12798,
+  "failed": [
+    "held"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "9a5086848119b209eb2c5ebed67994ae52efe09b8fa42e8851c482a15b831aa9",
+    "action_sha256": "1044e7db3cdfb27dd25e1af4286ce50f1cfd9b4bc9d1516b3f125d27623b786e",
+    "steps": 1963,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

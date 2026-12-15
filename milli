@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+py="$root/.venv/bin/python"
+if [[ ! -x "$py" ]]; then
+  echo "Install first with bash $root/install.sh" >&2
+  exit 1
+fi
+unset PYTHONHOME PYTHONOPTIMIZE MILLI_ROOT
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export PATH="$root/.venv/bin:$PATH" PYTHONPATH="$root:$root/runner:$root/link"
+case "${1:-}" in
+  --help|-h|'')
+    cat <<'HELP'
+MILLI v1.0    Robotic assembly and inspection
+
+  milli smoke                       Test physics, HDF5 and replay
+  milli demo DIR [--number 1..33]   Replay fixed reference actions
+  milli render DIR [--key KEY]      Export onboard views from a new run
+  milli frames DIR                  Export PNGs from recorded observations
+  milli material run ...            Optional AC-One USB finish profile
+  milli check-tasks                 Reset, step and read verdicts across tasks
+  milli score --help                Offline registry, plans and scoring
+  milli python FILE                 Use the installed project environment
+
+Simulation and catalog commands
+HELP
+    exec "$py" "$root/runner/milli.py" --help ;;
+  smoke)
+    folder=$(mktemp -d "${TMPDIR:-/tmp}/milli-smoke.XXXXXXXX")
+    echo "Testing two RJ45 hold actions in $folder"
+    "$py" "$root/runner/milli.py" run base/01-ac-n00 "$folder/case" --agent hold --frames 2 --record >"$folder/output.json"
+    "$py" "$root/runner/milli.py" audit "$folder/case"
+    "$py" "$root/runner/milli.py" record-info "$folder/case"
+    echo "Physics and capture OK. A hold command is expected to fail the assembly criterion."
+    ;;
+  demo|render|frames|check-tasks)
+    exec "$py" "$root/tools/quickstart.py" "$@" ;;
+  material)
+    shift
+    exec "$py" "$root/profiles/ac_usb.py" "$root/runner" "$@" ;;
+  score)
+    shift
+    exec "$py" "$root/scorecard/score.py" "$@" ;;
+  python)
+    shift
+    exec "$py" "$@" ;;
+  *)
+    exec "$py" "$root/runner/milli.py" "$@" ;;
+esac

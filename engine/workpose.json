@@ -1,0 +1,30 @@
+{
+  "base": "pb-15-20261215.1",
+  "version": "workpose-1",
+  "original": {
+    "usbbay/station.py": "0fed27a3e21b1f63caa634a92d89953b244450f1cecf8169c87d242f97b2815d",
+    "ethernet/roll.py": "e32009988f823b978efac8d4b80c338df05e8f63cafd2fb97a6fc82b0269846f",
+    "ethernet/cell.py": "60b36db750ad118adccea09408c24bc18131b13af186d120bddd6fbeaedc1403",
+    "precisionbench/ethernet.py": "7aad2477cea0193be4c39874ad90d244f80c5ccd0d203d734a3a0d55c495d7b4",
+    "precisionbench/fixtures.py": "dbeed45db6e180761386d4471e8675e00f09c55fc2f9e16f49d68633f4647247",
+    "precisionbench/assembly.py": "7b54c5b2fea8e6c1342ec573e6913a9dc0198318ecbc469e3ff8fa0cd571de2b"
+  },
+  "files": {
+    "ethernet/cell.py": "fff47b9128d291cb00cfbcffa53a64331034cf3e2a26c7e8a91d500688a09c8e",
+    "ethernet/roll.py": "d886516e6ec1cf9e5ecab62ab7dd7cf58cec9cab6450699df975208f793d1d41",
+    "precisionbench/assembly.py": "23408a13cdd4a360d952f90c0f7237bc2863ae54472ce180870175008770e393",
+    "precisionbench/ethernet.py": "ef517111d9b6a921b158fbf44aeb24feb1f683a007627a26980063810c195415",
+    "precisionbench/fixtures.py": "c8fb018f92cff9e184650aa6e5bb12e0d1fa2f23cd3e4f520e12948feb809187",
+    "usbbay/station.py": "cb16995fb5ff64908567b4fef08303cca71eaa9242b9710ceab5f3f98a9cde2c",
+    "workpose/__init__.py": "3fee57dc11cde0f21b5d639c73acec5f3141dde38bbcee68cba607b987ab11f6",
+    "workpose/build.sh": "4591e93918f1d3c2a03841f687480755fd26eda4464ce6ed82d6a2ba7611e601",
+    "workpose/clearance.cpp": "b2367c14f2b2d98737c70aa54eb9776ca3c3e9460f7371cebc82a97a64611f0a",
+    "workpose/contact.py": "e83c77094ca140bf85dc35edd96604b75ec783109bccd31e5c96c2973ecf75e0",
+    "workpose/corridor.py": "f92aaeec82383244fac1caff6b8c9631ad36ce462c00567f912a25176167b453",
+    "workpose/design.py": "a74566b83fbe5880b6273c6b7763437fde0a216fa77d853a41eebb07c383e82c",
+    "workpose/geometry.py": "f919e5025e464079386eec4e132c20c52ba40975a698de1e9b9f432e930d3e3a",
+    "workpose/install.py": "e60aba18b44ec329ad3ea0484467a30b034eba49647b362b7914ccffc97aad01",
+    "workpose/kinematics.py": "33d6681d2ce28ca24907312d3d0701926742ab34b8e549ad646e779cbb128b06",
+    "workpose/planning.py": "b5519fac4a8d7a4b2091d272380b5dbf85734acd60e78fa71691944d58a622dd"
+  }
+}

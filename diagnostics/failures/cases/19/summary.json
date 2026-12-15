@@ -1,0 +1,22 @@
+{
+  "finished": true,
+  "steps": 7835,
+  "ticks": 783500,
+  "elapsed": 7.834999999872553,
+  "wall": 264.2839449660096,
+  "solve": 259.1006998940138,
+  "trace": "78deca2be56ecf4eebdf66fd2d98118f531b6db1f629d18e825c6a0c3770e33e",
+  "config": "b60db6fe3d464f9b93e57398df5fb128d0ea80407bfb36733b337bebe3ed9db2",
+  "witness": "f1f322d59b53c89b45a8875ac4d4f0ed2cd37a96cd4c2c9e4c1ae8bb3425589e",
+  "raw": "e0651bdfdbe9f4df1452ae60884f7d6a47cc5dc0d8e7b9f8dc549ced3142851d",
+  "states": "a969d69c9fec059d9f6fc56ddafef703fee3a115e87e7ebed2e7f03f299ff832",
+  "control": "de71d08ec9dc0cbd2670a5996a8131f59e0d188d986965996c77923421d06733",
+  "fault": "",
+  "rate_ok": true,
+  "rates": [
+    0.1553062382184511,
+    0.04629764261194223,
+    0.17127564259256664,
+    0.0
+  ]
+}

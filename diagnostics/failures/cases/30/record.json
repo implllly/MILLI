@@ -1,0 +1,280 @@
+{
+  "number": 30,
+  "station": "双销检具",
+  "target": "定位与触测",
+  "task": "metrology.bridge.inspect/v1",
+  "mode": "inspect",
+  "key": "C10",
+  "note": "桥板已落座，触测顺序不合格。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "ebe20c1329efde8e194b20901ed02fce3db41a4e89034d51cb2674357f1a89d8",
+    "source": "810d41d20a73cf391d5c687fb6b7ade894e48c6114cc2b99fb5eff2208c73614",
+    "source_file": "810d41d20a73cf391d5c687fb6b7ade894e48c6114cc2b99fb5eff2208c73614",
+    "source_type": "file",
+    "episode": "7681c179187664e9222eaea4699f292f16501b7ce9fe8888dd66eea6a2519d01",
+    "observer": "02b958709d595eb744f4d53b6c8c14ec78631c8a7b2d7e8b536b90723408a9bc",
+    "witness": "ba1864c97420c6806518eedb7157b4795a653d02d915b5317d2feb9a5a8c1873",
+    "trace": "decb9c65ca3d9fdae5e56205ec898291159a975896dcd96a5025360fce8f93ea"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      92
+    ],
+    [
+      "select",
+      92,
+      539
+    ],
+    [
+      "approach",
+      539,
+      784
+    ],
+    [
+      "feel",
+      784,
+      900
+    ],
+    [
+      "grip",
+      900,
+      1122
+    ],
+    [
+      "loaded",
+      1122,
+      1210
+    ],
+    [
+      "lift",
+      1210,
+      1678
+    ],
+    [
+      "travel",
+      1678,
+      2527
+    ],
+    [
+      "above",
+      2527,
+      2622
+    ],
+    [
+      "present",
+      2622,
+      3043
+    ],
+    [
+      "leader",
+      3043,
+      3477
+    ],
+    [
+      "guide",
+      3477,
+      4040
+    ],
+    [
+      "land",
+      4040,
+      4263
+    ],
+    [
+      "observe",
+      4263,
+      4378
+    ],
+    [
+      "relax",
+      4378,
+      4602
+    ],
+    [
+      "open",
+      4602,
+      4838
+    ],
+    [
+      "clear",
+      4838,
+      5273
+    ],
+    [
+      "withdraw",
+      5273,
+      6102
+    ],
+    [
+      "settle",
+      6102,
+      6347
+    ],
+    [
+      "locate0",
+      6347,
+      6978
+    ],
+    [
+      "lower0",
+      6978,
+      7316
+    ],
+    [
+      "touch0",
+      7316,
+      7591
+    ],
+    [
+      "sample0",
+      7591,
+      7729
+    ],
+    [
+      "back0",
+      7729,
+      7958
+    ],
+    [
+      "raise0",
+      7958,
+      8322
+    ],
+    [
+      "locate1",
+      8322,
+      8975
+    ],
+    [
+      "lower1",
+      8975,
+      9313
+    ],
+    [
+      "touch1",
+      9313,
+      9588
+    ],
+    [
+      "sample1",
+      9588,
+      9726
+    ],
+    [
+      "back1",
+      9726,
+      9955
+    ],
+    [
+      "raise1",
+      9955,
+      10319
+    ],
+    [
+      "locate2",
+      10319,
+      10517
+    ],
+    [
+      "lower2",
+      10517,
+      10855
+    ],
+    [
+      "touch2",
+      10855,
+      11130
+    ],
+    [
+      "sample2",
+      11130,
+      11268
+    ],
+    [
+      "back2",
+      11268,
+      11497
+    ],
+    [
+      "raise2",
+      11497,
+      11861
+    ],
+    [
+      "return",
+      11861,
+      12522
+    ],
+    [
+      "end",
+      12522,
+      12798
+    ]
+  ],
+  "source_task": "metrology.bridge.inspect/v1",
+  "source_build": null,
+  "origin": "episode",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 12798,
+  "start": "feed",
+  "seconds": 12.798,
+  "step_us": 50.0,
+  "ticks": 255960,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "42cfaf06ef73cc2efe277b8f48683cf0bfb459ec842b6405ff9f8d73bfb76c8c",
+  "action_sha256": "981117a66e2ede0db79a8c2ef6e253be772820d8ba46eb727aa2094e52e90504",
+  "source_run": "datumplate/runs/C10",
+  "planned_steps": 12798,
+  "failed": [
+    "ordered"
+  ],
+  "options": {
+    "arm": "ac",
+    "precision": "full",
+    "layout": "fixture",
+    "variant": "nominal"
+  },
+  "source_episode": "experiments/shared/DP1-C10-inspect-full.npz",
+  "seed": 15001,
+  "observation": "proprio",
+  "precision": "full",
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "130136ae3750904579bb0a3784ccf00e656b2426570a0e079f7f58954067de34",
+    "action_sha256": "e33321b12a4efa26099134e371f13428f83add5334bb2e5c2bf07dc35f7044d5",
+    "steps": 12798,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

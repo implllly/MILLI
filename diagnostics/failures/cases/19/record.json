@@ -1,0 +1,212 @@
+{
+  "number": 19,
+  "station": "活塞 O 形圈",
+  "target": "转移到导锥",
+  "task": "hydraulics.seal.transfer/v2",
+  "mode": "transfer",
+  "key": "H12",
+  "note": "要求停留在导锥，动作却继续下压。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "a83614fffbeed3f7ab63d6d37f56fd28fb1973f65162cc144d42e055e10be49c",
+    "source": "47ce50d0bb9d40dd3c39dbbeeac832b57d40cfe880d333071ffc72b9c34a4a64",
+    "source_file": "47ce50d0bb9d40dd3c39dbbeeac832b57d40cfe880d333071ffc72b9c34a4a64",
+    "source_type": "file",
+    "observer": "",
+    "witness": "f1f322d59b53c89b45a8875ac4d4f0ed2cd37a96cd4c2c9e4c1ae8bb3425589e",
+    "trace": "78deca2be56ecf4eebdf66fd2d98118f531b6db1f629d18e825c6a0c3770e33e"
+  },
+  "phases": [
+    [
+      "reset",
+      0,
+      80
+    ],
+    [
+      "approach",
+      80,
+      356
+    ],
+    [
+      "capture",
+      356,
+      586
+    ],
+    [
+      "settle",
+      586,
+      634
+    ],
+    [
+      "extract",
+      634,
+      851
+    ],
+    [
+      "lift",
+      851,
+      1185
+    ],
+    [
+      "carry",
+      1185,
+      2052
+    ],
+    [
+      "lower",
+      2052,
+      2419
+    ],
+    [
+      "place",
+      2419,
+      2659
+    ],
+    [
+      "held",
+      2659,
+      2711
+    ],
+    [
+      "let_go",
+      2711,
+      2921
+    ],
+    [
+      "free",
+      2921,
+      3040
+    ],
+    [
+      "leave",
+      3040,
+      3354
+    ],
+    [
+      "inspect",
+      3354,
+      3508
+    ],
+    [
+      "return_left",
+      3508,
+      4156
+    ],
+    [
+      "park_left",
+      4156,
+      4400
+    ],
+    [
+      "wake",
+      4400,
+      4568
+    ],
+    [
+      "above",
+      4568,
+      5216
+    ],
+    [
+      "load",
+      5216,
+      5269
+    ],
+    [
+      "approach",
+      5269,
+      5553
+    ],
+    [
+      "press",
+      5553,
+      6205
+    ],
+    [
+      "hold",
+      6205,
+      6288
+    ],
+    [
+      "back",
+      6288,
+      6620
+    ],
+    [
+      "rest_after",
+      6620,
+      6762
+    ],
+    [
+      "return_right",
+      6762,
+      7436
+    ],
+    [
+      "park_right",
+      7436,
+      7642
+    ],
+    [
+      "audit",
+      7642,
+      7835
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 7835,
+  "start": "feed",
+  "seconds": 7.835,
+  "step_us": 10.0,
+  "ticks": 783500,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "8aa2cae02d216338f7ccb902c1835d0e0c7918df41e2a67fe107d4399be3c98a",
+  "action_sha256": "4faf235a20de7d79ccd74c18aa14e48fc97347862dc824fdaf47d8b3232a1b2a",
+  "source_run": "pistongland/runs/H12",
+  "planned_steps": 7835,
+  "failed": [
+    "guide",
+    "no_press",
+    "gravity"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal",
+      "subarc": 3
+    },
+    "file_sha256": "e93e827774598c4b25dee6cd01a25e6c72cebcaa48515b8e74fc589957a2026f",
+    "action_sha256": "6164198fbfdaa0ab89a86ed0b4bd4cdf5a68a8c706f759eef2d4211094027188",
+    "steps": 4400,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

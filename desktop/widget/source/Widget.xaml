@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MILLI v1.0 · 交付进度" WindowStyle="None" Background="Transparent" AllowsTransparency="True" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" SizeToContent="WidthAndHeight" UseLayoutRounding="True"
+        FontFamily="Segoe UI, Microsoft YaHei UI" Foreground="#142E30" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="FontSize" Value="12"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#4C6462"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Name="surface" Background="Transparent" CornerRadius="5"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Background" Value="#DFECE8"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Background" Value="#CBDFDB"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Border Background="#FBFDFC" CornerRadius="14" Padding="15,11,15,11" BorderBrush="#B5C9C6" BorderThickness="1" Margin="10,8,10,12" Width="308">
+  <Border.Effect><DropShadowEffect ShadowDepth="2" BlurRadius="11" Opacity=".20" Color="#183031"/></Border.Effect>
+  <StackPanel>
+   <Grid Height="24">
+    <StackPanel Name="Grip" Orientation="Horizontal" Cursor="SizeAll" Background="Transparent" Margin="0,0,52,0" ToolTip="拖动调整位置">
+     <Border Width="23" Height="23" Background="#006559" CornerRadius="6">
+      <Path Stroke="#F9FFFA" StrokeThickness="1.85" Data="M5,17 L5,6 L11.5,13 L18,6 L18,17 M11.5,16 L11.5,18" />
+     </Border>
+     <TextBlock Margin="8,0,0,1" VerticalAlignment="Center" FontSize="15" FontWeight="Bold">MILLI</TextBlock>
+     <TextBlock Margin="5,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="#546C6A" FontWeight="SemiBold">v1.0</TextBlock>
+     <TextBlock Name="Sub" Margin="10,0,0,0" FontFamily="Microsoft YaHei UI" FontSize="11" Foreground="#546C6A" VerticalAlignment="Center">工程交付</TextBlock>
+     <TextBlock Name="Mini" Margin="9,0,0,0" Foreground="#006559" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Visibility="Collapsed"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,-5,0">
+     <Button Name="Fold" AutomationProperties.Name="切换单行显示" ToolTip="收成一行" Width="25" Height="23"><Path Name="FoldIcon" Stroke="#4D6664" StrokeThickness="1.5" Data="M0,5 L5,0 L10,5"/></Button>
+     <Button Name="Dismiss" AutomationProperties.Name="关闭小窗" ToolTip="关闭小窗" Width="25" Height="23"><Path Stroke="#4D6664" StrokeThickness="1.35" Data="M0,0 L9,9 M9,0 L0,9"/></Button>
+    </StackPanel>
+   </Grid>
+   <StackPanel Name="Body">
+    <Grid Margin="0,8,0,6" Height="29" Name="DragDetail" Background="Transparent">
+     <TextBlock Name="Current" TextTrimming="CharacterEllipsis" Margin="0,0,65,0" VerticalAlignment="Center" FontFamily="Microsoft YaHei UI" FontSize="14" FontWeight="DemiBold"/>
+     <TextBlock Name="Percent" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#006559" FontSize="21" FontWeight="Bold"/>
+    </Grid>
+    <Grid ToolTip="按交付清单等权计数，与任务成功率无关">
+     <Border Background="#E0EBE8" CornerRadius="4" Height="7" />
+     <Border Name="Fill" HorizontalAlignment="Left" Width="0" Background="#008875" CornerRadius="4" Height="7"/>
+    </Grid>
+    <Grid Margin="-4,6,0,-4">
+     <Button Name="More" HorizontalAlignment="Left" Height="24" ToolTip="查看交付清单">
+      <StackPanel Orientation="Horizontal" Margin="4,0,5,0">
+       <TextBlock Name="Count" FontFamily="Microsoft YaHei UI" VerticalAlignment="Center" FontSize="11.7" Foreground="#205450"/>
+       <Path Name="Chevron" Margin="6,2,0,0" VerticalAlignment="Center" Stroke="#386461" StrokeThickness="1.2" Data="M0,0 L4,4 L8,0"/>
+      </StackPanel>
+     </Button>
+     <TextBlock Name="Stamp" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11.5" Foreground="#536969"/>
+    </Grid>
+    <TextBlock Name="Last" Margin="0,5,0,0" Foreground="#496966" TextTrimming="CharacterEllipsis" FontSize="11.5" FontFamily="Microsoft YaHei UI" /><StackPanel Name="Panel" Visibility="Collapsed">
+     <Border Height="1" Background="#DCE8E4" Margin="0,10,0,8"/>
+     <StackPanel Name="Items"/>
+     <TextBlock Name="Note" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#4F6665" FontSize="11.6" FontFamily="Microsoft YaHei UI" LineHeight="17"/>
+     <StackPanel Orientation="Horizontal" Margin="-4,7,0,0">
+      <Button Name="Overview" ToolTip="打开本地交付总览或项目仓库" Height="27" Margin="0,0,12,0" FontWeight="DemiBold" Foreground="#006559" Content=" 交付总览  ↗ "/>
+      <Button Name="Folder" ToolTip="在资源管理器中打开交付目录" Height="27" Foreground="#006559" Content=" 打开文件夹  ↗ "/>
+     </StackPanel>
+    </StackPanel>
+   </StackPanel>
+  </StackPanel>
+ </Border>
+</Window>

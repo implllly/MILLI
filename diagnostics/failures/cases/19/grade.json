@@ -1,0 +1,93 @@
+{
+  "key": "H12",
+  "mode": "transfer",
+  "method": "meter-2",
+  "file": "1f118ed6bf036a9f29cfd4bd7045826fe0cc33af984a711568bcbc84f13f3282",
+  "steps": 7835,
+  "ticks": 783500,
+  "elapsed": 7.834999999872553,
+  "fault": "",
+  "trace": "78deca2be56ecf4eebdf66fd2d98118f531b6db1f629d18e825c6a0c3770e33e",
+  "raw": "e0651bdfdbe9f4df1452ae60884f7d6a47cc5dc0d8e7b9f8dc549ced3142851d",
+  "control": "de71d08ec9dc0cbd2670a5996a8131f59e0d188d986965996c77923421d06733",
+  "sampled_finger_mm_s": 46.2149148196653,
+  "strict": false,
+  "passed": false,
+  "checks": {
+    "feed": true,
+    "transport": true,
+    "transfer": true,
+    "held_then_released": true,
+    "tools_clear": true,
+    "unassisted": true,
+    "duration": true,
+    "quiet": true,
+    "no_collision": true,
+    "overlap": true,
+    "material": true,
+    "force": true,
+    "iterations": true,
+    "speeds_and_effort": true,
+    "guide": false,
+    "no_press": false,
+    "gravity": false
+  },
+  "failed": [
+    "guide",
+    "no_press",
+    "gravity"
+  ],
+  "times_s": {
+    "feeder": 0.00032,
+    "grip": 0.57538,
+    "lift": 0.76623,
+    "arrive": 1.85254,
+    "transfer": 2.76554
+  },
+  "vertical_N": 0.0,
+  "max_speed_m_s": 15.132170165151107,
+  "max_strain_percent": 17.69784238693748,
+  "minimum_section_mm": 2.3048428011743542,
+  "max_roll_deg": 39.52491360420834,
+  "min_final_axis_mm": -0.16518275143041772,
+  "max_final_axis_mm": -0.15614544381899187,
+  "max_contact_N": 14.733935287950029,
+  "max_overlap_um": 150.4479718338017,
+  "end_overlap_um": 4.0996200777602185,
+  "final_speed_mm_s": 0.018146114280536002,
+  "final_roll_deg": 0.0495114698473751,
+  "free_distance_mm": [
+    100.44720006052317,
+    101.35896605626635,
+    106.89714671682478
+  ],
+  "separation_ms": 0.0,
+  "unexpected_N": 0.0,
+  "arm_speed_ratio": 0.1553062382184511,
+  "finger_mm_s": 46.29764261194223,
+  "effort_ratio": 0.17127564259256664,
+  "hand_contact_N": [
+    0.0564189214522378,
+    0.05780789851670067
+  ],
+  "end_position": {
+    "centre": [
+      -1.7201034152591888e-08,
+      1.3555953159993806e-08,
+      -0.16200613690263346
+    ],
+    "winding": 1.0000000000000002,
+    "smallest_sector_deg": 8.999999882995123
+  },
+  "seat_profile": {
+    "bottom": -1.650000033485222,
+    "top": 1.6499999564950867,
+    "bore": 12.9,
+    "lands": 14.994099715823545,
+    "depth": 2.0940997158235444
+  },
+  "weight_N": 0.004950720792955655,
+  "niter_reported": 18.0,
+  "partial_island_fraction": 0.30116783663050417,
+  "guide_normal_N": 0.0
+}

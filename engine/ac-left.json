@@ -1,0 +1,25 @@
+{
+  "experimental": true,
+  "base": "pb-15-20261215.1",
+  "original": {
+    "precisionbench/fixtures.py": "f07f692af2504e4b8b138f3c00166f43a2930b3edf7d68e24ba247ad2a4e0096",
+    "ethernet/cell.py": "4b1f8963e0299b7312aa74da07652cb0514ccc78076d90d487983d4fe9fde8b6",
+    "ethernet/export.py": "63397cce8ff81786aca1e384f0a61a20f5b7f07b3c65473029da0fb4814cebea",
+    "precisionbench/adapters.py": "81fa973f69cdcc693aab4a4c3f46001397b6711445b0d438b48c891a188050e6",
+    "precisionbench/ethernet.py": "49208f24c07e6f62c5f27641d5445e9a31e868b8239a3b0d61ef65b0ffb2bf3f"
+  },
+  "files": {
+    "precisionbench/fixtures.py": "dbeed45db6e180761386d4471e8675e00f09c55fc2f9e16f49d68633f4647247",
+    "ethernet/cell.py": "60b36db750ad118adccea09408c24bc18131b13af186d120bddd6fbeaedc1403",
+    "ethernet/export.py": "05ec845c6b3b07af0f1426ee8dd84894cac1d199eff2a16097833548e3690c86",
+    "precisionbench/adapters.py": "b7e0e43f9bba5cd1c080009bf85771bb6b36328391028170f2c36bd162779246",
+    "precisionbench/ethernet.py": "7aad2477cea0193be4c39874ad90d244f80c5ccd0d203d734a3a0d55c495d7b4",
+    "ac_compare/front.py": "4eb330c7202a8f3a32cae3c143bfc36c4d410d067085d0cf863edfe5f7514d5a",
+    "ac_compare/__init__.py": "20527bbf24e97c9772b023675d8c9d60990d490e1cfdf9456b321d9ef16e80d5",
+    "ac_compare/at_port.py": "f91a77b122eb22c36c10cfaf25add120c777426743ed753c2774450fd83a857e",
+    "ac_compare/attach.py": "3c3a211828f3a28a384695c11d3f3da2e7d49110c6f17d5f456319912fb151c2",
+    "ac_compare/rays.py": "f8443c45400d481e5467898a1e85b337bec0e865aa75f8a51f620f7a7a5218d7",
+    "ac_compare/contract.py": "9b1b2af3424f325281a5168cbf5b2c895df2435d2e05bc85dbf2d6a4f3cccd51",
+    "ac_compare/diagnose.py": "9798fdfd2fa23d2b2373d5355c9f612558c73cab108af92a1c086ceedc94c347"
+  }
+}

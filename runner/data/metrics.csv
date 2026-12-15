@@ -1,0 +1,128 @@
+﻿task_number,task_id,station,dimension,dimension_zh,metric,metric_zh,unit,limit,report_field,check,snapshot
+1,industrial.rj45.port5/v1,1,Insertion,插接,Final insertion depth,最终插入深度,mm,,final_x,lock,pb-15-20261215.1
+1,industrial.rj45.port5/v1,1,Insertion,插接,Minimum force across eight contacts,八路触点中的最小接触力,N,> 0.01,pin_min,pins,pb-15-20261215.1
+1,industrial.rj45.port5/v1,1,Insertion,插接,Minimum grip during controlled insertion,受控推进时的最小夹持力,N,> 0.01,min_grip,control,pb-15-20261215.1
+1,industrial.rj45.port5/v1,1,Locking,锁紧,Latch engaged,锁舌锁止,bool,true,checks.lock,lock,pb-15-20261215.1
+1,industrial.rj45.port5/v1,1,Inspection,检验,Insertion depth under proof load,回拉末段最小插深,mm,≥ 11.70,pull_x,pull,pb-15-20261215.1
+2,electronics.power.type_c/v2,2,Insertion,插接,Absolute depth error,插入深度绝对误差,mm,< 0.040,depth_range_mm,depth,pb-15-20261215.1
+2,electronics.power.type_c/v2,2,Insertion,插接,Maximum lateral offset,最大横向偏移,mm,< 0.18,max_lateral_mm,alignment,pb-15-20261215.1
+2,electronics.power.type_c/v2,2,Insertion,插接,Angular error,姿态角误差,°,< 1.5,rotation_deg,alignment,pb-15-20261215.1
+3,instrument.daq.type_a/v1,3,Insertion,插接,Absolute depth error,插入深度绝对误差,mm,< 0.040,depth_range_mm,depth,pb-15-20261215.1
+3,instrument.daq.type_a/v1,3,Insertion,插接,Maximum lateral offset,最大横向偏移,mm,< 0.18,max_lateral_mm,alignment,pb-15-20261215.1
+3,instrument.daq.type_a/v1,3,Insertion,插接,Angular error,姿态角误差,°,< 1.5,rotation_deg,alignment,pb-15-20261215.1
+4,mechanical.m3.half/v1,4,Insertion,插接,Half-seat depth,半插深度,mm,5.97 – 6.50,detail.half.depth_mm,half.maintained,pb-15-20261215.1
+4,mechanical.m3.half/v1,4,Insertion,插接,Depth range after release,释放后深度极差,µm,< 10,detail.half.end_range_um,half.part_still,pb-15-20261215.1
+5,mechanical.m3.drive/v1,4,Insertion,插接,Screw engaged in bore,螺钉入孔,bool,true,checks.transport.engaged,transport.engaged,pb-15-20261215.1
+5,mechanical.m3.drive/v1,4,Locking,锁紧,Fastened depth,旋入终深,mm,12.00 ± 0.05,detail.drive.depth_mm,drive.depth,pb-15-20261215.1
+5,mechanical.m3.drive/v1,4,Locking,锁紧,Axial travel per turn,每圈轴向进给,mm/rev,0.500 ± 0.003,detail.drive.pitch_mm,drive.pitch,pb-15-20261215.1
+5,mechanical.m3.drive/v1,4,Locking,锁紧,Mean seating load,平均承载力,N,,detail.drive.load_average_N,drive.bearing,pb-15-20261215.1
+6,mechanical.m3.undo/v1,4,Loosening,松脱,Reverse turns,反拧圈数,rev,11.6 – 12.4,detail.undo.turns,undo.angle,pb-15-20261215.1
+6,mechanical.m3.undo/v1,4,Loosening,松脱,Remaining depth,剩余插深,mm,6.00 ± 0.15,detail.undo.depth_mm,undo.depth,pb-15-20261215.1
+6,mechanical.m3.undo/v1,4,Loosening,松脱,Depth range after release,末段深度极差,µm,< 10,detail.undo.end_range_um,undo.drift,pb-15-20261215.1
+7,mechanical.m3.store/v1,4,Mounting,安装,Return position error,螺钉回料位置误差,mm,< 0.8,detail.store.end_feed_error_mm,store.location,pb-15-20261215.1
+7,mechanical.m3.store/v1,4,Mounting,安装,Tool drift in holder,扳手归位后漂移,µm,,detail.store.key_drift_um,store.steady_key,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Mounting,安装,Return position error,螺钉回料位置误差,mm,< 0.8,detail.store.end_feed_error_mm,store.location,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Mounting,安装,Tool drift in holder,扳手归位后漂移,µm,,detail.store.key_drift_um,store.steady_key,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Insertion,插接,Screw engaged in bore,螺钉入孔,bool,true,checks.transport.engaged,transport.engaged,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Locking,锁紧,Fastened depth,旋入终深,mm,12.00 ± 0.05,detail.drive.depth_mm,drive.depth,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Locking,锁紧,Axial travel per turn,每圈轴向进给,mm/rev,0.500 ± 0.003,detail.drive.pitch_mm,drive.pitch,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Locking,锁紧,Mean seating load,平均承载力,N,,detail.drive.load_average_N,drive.bearing,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Loosening,松脱,Reverse turns,反拧圈数,rev,11.6 – 12.4,detail.undo.turns,undo.angle,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Loosening,松脱,Remaining depth,剩余插深,mm,6.00 ± 0.15,detail.undo.depth_mm,undo.depth,pb-15-20261215.1
+8,mechanical.m3.cycle/v1,4,Loosening,松脱,Depth range after release,末段深度极差,µm,< 10,detail.undo.end_range_um,undo.drift,pb-15-20261215.1
+9,electronics.uno.icsp/v1,5,Mounting,安装,Settling motion,落座后位移,µm,< 12,settled_um,stable,pb-15-20261215.1
+9,electronics.uno.icsp/v1,5,Mounting,安装,Spacer flush to board,底座贴合板面,bool,true,checks.flush,flush,pb-15-20261215.1
+9,electronics.uno.icsp/v1,5,Insertion,插接,Protrusion of each pin,逐针穿出长度,mm,0.80 – 1.02,emergence_mm,through_all,pb-15-20261215.1
+10,electronics.ffc.flip_lock/v2,6,Insertion,插接,Ribbon insertion depth,排线插入深度,mm,,depth_mm,depth,pb-15-20261215.1
+10,electronics.ffc.flip_lock/v2,6,Insertion,插接,Lateral offset,排线横向偏移,mm,,lateral_mm,depth,pb-15-20261215.1
+10,electronics.ffc.flip_lock/v2,6,Locking,锁紧,Residual lid angle,翻盖闭合残角,°,< 3,closed_deg,locked,pb-15-20261215.1
+10,electronics.ffc.flip_lock/v2,6,Locking,锁紧,Minimum cam force,最小凸轮接触力,N,> 0.005,cam_min_N,locked,pb-15-20261215.1
+10,electronics.ffc.flip_lock/v2,6,Locking,锁紧,Final position range,末段位置极差,µm,< 15,stationary_um,stable,pb-15-20261215.1
+10,electronics.ffc.flip_lock/v2,6,Inspection,检验,Continuous loaded pull,连续有效回拉时长,ms,≥ 20,loaded_ms,proof,pb-15-20261215.1
+11,electronics.storage.m2_2280/v2,7,Mounting,安装,Module tail alignment,模组尾部对位误差,mm,≤ 0.25,tail_error_mm,depth,pb-15-20261215.1
+11,electronics.storage.m2_2280/v2,7,Mounting,安装,Minimum standoff reaction,支柱最小支承力,N,> 0.008,min_boss_N,support,pb-15-20261215.1
+11,electronics.storage.m2_2280/v2,7,Insertion,插接,Required edge engagement,金手指插深达标,bool,true,checks.depth,depth,pb-15-20261215.1
+11,electronics.storage.m2_2280/v2,7,Locking,锁紧,Retainer rotation,尾部锁扣转角,°,106 – 112,turn_deg,cam,pb-15-20261215.1
+12,cabinet.relay.ns35/v3,8,Mounting,安装,Relay position,继电器最终位置,mm,,final_position_mm,pose,pb-15-20261215.1
+12,cabinet.relay.ns35/v3,8,Locking,锁紧,Both hooks engaged,上下两钩均啮合,bool,true,checks.both_undercuts,both_undercuts,pb-15-20261215.1
+12,cabinet.relay.ns35/v3,8,Inspection,检验,Two-sided pull duration,双侧有效拉验时长,ms,≥ 30,proof_ms,two_sided_pull,pb-15-20261215.1
+13,cabinet.terminal.wire/v2,9,Insertion,插接,Ferrule insertion depth,端头插入深度,mm,,depth_mm,seat,pb-15-20261215.1
+13,cabinet.terminal.wire/v2,9,Locking,锁紧,Mean clamping force,平均夹紧力,N,,mean_clamp_N,hold,pb-15-20261215.1
+13,cabinet.terminal.wire/v2,9,Inspection,检验,Proof load duration,持续拉验时长,ms,≥ 40,proof_ms,pull,pb-15-20261215.1
+14,cabinet.terminal.service/v2,9,Insertion,插接,Ferrule insertion depth,端头插入深度,mm,,depth_mm,seat,pb-15-20261215.1
+14,cabinet.terminal.service/v2,9,Locking,锁紧,Mean clamping force,平均夹紧力,N,,mean_clamp_N,hold,pb-15-20261215.1
+14,cabinet.terminal.service/v2,9,Loosening,松脱,Release button travel,解锁按钮行程,mm,> 0.552,min_stroke_mm,unlock,pb-15-20261215.1
+14,cabinet.terminal.service/v2,9,Loosening,松脱,Peak extraction force,退出峰值力,N,,peak_extraction_N,extract,pb-15-20261215.1
+14,cabinet.terminal.service/v2,9,Inspection,检验,Proof load duration,持续拉验时长,ms,≥ 40,proof_ms,pull,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Mounting,安装,Bearing center offset,轴承中心偏移,mm,< 0.038,deviation_mm,weight,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Mounting,安装,Bearing tilt,轴承倾斜角,°,< 0.111,tilt_deg,weight,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Insertion,插接,Bore engaged on spindle,轴孔配合到位,bool,true,checks.bore,bore,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Locking,锁紧,Ring seated around groove,挡圈整周入槽,bool,true,checks.groove,groove,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Locking,锁紧,Retaining ring tilt,挡圈倾角,°,,ring_tilt_deg,final_clip,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Inspection,检验,Axial proof load duration,有效轴向拉验时长,ms,≥ 50,proof_ms,proof,pb-15-20261215.1
+15,machine.spindle.prove/v2,10,Inspection,检验,Maximum bearing rise,最大轴向抬升量,mm,,max_up_mm,upper_travel,pb-15-20261215.1
+16,machine.spindle.seat/v2,10,Mounting,安装,Bearing center offset,轴承中心偏移,mm,< 0.038,deviation_mm,weight,pb-15-20261215.1
+16,machine.spindle.seat/v2,10,Mounting,安装,Bearing tilt,轴承倾斜角,°,< 0.111,tilt_deg,weight,pb-15-20261215.1
+16,machine.spindle.seat/v2,10,Insertion,插接,Bore engaged on spindle,轴孔配合到位,bool,true,checks.bore,bore,pb-15-20261215.1
+17,machine.spindle.retain/v2,10,Mounting,安装,Bearing center offset,轴承中心偏移,mm,< 0.038,deviation_mm,weight,pb-15-20261215.1
+17,machine.spindle.retain/v2,10,Mounting,安装,Bearing tilt,轴承倾斜角,°,< 0.111,tilt_deg,weight,pb-15-20261215.1
+17,machine.spindle.retain/v2,10,Insertion,插接,Bore engaged on spindle,轴孔配合到位,bool,true,checks.bore,bore,pb-15-20261215.1
+17,machine.spindle.retain/v2,10,Locking,锁紧,Ring seated around groove,挡圈整周入槽,bool,true,checks.groove,groove,pb-15-20261215.1
+17,machine.spindle.retain/v2,10,Locking,锁紧,Retaining ring tilt,挡圈倾角,°,,ring_tilt_deg,final_clip,pb-15-20261215.1
+18,hydraulics.seal.install/v2,11,Mounting,安装,Full groove coverage,环槽整周落座,bool,true,checks.all_sectors,all_sectors,pb-15-20261215.1
+18,hydraulics.seal.install/v2,11,Mounting,安装,Maximum tensile strain,密封圈最大拉伸应变,%,< 29,max_strain_percent,material,pb-15-20261215.1
+19,hydraulics.seal.transfer/v2,11,Mounting,安装,Maximum tensile strain,密封圈最大拉伸应变,%,< 29,max_strain_percent,material,pb-15-20261215.1
+19,hydraulics.seal.transfer/v2,11,Mounting,安装,Seal supported by cone,胶圈停留在导锥上,bool,true,checks.guide,guide,pb-15-20261215.1
+19,hydraulics.seal.transfer/v2,11,Mounting,安装,No premature compression,未提前压入环槽,bool,true,checks.no_press,no_press,pb-15-20261215.1
+20,hydraulics.seal.offset/v1,11,Mounting,安装,Full groove coverage,环槽整周落座,bool,true,checks.all_sectors,all_sectors,pb-15-20261215.1
+20,hydraulics.seal.offset/v1,11,Mounting,安装,Maximum tensile strain,密封圈最大拉伸应变,%,< 29,max_strain_percent,material,pb-15-20261215.1
+21,optics.lens.retain/v1,12,Mounting,安装,Radial offset,径向偏心,µm,≤ 50,end_ecc_um,final_seat,pb-15-20261215.1
+21,optics.lens.retain/v1,12,Mounting,安装,Absolute height error,高度绝对误差,µm,< 12,end_height_um,final_seat,pb-15-20261215.1
+21,optics.lens.retain/v1,12,Mounting,安装,Lens tilt,镜片倾角,°,< 0.08,lens_tilt_deg,final_seat,pb-15-20261215.1
+21,optics.lens.retain/v1,12,Locking,锁紧,Mean retaining ring preload,压圈平均预紧力,N,,preload_N,pressure,pb-15-20261215.1
+21,optics.lens.retain/v1,12,Locking,锁紧,Minimum force at any tip,六点中最小触点力,N,> 0.005,single_tip_min_N,six_tips,pb-15-20261215.1
+22,optics.lens.seat/v1,12,Mounting,安装,Radial offset,径向偏心,µm,≤ 50,end_ecc_um,final_seat,pb-15-20261215.1
+22,optics.lens.seat/v1,12,Mounting,安装,Absolute height error,高度绝对误差,µm,< 12,end_height_um,final_seat,pb-15-20261215.1
+22,optics.lens.seat/v1,12,Mounting,安装,Lens tilt,镜片倾角,°,< 0.08,lens_tilt_deg,final_seat,pb-15-20261215.1
+23,panel.branch.pull/v1,13,Mounting,安装,Minimum routing radius,走线最小弯曲半径,mm,≥ 36,min_radius_mm,motion_radius,pb-15-20261215.1
+23,panel.branch.pull/v1,13,Mounting,安装,End placement error,包胶端停放误差,mm,,park_error_mm,terminal,pb-15-20261215.1
+23,panel.branch.pull/v1,13,Locking,锁紧,Wire held by all clips,线缆扣内保持,bool,true,checks.locked,locked,pb-15-20261215.1
+23,panel.branch.pull/v1,13,Inspection,检验,Clip retention force,卡扣保持力,N,,probe.retention_N,loaded_clip,pb-15-20261215.1
+24,panel.branch.retain/v1,13,Mounting,安装,Minimum routing radius,走线最小弯曲半径,mm,≥ 36,min_radius_mm,motion_radius,pb-15-20261215.1
+24,panel.branch.retain/v1,13,Mounting,安装,End placement error,包胶端停放误差,mm,,park_error_mm,terminal,pb-15-20261215.1
+24,panel.branch.retain/v1,13,Locking,锁紧,Wire held by all clips,线缆扣内保持,bool,true,checks.locked,locked,pb-15-20261215.1
+25,panel.branch.ordered/v1,13,Mounting,安装,Minimum routing radius,走线最小弯曲半径,mm,≥ 36,min_radius_mm,motion_radius,pb-15-20261215.1
+25,panel.branch.ordered/v1,13,Mounting,安装,End placement error,包胶端停放误差,mm,,park_error_mm,terminal,pb-15-20261215.1
+25,panel.branch.ordered/v1,13,Locking,锁紧,Wire held by all clips,线缆扣内保持,bool,true,checks.locked,locked,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Mounting,安装,Slide aligned to datum,玻片与基准对齐,bool,true,checks.aligned,aligned,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Mounting,安装,Shared support before release,交接时共同支承时长,ms,≥ 10,stage.longest_ms,stage_overlap,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Mounting,安装,Delay from shared support to release,共同支承结束至松手的间隔,ms,≤ 2,stage.gap_ms,stage_overlap,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Insertion,插接,Slide entered the guide,玻片导入导轨,bool,true,checks.guide_entry,guide_entry,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Locking,锁紧,Spring and rail engagement,弹簧与导轨约束,bool,true,checks.spring_and_rail,spring_and_rail,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Loosening,松脱,Clamp reopened,压夹再次开启,bool,true,checks.open_again,open_again,pb-15-20261215.1
+26,metrology.slide.cycle/v2,14,Loosening,松脱,Slide removed from stage,玻片退出载台,bool,true,checks.remove,remove,pb-15-20261215.1
+27,metrology.slide.extract/v2,14,Mounting,安装,Only the target slide lifted,单片取出目标玻片,bool,true,checks.only_target,only_target,pb-15-20261215.1
+27,metrology.slide.extract/v2,14,Mounting,安装,Stable hold over the last 95 ms,最后 95 毫秒持片稳定,bool,true,checks.still_holding,still_holding,pb-15-20261215.1
+28,metrology.slide.seat/v2,14,Mounting,安装,Slide aligned to datum,玻片与基准对齐,bool,true,checks.aligned,aligned,pb-15-20261215.1
+28,metrology.slide.seat/v2,14,Mounting,安装,Shared support before release,交接时共同支承时长,ms,≥ 10,stage.longest_ms,stage_overlap,pb-15-20261215.1
+28,metrology.slide.seat/v2,14,Mounting,安装,Delay from shared support to release,共同支承结束至松手的间隔,ms,≤ 2,stage.gap_ms,stage_overlap,pb-15-20261215.1
+29,metrology.slide.guided/v2,14,Mounting,安装,Slide aligned to datum,玻片与基准对齐,bool,true,checks.aligned,aligned,pb-15-20261215.1
+29,metrology.slide.guided/v2,14,Mounting,安装,Shared support before release,交接时共同支承时长,ms,≥ 10,stage.longest_ms,stage_overlap,pb-15-20261215.1
+29,metrology.slide.guided/v2,14,Mounting,安装,Delay from shared support to release,共同支承结束至松手的间隔,ms,≤ 2,stage.gap_ms,stage_overlap,pb-15-20261215.1
+29,metrology.slide.guided/v2,14,Insertion,插接,Slide entered the guide,玻片导入导轨,bool,true,checks.guide_entry,guide_entry,pb-15-20261215.1
+29,metrology.slide.guided/v2,14,Locking,锁紧,Spring and rail engagement,弹簧与导轨约束,bool,true,checks.spring_and_rail,spring_and_rail,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Mounting,安装,Load on the three supports,三处支承力,N,,support_N,three_rests,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Mounting,安装,Maximum height error at supports,支承点最大高度误差,µm,< 25,support_max_height_um,datum,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Mounting,安装,Shared support before release,释放前共同支承时长,ms,≥ 20,sharing_ms,handover,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Insertion,插接,Both locating pins engaged,双定位销配合,bool,true,checks.both_locators,both_locators,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Inspection,检验,Probe position error,测点最大位置误差,mm,≤ 0.25,gauge.visits[].max_error_mm,gauge_addresses,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Inspection,检验,Stable dwell per site,每点有效停留时间,ms,≥ 80,gauge.visits[].longest_ms,gauge_settled,pb-15-20261215.1
+30,metrology.bridge.inspect/v1,15,Inspection,检验,Peak stylus force,测头峰值接触力,N,< 0.665,gauge.peak_N,stylus_force,pb-15-20261215.1
+31,metrology.bridge.lift/v1,15,Mounting,安装,Stable lift over the last 80 ms,最后 80 毫秒持件稳定,bool,true,checks.held,held,pb-15-20261215.1
+32,metrology.bridge.first/v1,15,Insertion,插接,Tall pin engaged,长销配合,bool,true,checks.primary,primary,pb-15-20261215.1
+32,metrology.bridge.first/v1,15,Insertion,插接,Short pin remains clear,短销仍未接合,bool,true,checks.waiting,waiting,pb-15-20261215.1
+32,metrology.bridge.first/v1,15,Insertion,插接,Stable engagement on the tall pin,长销稳定配合时长,ms,≥ 80,phase1_held_ms,waiting,pb-15-20261215.1
+33,metrology.bridge.seat/v1,15,Mounting,安装,Load on the three supports,三处支承力,N,,support_N,three_rests,pb-15-20261215.1
+33,metrology.bridge.seat/v1,15,Mounting,安装,Maximum height error at supports,支承点最大高度误差,µm,< 25,support_max_height_um,datum,pb-15-20261215.1
+33,metrology.bridge.seat/v1,15,Mounting,安装,Shared support before release,释放前共同支承时长,ms,≥ 20,sharing_ms,handover,pb-15-20261215.1
+33,metrology.bridge.seat/v1,15,Insertion,插接,Both locating pins engaged,双定位销配合,bool,true,checks.both_locators,both_locators,pb-15-20261215.1

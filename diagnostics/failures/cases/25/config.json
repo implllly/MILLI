@@ -1,0 +1,166 @@
+{
+  "key": "C08",
+  "trial": {
+    "key": "C08",
+    "name": "last_before_middle",
+    "design": {
+      "n": 36,
+      "length": 288.0,
+      "diameter": 3.6,
+      "kg_per_m": 0.018,
+      "EI": 0.00024,
+      "ratio": 0.69,
+      "loss": 0.00065,
+      "step": 50.0,
+      "gravity": 9.81,
+      "jacket": 0.375,
+      "tau": 272.0,
+      "X": 379.0,
+      "Y": -6.0,
+      "Z": 56.0,
+      "yaw": 90.0,
+      "ltheta": 32.0,
+      "rtheta": -35.0,
+      "lsign": -1,
+      "rsign": 1,
+      "left": [
+        9.0,
+        0.0,
+        23.0
+      ],
+      "right": [
+        -18.0,
+        0.0,
+        31.0
+      ],
+      "origin": [
+        -152.0,
+        -42.0,
+        10.0
+      ],
+      "s1": 160.0,
+      "row": 42.0,
+      "gate1": -24.5,
+      "spacing": 32.0,
+      "hinge": 0.032,
+      "drag": 2.1e-05,
+      "throat": 2.9,
+      "broken": -1,
+      "jam": -1,
+      "ease": 0.205,
+      "lip": 0.39,
+      "rise": 1.63,
+      "clip_width": 5.4,
+      "clip_mu": 0.197,
+      "cage_mu": 0.137,
+      "tread": 0.7,
+      "lead": 16.0,
+      "boot_width": 9.8,
+      "deck_mu": 0.25,
+      "clearance": 0.014,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bridge": [
+        0.0,
+        -1.0,
+        8.9
+      ],
+      "box": [
+        86.0,
+        43.0,
+        17.8
+      ],
+      "parked": [
+        25.0,
+        -52.0,
+        40.0
+      ]
+    },
+    "recipe": {
+      "dt": 0.001,
+      "smooth": 0.007,
+      "lag": 1.0,
+      "mass": 1.0,
+      "pinch": 0.72,
+      "cavity": 4.24,
+      "close": 3.62,
+      "open": 10.0,
+      "depth": 0.33,
+      "push": 0.211,
+      "lift": 26.0,
+      "carry": 0.832,
+      "arch": 9.1,
+      "slack": 0.028,
+      "locus": 0.0,
+      "stroke": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trim": 0.0,
+      "end": 0.12,
+      "err": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "assembly",
+      "sequence": [
+        2,
+        1
+      ],
+      "peel": true,
+      "tug": 16.0,
+      "draw": 0.0,
+      "pullback": 0.61,
+      "pinch_slow": true,
+      "wait": 0.427
+    },
+    "matched": null
+  },
+  "engine": "3.16.0",
+  "source": {
+    "wirepath/layout.py": "032ba33c619f05d21b4c6dd563073ab91ca909cefe2529d48a450909ac5034cb",
+    "wirepath/cell.py": "19bb6f9297118797a31bfc398a39dcaaf5aa223e2fc67899e875f9523156d720",
+    "wirepath/meter.py": "9644b9f32466718f007b3f1d37fea3c8abea65408a4fd796193c7dc7369515ac",
+    "wirepath/monitor.cpp": "8078dd9c7227349eb7610196302126e9a404c6de1aaa9ca63270d2a9d113f126",
+    "wirepath/strand.py": "618bc914ec6717ac0ba2c4f6d44eb60e1770165f0e6152e6bff7b08ffb916077",
+    "wirepath/elastic.hpp": "0949f5016055d02ddded405861c2dbfdc4cabeb857a55015fed9007b7da5dc47",
+    "wirepath/path.py": "cb9642416125216d0b1a6a3ff731007017394b9ed24bc6e5e080651442ad1b2c",
+    "wirepath/record.py": "cc046edcc343f213b1fcba05cba11205a3f58ba1e9893be2e0f5104ff63745a6",
+    "wirepath/build.sh": "6f9f3a47b346d146c7fb0de66cb9c8a54284712429899b9c8d5b9f5dbf4ca875",
+    "opticalseat/reach.py": "987b1d30be90dba6db46562fda8ef61b664b68cb28a6e5167929b5af51922ab3",
+    "springwire/layout.py": "bbc132e67eea15bc6b1b07846774b2c442e3fc5befdf008b00796f10698c8dd0",
+    "usbbay/bimanual.py": "f138fa1d37a8421c1b0789c1cc086746052d5d80c4f770093efb9b6112289f7e",
+    "usbbay/station.py": "0fed27a3e21b1f63caa634a92d89953b244450f1cecf8169c87d242f97b2815d",
+    "edgekey/form.py": "e65657fafff107e60281b5e88808724b64ddd8ae061e042f388a9a0be0348ed8",
+    "edgekey/dynamics.py": "8ad94819f4cc73932f6a4ca865179a5ccfda8ab77fa40a44001b344aa8aeb7f4",
+    "precisionbench/servo.py": "dfd53d3f6b19dbb71fa889e90f38da2410c4478018a93598932d6469dadda607",
+    "pistongland/arm.py": "7bd70742eb4ba17d59b346cc5814c149139f610ee58f332cd965df7785cca33a",
+    "pistongland/model.py": "0942a6559d402fc8641719832ec662bdc3bc6605d87ff463f1841e785ad08155",
+    "spindlering/drive.py": "f9981449c599118debbcfd0f2b6c69e287df54f85324618d75ddb230a0bd58c0",
+    "metrology/acone.h": "57517a1f1e8cadc37bd67340396148cbef3c2664d5bbdaf8b2dc765080a0ca8a",
+    "metrology/acone.py": "9d23b550654f2bd0485ebf5033dc6d2d04016ec48da7d22020cc8247dfbf78aa",
+    "assets/acone/acone.urdf": "779204e9f4f7ed81deacaf9d81414978d110786debbaaba50119112ebe6068a4",
+    "experiments/wirepath/monitor.so": "2c28ad49eccda473ffec693ad0f0f84514d5b9b7e94cbd2c41e8aaadffcb362e",
+    "workbench/precisioncell/data/dual.xml": "2a8b713bc04c3b303b4c81194c298c4b1081d17b830f7dd0dc80ed8040ed5e54"
+  },
+  "table": "224c30c63f4fcb0ece8fa339b51776e63be11a480d4e7386e3e92b8cc1b2267f",
+  "model": "4caacc976a11de3ddcc8bde50654ac5652931ca41679d3f7c9d945b9f784ac1c",
+  "ordered": "4af0a49903858dd677420d6a945789b1e54a6ec8e939aa88a3b59c1d29727ba1",
+  "dwell": 20,
+  "planned": 8236,
+  "compiled": [
+    166,
+    130,
+    161,
+    40080,
+    0,
+    0,
+    16,
+    3
+  ]
+}

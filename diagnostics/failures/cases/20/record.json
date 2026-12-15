@@ -1,0 +1,183 @@
+{
+  "number": 20,
+  "station": "活塞 O 形圈",
+  "target": "偏置装配",
+  "task": "hydraulics.seal.offset/v1",
+  "mode": "offset",
+  "key": "N05",
+  "note": "1.2 mm 偏置下触发压力中止。",
+  "strict": false,
+  "warning": "触发压力限制，只收录中止前已执行指令。",
+  "source": {
+    "original": "7f337c104b1ea165702d139f727b6f7b2fef55561614754364e79da83e21a296",
+    "source": "af37f9f9144113110279922f250b7a35606a3f3274afe8a0e67f2a0fb251413b",
+    "source_file": "af37f9f9144113110279922f250b7a35606a3f3274afe8a0e67f2a0fb251413b",
+    "source_type": "file",
+    "observer": "",
+    "witness": "45cf9b223f85f570a6d42bd3855da448c445d774df87638cde830f5633f7fcd4",
+    "trace": "6b7c2553d7019e3e87ae7eb029d13825d3c9b71f3d5b3d809bf6cb0488da397c"
+  },
+  "phases": [
+    [
+      "reset",
+      0,
+      80
+    ],
+    [
+      "approach",
+      80,
+      356
+    ],
+    [
+      "capture",
+      356,
+      586
+    ],
+    [
+      "settle",
+      586,
+      634
+    ],
+    [
+      "extract",
+      634,
+      851
+    ],
+    [
+      "lift",
+      851,
+      1185
+    ],
+    [
+      "carry",
+      1185,
+      2052
+    ],
+    [
+      "lower",
+      2052,
+      2419
+    ],
+    [
+      "place",
+      2419,
+      2659
+    ],
+    [
+      "held",
+      2659,
+      2711
+    ],
+    [
+      "let_go",
+      2711,
+      2921
+    ],
+    [
+      "free",
+      2921,
+      3040
+    ],
+    [
+      "leave",
+      3040,
+      3354
+    ],
+    [
+      "inspect",
+      3354,
+      3508
+    ],
+    [
+      "return_left",
+      3508,
+      4156
+    ],
+    [
+      "park_left",
+      4156,
+      4400
+    ],
+    [
+      "wake",
+      4400,
+      4568
+    ],
+    [
+      "above",
+      4568,
+      5216
+    ],
+    [
+      "load",
+      5216,
+      5269
+    ],
+    [
+      "approach",
+      5269,
+      5466
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "cutoff",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 5466,
+  "start": "feed",
+  "seconds": 5.466,
+  "step_us": 10.0,
+  "ticks": 546600,
+  "command": "joint",
+  "fault": "pressure",
+  "controls_sha256": "bd14886321e6f24ac86cc4979af9240a7ecd7b09e494079d7dacacd25ff29564",
+  "action_sha256": "9378cc9bf1ea843d9ffddf4d0c4ffeec30bdcb266b13738c6b2bb12f2134a8fd",
+  "source_run": "pistongland/runs/N05",
+  "planned_steps": 7835,
+  "failed": [
+    "tools_clear",
+    "force",
+    "press",
+    "pass_shoulder",
+    "snap",
+    "compression",
+    "all_sectors",
+    "continuous_support",
+    "gravity"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "r070",
+      "variant": "nominal",
+      "subarc": 3
+    },
+    "file_sha256": "bacf2e9023957087ecea9201eee7152e2624ac1317c52b4cdf9a221bea3ff61a",
+    "action_sha256": "4faf235a20de7d79ccd74c18aa14e48fc97347862dc824fdaf47d8b3232a1b2a",
+    "steps": 7835,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

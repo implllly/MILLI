@@ -1,0 +1,158 @@
+{
+  "key": "C01",
+  "source": "experiments/datumplate/runs/C01/grades.json",
+  "source_sha256": "1fa34d8d974679437349bd40aaa899d313794bff78c8629d7c3d3b077feca4be",
+  "type": "分项目标判定",
+  "note": "越过要求的持板终点，已松开。",
+  "failed_record": {
+    "strict": false,
+    "detail": {
+      "mode": "lift",
+      "events_s": {
+        "stock": 0.0008,
+        "grasp": 0.959,
+        "lift": 1.4132,
+        "leader": 3.40985,
+        "dual": 3.6768,
+        "shared": 4.194,
+        "release": 4.5616,
+        "seated": 5.0514
+      },
+      "weight_N": 0.6351553872805006,
+      "grip_lapse_to_transfer_ms": 0.15,
+      "grip_lapse_to_primary_ms": 0.15,
+      "phase1_held_ms": 20.8,
+      "sharing_ms": 339.84999999999997,
+      "total_mount_force_N": 0.6351553872805024,
+      "support_N": [
+        0.16704707657887188,
+        0.16730174260993996,
+        0.3008065680916908
+      ],
+      "support_max_height_um": 0.05224084383687327,
+      "arm_speed_ratio": 0.558787498859972,
+      "arm_effort_ratio": 0.06778181446304223,
+      "min_straight": [
+        {
+          "index": 0,
+          "contained": true,
+          "clearance_um": 0.7135936642912455,
+          "straight_mm": 9.379997207349343
+        },
+        {
+          "index": 1,
+          "contained": true,
+          "clearance_um": 1.3173714371417233,
+          "straight_mm": 2.2400480566000303
+        }
+      ],
+      "final_error_um": [
+        6.442458841547705,
+        6.993936333040018,
+        -0.04052577295521331
+      ],
+      "bottom_depth_mm": [
+        16.55003159862035,
+        8.550049452925158
+      ],
+      "bottom_offset_um": [
+        9.284512300954667,
+        9.73606024163466
+      ],
+      "end_yaw_deg": 0.00054969423450217,
+      "end_tilt_deg": 1.631132260876835e-05,
+      "depth_um": 1.006037239075115,
+      "pin_depth_um": [
+        0.2898007501951275,
+        0.0
+      ],
+      "peak_normal_N": 5.386015860001302,
+      "peak_jaw_N": 3.878549191539413,
+      "max_load_N": 11.827995558468128,
+      "max_pin_N": [
+        6.289807726038912,
+        0.0
+      ],
+      "contacts": 12,
+      "solver": 12,
+      "gauge": {
+        "count": 3,
+        "sequence": [
+          0,
+          1,
+          2
+        ],
+        "visits": [
+          {
+            "station": 0,
+            "first_s": 7.42305,
+            "peak_N": 0.41879411615981793,
+            "max_error_mm": 0.04997647226904226,
+            "longest_ms": 157.9,
+            "stable_s": 7.5776,
+            "mean_N": 0.41863318821221573,
+            "mean_stroke_mm": 1.1499336720359712,
+            "mean_dz_um": -0.6316796644292044,
+            "mean_reaction_N": 0.44893697128816645,
+            "stroke_balance_mN": 0.019445774984860886
+          },
+          {
+            "station": 1,
+            "first_s": 8.96505,
+            "peak_N": 0.4198429784677832,
+            "max_error_mm": 0.05101722113453846,
+            "longest_ms": 157.85,
+            "stable_s": 9.11965,
+            "mean_N": 0.4197141406664492,
+            "mean_stroke_mm": 1.1531741475385866,
+            "mean_dz_um": -0.6298123343671447,
+            "mean_reaction_N": 0.42392728852635897,
+            "stroke_balance_mN": 0.019964764332081053
+          },
+          {
+            "station": 2,
+            "first_s": 10.96205,
+            "peak_N": 0.41364915498508825,
+            "max_error_mm": 0.058226914172984645,
+            "longest_ms": 158.05,
+            "stable_s": 11.11645,
+            "mean_N": 0.41341755903441524,
+            "mean_stroke_mm": 1.1343350615039751,
+            "mean_dz_um": -0.6717005878971061,
+            "mean_reaction_N": 0.7086019363681948,
+            "stroke_balance_mN": 0.021502947127216565
+          }
+        ],
+        "peak_N": 0.4198429784677832,
+        "mistarget": 0,
+        "free_um": -99.56417876809688,
+        "expected_um": -99.56417910447762
+      },
+      "geometry": {
+        "radius": 0.009999999999999787,
+        "primary_motion": 0.009999999999999787,
+        "secondary_motion": 0.039379695822761906,
+        "double_round": 0.019999999999999574,
+        "aligned": 0.04937969582276169,
+        "rectified": 0.04937969582276169
+      },
+      "checks": {
+        "source": true,
+        "proper_face": true,
+        "took": true,
+        "lifted": true,
+        "held_out": true,
+        "tool_clear": true,
+        "joint_limits": true,
+        "stroke": true,
+        "loads": true,
+        "numerical": true,
+        "held": false
+      },
+      "passed": false,
+      "failed": [
+        "held"
+      ]
+    }
+  }
+}

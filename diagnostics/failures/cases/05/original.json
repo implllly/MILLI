@@ -1,0 +1,78 @@
+{
+  "key": "A1",
+  "source": "experiments/fastener/runs/A1/audit.json",
+  "source_sha256": "563d3706fa1b52d401090eb658eb1a05b3ae3504f2333e7594b61d06b19cb6ee",
+  "type": "开发记录",
+  "note": "动作超过速度约束。",
+  "failed_record": {
+    "mode": "drive",
+    "passed": false,
+    "failed": [
+      "speed"
+    ],
+    "checks": {
+      "no_incident": true,
+      "solver": true,
+      "jaw_penetration": true,
+      "socket": true,
+      "thread": true,
+      "guide": true,
+      "head": true,
+      "feeder": true,
+      "speed": false,
+      "effort": true,
+      "travel": true,
+      "drive.angle": true,
+      "drive.pitch": true,
+      "drive.tool_engaged": true,
+      "drive.grasp_motion": true,
+      "drive.driven": true,
+      "drive.starts_near_target": true,
+      "drive.tool_lift": true,
+      "drive.depth": true,
+      "drive.tilt": true,
+      "drive.drift": true,
+      "drive.bearing": true,
+      "drive.key_removed": true
+    },
+    "detail": {
+      "dt": 0.000125,
+      "ticks": 757840,
+      "peak_speed": 1.3572063320040333,
+      "peak_effort": 0.6446875998854937,
+      "peak_overlap_um": [
+        0.0,
+        12.800604508542818,
+        34.672827738435004,
+        22.146848402424176,
+        6.910646785836065,
+        5.951512499610436,
+        4.148681843846715,
+        3.636840618368043,
+        2.173435264422874,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_solver": 21,
+      "drive": {
+        "turns": 12.001204621421971,
+        "pitch_mm": 0.4991995626082127,
+        "first_engagement": 43256,
+        "gripped_motion": 0.998871245032807,
+        "loaded_motion": 0.9611676267938603,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 11.988878580508247,
+        "tilt_deg": 0.2067174725764717,
+        "end_range_um": 0.16350006763410363,
+        "tip_offset_mm": 0.009623918638244574,
+        "load_average_N": 0.014224292531398912,
+        "unloaded_ticks": 0,
+        "min_seat_N": 0.02703537768098346,
+        "key_clearance_mm": 6.5200618728359565,
+        "opening": 0.0024570797774895988
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Preserve byte-level replay hashes, including mixed EOL in third-party models.
+* -text
+*.py diff=python
+*.cpp diff=cpp
+*.c diff=cpp
+*.stl binary
+*.STL binary
+*.png binary
+*.npz binary
+*.npy binary
+*.h5 binary
+*.jpg binary

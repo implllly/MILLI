@@ -1,0 +1,30 @@
+{
+  "key": "B1missing",
+  "source": "experiments/flexlock/dual/B1missing/metrics.json",
+  "source_sha256": "5b515c7f2ce16c214aefa0d8d3a003cbb6d00c22b2219189b21b5b28429ea6ff",
+  "type": "开发记录",
+  "note": "缺失接触，正确接通与回拉均未通过。",
+  "failed_record": {
+    "passed": false,
+    "failed": [
+      "correct",
+      "proof"
+    ],
+    "checks": {
+      "start": true,
+      "open": true,
+      "level": true,
+      "depth": true,
+      "locked": true,
+      "correct": false,
+      "proof": false,
+      "release": true,
+      "stable": true,
+      "tools": true,
+      "flex": true,
+      "numeric": true
+    },
+    "trace": "adb1107f120b0e45f698bb8a72aafad6eaeae79b1485db17a34b4f2f9403d5cd",
+    "witness": "033c75bc4a9fc36d47eff04e39b680e4d9ae60c981cafdbbcb4e34999fcce4fb"
+  }
+}

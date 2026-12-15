@@ -1,0 +1,359 @@
+{
+  "number": 17,
+  "station": "轴承与挡圈",
+  "target": "安装挡圈",
+  "task": "machine.spindle.retain/v2",
+  "mode": "install",
+  "key": "R06 / install",
+  "note": "挡圈未进入合格环槽。将缺挡肩开发件按独立安装目标判定。",
+  "strict": false,
+  "warning": "缺挡肩开发件，按独立挡圈安装任务重判。",
+  "source": {
+    "original": "6bc496f88372cbed9cb176ac89df870e8c0f8b7ff49aa4d94e2192bd71d4df9b",
+    "source": "addb747672b3c7dd41161d5b37492cb2bb3206f5de63b857e889b6730a65272f",
+    "source_file": "19b277410933496fb208b8e6c5b2c53c951585ee12cb9df351efa2a3f76ef028",
+    "source_type": "observer_bytes",
+    "observer": "",
+    "witness": "19b277410933496fb208b8e6c5b2c53c951585ee12cb9df351efa2a3f76ef028",
+    "trace": "be10e7c6b96891d35f45920a3e60f4793832e5d4b147f36646e2df05a80150f8"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      83
+    ],
+    [
+      "approach",
+      83,
+      407
+    ],
+    [
+      "land",
+      407,
+      565
+    ],
+    [
+      "pre_grip",
+      565,
+      697
+    ],
+    [
+      "touch_grip",
+      697,
+      882
+    ],
+    [
+      "grip",
+      882,
+      1019
+    ],
+    [
+      "grasp",
+      1019,
+      1091
+    ],
+    [
+      "lift",
+      1091,
+      1434
+    ],
+    [
+      "carry",
+      1434,
+      2154
+    ],
+    [
+      "near",
+      2154,
+      2410
+    ],
+    [
+      "guide",
+      2410,
+      2566
+    ],
+    [
+      "shaft",
+      2566,
+      2880
+    ],
+    [
+      "slow",
+      2880,
+      3012
+    ],
+    [
+      "seat",
+      3012,
+      3171
+    ],
+    [
+      "preload",
+      3171,
+      3283
+    ],
+    [
+      "relax_release",
+      3283,
+      3427
+    ],
+    [
+      "open_release",
+      3427,
+      3558
+    ],
+    [
+      "release",
+      3558,
+      3744
+    ],
+    [
+      "still",
+      3744,
+      3820
+    ],
+    [
+      "leave",
+      3820,
+      4169
+    ],
+    [
+      "park",
+      4169,
+      4824
+    ],
+    [
+      "locate",
+      4824,
+      5126
+    ],
+    [
+      "enter",
+      5126,
+      5270
+    ],
+    [
+      "pins",
+      5270,
+      5331
+    ],
+    [
+      "expand",
+      5331,
+      5558
+    ],
+    [
+      "flexed",
+      5558,
+      5664
+    ],
+    [
+      "raise",
+      5664,
+      5945
+    ],
+    [
+      "transfer",
+      5945,
+      6625
+    ],
+    [
+      "center",
+      6625,
+      6861
+    ],
+    [
+      "groove",
+      6861,
+      7068
+    ],
+    [
+      "wait",
+      7068,
+      7128
+    ],
+    [
+      "contract",
+      7128,
+      7341
+    ],
+    [
+      "eject",
+      7341,
+      7460
+    ],
+    [
+      "clear",
+      7460,
+      7628
+    ],
+    [
+      "away",
+      7628,
+      7881
+    ],
+    [
+      "travel",
+      7881,
+      8533
+    ],
+    [
+      "installed",
+      8533,
+      8706
+    ],
+    [
+      "return",
+      8706,
+      9365
+    ],
+    [
+      "align",
+      9365,
+      9723
+    ],
+    [
+      "pre_regrip",
+      9723,
+      9855
+    ],
+    [
+      "touch_regrip",
+      9855,
+      10040
+    ],
+    [
+      "regrip",
+      10040,
+      10177
+    ],
+    [
+      "tight",
+      10177,
+      10260
+    ],
+    [
+      "take_weight",
+      10260,
+      10411
+    ],
+    [
+      "play",
+      10411,
+      10689
+    ],
+    [
+      "test",
+      10689,
+      10830
+    ],
+    [
+      "pull",
+      10830,
+      10976
+    ],
+    [
+      "unload",
+      10976,
+      11152
+    ],
+    [
+      "descend",
+      11152,
+      11370
+    ],
+    [
+      "lower",
+      11370,
+      11560
+    ],
+    [
+      "settle",
+      11560,
+      11620
+    ],
+    [
+      "relax_loosen",
+      11620,
+      11764
+    ],
+    [
+      "open_loosen",
+      11764,
+      11895
+    ],
+    [
+      "loosen",
+      11895,
+      12081
+    ],
+    [
+      "retreat",
+      12081,
+      12475
+    ],
+    [
+      "withdraw",
+      12475,
+      13105
+    ],
+    [
+      "verify",
+      13105,
+      13358
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 13358,
+  "start": "feed",
+  "seconds": 13.358,
+  "step_us": 20.0,
+  "ticks": 667900,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "74b0186af3c69dcc94a629db672d5db0ffb77de2d2075e765bc3063e477b1e79",
+  "action_sha256": "d6286ad8f1e30ed7138276abb1fcae09d0c43eea730f764a3292be0c5ac0c5d0",
+  "source_run": "spindlering/runs/R06",
+  "planned_steps": 13358,
+  "failed": [
+    "groove"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "0d9b994d49ececc547b2196473b2951eb9603153a72b5b2e29d01a203bf97648",
+    "action_sha256": "8114d7892881ad4a7865831e6fdab0263855d7c379393636a3777eb8362a751e",
+    "steps": 10198,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

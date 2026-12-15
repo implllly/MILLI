@@ -1,0 +1,90 @@
+{
+  "runner": "milli-grus-0.4",
+  "revision": "instruction-1",
+  "build": "66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57",
+  "release": "c24dc6a56e49fd4d0a487f6c62c34f5d3aef569c7ed65e65d33aa8477ead58f2",
+  "case": {
+    "key": "usb_c/common/00/piper",
+    "task": "electronics.power.type_c/v2",
+    "number": 2,
+    "base_group": "",
+    "workcell_zh": "USB-C 供电",
+    "task_zh": "连接板端电源",
+    "arm": "piper",
+    "split": "matched",
+    "profile": "common",
+    "variant": "nominal",
+    "start": "feed"
+  },
+  "budget": "diagnostic",
+  "options": {
+    "observation": "rgb_proprio",
+    "command": "joint",
+    "hz": 50,
+    "language": "zh",
+    "maximum_chunk": 12,
+    "width": 320,
+    "samples": 4,
+    "stride": 2,
+    "render_threads": 1,
+    "horizon": 2
+  },
+  "method": "hold",
+  "label": "local",
+  "capture": true,
+  "strict": false,
+  "fault": "",
+  "failed": [
+    "carry",
+    "retained",
+    "contacts",
+    "depth",
+    "alignment",
+    "stationary",
+    "backed"
+  ],
+  "num_checks": 14,
+  "observed_checks": {
+    "carry": false,
+    "retained": false,
+    "contacts": false,
+    "depth": false,
+    "alignment": false,
+    "released": true,
+    "stationary": false,
+    "no_strike": true,
+    "force": true,
+    "travel": true,
+    "resolution": true,
+    "solver": true,
+    "isolated": true,
+    "backed": false
+  },
+  "terminal_reward": 0.0,
+  "inserted_and_retained": false,
+  "feed_lift": false,
+  "recorded_seconds": 0.04,
+  "steps": 2,
+  "action_sha256": "9301d6495048aaaf9bd500fa724e8d294d28ec8de4e409c6b3405619c3673a31",
+  "observation_chain": "d881f61d1e0a11ec93bf74eee229404a233c997bfe0dbabf6e20f24fc9864b50",
+  "instruction": "先从料架取件。将 USB-C 插头插进测试板边缘的电源接口。松开并撤离，避免碰到夹具和板上元件。",
+  "cameras": [
+    "head",
+    "robotwin_wrist"
+  ],
+  "n_action": 7,
+  "recording": {
+    "file": "observations.h5",
+    "sha256": "43b867fbc8f96530dbf69f7acad5655816a126c27377d5f564f3657494750167",
+    "observation_count": 3,
+    "image_sets": 2,
+    "action_count": 2,
+    "cameras": [
+      "head",
+      "robotwin_wrist"
+    ]
+  },
+  "archive": "3da5286ccdbc3b358a55db8202fc4d1a9b632382cf6d3d0cfaa6ad002651ef82",
+  "elapsed": 34.75796976298443,
+  "launch_sha": "d54a61b8550c5aec3e2f27ebeb6193ee9827ba7e275a3bd46f016584bd997fe4"
+}

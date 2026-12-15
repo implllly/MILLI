@@ -1,0 +1,73 @@
+{
+  "number": 9,
+  "station": "ICSP 排针",
+  "target": "六针穿孔",
+  "task": "electronics.uno.icsp/v1",
+  "mode": "through",
+  "key": "two_stage_lift / ac / 6",
+  "note": "六针到位，撤离阶段载荷超过限制。",
+  "strict": false,
+  "warning": "历史驱动器构建较早，未做同机逐步回放。",
+  "source": {
+    "original": "d9b377ff7f90d1ee9c28dc605dffe984a9c15f6cce06de2fb32c9fef77030d21",
+    "source": "7afb61fee677b5f2eea85d8a4983ee20fced2ebdd91e3290b4f8902f68188e63",
+    "source_file": "7afb61fee677b5f2eea85d8a4983ee20fced2ebdd91e3290b4f8902f68188e63",
+    "source_type": "file",
+    "episode": "bebb090364dd381f8f0725a953a9effc596441a7938b9c8aa09ed7e111e060cf",
+    "diagnostic": "2c3bec93613784124206b7ad7d02d4b8e4f96380a5dce2f331b2563d615595dc"
+  },
+  "phases": [],
+  "source_task": "electronics.uno.icsp/v1",
+  "source_build": "abdc516424aaca7edad5ab7c31a8db07d0907ff69b7bb844a5edfb3c45b73723",
+  "origin": "episode",
+  "end": "complete",
+  "hz": 200,
+  "width": 8,
+  "arm": "ac",
+  "steps": 1109,
+  "start": "feed",
+  "seconds": 5.545,
+  "options": {
+    "arm": "ac",
+    "precision": "full",
+    "layout": "thp1~ac~6~405223~-113206~-178460~366373~-19934~-113405~34805",
+    "variant": "nominal"
+  },
+  "step_us": 25.0,
+  "ticks": 221800,
+  "command": "pose_base",
+  "fault": "",
+  "action_sha256": "f3b07d2ff5b2b9085113895df1760f42571ba2802254140afa7769a0c2d66525",
+  "failed": [
+    "load"
+  ],
+  "source_episode": "experiments/suite/paired_hosts/sparkdemo02/demo02ac/centre-ac-6-nominal-full.npz",
+  "seed": 6,
+  "observation": "state",
+  "precision": "full",
+  "columns": [
+    "x_m",
+    "y_m",
+    "z_m",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "25e8dcb3143bd216371d251d19b48287fbf4925b7efae90b96daa0519b70e14c",
+    "action_sha256": "c4a31d09f082198f4a6a22beb1b4ffec3c0aef3b2239d35bbf0eb3ce6da8e997",
+    "steps": 5895,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

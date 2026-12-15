@@ -1,0 +1,73 @@
+{
+  "number": 3,
+  "station": "USB-A 仪器接线",
+  "target": "连接采集仪",
+  "task": "instrument.daq.type_a/v1",
+  "mode": "usb_a",
+  "key": "portturn02panda / A",
+  "note": "Panda 四路接触建立，触发避碰判据。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "5dea93801f8bd9ff36b369cd0a8093a943ab8f5e14abc054722acfd8f81bfcc6",
+    "source": "688a3983db5a5c9f5bc3b8a931fe76daf19dc101a1ed5921a8aace8702ac4432",
+    "source_file": "688a3983db5a5c9f5bc3b8a931fe76daf19dc101a1ed5921a8aace8702ac4432",
+    "source_type": "file",
+    "episode": "394ff41aefe86b234d97908d0e4eabd85a936ac494c0983ec6adffdcf7fd945e",
+    "diagnostic": "6fd1d738638e41e968c11d199670f67401528be359a77f388586f369deb082cd"
+  },
+  "phases": [],
+  "source_task": "instrument.daq.type_a/v1",
+  "source_build": "66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57",
+  "origin": "episode",
+  "end": "complete",
+  "hz": 200,
+  "width": 8,
+  "arm": "panda",
+  "steps": 1318,
+  "start": "feed",
+  "seconds": 6.59,
+  "options": {
+    "arm": "panda",
+    "precision": "full",
+    "layout": "opm1~usb_a~panda~0~409997~-36120~-56497~577~2810~42016",
+    "variant": "nominal"
+  },
+  "step_us": 25.0,
+  "ticks": 263600,
+  "command": "pose_base",
+  "fault": "",
+  "action_sha256": "0214a3f561babb6b5edbe883ce6fb1735f34f79335fe85646e192557aeb9d0de",
+  "failed": [
+    "no_strike"
+  ],
+  "source_episode": "experiments/suite/paired_hosts/sparkportangles01/portturn02panda/usb_a-panda-0.npz",
+  "seed": 0,
+  "observation": "state",
+  "precision": "full",
+  "columns": [
+    "x_m",
+    "y_m",
+    "z_m",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "fabcea5a4d1c6a4bf193f7163d3438a076eeb83626f6b572d5e4396b1cdb10e6",
+    "action_sha256": "49fbe51ff7e3d01a035c7a653bfc77a7dbcbf99305fc56de0f526fa45da5030c",
+    "steps": 4616,
+    "start": "feed",
+    "command": "joint",
+    "hz": 800
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 2,
+  "station": "USB-C 供电",
+  "target": "连接板端电源",
+  "task": "electronics.power.type_c/v2",
+  "mode": "usb_c",
+  "key": "portturn01piper / C",
+  "note": "PiPER 接触达到 16 路，夹持转运条件未满足。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "e10d9af1d1dabeaf347b64ab92b98cbdfcb32104402417f136e067146db44c5d",
+    "source": "688a3983db5a5c9f5bc3b8a931fe76daf19dc101a1ed5921a8aace8702ac4432",
+    "source_file": "688a3983db5a5c9f5bc3b8a931fe76daf19dc101a1ed5921a8aace8702ac4432",
+    "source_type": "file",
+    "episode": "0251ca29a4ee731e816437b9751e5a7e500c1be9adf0cb59ff511a77898ba58b",
+    "diagnostic": "73c000261a445b0168133e1ddd96ec4ce70c8c7603e1f732d9f5a87d424a7a76"
+  },
+  "phases": [],
+  "source_task": "electronics.power.type_c/v2",
+  "source_build": "66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57",
+  "origin": "episode",
+  "end": "complete",
+  "hz": 200,
+  "width": 8,
+  "arm": "piper",
+  "steps": 1182,
+  "start": "feed",
+  "seconds": 5.91,
+  "options": {
+    "arm": "piper",
+    "precision": "full",
+    "layout": "opm1~usb_c~piper~0~413333~-6223~-59417~543~5787~41014",
+    "variant": "nominal"
+  },
+  "step_us": 12.5,
+  "ticks": 472800,
+  "command": "pose_base",
+  "fault": "",
+  "action_sha256": "51ca9288f6f05acb73f64045837555bdef52e5ca8da1352ead2bfd9015e374a0",
+  "failed": [
+    "carry"
+  ],
+  "source_episode": "experiments/suite/paired_hosts/thorportangles01/portturn01piper/usb_c-piper-0.npz",
+  "seed": 0,
+  "observation": "state",
+  "precision": "full",
+  "columns": [
+    "x_m",
+    "y_m",
+    "z_m",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "c2df5491773c249e2d565049ac25824f0c6d33c6d891aed2ad25074d899e50ac",
+    "action_sha256": "cf5265c78ca5e33bdf15b129100b873733ac4ff96be2889557db111dc401847b",
+    "steps": 4088,
+    "start": "feed",
+    "command": "joint",
+    "hz": 800
+  }
+}

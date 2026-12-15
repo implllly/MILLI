@@ -1,0 +1,70 @@
+{
+  "number": 1,
+  "station": "RJ45 网线",
+  "target": "接入 5 号口",
+  "task": "industrial.rj45.port5/v1",
+  "mode": "connect",
+  "key": "01-ac",
+  "note": "插入后保持，推进中一侧手指曾失力。",
+  "strict": false,
+  "warning": "末步奖励为 1，连续双指夹持未通过。",
+  "source": {
+    "original": "e9c11b29bf8cc3534a5e1a1bb91669edb0f223524c5e908abc7a4fa4d8e0bd44",
+    "source": "72256adf800466907a8968d0635354749a53b1a74432ba08a09bf1c79b4e023a",
+    "source_file": "72256adf800466907a8968d0635354749a53b1a74432ba08a09bf1c79b4e023a",
+    "source_type": "file",
+    "episode": "37104cdf599359907cc4d1aa9bd81bba2c0f8c5547d006ae10150fc6b51d4a0e"
+  },
+  "phases": [],
+  "source_task": "industrial.rj45.port5/v1",
+  "source_build": null,
+  "origin": "episode",
+  "end": "complete",
+  "hz": 50,
+  "width": 8,
+  "arm": "ac",
+  "steps": 271,
+  "start": "feed",
+  "seconds": 5.42,
+  "options": {
+    "arm": "ac",
+    "precision": "full",
+    "layout": "fixture"
+  },
+  "step_us": 25.0,
+  "ticks": 216800,
+  "command": "pose_base",
+  "fault": "",
+  "action_sha256": "3940df7ee7eee7ca5d0ab2320c73167a50881197b090e741712760a4b15f3c56",
+  "failed": [
+    "control"
+  ],
+  "source_episode": "NAS/MILLI/releases/grus-1.0/MILLI-Grus/examples/episodes/01-ac.npz",
+  "seed": 305003,
+  "observation": "proprio",
+  "precision": "full",
+  "columns": [
+    "x_m",
+    "y_m",
+    "z_m",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "gap_m"
+  ],
+  "reference": {
+    "strict": false,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture"
+    },
+    "file_sha256": "37104cdf599359907cc4d1aa9bd81bba2c0f8c5547d006ae10150fc6b51d4a0e",
+    "action_sha256": "3940df7ee7eee7ca5d0ab2320c73167a50881197b090e741712760a4b15f3c56",
+    "steps": 271,
+    "start": "feed",
+    "command": "pose_base",
+    "hz": 50
+  }
+}

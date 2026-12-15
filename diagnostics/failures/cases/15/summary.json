@@ -1,0 +1,13 @@
+{
+  "finished": true,
+  "fault": "",
+  "steps": 13358,
+  "ticks": 667900,
+  "wall": 229.8993555130146,
+  "solve": 225.94461576201138,
+  "elapsed": 13.358,
+  "trace": "5c1783f7b66826c0d73c0e5f833fef0e33db792af8acd9d39d118809843961a7",
+  "witness": "d3873bb6a4d766b359a95eb7d8f87c06e2a40bfedaca79bac03df840b433b036",
+  "config": "c4f3697dc3aecaaf3ecd70420f04fe49ea62c09123e4f029ffcee74e3a8eec8d",
+  "raw": "d8886b67f1ae247e784933daa5cd167617f5ef7fe332a36b2ea07bbd919e175b"
+}

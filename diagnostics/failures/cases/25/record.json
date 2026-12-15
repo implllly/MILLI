@@ -1,0 +1,224 @@
+{
+  "number": 25,
+  "station": "线束走线",
+  "target": "按顺序走线",
+  "task": "panel.branch.ordered/v1",
+  "mode": "ordered",
+  "key": "C08",
+  "note": "三扣均保持，顺序为 K1、K3、K2。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "d79df4b5ca2f7bebb5a0c6a7af119fedc4e425bf0200fa6297c0a66aa1f0a169",
+    "source": "294c7131f2a9a84da831a26275d2ab790d32ad2e50f27585b5450cf6692d0efe",
+    "source_file": "294c7131f2a9a84da831a26275d2ab790d32ad2e50f27585b5450cf6692d0efe",
+    "source_type": "file",
+    "observer": "",
+    "witness": "81082ba0f08ad65777f4cc210a9825ca671165fc3a99aecc1d5a56122fea3a3e",
+    "trace": "548d652aa1caa7c22af3f66b984f2e4ee749b497995060dfd17a6e57feec457e"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      100
+    ],
+    [
+      "down",
+      100,
+      405
+    ],
+    [
+      "approach",
+      405,
+      616
+    ],
+    [
+      "take",
+      616,
+      762
+    ],
+    [
+      "loaded",
+      762,
+      851
+    ],
+    [
+      "lift",
+      851,
+      1293
+    ],
+    [
+      "transfer",
+      1293,
+      2125
+    ],
+    [
+      "above",
+      2125,
+      2215
+    ],
+    [
+      "start",
+      2215,
+      2611
+    ],
+    [
+      "seat1",
+      2611,
+      2977
+    ],
+    [
+      "hold1",
+      2977,
+      3068
+    ],
+    [
+      "spread",
+      3068,
+      3253
+    ],
+    [
+      "up",
+      3253,
+      3544
+    ],
+    [
+      "next3",
+      3544,
+      3939
+    ],
+    [
+      "seat3",
+      3939,
+      4281
+    ],
+    [
+      "hold3",
+      4281,
+      4352
+    ],
+    [
+      "release3",
+      4352,
+      4636
+    ],
+    [
+      "next2",
+      4636,
+      5031
+    ],
+    [
+      "seat2",
+      5031,
+      5373
+    ],
+    [
+      "hold2",
+      5373,
+      5444
+    ],
+    [
+      "release2",
+      5444,
+      5728
+    ],
+    [
+      "land",
+      5728,
+      6027
+    ],
+    [
+      "unload",
+      6027,
+      6104
+    ],
+    [
+      "draw",
+      6104,
+      6464
+    ],
+    [
+      "tension",
+      6464,
+      6668
+    ],
+    [
+      "replace",
+      6668,
+      7014
+    ],
+    [
+      "settle",
+      7014,
+      7122
+    ],
+    [
+      "loose",
+      7122,
+      7340
+    ],
+    [
+      "retract",
+      7340,
+      7809
+    ],
+    [
+      "free",
+      7809,
+      8236
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 8236,
+  "start": "feed",
+  "seconds": 8.236,
+  "step_us": 50.0,
+  "ticks": 164720,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "2c202f85c20caaa651b873adee6712536111b0ce433ac3748f93c434d4a48800",
+  "action_sha256": "a52cff4ff95e481ce9721a083d0904377970bc5e7a163caeca78057bf6031856",
+  "source_run": "wirepath/runs/C08",
+  "planned_steps": 8236,
+  "failed": [
+    "passage"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "00d6a61bcf4ae77dcb72ba9cf5936524c8d98de8aeac0ed26481e1b867155ba4",
+    "action_sha256": "b69173ba37b74d352537dabea51f45858771f527f3cdebe1cc9978e8ed26ab06",
+    "steps": 7141,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

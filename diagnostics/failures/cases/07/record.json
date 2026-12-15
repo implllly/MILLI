@@ -1,0 +1,73 @@
+{
+  "number": 7,
+  "station": "M3 螺钉与扳手",
+  "target": "归位",
+  "task": "mechanical.m3.store/v1",
+  "mode": "store",
+  "key": "A3 / 4110",
+  "note": "扳手已归位，螺钉还留在孔内。取原归位轨迹前 4.110 秒。",
+  "strict": false,
+  "warning": "取原轨迹前 4.110 秒，截段后按归位目标判定。",
+  "source": {
+    "original": "f52725e4aed781ac7a9bf25437f5865e86ced2b65342b56c48147eb71252fe61",
+    "source": "d5ee98b7dc0b9aee20aed9901e28bbe5487d58c29cfb291ab591c4858ca1216a",
+    "source_file": "db903d95865714d20702b34c6ed060e0c4fcc68f6ca21a50055153bf6837968d",
+    "source_type": "observer_bytes"
+  },
+  "phases": [],
+  "source_task": "mechanical.m3.store/v1",
+  "source_build": null,
+  "origin": "prefix",
+  "end": "prefix",
+  "arm": "ac",
+  "hz": 1000,
+  "width": 7,
+  "steps": 4110,
+  "start": "handoff",
+  "seconds": 4.11,
+  "command": "joint",
+  "options": {
+    "arm": "ac",
+    "layout": "fixture",
+    "precision": "full",
+    "variant": "nominal"
+  },
+  "failed": [
+    "store.pocket_clearance",
+    "store.carry",
+    "store.transfer",
+    "store.location",
+    "store.depth",
+    "store.loaded"
+  ],
+  "ticks": 32880,
+  "step_us": 125.0,
+  "action_sha256": "6ad495c52108cae28693420bf54ff86fc1c6edb310ae2c6b55e1b3eb39fb180f",
+  "fault": "",
+  "parent_sha256": "a80f978f17aa19c535d7b3803a911edfe08a13e2a5375e877304ef927ac6007a",
+  "parent_steps": 11220,
+  "columns": [
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "layout": "fixture",
+      "precision": "full",
+      "variant": "nominal"
+    },
+    "file_sha256": "a80f978f17aa19c535d7b3803a911edfe08a13e2a5375e877304ef927ac6007a",
+    "action_sha256": "94a8747e11301a535d24590620b878a7e71f58cd8f8eb7eea8e324b0c5c1e264",
+    "steps": 11220,
+    "start": "handoff",
+    "command": "joint",
+    "hz": 1000
+  }
+}

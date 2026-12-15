@@ -1,0 +1,88 @@
+{
+  "seed": 305003,
+  "config": {
+    "task": "industrial.rj45.port5/v1",
+    "protocol": {
+      "observation": "proprio",
+      "command": "pose_base",
+      "start": "feed",
+      "cameras": [],
+      "width": 320,
+      "stride": 1,
+      "samples": 4,
+      "render_threads": 3,
+      "language": "zh",
+      "hz": 50,
+      "horizon": 307,
+      "maximum_chunk": 24,
+      "reward": "sparse"
+    },
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture"
+    }
+  },
+  "steps": 307,
+  "queries": 13,
+  "sim_wall_s": 134.43818619698868,
+  "policy_ms_median": 0.30661700293421745,
+  "policy_ms_p95": 0.4736485949251799,
+  "action_sha256": "9a30e2d012691bb62b706661b85d2783215d9d76ed06b9b7a1f35e104cdaa45d",
+  "observation_chain": "9c765c514c42f6c7882a07bed4d62ddf08464a51b3dad8964a2f0e7c7f679751",
+  "metrics": {
+    "fault": "",
+    "inserted_and_retained": true,
+    "strict": false,
+    "feed_lift": true,
+    "elapsed_s": 6.14,
+    "end_state": "b47cc0d073e7b4ed6720808bd78e15436afdff8586be172100dd57e7e8fdde61",
+    "v": "1.0",
+    "final_pose_mm_deg": [
+      12.8018349,
+      -0.1163007,
+      0.0854709,
+      -0.0,
+      -0.4972415,
+      -3.9e-06
+    ],
+    "detail": {
+      "passed": false,
+      "checks": {
+        "control": false,
+        "pins": true,
+        "lock": true,
+        "released": true,
+        "free": true,
+        "quality": true,
+        "pull": true
+      },
+      "min_grip": 0.0,
+      "pin_min": 0.8286771164470913,
+      "peak_um": 19.201302287228593,
+      "pair": [
+        "mould",
+        "right_pad1"
+      ],
+      "mate_um": 8.168909199729711,
+      "bad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "solver": 36.0,
+      "final_x": 12.801834924195663,
+      "peak_x": 12.804489860811662,
+      "service_x": 12.801793683144565,
+      "service_min_pin": 0.828686415637249,
+      "service_catch": 0.0,
+      "pull_x": 12.100096358174513,
+      "pull_min_pin": 0.82863105275936,
+      "pull_catch": 4.337455033623865,
+      "pull_peak_um": 7.66949718893756,
+      "pull_solver": 41.0,
+      "airgap_mm": 23.99999983934127,
+      "pull_min_tab": 0.012494790935466335
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "key": "F04",
+  "config": "8830ebc06d488c0361a5d57e30f9c20fdfa208e90ce5c0ecb95fb25edfc25680",
+  "summary": "3cf90a814976d1cd439ef3aded1348676ec5745bc319b5ab0e5a06f27c747d35",
+  "mode": "seat",
+  "grade": "bd7e961d414efeca789aea81fe0cc1fd40a49bd09e190d7d6367629d5a64563b",
+  "check": "9764bb97f47eb491ec520b597c83d2410659cccc9c20f345b13611e974e9cfcc",
+  "reader": "9fdfc8b3a1e7d9007dd7cb0ecd33d419f9230fe8c791f831dd2fe8306cb9edaf",
+  "ticks": 80520,
+  "fault": "",
+  "strict": false,
+  "detail": {
+    "mode": "seat",
+    "checks": {
+      "start": true,
+      "lift": true,
+      "carry": true,
+      "seated_without_drive": false,
+      "final_seat": false,
+      "face_up": false,
+      "clear_zone": true,
+      "edge_loading": true,
+      "glass_balance": true,
+      "glass_quiet": true,
+      "free": true,
+      "settled": true,
+      "rated": true,
+      "impact": true,
+      "penetration": true,
+      "integration": true,
+      "no_clamp": true,
+      "parked": false
+    },
+    "passed": false,
+    "failed": [
+      "seated_without_drive",
+      "final_seat",
+      "face_up",
+      "parked"
+    ],
+    "times_s": {
+      "support": 0.00185,
+      "grip": 0.59065,
+      "lift": 0.7361,
+      "over": 1.6623,
+      "seated": null
+    },
+    "lens_mass_g": 3.5401400622788253,
+    "ring_mass_g": 0.5939136297510724,
+    "contact_margin_mm": 0.5824454755858302,
+    "gap_lens_ms": 0.0,
+    "min_glass_radii_mm": [
+      12.66915728275177,
+      12.038201098787226,
+      12.01244547558583,
+      100.0,
+      100.0
+    ],
+    "peak_glass_N": 1.0936938120441153,
+    "max_lens_drift_um": 5.9500160874692565e-05,
+    "end_ecc_um": 4.021245919196447,
+    "end_height_um": 2152.2149814697937,
+    "lens_tilt_deg": 179.99511209613885,
+    "tool_clearance_mm": [
+      100.06497402304875,
+      101.22219246099161
+    ],
+    "peak_force_N": 1.0936938120441153,
+    "impact_N": 0.0,
+    "max_depth_um": 1.4054712528126017,
+    "final_depth_um": 0.00359190353404603,
+    "lens_weight_N": 0.034728774010955275,
+    "ring_weight_N": 0.005826292707858021,
+    "net_lens_contact_N": 0.03472877401095559,
+    "seat_N": [
+      0.011583163595263277,
+      0.011576361738434258,
+      0.011569248677258084
+    ],
+    "max_iterations": 10,
+    "acone_speed_ratio": 0.6499394211985915,
+    "acone_effort_ratio": 0.05366195978426184
+  }
+}

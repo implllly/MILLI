@@ -1,0 +1,321 @@
+{
+  "number": 26,
+  "station": "标定玻片",
+  "target": "上片与归还",
+  "task": "metrology.slide.cycle/v2",
+  "mode": "cycle",
+  "key": "C05",
+  "note": "归还时未形成合格的料匣承重交接。",
+  "strict": false,
+  "warning": "采用承重交接修订判据。",
+  "source": {
+    "original": "0ad8609ed103a6ea0c02ec4e0bd6caf6a15fddaee535ef2cee459962d39e8fd9",
+    "source": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+    "source_file": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+    "source_type": "file",
+    "observer": "",
+    "witness": "9a75e121aeee54c62629ba28eb6bf84ba000901a2f7ba495a914f87a676ebe98",
+    "trace": "412f3d1ac2e8b238f4e6c9421c62f214136ccaae522a7d344b05f2915272caaf"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      94
+    ],
+    [
+      "select",
+      94,
+      572
+    ],
+    [
+      "lower",
+      572,
+      899
+    ],
+    [
+      "approach",
+      899,
+      1055
+    ],
+    [
+      "feel",
+      1055,
+      1231
+    ],
+    [
+      "grip",
+      1231,
+      1463
+    ],
+    [
+      "loaded",
+      1463,
+      1551
+    ],
+    [
+      "extract",
+      1551,
+      1824
+    ],
+    [
+      "lift",
+      1824,
+      2225
+    ],
+    [
+      "precontact",
+      2225,
+      2451
+    ],
+    [
+      "preload",
+      2451,
+      2638
+    ],
+    [
+      "open",
+      2638,
+      2997
+    ],
+    [
+      "cross",
+      2997,
+      3886
+    ],
+    [
+      "above",
+      3886,
+      3966
+    ],
+    [
+      "present",
+      3966,
+      4368
+    ],
+    [
+      "lower_stage",
+      4368,
+      4603
+    ],
+    [
+      "slide",
+      4603,
+      4895
+    ],
+    [
+      "land",
+      4895,
+      5071
+    ],
+    [
+      "let_go",
+      5071,
+      5252
+    ],
+    [
+      "left_clear",
+      5252,
+      5583
+    ],
+    [
+      "ease",
+      5583,
+      5904
+    ],
+    [
+      "release",
+      5904,
+      6449
+    ],
+    [
+      "relax",
+      6449,
+      6684
+    ],
+    [
+      "settle",
+      6684,
+      6821
+    ],
+    [
+      "withdraw",
+      6821,
+      7335
+    ],
+    [
+      "free",
+      7335,
+      7575
+    ],
+    [
+      "return",
+      7575,
+      7994
+    ],
+    [
+      "engage",
+      7994,
+      8253
+    ],
+    [
+      "reopen",
+      8253,
+      8630
+    ],
+    [
+      "line_up",
+      8630,
+      8937
+    ],
+    [
+      "index",
+      8937,
+      9201
+    ],
+    [
+      "pause",
+      9201,
+      9260
+    ],
+    [
+      "back",
+      9260,
+      9442
+    ],
+    [
+      "raise",
+      9442,
+      9666
+    ],
+    [
+      "reposition",
+      9666,
+      9994
+    ],
+    [
+      "regain",
+      9994,
+      10200
+    ],
+    [
+      "again",
+      10200,
+      10408
+    ],
+    [
+      "pinch",
+      10408,
+      10609
+    ],
+    [
+      "test",
+      10609,
+      10680
+    ],
+    [
+      "remove",
+      10680,
+      11106
+    ],
+    [
+      "carry_back",
+      11106,
+      11995
+    ],
+    [
+      "uncock",
+      11995,
+      12479
+    ],
+    [
+      "return_tab",
+      12479,
+      12710
+    ],
+    [
+      "align_tray",
+      12710,
+      13085
+    ],
+    [
+      "lower_tray",
+      13085,
+      13301
+    ],
+    [
+      "return_slot",
+      13301,
+      13633
+    ],
+    [
+      "unlock",
+      13633,
+      13845
+    ],
+    [
+      "clear",
+      13845,
+      14290
+    ],
+    [
+      "parked",
+      14290,
+      14530
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 14530,
+  "start": "feed",
+  "seconds": 14.53,
+  "step_us": 50.0,
+  "ticks": 290600,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "17e1fb81792b4d50d79fe8a25bd311270b3f5a6d36f3c390ceeb0a5167cb309b",
+  "action_sha256": "2ec960243c42666a8f897adf721ca2ac35b6d8f26ccd1b6b88255ec22a85f14b",
+  "source_run": "microstage/runs/C05",
+  "planned_steps": 14530,
+  "failed": [
+    "rack_overlap",
+    "gripped_to_rack"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "rear",
+      "marking": "plain"
+    },
+    "file_sha256": "aa12383380f1ab2746852c14a460c520a74898477baaaf26d85c8010be6a090f",
+    "action_sha256": "2017a7f0e576918f96b4302709223d8cf59981ec753b62c8e44142330ab649bf",
+    "steps": 14530,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

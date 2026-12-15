@@ -1,0 +1,166 @@
+{
+  "key": "C10",
+  "source": "experiments/wirepath/runs/C10/grades.json",
+  "source_sha256": "5eaaea3d5aefe1eae74281ac28a881c667236a51e18962cb579c3c92afa88475",
+  "type": "分项目标判定",
+  "note": "跳过末端卡口，三扣未全部固定。",
+  "failed_record": {
+    "strict": false,
+    "detail": {
+      "mode": "retain",
+      "checks": {
+        "feed": true,
+        "grip": true,
+        "lift": true,
+        "transfer": true,
+        "routed": true,
+        "arc_order": true,
+        "all_housed": false,
+        "locked": false,
+        "retreat": true,
+        "terminal": false,
+        "free_time": true,
+        "settled": false,
+        "no_snag": true,
+        "tools": true,
+        "forces": true,
+        "motion_radius": true,
+        "final_radius": true,
+        "rated": true,
+        "numerical": true
+      },
+      "passed": false,
+      "failed": [
+        "all_housed",
+        "locked",
+        "terminal",
+        "settled"
+      ],
+      "events_s": {
+        "start": 0.0017,
+        "grip": 0.68175,
+        "raised": 1.01485,
+        "over_module": 1.6647,
+        "carried": 1.95225,
+        "placed": null,
+        "tested": null,
+        "loaded": null,
+        "free": null
+      },
+      "order": false,
+      "clips": [
+        {
+          "clip": 1,
+          "approach_s": 1.9831,
+          "opened_s": 2.82065,
+          "passed_s": 2.84095,
+          "locked_s": 2.8655,
+          "maximum_mm": 3.8103156907157114,
+          "at_crossing_mm": 3.8102796958422003,
+          "at_end_mm": 3.1671086628913523,
+          "end_max_mm": 3.1671086628913523,
+          "maximum_deg": [
+            3.7918180812695863,
+            2.301411640889748
+          ],
+          "final_deg": [
+            0.4342636988981936,
+            1.3569762678724058
+          ],
+          "first_lip_N": 0.2627331386391745,
+          "second_lip_N": 0.15725965690250066,
+          "peak_outward_N": 0.20310751823986659,
+          "peak_retaining_N": 0.11513067260317729,
+          "end_arc_mm": 158.12820929255733,
+          "end_y_mm": 41.981434034511175,
+          "end_z_mm": 9.998455178995295,
+          "located": true,
+          "held": true
+        },
+        {
+          "clip": 2,
+          "approach_s": 1.9759,
+          "opened_s": 4.16685,
+          "passed_s": 4.17675,
+          "locked_s": 4.19145,
+          "maximum_mm": 3.6606842800174997,
+          "at_crossing_mm": 3.6606346326262154,
+          "at_end_mm": 3.2289539879794527,
+          "end_max_mm": 3.2308687744327997,
+          "maximum_deg": [
+            3.0781600246953946,
+            2.0210553131385716
+          ],
+          "final_deg": [
+            2.007604438892489,
+            0.1962630806752256
+          ],
+          "first_lip_N": 0.21146058965626677,
+          "second_lip_N": 0.13950274994545497,
+          "peak_outward_N": 0.15143640044578494,
+          "peak_retaining_N": 0.09570847562113943,
+          "end_arc_mm": 190.16762122475652,
+          "end_y_mm": 42.20272929803022,
+          "end_z_mm": 10.662215259746024,
+          "located": true,
+          "held": true
+        },
+        {
+          "clip": 3,
+          "approach_s": 1.97815,
+          "opened_s": null,
+          "passed_s": null,
+          "locked_s": null,
+          "maximum_mm": 3.4427419765410496,
+          "at_crossing_mm": null,
+          "at_end_mm": 3.237000701748978,
+          "end_max_mm": 3.237000701748978,
+          "maximum_deg": [
+            1.7130644754034068,
+            2.0115425612062583
+          ],
+          "final_deg": [
+            1.0305302055788903,
+            1.2293743859291912
+          ],
+          "first_lip_N": 0.12264843604934555,
+          "second_lip_N": 0.14818219858054676,
+          "peak_outward_N": 0.12594462982796534,
+          "peak_retaining_N": -0.0,
+          "end_arc_mm": 222.2306524169363,
+          "end_y_mm": 41.98804002554499,
+          "end_z_mm": 12.61931437237723,
+          "located": false,
+          "held": false
+        }
+      ],
+      "probe": null,
+      "min_radius_mm": 49.61669166142604,
+      "min_end_radius_mm": 49.61669166142604,
+      "min_radius_time_s": 7.14395,
+      "joint_at_min_radius": 0,
+      "peak_twist_rad_m": 0.7752530049350246,
+      "peak_bend_mJ": 3.444495936993856,
+      "peak_contact_N": 0.9458120784694369,
+      "peak_jaw_N": 2.484970088008772,
+      "peak_hook_N": 0.43675800779761464,
+      "guide_peak_N": 0.06081221083117998,
+      "case_peak_N": 0.0,
+      "inadvertent_N": 0.0,
+      "max_overlap_um": 20.533305562364355,
+      "final_overlap_um": 8.116743004934124,
+      "max_line_speed_m_s": 0.21985719669373024,
+      "final_line_speed_mm_s": 0.8058974581729094,
+      "boot_end_mm": [
+        121.21114495655453,
+        42.01417613083835,
+        10.346000198227394
+      ],
+      "park_error_mm": 1.7112036772481425,
+      "resting_force_N": 0.04135973978933609,
+      "ac_speed": 0.5620345626340648,
+      "ac_effort": 0.1046491277017643,
+      "final_y_at_guide_mm": 26.859574921632714
+    }
+  }
+}

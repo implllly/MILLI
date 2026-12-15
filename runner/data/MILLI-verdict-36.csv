@@ -1,0 +1,37 @@
+﻿编号,工位,任务,本体,参考动作,起点,指令数,末步原始奖励,严格判定,未通过,子项数,通过子项,任务ID,文件摘要
+1,RJ45 网线,接入 5 号口,AC-One,01-ac,feed,271,1.0,失败,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,7,6,industrial.rj45.port5/v1,37104cdf599359907cc4d1aa9bd81bba2c0f8c5547d006ae10150fc6b51d4a0e
+1,RJ45 网线,接入 5 号口,PiPER,01-piper,feed,271,1.0,失败,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,7,6,industrial.rj45.port5/v1,589fc7880e832da6df30dacc1edd5f207385e8c57642929d3744a3d468bb2781
+1,RJ45 网线,接入 5 号口,L5,01-l5,feed,271,1.0,失败,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,7,6,industrial.rj45.port5/v1,dc05087b100594aeb5ac0946ddee04479e16c14e5b54c34ab13884025045c4dd
+1,RJ45 网线,接入 5 号口,Panda,01-panda,feed,271,1.0,失败,插深从 0 到不足 11.65 mm 期间双指各自始终大于 0.01 N,7,6,industrial.rj45.port5/v1,cf45e2c00bf87e8d0d31ed4bf42f3fca3a8c213afa8258e0e8fd3e026cad0a78
+2,USB-C 供电,连接板端电源,AC-One,02-ac,feed,4088,1.0,通过,,14,14,electronics.power.type_c/v2,c2df5491773c249e2d565049ac25824f0c6d33c6d891aed2ad25074d899e50ac
+3,USB-A 仪器接线,连接采集仪,AC-One,03-ac,feed,4616,1.0,通过,,12,12,instrument.daq.type_a/v1,fabcea5a4d1c6a4bf193f7163d3438a076eeb83626f6b572d5e4396b1cdb10e6
+4,M3 螺钉与扳手,半插,AC-One,04-ac,feed,5802,1.0,通过,,24,24,mechanical.m3.half/v1,9af2292de9968e9da3c5f2c80665301151da7f96f2c2b196492c949d3360b710
+5,M3 螺钉与扳手,拧紧,AC-One,05-ac,feed,104716,1.0,通过,,31,31,mechanical.m3.drive/v1,6addbf1a32b73c75d378e14e2a83a0df4258b5c42d0d2410f856baed45a2851e
+6,M3 螺钉与扳手,反拧,AC-One,06-ac,handoff,93884,1.0,通过,,22,22,mechanical.m3.undo/v1,c570920fcf049fdb4771c354c2a4cac46b3d6081f854f597cc4cf96d50279bbb
+7,M3 螺钉与扳手,归位,AC-One,07-ac,handoff,11220,1.0,通过,,24,24,mechanical.m3.store/v1,a80f978f17aa19c535d7b3803a911edfe08a13e2a5375e877304ef927ac6007a
+8,M3 螺钉与扳手,完整装拆,AC-One,08-ac,feed,209820,1.0,通过,,57,57,mechanical.m3.cycle/v1,7ccf3ebd637e42718e7578edba362d66dcc77062d10b09c0cb2173bfee976359
+9,ICSP 排针,六针穿孔,AC-One,09-ac,feed,5895,1.0,通过,,13,13,electronics.uno.icsp/v1,25e8dcb3143bd216371d251d19b48287fbf4925b7efae90b96daa0519b70e14c
+10,FFC 翻盖排线,锁紧排线,AC-One,10-ac,feed,5124,1.0,通过,,20,20,electronics.ffc.flip_lock/v2,9200742a7f60fcb315c0002e478c4d30a08779e59c74d0e85aafc60ddb4b897d
+11,M.2 存储模组,安装存储模组,AC-One,11-ac,feed,7693,1.0,通过,,17,17,electronics.storage.m2_2280/v2,2aa18a58058caa2a41b817c6ce42fc1397c83c2603ff86ec1b3e3a3557c51be1
+12,DIN 导轨继电器,安装 K05 继电器,AC-One,12-ac,feed,8525,1.0,通过,,19,19,cabinet.relay.ns35/v3,90ee865a43bac36a178fc0ea213562ce0e60c1eb149fc6b937a816c961ed2a73
+13,弹簧端子,端子接线,AC-One,13-ac,feed,6127,1.0,通过,,18,18,cabinet.terminal.wire/v2,b16633a4128d05667eb924be4bf08d94c7432fa3230e7fc7c00142ff1fca77f0
+14,弹簧端子,接入与拆线,AC-One,14-ac,feed,11308,1.0,通过,,23,23,cabinet.terminal.service/v2,754fbf5ceac43f29a9c8b61b880fddf08a653a658d5388086e826ad17beee34b
+15,轴承与挡圈,落座、锁止与拉验,AC-One,15-ac,feed,14673,1.0,通过,,30,30,machine.spindle.prove/v2,6285fae793856ec5f3d6d78e3328b8c94b882453936f1250a570ec6d9242178b
+16,轴承与挡圈,轴承落座,AC-One,16-ac,feed,5347,1.0,通过,,14,14,machine.spindle.seat/v2,6dc8df27ce96040c63ff073679ca33a382fa505351bdba4b31a59fb06897d538
+17,轴承与挡圈,安装挡圈,AC-One,17-ac,feed,10198,1.0,通过,,25,25,machine.spindle.retain/v2,0d9b994d49ececc547b2196473b2951eb9603153a72b5b2e29d01a203bf97648
+18,活塞 O 形圈,装入环槽,AC-One,18-ac,feed,7835,1.0,通过,,22,22,hydraulics.seal.install/v2,4ea7d093b70876b6902a0c4983ce409f2beed4fb493cbda419d52714340260ad
+19,活塞 O 形圈,转移到导锥,AC-One,19-ac,feed,4400,1.0,通过,,17,17,hydraulics.seal.transfer/v2,e93e827774598c4b25dee6cd01a25e6c72cebcaa48515b8e74fc589957a2026f
+20,活塞 O 形圈,偏置装配,AC-One,20-ac,feed,7835,1.0,通过,,22,22,hydraulics.seal.offset/v1,bacf2e9023957087ecea9201eee7152e2624ac1317c52b4cdf9a221bea3ff61a
+21,镜片与压圈,安装与预紧,AC-One,21-ac,feed,14537,1.0,通过,,28,28,optics.lens.retain/v1,e390f0df6c3c15962af2bbe1f95c37a6fa383c1e14511a1eeab0a704415345ed
+22,镜片与压圈,镜片落座,AC-One,22-ac,feed,4026,1.0,通过,,18,18,optics.lens.seat/v1,d14fbca1fc8631e3508881a62f231bcad2c9318392724fa185c7176f421725cb
+23,线束走线,走线与拉验,AC-One,23-ac,feed,8236,1.0,通过,,26,26,panel.branch.pull/v1,93d715d22ad4dcda8f90341a44fa56ac6df0f65e9cc16f1ae212d33abfee3b97
+24,线束走线,固定三扣,AC-One,24-ac,feed,7144,1.0,通过,,19,19,panel.branch.retain/v1,61c251735478021eb1d2956b606d421b6513c1e1965a5b4bfb6ea6031fca2ad7
+25,线束走线,按顺序走线,AC-One,25-ac,feed,7141,1.0,通过,,22,22,panel.branch.ordered/v1,00d6a61bcf4ae77dcb72ba9cf5936524c8d98de8aeac0ed26481e1b867155ba4
+26,标定玻片,上片与归还,AC-One,26-ac,feed,14530,1.0,通过,,35,35,metrology.slide.cycle/v2,aa12383380f1ab2746852c14a460c520a74898477baaaf26d85c8010be6a090f
+27,标定玻片,单片取出,AC-One,27-ac,feed,2510,1.0,通过,,16,16,metrology.slide.extract/v2,31dff665af9422d800561f5189f2055aaeda55e663dc4acb719ba6d6de4bf334
+28,标定玻片,放入载台,AC-One,28-ac,feed,7665,1.0,通过,,24,24,metrology.slide.seat/v2,b20423261a8393d1a203b7f55adca5bf68f0e96d6585fcd4f781fed938114394
+29,标定玻片,压夹导入,AC-One,29-ac,feed,8285,1.0,通过,,28,28,metrology.slide.guided/v2,55d5a6b51be55785f5c6b5529026106c3922f4bc423095f3c28a718c21fe3330
+30,双销检具,定位与触测,AC-One,30-ac,feed,12798,1.0,通过,,26,26,metrology.bridge.inspect/v1,130136ae3750904579bb0a3784ccf00e656b2426570a0e079f7f58954067de34
+31,双销检具,提起桥板,AC-One,31-ac,feed,1963,1.0,通过,,11,11,metrology.bridge.lift/v1,9a5086848119b209eb2c5ebed67994ae52efe09b8fa42e8851c482a15b831aa9
+32,双销检具,套入长销,AC-One,32-ac,feed,3766,1.0,通过,,13,13,metrology.bridge.first/v1,fa0468135b8ca02d9c51ffd19c98e5e02d6c15c2951c2c046da16d5a77a26b41
+33,双销检具,双销落座,AC-One,33-ac,feed,6347,1.0,通过,,20,20,metrology.bridge.seat/v1,f48bc08a4bfbc095c75cca2855bd4bab8fed74db047e8cc562289c6a1549da35

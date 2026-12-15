@@ -1,0 +1,176 @@
+{
+  "key": "A1",
+  "mode": "drive",
+  "passed": false,
+  "physics": "a8bfda82fc2cc5b142939bf60bfe0c068073f30e28fe27ecf91a687022e18913",
+  "source": "29fe8026c3ce317b58d42e6961186172fbc93b9b919a3dc4240a2bf7f3c1b65d",
+  "observed": 757840,
+  "impulse": {
+    "screw": {
+      "peak_Ns": 4.005097746845177e-08,
+      "sum_Ns": 1.3323874384101461e-05,
+      "rms_Ns": 7.036027607635469e-09
+    },
+    "L_key": {
+      "peak_Ns": 4.7380107131887803e-08,
+      "sum_Ns": -2.4349139791400486e-06,
+      "rms_Ns": 1.5856140068790911e-09
+    }
+  },
+  "grade": {
+    "mode": "drive",
+    "passed": false,
+    "failed": [
+      "speed"
+    ],
+    "checks": {
+      "no_incident": true,
+      "solver": true,
+      "jaw_penetration": true,
+      "socket": true,
+      "thread": true,
+      "guide": true,
+      "head": true,
+      "feeder": true,
+      "speed": false,
+      "effort": true,
+      "travel": true,
+      "drive.angle": true,
+      "drive.pitch": true,
+      "drive.tool_engaged": true,
+      "drive.grasp_motion": true,
+      "drive.driven": true,
+      "drive.starts_near_target": true,
+      "drive.tool_lift": true,
+      "drive.depth": true,
+      "drive.tilt": true,
+      "drive.drift": true,
+      "drive.bearing": true,
+      "drive.key_removed": true
+    },
+    "detail": {
+      "dt": 0.000125,
+      "ticks": 757840,
+      "peak_speed": 1.3572063320040333,
+      "peak_effort": 0.6446875998854937,
+      "peak_overlap_um": [
+        0.0,
+        12.800604508542818,
+        34.672827738435004,
+        22.146848402424176,
+        6.910646785836065,
+        5.951512499610436,
+        4.148681843846715,
+        3.636840618368043,
+        2.173435264422874,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_solver": 21,
+      "drive": {
+        "turns": 12.001204621421971,
+        "pitch_mm": 0.4991995626082127,
+        "first_engagement": 43256,
+        "gripped_motion": 0.998871245032807,
+        "loaded_motion": 0.9611676267938603,
+        "quarter_turns_with_contact": 48,
+        "reliefs": 23,
+        "depth_mm": 11.988878580508247,
+        "tilt_deg": 0.2067174725764717,
+        "end_range_um": 0.16350006763410363,
+        "tip_offset_mm": 0.009623918638244574,
+        "load_average_N": 0.014224292531398912,
+        "unloaded_ticks": 0,
+        "min_seat_N": 0.02703537768098346,
+        "key_clearance_mm": 6.5200618728359565,
+        "opening": 0.0024570797774895988
+      }
+    }
+  },
+  "validation": 4736,
+  "delta": 1.3500311979441904e-13,
+  "sample": {
+    "depth": 11.988878580508247,
+    "turns": 12.001204621421971,
+    "gap_um": 198.60828737200265,
+    "max_tilt": 0.2067174725764717,
+    "min_load": 0.02703537768098346,
+    "missing": 0,
+    "penetration": [
+      0.0,
+      12.800604508542818,
+      34.672827738435004,
+      22.146848402424176,
+      6.910646785836065,
+      5.951512499610436,
+      4.148681843846715,
+      3.636840618368043,
+      2.173435264422874,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "speed_ratio": 1.3572063320040333,
+    "effort_ratio": 0.6446875998854937,
+    "warn": 0
+  },
+  "ctrl": {
+    "ticks": 757840,
+    "qvel": [
+      0.5180819923106417,
+      0.734231966551185,
+      1.2750039389622776,
+      0.8063200430572681,
+      0.03432959379863587,
+      5.872238857151378,
+      0.07184696455523067,
+      0.07193193559621376
+    ],
+    "velocity_tick": [
+      23430,
+      24349,
+      24508,
+      4026,
+      23359,
+      694899,
+      270483,
+      91443
+    ],
+    "effort": [
+      6.959251680281113,
+      14.537957617285429,
+      17.406565196908332,
+      3.739670165294001,
+      0.14502176692344115,
+      2.079900501312454,
+      1.3568539990658817,
+      1.3555524826014755
+    ],
+    "effort_tick": [
+      23040,
+      24160,
+      24320,
+      4000,
+      5280,
+      97776,
+      13760,
+      13760
+    ],
+    "travel": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "speed_ratio": 1.3572063320040333,
+    "effort_ratio": 0.6446875998854937,
+    "travel_excess": 0.0
+  },
+  "reference": "2e7cf843dcd460779a630ff58cdf3f03907a06d969a969224e99b595a10b21bf",
+  "audit": "73d6c6587a779447110c7630e6cfee9ee5db7b2ad8e1aa5d9ee97521777fe8bc"
+}

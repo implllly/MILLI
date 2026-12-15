@@ -1,0 +1,207 @@
+{
+  "number": 24,
+  "station": "线束走线",
+  "target": "固定三扣",
+  "task": "panel.branch.retain/v1",
+  "mode": "retain",
+  "key": "C10",
+  "note": "跳过末端卡口，三扣未全部固定。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "4e7d923c47cd99ba5aa4b84908a9aeb779a867c938d7f85032c09443acb6a7b8",
+    "source": "5eaaea3d5aefe1eae74281ac28a881c667236a51e18962cb579c3c92afa88475",
+    "source_file": "5eaaea3d5aefe1eae74281ac28a881c667236a51e18962cb579c3c92afa88475",
+    "source_type": "file",
+    "observer": "",
+    "witness": "b527d0fa0ca5bceed47524fae437f20a80c12db076bfa68076d0e3edc6e994ca",
+    "trace": "c1eb26f212fb78f0c09d9af5b68b33445aaf273ff5fcc073fb6cf81ff325da9a"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      100
+    ],
+    [
+      "down",
+      100,
+      405
+    ],
+    [
+      "approach",
+      405,
+      616
+    ],
+    [
+      "take",
+      616,
+      762
+    ],
+    [
+      "loaded",
+      762,
+      851
+    ],
+    [
+      "lift",
+      851,
+      1293
+    ],
+    [
+      "transfer",
+      1293,
+      2125
+    ],
+    [
+      "above",
+      2125,
+      2215
+    ],
+    [
+      "start",
+      2215,
+      2611
+    ],
+    [
+      "seat1",
+      2611,
+      2977
+    ],
+    [
+      "hold1",
+      2977,
+      3068
+    ],
+    [
+      "spread",
+      3068,
+      3253
+    ],
+    [
+      "up",
+      3253,
+      3544
+    ],
+    [
+      "next2",
+      3544,
+      3939
+    ],
+    [
+      "seat2",
+      3939,
+      4281
+    ],
+    [
+      "hold2",
+      4281,
+      4352
+    ],
+    [
+      "release2",
+      4352,
+      4636
+    ],
+    [
+      "land",
+      4636,
+      4935
+    ],
+    [
+      "unload",
+      4935,
+      5012
+    ],
+    [
+      "draw",
+      5012,
+      5372
+    ],
+    [
+      "tension",
+      5372,
+      5576
+    ],
+    [
+      "replace",
+      5576,
+      5922
+    ],
+    [
+      "settle",
+      5922,
+      6030
+    ],
+    [
+      "loose",
+      6030,
+      6248
+    ],
+    [
+      "retract",
+      6248,
+      6717
+    ],
+    [
+      "free",
+      6717,
+      7144
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 7144,
+  "start": "feed",
+  "seconds": 7.144,
+  "step_us": 50.0,
+  "ticks": 142880,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "1dc35d52f6ac196a6ce7daa163f103b0b8f7689a931864f4fb5c76206d1f037a",
+  "action_sha256": "d2c4b66a1498ca08d474890694513d6bda72812e9d163b4915b05fd9e4bc0e4a",
+  "source_run": "wirepath/runs/C10",
+  "planned_steps": 7144,
+  "failed": [
+    "all_housed",
+    "locked",
+    "terminal",
+    "settled"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "61c251735478021eb1d2956b606d421b6513c1e1965a5b4bfb6ea6031fca2ad7",
+    "action_sha256": "ef45cff22ed925c5af2c6e62b896aa0e7ceffacff490fb6d92212153ebfce3ca",
+    "steps": 7144,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

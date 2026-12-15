@@ -1,0 +1,141 @@
+{
+  "number": 33,
+  "station": "双销检具",
+  "target": "双销落座",
+  "task": "metrology.bridge.seat/v1",
+  "mode": "seat",
+  "key": "C04",
+  "note": "仅第一根销接合，未完成双销落座。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "0f81a217e55ecd9d708d471b834045a1937c28dc53aa4abc24226617811a5d8f",
+    "source": "a4fdc97e8823be54168dc3513407275798436e760ab4862b7801efe3e72c3b8f",
+    "source_file": "a4fdc97e8823be54168dc3513407275798436e760ab4862b7801efe3e72c3b8f",
+    "source_type": "file",
+    "observer": "",
+    "witness": "872080578e4eeedad4286bb1b947cb120f56a45954dd821f7a265619305262bd",
+    "trace": "431c4d8c128b110a5929fd852cbc3dc05fb134329a7937dfcfa04b278b57b73d"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      92
+    ],
+    [
+      "select",
+      92,
+      539
+    ],
+    [
+      "approach",
+      539,
+      784
+    ],
+    [
+      "feel",
+      784,
+      900
+    ],
+    [
+      "grip",
+      900,
+      1122
+    ],
+    [
+      "loaded",
+      1122,
+      1210
+    ],
+    [
+      "lift",
+      1210,
+      1678
+    ],
+    [
+      "travel",
+      1678,
+      2527
+    ],
+    [
+      "above",
+      2527,
+      2622
+    ],
+    [
+      "present",
+      2622,
+      3043
+    ],
+    [
+      "leader",
+      3043,
+      3477
+    ],
+    [
+      "standby",
+      3477,
+      3766
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 3766,
+  "start": "feed",
+  "seconds": 3.766,
+  "step_us": 50.0,
+  "ticks": 75320,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "c0a31a2594f1b0a4ee1b25cf7ba421e2de18ff0ca0a62164a7f30759435ad523",
+  "action_sha256": "e107e9398ef81ed43abdf9b15693071afa0aaf574184f834881c99160990d841",
+  "source_run": "datumplate/runs/C04",
+  "planned_steps": 3766,
+  "failed": [
+    "both_locators",
+    "handover",
+    "supported_to_open",
+    "let_go",
+    "settled",
+    "three_rests",
+    "datum",
+    "in_tolerance"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "f48bc08a4bfbc095c75cca2855bd4bab8fed74db047e8cc562289c6a1549da35",
+    "action_sha256": "3d2396eb458d76d2e0675058e73b6b0ff5ebbf597829e1f7457bb992c5bd3753",
+    "steps": 6347,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

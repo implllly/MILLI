@@ -1,0 +1,196 @@
+{
+  "number": 13,
+  "station": "弹簧端子",
+  "target": "端子接线",
+  "task": "cabinet.terminal.wire/v2",
+  "mode": "wire",
+  "key": "H11",
+  "note": "端子接入后未释放和撤离。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "e0b83e6839a33caf59ac4847f4782f7636aada4a1e845174c0592dcf3135057c",
+    "source": "9e839afab3ebc29472baef94b6b4ab0923b52b4d5ee4eafa5c29c0fce364b085",
+    "source_file": "9e839afab3ebc29472baef94b6b4ab0923b52b4d5ee4eafa5c29c0fce364b085",
+    "source_type": "file",
+    "observer": "",
+    "witness": "09ea6d4f5feb4dbbb6e7b4f1f36f01b3b8e08955af0a886efa27d120097351b0",
+    "trace": "77ca0717328642a7743aa920c1ee3c895b3ee498ea468ace11264a976e181b9b"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      170
+    ],
+    [
+      "descend",
+      170,
+      490
+    ],
+    [
+      "align",
+      490,
+      613
+    ],
+    [
+      "grip",
+      613,
+      817
+    ],
+    [
+      "bite",
+      817,
+      903
+    ],
+    [
+      "take",
+      903,
+      1097
+    ],
+    [
+      "lift",
+      1097,
+      1434
+    ],
+    [
+      "carry",
+      1434,
+      2298
+    ],
+    [
+      "near",
+      2298,
+      2619
+    ],
+    [
+      "touch",
+      2619,
+      2742
+    ],
+    [
+      "press",
+      2742,
+      2897
+    ],
+    [
+      "dwell",
+      2897,
+      2959
+    ],
+    [
+      "lead",
+      2959,
+      3199
+    ],
+    [
+      "throat",
+      3199,
+      3473
+    ],
+    [
+      "spring",
+      3473,
+      3733
+    ],
+    [
+      "seat",
+      3733,
+      3860
+    ],
+    [
+      "settle",
+      3860,
+      3915
+    ],
+    [
+      "close",
+      3915,
+      4072
+    ],
+    [
+      "up",
+      4072,
+      4213
+    ],
+    [
+      "loaded",
+      4213,
+      4278
+    ],
+    [
+      "pull",
+      4278,
+      4438
+    ],
+    [
+      "check",
+      4438,
+      4563
+    ],
+    [
+      "relax",
+      4563,
+      4695
+    ],
+    [
+      "verify",
+      4695,
+      4940
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 4940,
+  "start": "feed",
+  "seconds": 4.94,
+  "step_us": 20.0,
+  "ticks": 247000,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "070bc5e7e4ff056915cf236aa56acb2baab3147b7c1fad6b8176787a5eca0a2b",
+  "action_sha256": "cb3cb90cf0a073638cb0ca020e80000a58f8207c90ff42dda88e2f3d5941e8ed",
+  "source_run": "springwire/runs/H11",
+  "planned_steps": 4940,
+  "failed": [
+    "released",
+    "withdraw"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal",
+      "choice": "centre"
+    },
+    "file_sha256": "b16633a4128d05667eb924be4bf08d94c7432fa3230e7fc7c00142ff1fca77f0",
+    "action_sha256": "f7e88170f8920a11ef60dc75f7afef1ec6988e6862bb9dcd677f08dd3e70d5af",
+    "steps": 6127,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

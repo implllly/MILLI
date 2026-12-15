@@ -1,0 +1,230 @@
+{
+  "number": 11,
+  "station": "M.2 存储模组",
+  "target": "安装存储模组",
+  "task": "electronics.storage.m2_2280/v2",
+  "mode": "install",
+  "key": "N04",
+  "note": "装配顺序与接触条件未通过。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "2ded4abcb2e47e12c34f9b49666fb58b3ea2a0f444a62970df9df2e77c687e14",
+    "source": "7cf5402a061f9ee174f1b3acc537648a8deed162a33247a7c444a5b9e7d746e0",
+    "source_file": "7cf5402a061f9ee174f1b3acc537648a8deed162a33247a7c444a5b9e7d746e0",
+    "source_type": "file",
+    "observer": "",
+    "witness": "ad936ef773b4e2d5599b5d60074a9487d2994810d56b75bad7d827a787a4c489",
+    "trace": "664440b7b1603307c6a0569ab46d0addaf6b56ba30b17fa71c10ff51c1d4fefc"
+  },
+  "phases": [
+    [
+      "look",
+      0,
+      62
+    ],
+    [
+      "approach",
+      62,
+      564
+    ],
+    [
+      "descend",
+      564,
+      760
+    ],
+    [
+      "rest",
+      760,
+      797
+    ],
+    [
+      "level",
+      797,
+      1023
+    ],
+    [
+      "near",
+      1023,
+      1222
+    ],
+    [
+      "bite",
+      1222,
+      1450
+    ],
+    [
+      "grip",
+      1450,
+      1653
+    ],
+    [
+      "hold",
+      1653,
+      1685
+    ],
+    [
+      "lift",
+      1685,
+      1872
+    ],
+    [
+      "cross",
+      1872,
+      2388
+    ],
+    [
+      "aim",
+      2388,
+      2591
+    ],
+    [
+      "entry",
+      2591,
+      3372
+    ],
+    [
+      "pause",
+      3372,
+      3399
+    ],
+    [
+      "fold",
+      3399,
+      4045
+    ],
+    [
+      "seat",
+      4045,
+      4152
+    ],
+    [
+      "dwell",
+      4152,
+      4193
+    ],
+    [
+      "approach_cam",
+      4193,
+      4706
+    ],
+    [
+      "approach_down",
+      4706,
+      4802
+    ],
+    [
+      "lower",
+      4802,
+      4962
+    ],
+    [
+      "turn",
+      4962,
+      5567
+    ],
+    [
+      "wait",
+      5567,
+      5612
+    ],
+    [
+      "off",
+      5612,
+      5676
+    ],
+    [
+      "retract",
+      5676,
+      5836
+    ],
+    [
+      "cam_off",
+      5836,
+      5934
+    ],
+    [
+      "leave_cam",
+      5934,
+      6429
+    ],
+    [
+      "release",
+      6429,
+      6561
+    ],
+    [
+      "clear",
+      6561,
+      6840
+    ],
+    [
+      "settle",
+      6840,
+      7066
+    ],
+    [
+      "out",
+      7066,
+      7529
+    ],
+    [
+      "terminal",
+      7529,
+      7693
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 7693,
+  "start": "feed",
+  "seconds": 7.693,
+  "step_us": 25.0,
+  "ticks": 307720,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "5c0b79f148459930925de15df8338c0dd4c3bebdfe142130bffa882fff55a778",
+  "action_sha256": "001ad9e45dab26a0736b6be1e655b135d440e09e2107222e61517257f2fa4305",
+  "source_run": "edgekey/dual/N04",
+  "planned_steps": null,
+  "failed": [
+    "order",
+    "contacts"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "2aa18a58058caa2a41b817c6ce42fc1397c83c2603ff86ec1b3e3a3557c51be1",
+    "action_sha256": "0ebd846a5ca5e8d1cd9fe4697dff33eade26756d85bcd8104d69e1cac10313f4",
+    "steps": 7693,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

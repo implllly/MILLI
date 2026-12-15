@@ -1,0 +1,157 @@
+{
+  "seed": 0,
+  "config": {
+    "task": "electronics.power.type_c/v2",
+    "protocol": {
+      "observation": "rgb_proprio",
+      "command": "joint",
+      "start": "feed",
+      "cameras": [
+        "head",
+        "robotwin_wrist"
+      ],
+      "width": 320,
+      "stride": 2,
+      "samples": 4,
+      "render_threads": 1,
+      "language": "zh",
+      "hz": 50,
+      "horizon": 2,
+      "maximum_chunk": 12,
+      "reward": "sparse"
+    },
+    "options": {
+      "arm": "piper",
+      "precision": "full",
+      "layout": "opm1~usb_c~piper~0~413333~-6223~-59417~543~5787~41014",
+      "variant": "nominal"
+    }
+  },
+  "steps": 2,
+  "queries": 2,
+  "sim_wall_s": 29.960641513986047,
+  "policy_ms_median": 0.09578200115356594,
+  "policy_ms_p95": 0.09826960595091805,
+  "action_sha256": "9301d6495048aaaf9bd500fa724e8d294d28ec8de4e409c6b3405619c3673a31",
+  "observation_chain": "d881f61d1e0a11ec93bf74eee229404a233c997bfe0dbabf6e20f24fc9864b50",
+  "metrics": {
+    "v": "dual-1.0",
+    "fault": "",
+    "strict": false,
+    "feed_lift": false,
+    "inserted_and_retained": false,
+    "elapsed_s": 0.04,
+    "prefix_s": 0.0,
+    "prefix_steps": 0,
+    "start_part_mm_deg": null,
+    "dt": 1.2499999999999999e-05,
+    "ticks": 3200,
+    "end_state": "d21737be5b2401bc6785093b28a3753f5cd377c8bf979ef6bfb13cda1188a248",
+    "integrator_trace": "9dc76de396986691cb450aaa786c0930c548d8bed884293f9d47899bc86a0d1e",
+    "detail": {
+      "item": "c",
+      "elapsed_s": 0.039999999999999994,
+      "ticks": 3200,
+      "dt": 1.2499999999999999e-05,
+      "contact_count": 0,
+      "desired_contacts": 16,
+      "pin_minimum_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrong_pair_N": 0.0,
+      "unplanned_robot_N": 0.0,
+      "forbidden": [],
+      "fixture_N": 0.0,
+      "fixture_pair": [],
+      "depth_range_mm": [
+        -103.45700037035519,
+        -103.45283955116861
+      ],
+      "depth_target_mm": 4.8,
+      "max_lateral_mm": 21.787783673842497,
+      "raw_depth_mm": -103.45283990718772,
+      "at_stop_N": 0.0,
+      "stop_peak_N": 0.0,
+      "max_average5_stop_N": 0.0,
+      "detent_min_N": [
+        0.0,
+        0.0
+      ],
+      "rotation_deg": 0.003009591695739993,
+      "jaw_separation_from_part_mm": 63.540389230508346,
+      "pad_residual_N": 0.0,
+      "max_backing_travel_mm": 0.0,
+      "peak_jaw_N": 0.0,
+      "max_all_um": 3.4252124516340188,
+      "worst_pair": [
+        "cable3",
+        "vinyl"
+      ],
+      "max_internal_um": 0.0,
+      "internal_pair": [],
+      "max_signal_um": 0.0,
+      "max_iterations": 23,
+      "duration_carried_s": 0.0,
+      "unsupported_ticks": 0,
+      "vertical_lift_mm": 0.006000000000000227,
+      "settled_um": 6.418513779784973,
+      "shell_to_tongue_N": 0.0,
+      "insert_to_tongue_N": 0.0,
+      "shield_to_land_N": 0.0,
+      "shield": "formed4",
+      "rear_spring_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ramp_max_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "checks": {
+        "carry": false,
+        "retained": false,
+        "contacts": false,
+        "depth": false,
+        "alignment": false,
+        "released": true,
+        "stationary": false,
+        "no_strike": true,
+        "force": true,
+        "travel": true,
+        "resolution": true,
+        "solver": true,
+        "isolated": true,
+        "backed": false
+      },
+      "pass": false,
+      "fails": [
+        "carry",
+        "retained",
+        "contacts",
+        "depth",
+        "alignment",
+        "stationary",
+        "backed"
+      ]
+    }
+  }
+}

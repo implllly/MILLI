@@ -1,0 +1,27 @@
+{
+  "key": "N05",
+  "source": "reports/PrecisionBench-OR11-offset.csv",
+  "source_sha256": "af37f9f9144113110279922f250b7a35606a3f3274afe8a0e67f2a0fb251413b",
+  "type": "开发记录",
+  "note": "1.2 mm 偏置下触发压力中止。",
+  "failed_record": {
+    "key": "N05",
+    "radius_mm": "1.2",
+    "seed": "9840",
+    "local_x_mm": "1.1770597142169001",
+    "local_y_mm": "0.23351751362077516",
+    "completed": "False",
+    "passed": "False",
+    "seconds": "5.4659999999622375",
+    "cutoff": "pressure",
+    "missing": "tools_clear|force|press|pass_shoulder|snap|compression|all_sectors|continuous_support|gravity",
+    "transferred": "True",
+    "axial_margin_mm": "-14.466106844069358",
+    "peak_press_N": "-0.0",
+    "end_contacts": "0.0",
+    "q_initial_sha256": "be171aeb518cfcd7a42087ef7130b10d13bfeb97f7d846741d3b6afe9928af64",
+    "planned_actions_sha256": "de71d08ec9dc0cbd2670a5996a8131f59e0d188d986965996c77923421d06733",
+    "executed_sha256": "b14e20d4b14e3d356915e331ef1c04a6271788fa405bcbd64c98a1c1ac577a02",
+    "observer_sha256": "5cd879eb8198aeb0ddb352073237ceaabb61046775b2965d322293a849905dda"
+  }
+}

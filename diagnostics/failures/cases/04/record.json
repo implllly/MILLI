@@ -1,0 +1,76 @@
+{
+  "number": 4,
+  "station": "M3 螺钉与扳手",
+  "target": "半插",
+  "task": "mechanical.m3.half/v1",
+  "mode": "half",
+  "key": "early / ac / 0",
+  "note": "在 3 mm 指令处提前松开，最终入孔仍未满足受控半插要求。",
+  "strict": false,
+  "warning": "独立 M3 半插工装 v2，目录基础任务为 v1。",
+  "source": {
+    "original": "13b9fcb03aa9186335cdcc94b44c043e975e9e7c2fdfaef37ff39b2ebba3a8b5",
+    "source": "9834d2bbc531e1281d4e8f42e01484361d96adb269b68e23f258c24cb3475db0",
+    "source_file": "9834d2bbc531e1281d4e8f42e01484361d96adb269b68e23f258c24cb3475db0",
+    "source_type": "file",
+    "episode": "e92556da63d414c82fd8ee6144656f8181f679026696091fccc28c83b883df96",
+    "diagnostic": "e25861c655ad5e7526bd343eb22f3a1d52013d1adeb62e6479b7ef6adba7244b"
+  },
+  "phases": [],
+  "source_task": "mechanical.m3.half/v2",
+  "source_build": "66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57",
+  "origin": "episode",
+  "end": "complete",
+  "hz": 200,
+  "width": 8,
+  "arm": "ac",
+  "steps": 1174,
+  "start": "feed",
+  "seconds": 5.87,
+  "options": {
+    "arm": "ac",
+    "precision": "full",
+    "layout": "m3w2~0",
+    "variant": "nominal"
+  },
+  "step_us": 125.0,
+  "ticks": 46960,
+  "command": "pose_base",
+  "fault": "",
+  "action_sha256": "9dcaff283f0414a192fc8e0e63e389dde4a0336bbb4cb0c6998ac1f24c258b6e",
+  "failed": [
+    "thread",
+    "transport.held_across",
+    "transport.controlled_entry",
+    "transport.unsupported_by_gripper"
+  ],
+  "source_episode": "NAS/raw/ScrewPaired01-3.00/ac-0.npz",
+  "seed": 0,
+  "observation": "state",
+  "precision": "full",
+  "columns": [
+    "x_m",
+    "y_m",
+    "z_m",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "layout": "variable",
+      "precision": "full",
+      "variant": "nominal"
+    },
+    "file_sha256": "9af2292de9968e9da3c5f2c80665301151da7f96f2c2b196492c949d3360b710",
+    "action_sha256": "904bab724a293e5ba95274ac3ab1be5549b682795cc08fca1d1fcf3b0c1664a1",
+    "steps": 5802,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

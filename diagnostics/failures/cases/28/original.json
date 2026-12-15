@@ -1,0 +1,30 @@
+{
+  "key": "C01",
+  "source": "reports/PrecisionBench-MS14-regrade.csv",
+  "source_sha256": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+  "type": "既有记录重判",
+  "note": "载台共同承重 5.8 ms，未达 10 ms。",
+  "failed_record": {
+    "key": "C01",
+    "condition": "seat",
+    "task": "guided",
+    "before": "True",
+    "revised": "False",
+    "extract": "False",
+    "seat": "False",
+    "guided": "False",
+    "cycle": "False",
+    "revised_failures": "stage_overlap|gripped_to_seat",
+    "first_s": "1.2926",
+    "supported_ms": "5.8",
+    "until_open_ms": "",
+    "stable": "False",
+    "carried": "False",
+    "return_ms": "0.0",
+    "return_to_open_ms": "",
+    "returned": "False",
+    "carried_back": "False",
+    "loss_before_exit_ms": "0.75",
+    "loss_outside_ms": "0.0"
+  }
+}

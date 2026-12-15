@@ -1,0 +1,205 @@
+{
+  "number": 12,
+  "station": "DIN 导轨继电器",
+  "target": "安装 K05 继电器",
+  "task": "cabinet.relay.ns35/v3",
+  "mode": "mount",
+  "key": "P16",
+  "note": "狭窄布置下与邻件发生干涉。",
+  "strict": false,
+  "warning": "历史动作对应 ns35/v2，目录为 ns35/v3。",
+  "source": {
+    "original": "e1523b159252bd62c9822778f9d8a4f43d46721c1083fe30aa18d2b97f70cf6e",
+    "source": "fe84ff2c23bd5c0ee288ab97c8ba4c8bf7b281841198b9c119384f417cc70981",
+    "source_file": "fe84ff2c23bd5c0ee288ab97c8ba4c8bf7b281841198b9c119384f417cc70981",
+    "source_type": "file",
+    "episode": "0e44b765491bcf03fe8ffa726af5cbce8108dbd6062e0196c14ca8989cfee893",
+    "observer": "75f4ef2643a303cb144a53e2774e3a1147f429591981fb54968a9ba521fbafa6",
+    "witness": "2eb9904bf87eff48bdf55db559b9b5a88e7eec22ee04e28d3fbdd0f408241dc6",
+    "trace": "7168a93b20ba383e3e465c5f4031405de8e2475919046fc2c30d5e84e40a76e5"
+  },
+  "phases": [
+    [
+      "view",
+      0,
+      77
+    ],
+    [
+      "arrive",
+      77,
+      985
+    ],
+    [
+      "descend",
+      985,
+      1337
+    ],
+    [
+      "settle",
+      1337,
+      1442
+    ],
+    [
+      "pick",
+      1442,
+      1741
+    ],
+    [
+      "narrow",
+      1741,
+      1881
+    ],
+    [
+      "grip",
+      1881,
+      2154
+    ],
+    [
+      "bite",
+      2154,
+      2233
+    ],
+    [
+      "lift",
+      2233,
+      2676
+    ],
+    [
+      "carry",
+      2676,
+      3638
+    ],
+    [
+      "approach",
+      3638,
+      4062
+    ],
+    [
+      "lower",
+      4062,
+      4356
+    ],
+    [
+      "thread",
+      4356,
+      4773
+    ],
+    [
+      "hang",
+      4773,
+      4904
+    ],
+    [
+      "snap",
+      4904,
+      5698
+    ],
+    [
+      "dwell",
+      5698,
+      5843
+    ],
+    [
+      "pull",
+      5843,
+      6033
+    ],
+    [
+      "check",
+      6033,
+      6144
+    ],
+    [
+      "relax",
+      6144,
+      6326
+    ],
+    [
+      "release",
+      6326,
+      6560
+    ],
+    [
+      "free",
+      6560,
+      6637
+    ],
+    [
+      "retreat",
+      6637,
+      7163
+    ],
+    [
+      "leave",
+      7163,
+      8083
+    ],
+    [
+      "verify",
+      8083,
+      8318
+    ]
+  ],
+  "source_task": "cabinet.relay.ns35/v2",
+  "source_build": null,
+  "origin": "episode",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 8318,
+  "start": "feed",
+  "seconds": 8.318,
+  "step_us": 25.0,
+  "ticks": 332720,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "d620f38371c7f14afed93cf47757a7aac1fc1b5a8d79e290943277ca21e35a87",
+  "action_sha256": "b2292815248e2ac765f5f22e85a2ed08c10d166ac92878ac026e9552290e53d2",
+  "source_run": "railmount/runs/P16",
+  "planned_steps": 8318,
+  "failed": [
+    "no_interference"
+  ],
+  "options": {
+    "arm": "ac",
+    "precision": "full",
+    "layout": "jitter",
+    "variant": "crowded"
+  },
+  "source_episode": "experiments/shared/D258-P16.npz",
+  "seed": 6617,
+  "observation": "proprio",
+  "precision": "full",
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "inspect",
+      "variant": "nominal"
+    },
+    "file_sha256": "90ee865a43bac36a178fc0ea213562ce0e60c1eb149fc6b937a816c961ed2a73",
+    "action_sha256": "5be78ed5f0d47ee273a369f9f099f9eed262326a774910861c9227e7872fd49c",
+    "steps": 8525,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

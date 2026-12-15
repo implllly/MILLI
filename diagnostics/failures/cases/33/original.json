@@ -1,0 +1,130 @@
+{
+  "key": "C04",
+  "source": "experiments/datumplate/runs/C04/grades.json",
+  "source_sha256": "a4fdc97e8823be54168dc3513407275798436e760ab4862b7801efe3e72c3b8f",
+  "type": "分项目标判定",
+  "note": "仅第一根销接合，未完成双销落座。",
+  "failed_record": {
+    "strict": false,
+    "detail": {
+      "mode": "seat",
+      "events_s": {
+        "stock": 0.0008,
+        "grasp": 0.959,
+        "lift": 1.4132,
+        "leader": 3.40985,
+        "dual": null,
+        "shared": null,
+        "release": null,
+        "seated": null
+      },
+      "weight_N": 0.6351553872805006,
+      "grip_lapse_to_transfer_ms": null,
+      "grip_lapse_to_primary_ms": 0.15,
+      "phase1_held_ms": 295.2,
+      "sharing_ms": 0.0,
+      "total_mount_force_N": 0.0,
+      "support_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "support_max_height_um": 9937.604539277414,
+      "arm_speed_ratio": 0.5443580215859247,
+      "arm_effort_ratio": 0.04312528051637009,
+      "min_straight": [
+        {
+          "index": 0,
+          "contained": false,
+          "clearance_um": null,
+          "straight_mm": null
+        },
+        {
+          "index": 1,
+          "contained": false,
+          "clearance_um": null,
+          "straight_mm": null
+        }
+      ],
+      "final_error_um": [
+        12.332465638863255,
+        2.878726902169504,
+        9905.048035268834
+      ],
+      "bottom_depth_mm": [
+        6.621601369495288,
+        -1.3317003529042815
+      ],
+      "bottom_offset_um": [
+        9.679145782350142,
+        9.447565715468047
+      ],
+      "end_yaw_deg": -0.0004627065437996871,
+      "end_tilt_deg": 0.043731894427740114,
+      "depth_um": 0.6579865282654951,
+      "pin_depth_um": [
+        0.2898007501951275,
+        0.0
+      ],
+      "peak_normal_N": 3.446645402006804,
+      "peak_jaw_N": 3.878549191539413,
+      "max_load_N": 11.827995558468128,
+      "max_pin_N": [
+        5.8573023463740554,
+        0.0
+      ],
+      "contacts": 12,
+      "solver": 12,
+      "gauge": {
+        "count": 0,
+        "sequence": [],
+        "visits": [],
+        "peak_N": 0.0,
+        "mistarget": 0,
+        "free_um": -99.56417910447713,
+        "expected_um": -99.56417910447762
+      },
+      "geometry": {
+        "radius": 0.009999999999999787,
+        "primary_motion": 0.009999999999999787,
+        "secondary_motion": 0.039379695822761906,
+        "double_round": 0.019999999999999574,
+        "aligned": 0.04937969582276169,
+        "rectified": 0.04937969582276169
+      },
+      "checks": {
+        "source": true,
+        "proper_face": true,
+        "took": true,
+        "lifted": true,
+        "held_out": true,
+        "tool_clear": true,
+        "joint_limits": true,
+        "stroke": true,
+        "loads": true,
+        "numerical": true,
+        "primary": true,
+        "carried": true,
+        "both_locators": false,
+        "handover": false,
+        "supported_to_open": false,
+        "let_go": false,
+        "settled": false,
+        "three_rests": false,
+        "datum": false,
+        "in_tolerance": false
+      },
+      "passed": false,
+      "failed": [
+        "both_locators",
+        "handover",
+        "supported_to_open",
+        "let_go",
+        "settled",
+        "three_rests",
+        "datum",
+        "in_tolerance"
+      ]
+    }
+  }
+}

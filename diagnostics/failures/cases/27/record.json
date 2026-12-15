@@ -1,0 +1,210 @@
+{
+  "number": 27,
+  "station": "标定玻片",
+  "target": "单片取出",
+  "task": "metrology.slide.extract/v2",
+  "mode": "extract",
+  "key": "C11",
+  "note": "取错玻片，指定单片取出条件未满足。",
+  "strict": false,
+  "warning": "按单片取出目标读取分项，旧表详列的是压夹导入。",
+  "source": {
+    "original": "0e1f71226895da1f4938e579b0b3b8ff05ea38c2cd18f5479f4704437c4394bc",
+    "source": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+    "source_file": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+    "source_type": "file",
+    "observer": "",
+    "witness": "8b7163b12bcea40b24968d524e92307e0deef97f96818da7b019b31507b40a5e",
+    "trace": "c35504e3bb3eeef8a5b9194e25967faa6ed574ec33df6993e46b220e2df18784"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      94
+    ],
+    [
+      "select",
+      94,
+      572
+    ],
+    [
+      "lower",
+      572,
+      899
+    ],
+    [
+      "approach",
+      899,
+      1055
+    ],
+    [
+      "feel",
+      1055,
+      1231
+    ],
+    [
+      "grip",
+      1231,
+      1463
+    ],
+    [
+      "loaded",
+      1463,
+      1551
+    ],
+    [
+      "extract",
+      1551,
+      1824
+    ],
+    [
+      "lift",
+      1824,
+      2225
+    ],
+    [
+      "precontact",
+      2225,
+      2451
+    ],
+    [
+      "preload",
+      2451,
+      2638
+    ],
+    [
+      "open",
+      2638,
+      2997
+    ],
+    [
+      "cross",
+      2997,
+      3886
+    ],
+    [
+      "above",
+      3886,
+      3966
+    ],
+    [
+      "present",
+      3966,
+      4368
+    ],
+    [
+      "lower_stage",
+      4368,
+      4603
+    ],
+    [
+      "slide",
+      4603,
+      4895
+    ],
+    [
+      "land",
+      4895,
+      5071
+    ],
+    [
+      "let_go",
+      5071,
+      5252
+    ],
+    [
+      "left_clear",
+      5252,
+      5583
+    ],
+    [
+      "ease",
+      5583,
+      5904
+    ],
+    [
+      "release",
+      5904,
+      6449
+    ],
+    [
+      "relax",
+      6449,
+      6684
+    ],
+    [
+      "settle",
+      6684,
+      6821
+    ],
+    [
+      "withdraw",
+      6821,
+      7335
+    ],
+    [
+      "free",
+      7335,
+      7665
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 7665,
+  "start": "feed",
+  "seconds": 7.665,
+  "step_us": 50.0,
+  "ticks": 153300,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "0dbb68b0d864846262f6be746f58aeebf4ac6ffa14ff98f49236260e73b5d979",
+  "action_sha256": "e4579f40977e9dd5f7c2ef0b228bc8d667cd8d195b537e1bd5cc62baed77bda5",
+  "source_run": "microstage/runs/C11",
+  "planned_steps": 7665,
+  "failed": [
+    "label_at_pick",
+    "extracted",
+    "lifted",
+    "held_together",
+    "only_target",
+    "still_holding"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal",
+      "marking": "plain"
+    },
+    "file_sha256": "31dff665af9422d800561f5189f2055aaeda55e663dc4acb719ba6d6de4bf334",
+    "action_sha256": "2e0c7cf56ecdcfca72336b5019485d4e1f2fc60bbc9a7c82462a2630ab3e3909",
+    "steps": 2510,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

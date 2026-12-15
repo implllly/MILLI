@@ -1,0 +1,68 @@
+{
+  "number": 8,
+  "station": "M3 螺钉与扳手",
+  "target": "完整装拆",
+  "task": "mechanical.m3.cycle/v1",
+  "mode": "cycle",
+  "key": "L01 / 104716",
+  "note": "已完成拧紧，尚未反拧至起始牙。取原完整装拆轨迹前 104.716 秒。",
+  "strict": false,
+  "warning": "取原轨迹前 104.716 秒，截段后按完整装拆目标判定。",
+  "source": {
+    "original": "25e56cd426d57ae86d9c2bfa91afbe1754bb3df9439e3a8d24e0b926865756d3",
+    "source": "b4b373e33394f4b3c67b0da90ff4dc66c1e3f1da490100e34cca4e9d875a642a",
+    "source_file": "c8319e6daf2903d2b55a5553465a7cdcca3ec25240762dd66a6c937b936e4c04",
+    "source_type": "observer_bytes"
+  },
+  "phases": [],
+  "source_task": "mechanical.m3.cycle/v1",
+  "source_build": null,
+  "origin": "prefix",
+  "end": "prefix",
+  "arm": "ac",
+  "hz": 1000,
+  "width": 7,
+  "steps": 104716,
+  "start": "feed",
+  "seconds": 104.716,
+  "command": "joint",
+  "options": {
+    "arm": "ac",
+    "layout": "fixture",
+    "precision": "full",
+    "variant": "nominal"
+  },
+  "failed": [
+    "back_at_thread_start"
+  ],
+  "ticks": 837728,
+  "step_us": 125.0,
+  "action_sha256": "e4bea4851be262de5761236dc0fb1322006dd431cff176998234b612716ae4bc",
+  "fault": "",
+  "parent_sha256": "7ccf3ebd637e42718e7578edba362d66dcc77062d10b09c0cb2173bfee976359",
+  "parent_steps": 209820,
+  "columns": [
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "layout": "fixture",
+      "precision": "full",
+      "variant": "nominal"
+    },
+    "file_sha256": "7ccf3ebd637e42718e7578edba362d66dcc77062d10b09c0cb2173bfee976359",
+    "action_sha256": "b8c98b26152c94cf8060d832007971f1db737d5376b22d1443b22f433147a9f4",
+    "steps": 209820,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

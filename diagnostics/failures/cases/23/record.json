@@ -1,0 +1,201 @@
+{
+  "number": 23,
+  "station": "线束走线",
+  "target": "走线与拉验",
+  "task": "panel.branch.pull/v1",
+  "mode": "proof",
+  "key": "C02",
+  "note": "走线完成但未执行拉验。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "1881fb2b7205ab0de8fe87987c0a70beb59288e6885032954cf098785e99843e",
+    "source": "f2dea1366db817c023b47ddb1e3449231f39181fcd519be0d2b614ee7a8ea725",
+    "source_file": "f2dea1366db817c023b47ddb1e3449231f39181fcd519be0d2b614ee7a8ea725",
+    "source_type": "file",
+    "observer": "",
+    "witness": "1892d05daf211c8044bd4275ff4ae5199433a773d06b47ab37337b1faa835494",
+    "trace": "03ed28b4a1624b35c46eae68442a1d1ef268158a3c89dd29f97d517a753169b9"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      100
+    ],
+    [
+      "down",
+      100,
+      405
+    ],
+    [
+      "approach",
+      405,
+      616
+    ],
+    [
+      "take",
+      616,
+      762
+    ],
+    [
+      "loaded",
+      762,
+      851
+    ],
+    [
+      "lift",
+      851,
+      1293
+    ],
+    [
+      "transfer",
+      1293,
+      2125
+    ],
+    [
+      "above",
+      2125,
+      2215
+    ],
+    [
+      "start",
+      2215,
+      2611
+    ],
+    [
+      "seat1",
+      2611,
+      2977
+    ],
+    [
+      "hold1",
+      2977,
+      3068
+    ],
+    [
+      "spread",
+      3068,
+      3253
+    ],
+    [
+      "up",
+      3253,
+      3544
+    ],
+    [
+      "next2",
+      3544,
+      3939
+    ],
+    [
+      "seat2",
+      3939,
+      4281
+    ],
+    [
+      "hold2",
+      4281,
+      4352
+    ],
+    [
+      "release2",
+      4352,
+      4636
+    ],
+    [
+      "next3",
+      4636,
+      5031
+    ],
+    [
+      "seat3",
+      5031,
+      5373
+    ],
+    [
+      "hold3",
+      5373,
+      5444
+    ],
+    [
+      "release3",
+      5444,
+      5728
+    ],
+    [
+      "land",
+      5728,
+      6027
+    ],
+    [
+      "loose",
+      6027,
+      6245
+    ],
+    [
+      "retract",
+      6245,
+      6714
+    ],
+    [
+      "free",
+      6714,
+      7141
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 7141,
+  "start": "feed",
+  "seconds": 7.141,
+  "step_us": 50.0,
+  "ticks": 142820,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "d80081d78b60373c330e3b5410999bd418815733a65315298f594cb05804d41b",
+  "action_sha256": "b69173ba37b74d352537dabea51f45858771f527f3cdebe1cc9978e8ed26ab06",
+  "source_run": "wirepath/runs/C02",
+  "planned_steps": 7141,
+  "failed": [
+    "lift_challenge",
+    "loaded_clip",
+    "return_after_test"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "93d715d22ad4dcda8f90341a44fa56ac6df0f65e9cc16f1ae212d33abfee3b97",
+    "action_sha256": "08f9a5ed8737bcc79c19bfb6eb4836263e2542c985de2edc63d88aadba717a0b",
+    "steps": 8236,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

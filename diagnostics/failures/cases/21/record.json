@@ -1,0 +1,340 @@
+{
+  "number": 21,
+  "station": "镜片与压圈",
+  "target": "安装与预紧",
+  "task": "optics.lens.retain/v1",
+  "mode": "assemble",
+  "key": "F24",
+  "note": "预紧行程不足，未通过压力与螺纹判定。",
+  "strict": false,
+  "warning": "",
+  "source": {
+    "original": "ba255aff68a25fd346ef2ab6dd5978a51a3c945c04b90851ec75ab51d844e8de",
+    "source": "dea5652304d84dac5a39b3ff94adb4a2780d0ccdd7eca67739fc3e2330ccb138",
+    "source_file": "dea5652304d84dac5a39b3ff94adb4a2780d0ccdd7eca67739fc3e2330ccb138",
+    "source_type": "file",
+    "observer": "",
+    "witness": "24a92b4ba56fab5fb41dd1625c72f2cc7520999186806e22ffc9372fbf8b13f4",
+    "trace": "d3c5896294e995a0d8ae8a0d24e37bc51f4d3af863cc2d590a77aeb262b6fdf1"
+  },
+  "phases": [
+    [
+      "reset",
+      0,
+      71
+    ],
+    [
+      "down",
+      71,
+      373
+    ],
+    [
+      "edge",
+      373,
+      610
+    ],
+    [
+      "graspleft",
+      610,
+      672
+    ],
+    [
+      "extract",
+      672,
+      1049
+    ],
+    [
+      "move",
+      1049,
+      1820
+    ],
+    [
+      "align",
+      1820,
+      2146
+    ],
+    [
+      "place",
+      2146,
+      2339
+    ],
+    [
+      "rest",
+      2339,
+      2406
+    ],
+    [
+      "release",
+      2406,
+      2635
+    ],
+    [
+      "away",
+      2635,
+      3008
+    ],
+    [
+      "leave",
+      3008,
+      3639
+    ],
+    [
+      "restleft",
+      3639,
+      3845
+    ],
+    [
+      "check",
+      3845,
+      4026
+    ],
+    [
+      "dip",
+      4026,
+      4320
+    ],
+    [
+      "span",
+      4320,
+      4435
+    ],
+    [
+      "grip",
+      4435,
+      4502
+    ],
+    [
+      "unrack",
+      4502,
+      4870
+    ],
+    [
+      "carry",
+      4870,
+      5623
+    ],
+    [
+      "preload",
+      5623,
+      5999
+    ],
+    [
+      "start",
+      5999,
+      6169
+    ],
+    [
+      "turn0",
+      6169,
+      6814
+    ],
+    [
+      "dwell0",
+      6814,
+      6871
+    ],
+    [
+      "fold0",
+      6871,
+      6937
+    ],
+    [
+      "return0",
+      6937,
+      7492
+    ],
+    [
+      "grip0",
+      7492,
+      7563
+    ],
+    [
+      "pause0",
+      7563,
+      7585
+    ],
+    [
+      "turn1",
+      7585,
+      8230
+    ],
+    [
+      "dwell1",
+      8230,
+      8287
+    ],
+    [
+      "fold1",
+      8287,
+      8353
+    ],
+    [
+      "return1",
+      8353,
+      8908
+    ],
+    [
+      "grip1",
+      8908,
+      8979
+    ],
+    [
+      "pause1",
+      8979,
+      9001
+    ],
+    [
+      "turn2",
+      9001,
+      9646
+    ],
+    [
+      "dwell2",
+      9646,
+      9703
+    ],
+    [
+      "fold2",
+      9703,
+      9769
+    ],
+    [
+      "return2",
+      9769,
+      10324
+    ],
+    [
+      "grip2",
+      10324,
+      10395
+    ],
+    [
+      "pause2",
+      10395,
+      10417
+    ],
+    [
+      "turn3",
+      10417,
+      11062
+    ],
+    [
+      "dwell3",
+      11062,
+      11119
+    ],
+    [
+      "fold3",
+      11119,
+      11185
+    ],
+    [
+      "return3",
+      11185,
+      11740
+    ],
+    [
+      "grip3",
+      11740,
+      11811
+    ],
+    [
+      "pause3",
+      11811,
+      11833
+    ],
+    [
+      "turn4",
+      11833,
+      12478
+    ],
+    [
+      "dwell4",
+      12478,
+      12535
+    ],
+    [
+      "fold4",
+      12535,
+      12601
+    ],
+    [
+      "clear",
+      12601,
+      12882
+    ],
+    [
+      "restore",
+      12882,
+      13453
+    ],
+    [
+      "home",
+      13453,
+      14125
+    ],
+    [
+      "stow",
+      14125,
+      14333
+    ],
+    [
+      "audit",
+      14333,
+      14537
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 14537,
+  "start": "feed",
+  "seconds": 14.537,
+  "step_us": 50.0,
+  "ticks": 290740,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "9b64e9cd1827e1e451774c9ed676ccc4d4d97bf4f6fa6e38a5a4f190c298ef11",
+  "action_sha256": "d975eda049bd194950ad4332995f0541e228982199c8fdd882556ae66fcdb2f6",
+  "source_run": "opticalseat/runs/F24",
+  "planned_steps": 14537,
+  "failed": [
+    "pressure",
+    "threaded"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "e390f0df6c3c15962af2bbe1f95c37a6fa383c1e14511a1eeab0a704415345ed",
+    "action_sha256": "df082899627124e3c9e34248f6f15ff585aea935640a456f169e63f6bc0ed0e0",
+    "steps": 14537,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

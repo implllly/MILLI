@@ -1,0 +1,34 @@
+﻿编号,工位,任务,记录覆盖,参考动作检查项数,基础本体,基础配置,扩展本体,扩展可启动配置,初始状态,正例动作,正例指令数,反例记录,反例类别,反例说明,反例来源,任务ID,参考动作存档,存档判定,反例文件,反例附带动作
+01,RJ45 网线,接入 5 号口,缺严格通过正例,7,AC-One / PiPER / L5 / Panda,80,,0,料位,,,01-ac,原始回放,插入后保持，推进中一侧手指曾失力。,NAS/MILLI/verdict01/MILLI-verdict-36.csv,industrial.rj45.port5/v1,episodes/01-ac.npz,失败,failures/01.json,完整历史存档
+02,USB-C 供电,连接板端电源,两类记录可查,14,AC-One,20,AC-One / PiPER / L5 / Panda,72,料位,02-ac,4088,portturn01piper / C,跨本体扩展,PiPER 接触达到 16 路，夹持转运条件未满足。,NAS/studies/paper_v1/controls02/PrecisionBench-USB-controls.csv,electronics.power.type_c/v2,episodes/02-ac.npz,通过,failures/02.json,仅判定记录
+03,USB-A 仪器接线,连接采集仪,两类记录可查,12,AC-One,20,AC-One / PiPER / L5 / Panda,72,料位,03-ac,4616,portturn02panda / A,跨本体扩展,Panda 四路接触建立，触发避碰判据。,NAS/studies/paper_v1/controls02/PrecisionBench-USB-controls.csv,instrument.daq.type_a/v1,episodes/03-ac.npz,通过,failures/03.json,仅判定记录
+04,M3 螺钉与扳手,半插,两类记录可查,24,AC-One,20,,0,料位,04-ac,5802,early / ac / 0,跨本体扩展,在 3 mm 指令处提前松开，最终入孔仍未满足受控半插要求。,NAS/studies/paper_v1/controls02/PrecisionBench-M3-controls.csv,mechanical.m3.half/v1,episodes/04-ac.npz,通过,failures/04.json,仅判定记录
+05,M3 螺钉与扳手,拧紧,两类记录可查,31,AC-One,20,,0,料位,05-ac,104716,A1,开发记录,动作超过速度约束。,experiments/fastener/runs/A1/audit.json,mechanical.m3.drive/v1,episodes/05-ac.npz,通过,failures/05.json,仅判定记录
+06,M3 螺钉与扳手,反拧,两类记录可查,22,AC-One,4,,0,中途交接,06-ac,93884,A2,开发记录,动作超过速度约束。,experiments/fastener/runs/A2/audit.json,mechanical.m3.undo/v1,episodes/06-ac.npz,通过,failures/06.json,仅判定记录
+07,M3 螺钉与扳手,归位,两类记录可查,24,AC-One,4,,0,中途交接,07-ac,11220,A3 / 4110,原轨迹截段重判,扳手已归位，螺钉还留在孔内。取原归位轨迹前 4.110 秒。,experiments/fastener/runs/A3/witness.npz,mechanical.m3.store/v1,episodes/07-ac.npz,通过,failures/07.json,原轨迹前段指令
+08,M3 螺钉与扳手,完整装拆,两类记录可查,57,AC-One,20,,0,料位,08-ac,209820,L01 / 104716,原轨迹截段重判,已完成拧紧，尚未反拧至起始牙。取原完整装拆轨迹前 104.716 秒。,experiments/fastener/continuous/L01/direct/witness.npy,mechanical.m3.cycle/v1,episodes/08-ac.npz,通过,failures/08.json,原轨迹前段指令
+09,ICSP 排针,六针穿孔,两类记录可查,13,AC-One,20,AC-One / PiPER / L5 / Panda,102,料位,09-ac,5895,two_stage_lift / ac / 6,跨本体扩展,六针到位，撤离阶段载荷超过限制。,reports/PrecisionBench-ICSP-runs.csv,electronics.uno.icsp/v1,episodes/09-ac.npz,通过,failures/09.json,仅判定记录
+10,FFC 翻盖排线,锁紧排线,两类记录可查,20,AC-One,20,,0,料位,10-ac,5124,B1missing,开发记录,缺失接触，正确接通与回拉均未通过。,experiments/flexlock/dual/B1missing/metrics.json,electronics.ffc.flip_lock/v2,episodes/10-ac.npz,通过,failures/10.json,仅判定记录
+11,M.2 存储模组,安装存储模组,两类记录可查,17,AC-One,20,,0,料位,11-ac,7693,N04,开发记录,装配顺序与接触条件未通过。,experiments/edgekey/dual/N04/metrics.json,electronics.storage.m2_2280/v2,episodes/11-ac.npz,通过,failures/11.json,仅判定记录
+12,DIN 导轨继电器,安装 K05 继电器,两类记录可查,19,AC-One,20,,0,料位,12-ac,8525,P16,开发记录,狭窄布置下与邻件发生干涉。,reports/K05/runs.csv,cabinet.relay.ns35/v3,episodes/12-ac.npz,通过,failures/12.json,仅判定记录
+13,弹簧端子,端子接线,两类记录可查,18,AC-One,20,,0,料位,13-ac,6127,H11,开发记录,端子接入后未释放和撤离。,reports/PrecisionBench-X2-records.csv,cabinet.terminal.wire/v2,episodes/13-ac.npz,通过,failures/13.json,仅判定记录
+14,弹簧端子,接入与拆线,两类记录可查,23,AC-One,20,,0,料位,14-ac,11308,H08,开发记录,直接拉出，未正确解锁，夹持与工件载荷越限。,reports/PrecisionBench-X2-records.csv,cabinet.terminal.service/v2,episodes/14-ac.npz,通过,failures/14.json,仅判定记录
+15,轴承与挡圈,落座、锁止与拉验,两类记录可查,30,AC-One,20,,0,料位,15-ac,14673,R12,开发记录,轴向拉验未达到要求。,reports/PrecisionBench-SP01-records.csv,machine.spindle.prove/v2,episodes/15-ac.npz,通过,failures/15.json,仅判定记录
+16,轴承与挡圈,轴承落座,两类记录可查,14,AC-One,20,,0,料位,16-ac,5347,V01,开发记录,孔配合越限，提前终止。,reports/PrecisionBench-SP01-records.csv,machine.spindle.seat/v2,episodes/16-ac.npz,通过,failures/16.json,仅判定记录
+17,轴承与挡圈,安装挡圈,两类记录可查,25,AC-One,20,,0,料位,17-ac,10198,R06 / install,缺挡肩故障件重判,挡圈未进入合格环槽。将缺挡肩开发件按独立安装目标判定。,experiments/spindlering/runs/R06/witness.npz,machine.spindle.retain/v2,episodes/17-ac.npz,通过,failures/17.json,仅判定记录
+18,活塞 O 形圈,装入环槽,两类记录可查,22,AC-One,20,,0,料位,18-ac,7835,H05,开发记录,胶圈只到导锥，未压入环槽。,reports/PrecisionBench-OR11-trials.csv,hydraulics.seal.install/v2,episodes/18-ac.npz,通过,failures/18.json,仅判定记录
+19,活塞 O 形圈,转移到导锥,两类记录可查,17,AC-One,20,,0,料位,19-ac,4400,H12,开发记录,要求停留在导锥，动作却继续下压。,reports/PrecisionBench-OR11-trials.csv,hydraulics.seal.transfer/v2,episodes/19-ac.npz,通过,failures/19.json,仅判定记录
+20,活塞 O 形圈,偏置装配,两类记录可查,22,AC-One,20,,0,料位,20-ac,7835,N05,开发记录,1.2 mm 偏置下触发压力中止。,reports/PrecisionBench-OR11-offset.csv,hydraulics.seal.offset/v1,episodes/20-ac.npz,通过,failures/20.json,仅判定记录
+21,镜片与压圈,安装与预紧,两类记录可查,28,AC-One,20,,0,料位,21-ac,14537,F24,开发记录,预紧行程不足，未通过压力与螺纹判定。,reports/PrecisionBench-OP12-trials.csv,optics.lens.retain/v1,episodes/21-ac.npz,通过,failures/21.json,仅判定记录
+22,镜片与压圈,镜片落座,两类记录可查,18,AC-One,20,,0,料位,22-ac,4026,F04,开发记录,镜片朝向颠倒。,reports/PrecisionBench-OP12-trials.csv,optics.lens.seat/v1,episodes/22-ac.npz,通过,failures/22.json,仅判定记录
+23,线束走线,走线与拉验,两类记录可查,26,AC-One,20,,0,料位,23-ac,8236,C02,分项目标判定,走线完成但未执行拉验。,experiments/wirepath/runs/C02/grades.json,panel.branch.pull/v1,episodes/23-ac.npz,通过,failures/23.json,仅判定记录
+24,线束走线,固定三扣,两类记录可查,19,AC-One,20,,0,料位,24-ac,7144,C10,分项目标判定,跳过末端卡口，三扣未全部固定。,experiments/wirepath/runs/C10/grades.json,panel.branch.retain/v1,episodes/24-ac.npz,通过,failures/24.json,仅判定记录
+25,线束走线,按顺序走线,两类记录可查,22,AC-One,20,,0,料位,25-ac,7141,C08,分项目标判定,三扣均保持，顺序为 K1、K3、K2。,experiments/wirepath/runs/C08/grades.json,panel.branch.ordered/v1,episodes/25-ac.npz,通过,failures/25.json,仅判定记录
+26,标定玻片,上片与归还,两类记录可查,35,AC-One,20,,0,料位,26-ac,14530,C05,既有记录重判,归还时未形成合格的料匣承重交接。,reports/PrecisionBench-MS14-regrade.csv,metrology.slide.cycle/v2,episodes/26-ac.npz,通过,failures/26.json,仅判定记录
+27,标定玻片,单片取出,两类记录可查,16,AC-One,20,,0,料位,27-ac,2510,C11,既有记录重判,取错玻片，指定单片取出条件未满足。,reports/PrecisionBench-MS14-regrade.csv,metrology.slide.extract/v2,episodes/27-ac.npz,通过,failures/27.json,仅判定记录
+28,标定玻片,放入载台,两类记录可查,24,AC-One,20,,0,料位,28-ac,7665,C01,既有记录重判,载台共同承重 5.8 ms，未达 10 ms。,reports/PrecisionBench-MS14-regrade.csv,metrology.slide.seat/v2,episodes/28-ac.npz,通过,failures/28.json,仅判定记录
+29,标定玻片,压夹导入,两类记录可查,28,AC-One,20,,0,料位,29-ac,8285,Q12,开发记录,共同支承结束距松手 5.35 ms，超出 2 ms。,reports/PrecisionBench-MS14-extra.csv,metrology.slide.guided/v2,episodes/29-ac.npz,通过,failures/29.json,仅判定记录
+30,双销检具,定位与触测,两类记录可查,26,AC-One,20,,0,料位,30-ac,12798,C10,分项目标判定,桥板已落座，触测顺序不合格。,experiments/datumplate/runs/C10/grades.json,metrology.bridge.inspect/v1,episodes/30-ac.npz,通过,failures/30.json,仅判定记录
+31,双销检具,提起桥板,两类记录可查,11,AC-One,20,,0,料位,31-ac,1963,C01,分项目标判定,越过要求的持板终点，已松开。,experiments/datumplate/runs/C01/grades.json,metrology.bridge.lift/v1,episodes/31-ac.npz,通过,failures/31.json,仅判定记录
+32,双销检具,套入长销,两类记录可查,13,AC-One,20,,0,料位,32-ac,3766,C01,分项目标判定,超过单销终点，未停在长销接合阶段。,experiments/datumplate/runs/C01/grades.json,metrology.bridge.first/v1,episodes/32-ac.npz,通过,failures/32.json,仅判定记录
+33,双销检具,双销落座,两类记录可查,20,AC-One,20,,0,料位,33-ac,6347,C04,分项目标判定,仅第一根销接合，未完成双销落座。,experiments/datumplate/runs/C04/grades.json,metrology.bridge.seat/v1,episodes/33-ac.npz,通过,failures/33.json,仅判定记录

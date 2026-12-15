@@ -1,0 +1,988 @@
+{
+ "1": {
+  "id": 1,
+  "title": "RJ45 网线",
+  "use": "在工业交换机已有接线旁，将蓝色跳线接入指定 5 号口。",
+  "contact": "抓住护套推进，检查双指接触、锁舌、八路触点、松爪撤离和回拉保持。",
+  "scope": "检查的是接触与保持，未测试通信质量。四条历史动作都曾在推进时单侧失力。",
+  "module": "ethernet",
+  "arms": {
+   "ac": {
+    "seed": 3770101,
+    "source": "original",
+    "frames": [
+     "head",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   },
+   "piper": {
+    "seed": 3770101,
+    "source": "original",
+    "frames": [
+     "head",
+     "robotwin_wrist"
+    ],
+    "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
+    "track": "base",
+    "key": ""
+   },
+   "l5": {
+    "seed": 3770101,
+    "source": "original",
+    "frames": [
+     "head",
+     "wrist_cam"
+    ],
+    "mount": "仿真基座立柱与模型腕部相机",
+    "track": "base",
+    "key": ""
+   },
+   "panda": {
+    "seed": 3770101,
+    "source": "original",
+    "frames": [
+     "head",
+     "robotwin_wrist"
+    ],
+    "mount": "仿真基座立柱与早期 robotwin_wrist 安装位",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 1,
+    "id": "industrial.rj45.port5/v1",
+    "title": "接入 5 号口",
+    "tags": [
+     "insertion",
+     "locking",
+     "inspection"
+    ],
+    "hand": "R",
+    "check": "八路触点中的最小接触力 > 0.01 N｜受控推进时的最小夹持力 > 0.01 N｜锁舌锁止 true｜回拉末段最小插深 ≥ 11.70 mm",
+    "reference": "失败",
+    "why": "插入后保持，推进中一侧手指曾失力。",
+    "kind": "原始回放",
+    "witness": "01-ac"
+   }
+  ]
+ },
+ "2": {
+  "id": 2,
+  "title": "USB-C 供电",
+  "use": "从料位取 USB-C 插头，给板端接线。",
+  "contact": "检查插入深度、端口对齐、接触和松手回退。基础配置含正反插。",
+  "scope": "接触条件不能证明实际供电或完成协议协商。扩展布局的夹持侧随摆位选择。",
+  "module": "usbbay",
+  "arms": {
+   "ac": {
+    "seed": 0,
+    "source": "stock",
+    "frames": [
+     "head",
+     "left_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "usb",
+    "key": "usb_c/common/00/ac"
+   },
+   "piper": {
+    "seed": 0,
+    "source": "usb",
+    "frames": [
+     "head",
+     "robotwin_wrist"
+    ],
+    "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
+    "track": "usb",
+    "key": "usb_c/common/00/piper"
+   },
+   "l5": {
+    "seed": 0,
+    "source": "usb",
+    "frames": [
+     "head",
+     "wrist_cam"
+    ],
+    "mount": "仿真基座立柱与模型腕部相机",
+    "track": "usb",
+    "key": "usb_c/common/00/l5"
+   },
+   "panda": {
+    "seed": 0,
+    "source": "usb",
+    "frames": [
+     "head",
+     "hand_camera"
+    ],
+    "mount": "仿真基座立柱与 ManiSkill 腕部安装位",
+    "track": "usb",
+    "key": "usb_c/common/00/panda"
+   }
+  },
+  "tasks": [
+   {
+    "number": 2,
+    "id": "electronics.power.type_c/v2",
+    "title": "连接板端电源",
+    "tags": [
+     "insertion"
+    ],
+    "hand": "L",
+    "check": "插入深度绝对误差 < 0.040 mm｜最大横向偏移 < 0.18 mm｜姿态角误差 < 1.5 °",
+    "reference": "通过",
+    "why": "PiPER 接触达到 16 路，夹持转运条件未满足。",
+    "kind": "跨本体扩展",
+    "witness": "portturn01piper / C"
+   }
+  ]
+ },
+ "3": {
+  "id": 3,
+  "title": "USB-A 仪器接线",
+  "use": "将 USB-A 线接入采集仪面板，避开旁边的旋钮。",
+  "contact": "跟踪插头方向、端子接触、线缆转运与邻件干涉。",
+  "scope": "基础配置只有正常插向。未验证反插损坏或实际数据传输。",
+  "module": "usbbay",
+  "arms": {
+   "ac": {
+    "seed": 0,
+    "source": "stock",
+    "frames": [
+     "head",
+     "left_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "usb",
+    "key": "usb_a/common/00/ac"
+   },
+   "piper": {
+    "seed": 0,
+    "source": "usb",
+    "frames": [
+     "head",
+     "robotwin_wrist"
+    ],
+    "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
+    "track": "usb",
+    "key": "usb_a/common/00/piper"
+   },
+   "l5": {
+    "seed": 0,
+    "source": "usb",
+    "frames": [
+     "head",
+     "wrist_cam"
+    ],
+    "mount": "仿真基座立柱与模型腕部相机",
+    "track": "usb",
+    "key": "usb_a/common/00/l5"
+   },
+   "panda": {
+    "seed": 0,
+    "source": "usb",
+    "frames": [
+     "head",
+     "hand_camera"
+    ],
+    "mount": "仿真基座立柱与 ManiSkill 腕部安装位",
+    "track": "usb",
+    "key": "usb_a/common/00/panda"
+   }
+  },
+  "tasks": [
+   {
+    "number": 3,
+    "id": "instrument.daq.type_a/v1",
+    "title": "连接采集仪",
+    "tags": [
+     "insertion"
+    ],
+    "hand": "R",
+    "check": "插入深度绝对误差 < 0.040 mm｜最大横向偏移 < 0.18 mm｜姿态角误差 < 1.5 °",
+    "reference": "通过",
+    "why": "Panda 四路接触建立，触发避碰判据。",
+    "kind": "跨本体扩展",
+    "witness": "portturn02panda / A"
+   }
+  ]
+ },
+ "4": {
+  "id": 4,
+  "title": "M3 螺钉与扳手",
+  "use": "在装配座上放入 M3 螺钉，使用内六角扳手完成装拆。",
+  "contact": "半插后独立支承，再看啮合进给、紧固、反拧、工具与螺钉归位。06 和 07 从交接状态开始。",
+  "scope": "进给与受载来自仿真。未用实物扭矩曲线标定，不能据此给出拧紧扭矩。",
+  "module": "fastener",
+  "arms": {
+   "ac": {
+    "seed": 3770104,
+    "source": "original",
+    "frames": [
+     "head",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 4,
+    "id": "mechanical.m3.half/v1",
+    "title": "半插",
+    "tags": [
+     "insertion"
+    ],
+    "hand": "R",
+    "check": "半插深度 5.97 – 6.50 mm｜释放后深度极差 < 10 µm",
+    "reference": "通过",
+    "why": "在 3 mm 指令处提前松开，最终入孔仍未满足受控半插要求。",
+    "kind": "跨本体扩展",
+    "witness": "early / ac / 0"
+   },
+   {
+    "number": 5,
+    "id": "mechanical.m3.drive/v1",
+    "title": "拧紧",
+    "tags": [
+     "insertion",
+     "locking"
+    ],
+    "hand": "R",
+    "check": "螺钉入孔 true｜旋入终深 12.00 ± 0.05 mm｜每圈轴向进给 0.500 ± 0.003 mm/rev",
+    "reference": "通过",
+    "why": "动作超过速度约束。",
+    "kind": "开发记录",
+    "witness": "A1"
+   },
+   {
+    "number": 6,
+    "id": "mechanical.m3.undo/v1",
+    "title": "反拧",
+    "tags": [
+     "loosening"
+    ],
+    "hand": "R",
+    "check": "反拧圈数 11.6 – 12.4 rev｜剩余插深 6.00 ± 0.15 mm｜末段深度极差 < 10 µm",
+    "reference": "通过",
+    "why": "动作超过速度约束。",
+    "kind": "开发记录",
+    "witness": "A2"
+   },
+   {
+    "number": 7,
+    "id": "mechanical.m3.store/v1",
+    "title": "归位",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "R",
+    "check": "螺钉回料位置误差 < 0.8 mm",
+    "reference": "通过",
+    "why": "扳手已归位，螺钉还留在孔内。取原归位轨迹前 4.110 秒。",
+    "kind": "原轨迹截段重判",
+    "witness": "A3 / 4110"
+   },
+   {
+    "number": 8,
+    "id": "mechanical.m3.cycle/v1",
+    "title": "完整装拆",
+    "tags": [
+     "mounting",
+     "insertion",
+     "locking",
+     "loosening"
+    ],
+    "hand": "R",
+    "check": "螺钉回料位置误差 < 0.8 mm｜螺钉入孔 true｜旋入终深 12.00 ± 0.05 mm｜每圈轴向进给 0.500 ± 0.003 mm/rev｜反拧圈数 11.6 – 12.4 rev｜剩余插深 6.00 ± 0.15 mm｜末段深度极差 < 10 µm",
+    "reference": "通过",
+    "why": "已完成拧紧，尚未反拧至起始牙。取原完整装拆轨迹前 104.716 秒。",
+    "kind": "原轨迹截段重判",
+    "witness": "L01 / 104716"
+   }
+  ]
+ },
+ "5": {
+  "id": 5,
+  "title": "ICSP 排针",
+  "use": "将 2 × 3 排针从料架取出，安装到开发板通孔。",
+  "contact": "六针均需穿板，检查壳体贴合、孔壁载荷、释放和稳定。扩展含公差与故障件。",
+  "scope": "方针按刚体处理。孔壁为分面近似，未模拟针脚屈服、焊接或通电。",
+  "module": "throughhole",
+  "arms": {
+   "ac": {
+    "seed": 1,
+    "source": "icsp",
+    "frames": [
+     "head",
+     "left_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "icsp",
+    "key": "icsp/centre/01/ac"
+   },
+   "piper": {
+    "seed": 1,
+    "source": "icsp",
+    "frames": [
+     "head",
+     "robotwin_wrist"
+    ],
+    "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
+    "track": "icsp",
+    "key": "icsp/centre/01/piper"
+   },
+   "l5": {
+    "seed": 1,
+    "source": "icsp",
+    "frames": [
+     "head",
+     "wrist_cam"
+    ],
+    "mount": "仿真基座立柱与模型腕部相机",
+    "track": "icsp",
+    "key": "icsp/centre/01/l5"
+   },
+   "panda": {
+    "seed": 1,
+    "source": "icsp",
+    "frames": [
+     "head",
+     "hand_camera"
+    ],
+    "mount": "仿真基座立柱与 ManiSkill 腕部安装位",
+    "track": "icsp",
+    "key": "icsp/centre/01/panda"
+   }
+  },
+  "tasks": [
+   {
+    "number": 9,
+    "id": "electronics.uno.icsp/v1",
+    "title": "六针穿孔",
+    "tags": [
+     "mounting",
+     "insertion"
+    ],
+    "hand": "L",
+    "check": "落座后位移 < 12 µm｜底座贴合板面 true｜逐针穿出长度 0.80 – 1.02 mm",
+    "reference": "通过",
+    "why": "六针到位，撤离阶段载荷超过限制。",
+    "kind": "跨本体扩展",
+    "witness": "two_stage_lift / ac / 6"
+   }
+  ]
+ },
+ "6": {
+  "id": 6,
+  "title": "FFC 翻盖排线",
+  "use": "用翻盖连接器固定柔性排线。",
+  "contact": "先开盖再送线，检查方向、闭合、触点和轻拉保持。",
+  "scope": "排线有厚度和刚度变化。未标定反复弯折疲劳和真实接触电阻。",
+  "module": "flexlock",
+  "arms": {
+   "ac": {
+    "seed": 3770110,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 10,
+    "id": "electronics.ffc.flip_lock/v2",
+    "title": "锁紧排线",
+    "tags": [
+     "insertion",
+     "locking",
+     "inspection"
+    ],
+    "hand": "LR",
+    "check": "翻盖闭合残角 < 3 °｜最小凸轮接触力 > 0.005 N｜末段位置极差 < 15 µm｜连续有效回拉时长 ≥ 20 ms",
+    "reference": "通过",
+    "why": "缺失接触，正确接通与回拉均未通过。",
+    "kind": "开发记录",
+    "witness": "B1missing"
+   }
+  ]
+ },
+ "7": {
+  "id": 7,
+  "title": "M.2 存储模组",
+  "use": "斜插 M.2 存储模组，压到支柱并转动尾扣。",
+  "contact": "检查插接、板尾落座与锁扣顺序。",
+  "scope": "只判断机械安装和接触，未运行通电识别或读写。",
+  "module": "edgekey",
+  "arms": {
+   "ac": {
+    "seed": 3770111,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 11,
+    "id": "electronics.storage.m2_2280/v2",
+    "title": "安装存储模组",
+    "tags": [
+     "mounting",
+     "insertion",
+     "locking"
+    ],
+    "hand": "LR",
+    "check": "模组尾部对位误差 ≤ 0.25 mm｜支柱最小支承力 > 0.008 N｜金手指插深达标 true｜尾部锁扣转角 106 – 112 °",
+    "reference": "通过",
+    "why": "装配顺序与接触条件未通过。",
+    "kind": "开发记录",
+    "witness": "N04"
+   }
+  ]
+ },
+ "8": {
+  "id": 8,
+  "title": "DIN 导轨继电器",
+  "use": "在已装邻件的 DIN 导轨上扣装 K05 继电器。",
+  "contact": "检查挂钩啮合、弹簧回位、邻件干涉和拉验。",
+  "scope": "导轨宽度和弹簧刚度可变，未标定不同批次磨损与长期疲劳。",
+  "module": "railmount",
+  "arms": {
+   "ac": {
+    "seed": 3770112,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 12,
+    "id": "cabinet.relay.ns35/v3",
+    "title": "安装 K05 继电器",
+    "tags": [
+     "mounting",
+     "locking",
+     "inspection"
+    ],
+    "hand": "L",
+    "check": "上下两钩均啮合 true｜双侧有效拉验时长 ≥ 30 ms",
+    "reference": "通过",
+    "why": "狭窄布置下与邻件发生干涉。",
+    "kind": "开发记录",
+    "witness": "P16"
+   }
+  ]
+ },
+ "9": {
+  "id": 9,
+  "title": "弹簧端子",
+  "use": "将 W7 导线接入 X2-19 弹簧端子，或解锁拆回。",
+  "contact": "检查目标端子、导线保持、按钮解锁、拔出及回料。",
+  "scope": "端子受力来自仿真，未覆盖散股、表面氧化或载流能力。",
+  "module": "springwire",
+  "arms": {
+   "ac": {
+    "seed": 3770113,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 13,
+    "id": "cabinet.terminal.wire/v2",
+    "title": "端子接线",
+    "tags": [
+     "insertion",
+     "locking",
+     "inspection"
+    ],
+    "hand": "LR",
+    "check": "持续拉验时长 ≥ 40 ms",
+    "reference": "通过",
+    "why": "端子接入后未释放和撤离。",
+    "kind": "开发记录",
+    "witness": "H11"
+   },
+   {
+    "number": 14,
+    "id": "cabinet.terminal.service/v2",
+    "title": "接入与拆线",
+    "tags": [
+     "insertion",
+     "locking",
+     "loosening",
+     "inspection"
+    ],
+    "hand": "LR",
+    "check": "解锁按钮行程 > 0.552 mm｜持续拉验时长 ≥ 40 ms",
+    "reference": "通过",
+    "why": "直接拉出，未正确解锁，夹持与工件载荷越限。",
+    "kind": "开发记录",
+    "witness": "H08"
+   }
+  ]
+ },
+ "10": {
+  "id": 10,
+  "title": "轴承与挡圈",
+  "use": "将轴承压到轴肩，张开挡圈装入环槽，按需做轴向拉验。",
+  "contact": "分别判断轴承落座、挡圈入槽与再次夹持后的保持力。",
+  "scope": "钳针和挡圈有专用几何，缺挡肩反例来自开发件。未标定挡圈永久变形。",
+  "module": "spindlering",
+  "arms": {
+   "ac": {
+    "seed": 3770115,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 15,
+    "id": "machine.spindle.prove/v2",
+    "title": "落座、锁止与拉验",
+    "tags": [
+     "mounting",
+     "insertion",
+     "locking",
+     "inspection"
+    ],
+    "hand": "LR",
+    "check": "轴承中心偏移 < 0.038 mm｜轴承倾斜角 < 0.111 °｜轴孔配合到位 true｜挡圈整周入槽 true｜有效轴向拉验时长 ≥ 50 ms",
+    "reference": "通过",
+    "why": "轴向拉验未达到要求。",
+    "kind": "开发记录",
+    "witness": "R12"
+   },
+   {
+    "number": 16,
+    "id": "machine.spindle.seat/v2",
+    "title": "轴承落座",
+    "tags": [
+     "mounting",
+     "insertion"
+    ],
+    "hand": "L",
+    "check": "轴承中心偏移 < 0.038 mm｜轴承倾斜角 < 0.111 °｜轴孔配合到位 true",
+    "reference": "通过",
+    "why": "孔配合越限，提前终止。",
+    "kind": "开发记录",
+    "witness": "V01"
+   },
+   {
+    "number": 17,
+    "id": "machine.spindle.retain/v2",
+    "title": "安装挡圈",
+    "tags": [
+     "mounting",
+     "insertion",
+     "locking"
+    ],
+    "hand": "LR",
+    "check": "轴承中心偏移 < 0.038 mm｜轴承倾斜角 < 0.111 °｜轴孔配合到位 true｜挡圈整周入槽 true",
+    "reference": "通过",
+    "why": "挡圈未进入合格环槽。将缺挡肩开发件按独立安装目标判定。",
+    "kind": "缺挡肩故障件重判",
+    "witness": "R06 / install"
+   }
+  ]
+ },
+ "11": {
+  "id": 11,
+  "title": "活塞 O 形圈",
+  "use": "将密封圈转移到导锥，再送入活塞环槽。",
+  "contact": "检查停留位置、压入载荷和偏置。只要求转移时，提前入槽同样失败。",
+  "scope": "胶圈滑移与变形为模型近似。通过装配判定不能证明实际气密或液密。",
+  "module": "pistongland",
+  "arms": {
+   "ac": {
+    "seed": 3770118,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 18,
+    "id": "hydraulics.seal.install/v2",
+    "title": "装入环槽",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "LR",
+    "check": "环槽整周落座 true｜密封圈最大拉伸应变 < 29 %",
+    "reference": "通过",
+    "why": "胶圈只到导锥，未压入环槽。",
+    "kind": "开发记录",
+    "witness": "H05"
+   },
+   {
+    "number": 19,
+    "id": "hydraulics.seal.transfer/v2",
+    "title": "转移到导锥",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "L",
+    "check": "密封圈最大拉伸应变 < 29 %｜胶圈停留在导锥上 true｜未提前压入环槽 true",
+    "reference": "通过",
+    "why": "要求停留在导锥，动作却继续下压。",
+    "kind": "开发记录",
+    "witness": "H12"
+   },
+   {
+    "number": 20,
+    "id": "hydraulics.seal.offset/v1",
+    "title": "偏置装配",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "LR",
+    "check": "环槽整周落座 true｜密封圈最大拉伸应变 < 29 %",
+    "reference": "通过",
+    "why": "1.2 mm 偏置下触发压力中止。",
+    "kind": "开发记录",
+    "witness": "N05"
+   }
+  ]
+ },
+ "12": {
+  "id": 12,
+  "title": "镜片与压圈",
+  "use": "边缘夹取镜片，按指定朝向放入镜座，旋入压圈。",
+  "contact": "检查朝向、三点落座、压圈进给及多点预紧。",
+  "scope": "检验机械安装，未计算光学像质、污染或应力双折射。",
+  "module": "opticalseat",
+  "arms": {
+   "ac": {
+    "seed": 3770121,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 21,
+    "id": "optics.lens.retain/v1",
+    "title": "安装与预紧",
+    "tags": [
+     "mounting",
+     "locking"
+    ],
+    "hand": "LR",
+    "check": "径向偏心 ≤ 50 µm｜高度绝对误差 < 12 µm｜镜片倾角 < 0.08 °｜六点中最小触点力 > 0.005 N",
+    "reference": "通过",
+    "why": "预紧行程不足，未通过压力与螺纹判定。",
+    "kind": "开发记录",
+    "witness": "F24"
+   },
+   {
+    "number": 22,
+    "id": "optics.lens.seat/v1",
+    "title": "镜片落座",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "L",
+    "check": "径向偏心 ≤ 50 µm｜高度绝对误差 < 12 µm｜镜片倾角 < 0.08 °",
+    "reference": "通过",
+    "why": "镜片朝向颠倒。",
+    "kind": "开发记录",
+    "witness": "F04"
+   }
+  ]
+ },
+ "13": {
+  "id": 13,
+  "title": "线束走线",
+  "use": "沿面板敷设分支线束，依次压入三个卡口。",
+  "contact": "可分别要求三扣保持、指定次序、完成后拉验。",
+  "scope": "卡扣与线缆接触为仿真近似，未验证绝缘磨损及循环寿命。",
+  "module": "wirepath",
+  "arms": {
+   "ac": {
+    "seed": 3770123,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 23,
+    "id": "panel.branch.pull/v1",
+    "title": "走线与拉验",
+    "tags": [
+     "mounting",
+     "locking",
+     "inspection"
+    ],
+    "hand": "LR",
+    "check": "走线最小弯曲半径 ≥ 36 mm｜线缆扣内保持 true",
+    "reference": "通过",
+    "why": "走线完成但未执行拉验。",
+    "kind": "分项目标判定",
+    "witness": "C02"
+   },
+   {
+    "number": 24,
+    "id": "panel.branch.retain/v1",
+    "title": "固定三扣",
+    "tags": [
+     "mounting",
+     "locking"
+    ],
+    "hand": "LR",
+    "check": "走线最小弯曲半径 ≥ 36 mm｜线缆扣内保持 true",
+    "reference": "通过",
+    "why": "跳过末端卡口，三扣未全部固定。",
+    "kind": "分项目标判定",
+    "witness": "C10"
+   },
+   {
+    "number": 25,
+    "id": "panel.branch.ordered/v1",
+    "title": "按顺序走线",
+    "tags": [
+     "mounting",
+     "locking"
+    ],
+    "hand": "LR",
+    "check": "走线最小弯曲半径 ≥ 36 mm｜线缆扣内保持 true",
+    "reference": "通过",
+    "why": "三扣均保持，顺序为 K1、K3、K2。",
+    "kind": "分项目标判定",
+    "witness": "C08"
+   }
+  ]
+ },
+ "14": {
+  "id": 14,
+  "title": "标定玻片",
+  "use": "从料匣按编号取出标定玻片，放入载台并按需归还。",
+  "contact": "检查取片身份、三面定位、共同支承、压夹导入及原槽归还。",
+  "scope": "机械到位与视觉读号是两个环节。未标定玻片崩边、裂纹或表面损伤。",
+  "module": "microstage",
+  "arms": {
+   "ac": {
+    "seed": 3770126,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 26,
+    "id": "metrology.slide.cycle/v2",
+    "title": "上片与归还",
+    "tags": [
+     "mounting",
+     "insertion",
+     "locking",
+     "loosening"
+    ],
+    "hand": "LR",
+    "check": "玻片与基准对齐 true｜交接时共同支承时长 ≥ 10 ms｜共同支承结束至松手的间隔 ≤ 2 ms｜玻片导入导轨 true｜弹簧与导轨约束 true｜压夹再次开启 true｜玻片退出载台 true",
+    "reference": "通过",
+    "why": "归还时未形成合格的料匣承重交接。",
+    "kind": "既有记录重判",
+    "witness": "C05"
+   },
+   {
+    "number": 27,
+    "id": "metrology.slide.extract/v2",
+    "title": "单片取出",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "LR",
+    "check": "单片取出目标玻片 true｜最后 95 毫秒持片稳定 true",
+    "reference": "通过",
+    "why": "取错玻片，指定单片取出条件未满足。",
+    "kind": "既有记录重判",
+    "witness": "C11"
+   },
+   {
+    "number": 28,
+    "id": "metrology.slide.seat/v2",
+    "title": "放入载台",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "LR",
+    "check": "玻片与基准对齐 true｜交接时共同支承时长 ≥ 10 ms｜共同支承结束至松手的间隔 ≤ 2 ms",
+    "reference": "通过",
+    "why": "载台共同承重 5.8 ms，未达 10 ms。",
+    "kind": "既有记录重判",
+    "witness": "C01"
+   },
+   {
+    "number": 29,
+    "id": "metrology.slide.guided/v2",
+    "title": "压夹导入",
+    "tags": [
+     "mounting",
+     "insertion",
+     "locking"
+    ],
+    "hand": "LR",
+    "check": "玻片与基准对齐 true｜交接时共同支承时长 ≥ 10 ms｜共同支承结束至松手的间隔 ≤ 2 ms｜玻片导入导轨 true｜弹簧与导轨约束 true",
+    "reference": "通过",
+    "why": "共同支承结束距松手 5.35 ms，超出 2 ms。",
+    "kind": "开发记录",
+    "witness": "Q12"
+   }
+  ]
+ },
+ "15": {
+  "id": 15,
+  "title": "双销检具",
+  "use": "将桥板先套长销，再落至双销检具，按序触测。",
+  "contact": "提起、首销接合、双销落座和触测为不同终点。",
+  "scope": "触测和支承来自仿真，未做实物计量溯源，不能据此签发尺寸检验结论。",
+  "module": "datumplate",
+  "arms": {
+   "ac": {
+    "seed": 3770130,
+    "source": "original",
+    "frames": [
+     "head",
+     "left_wrist",
+     "right_wrist"
+    ],
+    "mount": "原项目头部与腕部相机",
+    "track": "base",
+    "key": ""
+   }
+  },
+  "tasks": [
+   {
+    "number": 30,
+    "id": "metrology.bridge.inspect/v1",
+    "title": "定位与触测",
+    "tags": [
+     "mounting",
+     "insertion",
+     "inspection"
+    ],
+    "hand": "LR",
+    "check": "支承点最大高度误差 < 25 µm｜释放前共同支承时长 ≥ 20 ms｜双定位销配合 true｜测点最大位置误差 ≤ 0.25 mm｜每点有效停留时间 ≥ 80 ms｜测头峰值接触力 < 0.665 N",
+    "reference": "通过",
+    "why": "桥板已落座，触测顺序不合格。",
+    "kind": "分项目标判定",
+    "witness": "C10"
+   },
+   {
+    "number": 31,
+    "id": "metrology.bridge.lift/v1",
+    "title": "提起桥板",
+    "tags": [
+     "mounting"
+    ],
+    "hand": "L",
+    "check": "最后 80 毫秒持件稳定 true",
+    "reference": "通过",
+    "why": "越过要求的持板终点，已松开。",
+    "kind": "分项目标判定",
+    "witness": "C01"
+   },
+   {
+    "number": 32,
+    "id": "metrology.bridge.first/v1",
+    "title": "套入长销",
+    "tags": [
+     "insertion"
+    ],
+    "hand": "L",
+    "check": "长销配合 true｜短销仍未接合 true｜长销稳定配合时长 ≥ 80 ms",
+    "reference": "通过",
+    "why": "超过单销终点，未停在长销接合阶段。",
+    "kind": "分项目标判定",
+    "witness": "C01"
+   },
+   {
+    "number": 33,
+    "id": "metrology.bridge.seat/v1",
+    "title": "双销落座",
+    "tags": [
+     "mounting",
+     "insertion"
+    ],
+    "hand": "L",
+    "check": "支承点最大高度误差 < 25 µm｜释放前共同支承时长 ≥ 20 ms｜双定位销配合 true",
+    "reference": "通过",
+    "why": "仅第一根销接合，未完成双销落座。",
+    "kind": "分项目标判定",
+    "witness": "C04"
+   }
+  ]
+ }
+}

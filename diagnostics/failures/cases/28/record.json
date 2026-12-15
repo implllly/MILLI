@@ -1,0 +1,206 @@
+{
+  "number": 28,
+  "station": "标定玻片",
+  "target": "放入载台",
+  "task": "metrology.slide.seat/v2",
+  "mode": "seat",
+  "key": "C01",
+  "note": "载台共同承重 5.8 ms，未达 10 ms。",
+  "strict": false,
+  "warning": "按载台落座目标读取分项，旧表详列的是压夹导入。",
+  "source": {
+    "original": "1bd610b1c34c5894cc9fc38c5d7d2b2a0f9903e9b4fec7bc28f434aec4d489ed",
+    "source": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+    "source_file": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+    "source_type": "file",
+    "observer": "",
+    "witness": "09aa999373fbf1ea0864fae3a85239ca5cc5ec2a147f8d65b442508883f60c00",
+    "trace": "cf7cfc27477d5f7fa52c7a4b0b94d224ea30808e12f8c72b285a81d6d819d789"
+  },
+  "phases": [
+    [
+      "rest",
+      0,
+      94
+    ],
+    [
+      "select",
+      94,
+      572
+    ],
+    [
+      "lower",
+      572,
+      899
+    ],
+    [
+      "approach",
+      899,
+      1055
+    ],
+    [
+      "feel",
+      1055,
+      1231
+    ],
+    [
+      "grip",
+      1231,
+      1463
+    ],
+    [
+      "loaded",
+      1463,
+      1551
+    ],
+    [
+      "extract",
+      1551,
+      1824
+    ],
+    [
+      "lift",
+      1824,
+      2225
+    ],
+    [
+      "precontact",
+      2225,
+      2451
+    ],
+    [
+      "preload",
+      2451,
+      2638
+    ],
+    [
+      "open",
+      2638,
+      2997
+    ],
+    [
+      "cross",
+      2997,
+      3886
+    ],
+    [
+      "above",
+      3886,
+      3966
+    ],
+    [
+      "present",
+      3966,
+      4368
+    ],
+    [
+      "lower_stage",
+      4368,
+      4603
+    ],
+    [
+      "slide",
+      4603,
+      4895
+    ],
+    [
+      "land",
+      4895,
+      5071
+    ],
+    [
+      "let_go",
+      5071,
+      5252
+    ],
+    [
+      "left_clear",
+      5252,
+      5583
+    ],
+    [
+      "ease",
+      5583,
+      5904
+    ],
+    [
+      "release",
+      5904,
+      6449
+    ],
+    [
+      "relax",
+      6449,
+      6684
+    ],
+    [
+      "settle",
+      6684,
+      6821
+    ],
+    [
+      "withdraw",
+      6821,
+      7335
+    ],
+    [
+      "free",
+      7335,
+      7665
+    ]
+  ],
+  "source_task": null,
+  "source_build": null,
+  "origin": "trace",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 7665,
+  "start": "feed",
+  "seconds": 7.665,
+  "step_us": 50.0,
+  "ticks": 153300,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "cf51bd865c071f6ea6f3fd93e4ea4e097f4829b204de98a441399ff369917522",
+  "action_sha256": "e4f74e9a950197db4a3b36828355d425fed909f3a36593cfb0f3d6bb554c83e1",
+  "source_run": "microstage/runs/C01",
+  "planned_steps": 7665,
+  "failed": [
+    "stage_overlap",
+    "gripped_to_seat"
+  ],
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "rear",
+      "marking": "plain"
+    },
+    "file_sha256": "b20423261a8393d1a203b7f55adca5bf68f0e96d6585fcd4f781fed938114394",
+    "action_sha256": "f0a7cb27b9da08e24bbfe1685f3d9513bf357ede13bfb2a46f73523ee02a0315",
+    "steps": 7665,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

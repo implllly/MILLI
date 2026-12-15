@@ -1,0 +1,158 @@
+{
+  "number": 22,
+  "station": "镜片与压圈",
+  "target": "镜片落座",
+  "task": "optics.lens.seat/v1",
+  "mode": "seat",
+  "key": "F04",
+  "note": "镜片朝向颠倒。",
+  "strict": false,
+  "warning": "与目录正例的动作完全一致。反例为反装镜片和 screen 档，正例为正常镜片和 full 档。",
+  "source": {
+    "original": "b2c846474ae504a6047da46f49b03e356479110a14d222a84a2a3c287f5163f0",
+    "source": "dea5652304d84dac5a39b3ff94adb4a2780d0ccdd7eca67739fc3e2330ccb138",
+    "source_file": "dea5652304d84dac5a39b3ff94adb4a2780d0ccdd7eca67739fc3e2330ccb138",
+    "source_type": "file",
+    "episode": "22a53e207dd55932af378290e1e13542239e2eb8be8e1417a7ced925079b973e",
+    "observer": "729027cacc507b7ba5afbde4842fee7a25228e7d281dd2e800af557acb78cbb2",
+    "witness": "c0c170155aa527be116939de178bdfc1d67a6cdf4ae1cc34cd62d1d3b9ab2248",
+    "trace": "cc5f41cc341a4f5807ca29553012bf4cb1724eae446dbb54973904145cac28a3"
+  },
+  "phases": [
+    [
+      "reset",
+      0,
+      71
+    ],
+    [
+      "down",
+      71,
+      373
+    ],
+    [
+      "edge",
+      373,
+      610
+    ],
+    [
+      "graspleft",
+      610,
+      672
+    ],
+    [
+      "extract",
+      672,
+      1049
+    ],
+    [
+      "move",
+      1049,
+      1820
+    ],
+    [
+      "align",
+      1820,
+      2146
+    ],
+    [
+      "place",
+      2146,
+      2339
+    ],
+    [
+      "rest",
+      2339,
+      2406
+    ],
+    [
+      "release",
+      2406,
+      2635
+    ],
+    [
+      "away",
+      2635,
+      3008
+    ],
+    [
+      "leave",
+      3008,
+      3639
+    ],
+    [
+      "restleft",
+      3639,
+      3845
+    ],
+    [
+      "check",
+      3845,
+      4026
+    ]
+  ],
+  "source_task": "optics.lens.seat/v1",
+  "source_build": null,
+  "origin": "episode",
+  "end": "complete",
+  "hz": 1000,
+  "width": 14,
+  "arm": "ac",
+  "steps": 4026,
+  "start": "feed",
+  "seconds": 4.026,
+  "step_us": 50.0,
+  "ticks": 80520,
+  "command": "joint",
+  "fault": "",
+  "controls_sha256": "d148b9f62e7278f9f97cbf389db09ca8c460647a2c494455dec749ca99069d35",
+  "action_sha256": "44e0793f79a49f2b08fe271053b93131e37386c9152f1d3243e39a90ed4bc0ed",
+  "source_run": "opticalseat/runs/F04",
+  "planned_steps": 4026,
+  "failed": [
+    "seated_without_drive",
+    "final_seat",
+    "face_up",
+    "parked"
+  ],
+  "options": {
+    "arm": "ac",
+    "precision": "screen",
+    "layout": "fixture",
+    "variant": "inverse"
+  },
+  "source_episode": "experiments/shared/OP1-F04-full.npz",
+  "seed": 12070,
+  "observation": "proprio",
+  "precision": "screen",
+  "columns": [
+    "L_q1_rad",
+    "L_q2_rad",
+    "L_q3_rad",
+    "L_q4_rad",
+    "L_q5_rad",
+    "L_q6_rad",
+    "L_gap_m",
+    "R_q1_rad",
+    "R_q2_rad",
+    "R_q3_rad",
+    "R_q4_rad",
+    "R_q5_rad",
+    "R_q6_rad",
+    "R_gap_m"
+  ],
+  "reference": {
+    "strict": true,
+    "options": {
+      "arm": "ac",
+      "precision": "full",
+      "layout": "fixture",
+      "variant": "nominal"
+    },
+    "file_sha256": "d14fbca1fc8631e3508881a62f231bcad2c9318392724fa185c7176f421725cb",
+    "action_sha256": "44e0793f79a49f2b08fe271053b93131e37386c9152f1d3243e39a90ed4bc0ed",
+    "steps": 4026,
+    "start": "feed",
+    "command": "joint",
+    "hz": 1000
+  }
+}

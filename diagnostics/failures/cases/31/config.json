@@ -1,0 +1,219 @@
+{
+  "key": "C01",
+  "trial": {
+    "key": "C01",
+    "name": "reference",
+    "task": "inspect",
+    "design": {
+      "X": 369.0,
+      "Y": 8.0,
+      "Z": 83.0,
+      "yaw": 87.0,
+      "ltheta": 33.0,
+      "rtheta": -31.0,
+      "lsign": -1,
+      "rsign": 1,
+      "left": [
+        13.0,
+        0.0,
+        29.0
+      ],
+      "right": [
+        -19.0,
+        0.0,
+        54.0
+      ],
+      "stage": [
+        -38.0,
+        5.0,
+        0.0
+      ],
+      "parked": [
+        -100.0,
+        2.0,
+        7.0
+      ],
+      "roof": 27.0,
+      "tray": [
+        85.0,
+        -6.0,
+        9.0
+      ],
+      "park": [
+        -128.0,
+        3.0,
+        45.0
+      ],
+      "right_gap": 16.0,
+      "pitch": 64.0,
+      "spacing_error": 0.0,
+      "normal_error": 0.0,
+      "profile": "diamond",
+      "clock": 0.0,
+      "diameter": 9.99,
+      "flat": 2.5,
+      "relief": 0.55,
+      "primary": 18.0,
+      "secondary": 10.0,
+      "lead": 6.0,
+      "alpha": 15.0,
+      "standoff": 1.45,
+      "bore": 10.01,
+      "edge": 0.31,
+      "land": 7.6,
+      "thick": 10.0,
+      "waist": 23.0,
+      "outer": 32.0,
+      "lug": 28.0,
+      "chamfer": 4.0,
+      "rho": 2700.0,
+      "stations": [
+        [
+          -42.0,
+          -8.5
+        ],
+        [
+          -42.0,
+          8.5
+        ],
+        [
+          42.0,
+          0.0
+        ]
+      ],
+      "button": 2.23,
+      "pad_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "omitted": -1,
+      "distributed": true,
+      "shoe": 0.82,
+      "friction": 0.154,
+      "stock_mu": 0.45,
+      "button_mu": 0.263,
+      "source": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "flip": false,
+      "density": 144,
+      "refine": 6,
+      "sides": 192,
+      "step": 50.0,
+      "tau": 220.0,
+      "ratio": 16.0,
+      "iterations": 65,
+      "probe_radius": 2.0,
+      "probe_mass": 0.0034,
+      "probe_stiffness": 335.0,
+      "probe_damping": 1.65
+    },
+    "recipe": {
+      "dt": 0.001,
+      "smooth": 0.007,
+      "lag": 1.0,
+      "mass": 1.0,
+      "mode": "inspect",
+      "bite": 1.44,
+      "height": 41.0,
+      "pick": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hover": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "land": 0.04,
+      "dwell": 0.115,
+      "settle": 0.245,
+      "speed": 1.0,
+      "stroke": 1.25,
+      "measured": [
+        0,
+        1,
+        2
+      ],
+      "peck": 0.138
+    },
+    "matched": null
+  },
+  "engine": "3.16.0",
+  "source": {
+    "datumplate/layout.py": "05a459e0803c1dd9d979e6b0bcfcf65a22670caca7be0415c4fe810c7ec34ee1",
+    "datumplate/cell.py": "921d457b4e45bec215cdbe9c61031efd49c40b1b118f6ef3a3c856680a36edcf",
+    "datumplate/meter.py": "63611a6fa15fbd935902c8cb6d6e6eba4c489c092782affb62b136402f6d2014",
+    "datumplate/monitor.cpp": "252d22a1ef99ea684f955087383d4a802f58b221271101563a30ee179ef4c166",
+    "datumplate/shape.py": "953c3384c627c104a68acffb6fb2620733969d2143017b4dca966ec0f06b140a",
+    "datumplate/path.py": "94b925021947bad42768d807e26ec94acb36629ec3dedc3e779f396fb91f7d88",
+    "datumplate/record.py": "b2b3673aee30a90f158714fde0e88e1d9cdda98970308f892630be9eb450c4b8",
+    "datumplate/build.sh": "4c4551321c9e191c6a7fa1e538d8ad2e3b06f195030fb60a0e46b35eda817ae7",
+    "opticalseat/reach.py": "987b1d30be90dba6db46562fda8ef61b664b68cb28a6e5167929b5af51922ab3",
+    "springwire/layout.py": "bbc132e67eea15bc6b1b07846774b2c442e3fc5befdf008b00796f10698c8dd0",
+    "usbbay/bimanual.py": "f138fa1d37a8421c1b0789c1cc086746052d5d80c4f770093efb9b6112289f7e",
+    "usbbay/station.py": "0fed27a3e21b1f63caa634a92d89953b244450f1cecf8169c87d242f97b2815d",
+    "edgekey/form.py": "e65657fafff107e60281b5e88808724b64ddd8ae061e042f388a9a0be0348ed8",
+    "edgekey/dynamics.py": "8ad94819f4cc73932f6a4ca865179a5ccfda8ab77fa40a44001b344aa8aeb7f4",
+    "precisionbench/servo.py": "dfd53d3f6b19dbb71fa889e90f38da2410c4478018a93598932d6469dadda607",
+    "pistongland/arm.py": "7bd70742eb4ba17d59b346cc5814c149139f610ee58f332cd965df7785cca33a",
+    "pistongland/model.py": "0942a6559d402fc8641719832ec662bdc3bc6605d87ff463f1841e785ad08155",
+    "spindlering/drive.py": "f9981449c599118debbcfd0f2b6c69e287df54f85324618d75ddb230a0bd58c0",
+    "metrology/acone.h": "57517a1f1e8cadc37bd67340396148cbef3c2664d5bbdaf8b2dc765080a0ca8a",
+    "metrology/acone.py": "9d23b550654f2bd0485ebf5033dc6d2d04016ec48da7d22020cc8247dfbf78aa",
+    "assets/acone/acone.urdf": "779204e9f4f7ed81deacaf9d81414978d110786debbaaba50119112ebe6068a4",
+    "experiments/datumplate/monitor.so": "90f9802553d67ea5e8790fb7a4ef77a9bcac9f5cbdb3c94bcc90aa257f5e93a2",
+    "workbench/precisioncell/data/dual.xml": "2a8b713bc04c3b303b4c81194c298c4b1081d17b830f7dd0dc80ed8040ed5e54"
+  },
+  "table": "a93f7b94459b9734f6d0d8a495000786d4a650bc00ca0acd4d4b792bed58805b",
+  "model": "b8479316d054bf866729c4a1364bafa1793be42e2b647c3a3955ae1fe2f96663",
+  "reset_ctrl": [
+    -0.11316909557445012,
+    2.0775338229203957,
+    1.856580679559552,
+    -1.310398019021535,
+    0.5747588132295769,
+    1.498327274701448,
+    0.016,
+    0.016,
+    0.0476394878516052,
+    1.9454599381621585,
+    1.77400434237056,
+    -1.3394269350695756,
+    -0.5380530035305233,
+    -1.454273540219904,
+    0.008,
+    0.008
+  ],
+  "ordered": "544af354bf29eaf054e99f2677498ea3781e7fc0bece421b3536cf0a2ea4eec6",
+  "dwell": 20,
+  "planned": 12798,
+  "compiled": [
+    24,
+    23,
+    389,
+    42776,
+    0,
+    0,
+    16,
+    3
+  ]
+}

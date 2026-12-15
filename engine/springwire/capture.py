@@ -1,0 +1,64 @@
+"""Replay measured mechanical states in the installed RGB sensors. Units mm, no additional camera."""
+from .drive import *
+from contactgeo import compiled
+from usbbay.bimanual import Rack,cams,matrix,Image
+MAP={'l':'left_wrist','r':'right_wrist','h':'head'}
+def points(x):
+    c=x.c;d=x.d
+    return dict(tip=d.body('ferrule').xpos*1000.,socket=c.world([0.,0.,0.]),button=c.world(c.press),
+        probe=d.site('vertex').xpos*1000.,tray=c.world(c.source+[0,0,c.tray_top]),id=c.world([-13.57,0,1.]),
+        low=c.world([-13.57,-c.pitch,1.]),high=c.world([-13.57,c.pitch,1.]),end=d.site('end').xpos*1000.)
+def uv(x,cam):
+    o=x.d.camera(cam);K=np.array(cams[cam]['K']);out={}
+    for k,p in points(x).items():
+        v=o.xmat.reshape(3,3).T@(p-o.xpos*1.e3)*[1.,-1.,-1.]
+        xy=v[:2]/v[2]*K[:2]+K[2:4]
+        out[k]=[*(xy.round(3)),round(v[2],2)]
+    return out
+class View:
+    def __init__(self,x,width,spp,threads,opts=None):
+        self.x=x;c=x.c
+        def choose(body,k):return body not in ('world','base_link')and not body.startswith(('left_link','right_link'))
+        entries=list(compiled(x.m,choose))
+        spec=dict(task='terminal',film='half-guides-v1',left_finish='A252b',C=c.at.tolist(),
+             P=c.world(c.source).tolist(),A=np.deg2rad(c.yaw),solids=entries,part=asdict(c),knots=c.cable.tolist())
+        if opts:spec.update(opts)
+        self.e=Rack(width,spp,threads,x.m,cams,spec)
+        self.e.names=sorted(set(self.e.names)|{v['part']for v in entries})
+        self.e.plug=np.eye(4).tolist()
+    def get(self,k):
+        t=self.x
+        if k not in cams or t.m.body(t.m.camera(k).bodyid.item()).name!=cams[k]['parent']:raise ValueError(k)
+        return self.e.capture(t.d,k)
+    def close(self):self.e.close()
+def frames(name,job,w,spp,threads,names):
+    p=STORE/name;r=json.loads((p/'summary.json').read_text());cfg=json.loads((p/'config.json').read_text())
+    assert r['trace']==sha(p/'trace.npz')and r['config']==sha(p/'config.json')
+    c=Cell(**cfg['design']);s=Unit(c);m=s.m;d=s.d
+    assert textsha(s.xml)==cfg['xml']
+    with np.load(p/'trace.npz')as data:
+        q=data['qpos'];u=data['commands'];dt=m.opt.timestep*data['dwell'].item();nm=data['phases']
+    kind=job!='dry'
+    if kind:
+        dst=STORE.parent/'exposures'/job;dst.mkdir(exist_ok=False,parents=True)
+        view=View(s,w,spp,threads)
+    try:
+        for key in names:
+            k,phase=key.split('_',1)
+            j=int(phase)if phase.isnumeric()else np.flatnonzero(nm==phase)[-1]
+            d.qpos[:]=q[j];d.ctrl[:]=u[j];d.time=float((j+1)*dt);mj.mj_forward(m,d)
+            cam=MAP[k];pixels=uv(s,cam)
+            print(key,int(j),round(d.time,4),np.round([v[:2]for v in pixels.values()][:6],1).tolist(),flush=True)
+            if not kind:continue
+            rgb=view.get(cam);file=Path('reports')/('PT-'+job+'-'+key+'.png')
+            Image.fromarray(rgb).save(file,compress_level=3)
+            entry=dict(**view.e.last,time=d.time,phase=str(nm[j]),index=int(j),id=name,trace=r['trace'],config=r['config'],
+                img=sha(file),sensor=cam,materials=view.e.spec['left_finish'],film=view.e.spec['film'],
+                implementation={f:sha(f)for f in ('springwire/capture.py','springwire/appearance.py','railmount/appearance.py','usbbay/steady.py','usbbay/electronics.py','usbbay/render.py','workbench/precisioncell/ray_site.py')},
+                K=cams[cam],mount=matrix(d.camera(cam).xpos,d.camera(cam).xmat),projection_640=pixels,
+                transforms_sha=hashlib.sha256(json.dumps({n:matrix(d.body(n).xpos,d.body(n).xmat)for n in view.e.names},sort_keys=True).encode()).hexdigest())
+            (dst/(key+'.json')).write_text(json.dumps(entry,indent=2))
+            print(file,entry['projection'],entry['seconds'],entry['objects'],flush=True)
+    finally:
+        if kind:view.close()
+if __name__=='__main__':frames(sys.argv[1],sys.argv[2],*map(int,sys.argv[3:6]),sys.argv[6:])

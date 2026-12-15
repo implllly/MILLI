@@ -1,0 +1,644 @@
+{
+  "key": "C10",
+  "summary": "a167fc7c5cd530fe1da63eb444f38a2e4e8ea8a1216927d0699cbd4607d095f5",
+  "implementation": {
+    "evidence.py": "193b546a8af830a8a7fef9afdbb95a62904d96d1d8001159c6b8f07cef12324f",
+    "grade.py": "76a0599c2888d4bf45a5ac68edd97c0e270c4815b26e4ef2da821110a8a9c9af",
+    "verify.py": "20743c5fb84b986277d87d6c75a4a7fbcaa1f2a2a3620b62aa22361615a1ac46"
+  },
+  "tasks": {
+    "lift": {
+      "strict": false,
+      "detail": {
+        "mode": "lift",
+        "events_s": {
+          "stock": 0.0008,
+          "grasp": 0.959,
+          "lift": 1.4132,
+          "leader": 3.40985,
+          "dual": 3.6768,
+          "shared": 4.194,
+          "release": 4.5616,
+          "seated": 5.0514
+        },
+        "weight_N": 0.6351553872805006,
+        "grip_lapse_to_transfer_ms": 0.15,
+        "grip_lapse_to_primary_ms": 0.15,
+        "phase1_held_ms": 20.8,
+        "sharing_ms": 339.84999999999997,
+        "total_mount_force_N": 0.6351553872804994,
+        "support_N": [
+          0.1670470765757194,
+          0.16730174261042566,
+          0.3008065680943548
+        ],
+        "support_max_height_um": 0.052240843828068345,
+        "arm_speed_ratio": 0.558787498859972,
+        "arm_effort_ratio": 0.07237088969019796,
+        "min_straight": [
+          {
+            "index": 0,
+            "contained": true,
+            "clearance_um": 0.7135932116977273,
+            "straight_mm": 9.379997207349357
+          },
+          {
+            "index": 1,
+            "contained": true,
+            "clearance_um": 1.317370708929566,
+            "straight_mm": 2.240048056600039
+          }
+        ],
+        "final_error_um": [
+          6.442459180370008,
+          6.993936816285462,
+          -0.04052577295521331
+        ],
+        "bottom_depth_mm": [
+          16.550031598620357,
+          8.550049452925167
+        ],
+        "bottom_offset_um": [
+          9.28451275353866,
+          9.736060964051786
+        ],
+        "end_yaw_deg": 0.0005496945588662674,
+        "end_tilt_deg": 1.5926940848252804e-05,
+        "depth_um": 1.0060383410347846,
+        "pin_depth_um": [
+          0.2898007501951275,
+          0.0
+        ],
+        "peak_normal_N": 5.386015860001302,
+        "peak_jaw_N": 3.878549191539413,
+        "max_load_N": 11.827995558468128,
+        "max_pin_N": [
+          6.289807726038912,
+          0.0
+        ],
+        "contacts": 12,
+        "solver": 12,
+        "gauge": {
+          "count": 3,
+          "sequence": [
+            2,
+            1,
+            0
+          ],
+          "visits": [
+            {
+              "station": 2,
+              "first_s": 7.42305,
+              "peak_N": 0.413649155045504,
+              "max_error_mm": 0.05822691413952841,
+              "longest_ms": 158.05,
+              "stable_s": 7.57745,
+              "mean_N": 0.41341755909887057,
+              "mean_stroke_mm": 1.1343350616945669,
+              "mean_dz_um": -0.6717003788848996,
+              "mean_reaction_N": 0.7086006804118148,
+              "stroke_balance_mN": 0.02150295863628804
+            },
+            {
+              "station": 1,
+              "first_s": 9.42005,
+              "peak_N": 0.41984297851726127,
+              "max_error_mm": 0.051017220913010766,
+              "longest_ms": 157.85,
+              "stable_s": 9.57465,
+              "mean_N": 0.41971414072464364,
+              "mean_stroke_mm": 1.1531741477211055,
+              "mean_dz_um": -0.6298122058661693,
+              "mean_reaction_N": 0.4239262946700431,
+              "stroke_balance_mN": 0.019964756688362062
+            },
+            {
+              "station": 0,
+              "first_s": 10.96205,
+              "peak_N": 0.4187941160452874,
+              "max_error_mm": 0.049976472121288286,
+              "longest_ms": 157.9,
+              "stable_s": 11.1166,
+              "mean_N": 0.41863318812148564,
+              "mean_stroke_mm": 1.1499336717793935,
+              "mean_dz_um": -0.6316800409696255,
+              "mean_reaction_N": 0.44894006306619766,
+              "stroke_balance_mN": 0.019445775428061918
+            }
+          ],
+          "peak_N": 0.41984297851726127,
+          "mistarget": 0,
+          "free_um": -99.56418001216605,
+          "expected_um": -99.56417910447762
+        },
+        "geometry": {
+          "radius": 0.009999999999999787,
+          "primary_motion": 0.009999999999999787,
+          "secondary_motion": 0.039379695822761906,
+          "double_round": 0.019999999999999574,
+          "aligned": 0.04937969582276169,
+          "rectified": 0.04937969582276169
+        },
+        "checks": {
+          "source": true,
+          "proper_face": true,
+          "took": true,
+          "lifted": true,
+          "held_out": true,
+          "tool_clear": true,
+          "joint_limits": true,
+          "stroke": true,
+          "loads": true,
+          "numerical": true,
+          "held": false
+        },
+        "passed": false,
+        "failed": [
+          "held"
+        ]
+      }
+    },
+    "first": {
+      "strict": false,
+      "detail": {
+        "mode": "first",
+        "events_s": {
+          "stock": 0.0008,
+          "grasp": 0.959,
+          "lift": 1.4132,
+          "leader": 3.40985,
+          "dual": 3.6768,
+          "shared": 4.194,
+          "release": 4.5616,
+          "seated": 5.0514
+        },
+        "weight_N": 0.6351553872805006,
+        "grip_lapse_to_transfer_ms": 0.15,
+        "grip_lapse_to_primary_ms": 0.15,
+        "phase1_held_ms": 20.8,
+        "sharing_ms": 339.84999999999997,
+        "total_mount_force_N": 0.6351553872804994,
+        "support_N": [
+          0.1670470765757194,
+          0.16730174261042566,
+          0.3008065680943548
+        ],
+        "support_max_height_um": 0.052240843828068345,
+        "arm_speed_ratio": 0.558787498859972,
+        "arm_effort_ratio": 0.07237088969019796,
+        "min_straight": [
+          {
+            "index": 0,
+            "contained": true,
+            "clearance_um": 0.7135932116977273,
+            "straight_mm": 9.379997207349357
+          },
+          {
+            "index": 1,
+            "contained": true,
+            "clearance_um": 1.317370708929566,
+            "straight_mm": 2.240048056600039
+          }
+        ],
+        "final_error_um": [
+          6.442459180370008,
+          6.993936816285462,
+          -0.04052577295521331
+        ],
+        "bottom_depth_mm": [
+          16.550031598620357,
+          8.550049452925167
+        ],
+        "bottom_offset_um": [
+          9.28451275353866,
+          9.736060964051786
+        ],
+        "end_yaw_deg": 0.0005496945588662674,
+        "end_tilt_deg": 1.5926940848252804e-05,
+        "depth_um": 1.0060383410347846,
+        "pin_depth_um": [
+          0.2898007501951275,
+          0.0
+        ],
+        "peak_normal_N": 5.386015860001302,
+        "peak_jaw_N": 3.878549191539413,
+        "max_load_N": 11.827995558468128,
+        "max_pin_N": [
+          6.289807726038912,
+          0.0
+        ],
+        "contacts": 12,
+        "solver": 12,
+        "gauge": {
+          "count": 3,
+          "sequence": [
+            2,
+            1,
+            0
+          ],
+          "visits": [
+            {
+              "station": 2,
+              "first_s": 7.42305,
+              "peak_N": 0.413649155045504,
+              "max_error_mm": 0.05822691413952841,
+              "longest_ms": 158.05,
+              "stable_s": 7.57745,
+              "mean_N": 0.41341755909887057,
+              "mean_stroke_mm": 1.1343350616945669,
+              "mean_dz_um": -0.6717003788848996,
+              "mean_reaction_N": 0.7086006804118148,
+              "stroke_balance_mN": 0.02150295863628804
+            },
+            {
+              "station": 1,
+              "first_s": 9.42005,
+              "peak_N": 0.41984297851726127,
+              "max_error_mm": 0.051017220913010766,
+              "longest_ms": 157.85,
+              "stable_s": 9.57465,
+              "mean_N": 0.41971414072464364,
+              "mean_stroke_mm": 1.1531741477211055,
+              "mean_dz_um": -0.6298122058661693,
+              "mean_reaction_N": 0.4239262946700431,
+              "stroke_balance_mN": 0.019964756688362062
+            },
+            {
+              "station": 0,
+              "first_s": 10.96205,
+              "peak_N": 0.4187941160452874,
+              "max_error_mm": 0.049976472121288286,
+              "longest_ms": 157.9,
+              "stable_s": 11.1166,
+              "mean_N": 0.41863318812148564,
+              "mean_stroke_mm": 1.1499336717793935,
+              "mean_dz_um": -0.6316800409696255,
+              "mean_reaction_N": 0.44894006306619766,
+              "stroke_balance_mN": 0.019445775428061918
+            }
+          ],
+          "peak_N": 0.41984297851726127,
+          "mistarget": 0,
+          "free_um": -99.56418001216605,
+          "expected_um": -99.56417910447762
+        },
+        "geometry": {
+          "radius": 0.009999999999999787,
+          "primary_motion": 0.009999999999999787,
+          "secondary_motion": 0.039379695822761906,
+          "double_round": 0.019999999999999574,
+          "aligned": 0.04937969582276169,
+          "rectified": 0.04937969582276169
+        },
+        "checks": {
+          "source": true,
+          "proper_face": true,
+          "took": true,
+          "lifted": true,
+          "held_out": true,
+          "tool_clear": true,
+          "joint_limits": true,
+          "stroke": true,
+          "loads": true,
+          "numerical": true,
+          "primary": true,
+          "carried": true,
+          "waiting": false
+        },
+        "passed": false,
+        "failed": [
+          "waiting"
+        ]
+      }
+    },
+    "seat": {
+      "strict": true,
+      "detail": {
+        "mode": "seat",
+        "events_s": {
+          "stock": 0.0008,
+          "grasp": 0.959,
+          "lift": 1.4132,
+          "leader": 3.40985,
+          "dual": 3.6768,
+          "shared": 4.194,
+          "release": 4.5616,
+          "seated": 5.0514
+        },
+        "weight_N": 0.6351553872805006,
+        "grip_lapse_to_transfer_ms": 0.15,
+        "grip_lapse_to_primary_ms": 0.15,
+        "phase1_held_ms": 20.8,
+        "sharing_ms": 339.84999999999997,
+        "total_mount_force_N": 0.6351553872804994,
+        "support_N": [
+          0.1670470765757194,
+          0.16730174261042566,
+          0.3008065680943548
+        ],
+        "support_max_height_um": 0.052240843828068345,
+        "arm_speed_ratio": 0.558787498859972,
+        "arm_effort_ratio": 0.07237088969019796,
+        "min_straight": [
+          {
+            "index": 0,
+            "contained": true,
+            "clearance_um": 0.7135932116977273,
+            "straight_mm": 9.379997207349357
+          },
+          {
+            "index": 1,
+            "contained": true,
+            "clearance_um": 1.317370708929566,
+            "straight_mm": 2.240048056600039
+          }
+        ],
+        "final_error_um": [
+          6.442459180370008,
+          6.993936816285462,
+          -0.04052577295521331
+        ],
+        "bottom_depth_mm": [
+          16.550031598620357,
+          8.550049452925167
+        ],
+        "bottom_offset_um": [
+          9.28451275353866,
+          9.736060964051786
+        ],
+        "end_yaw_deg": 0.0005496945588662674,
+        "end_tilt_deg": 1.5926940848252804e-05,
+        "depth_um": 1.0060383410347846,
+        "pin_depth_um": [
+          0.2898007501951275,
+          0.0
+        ],
+        "peak_normal_N": 5.386015860001302,
+        "peak_jaw_N": 3.878549191539413,
+        "max_load_N": 11.827995558468128,
+        "max_pin_N": [
+          6.289807726038912,
+          0.0
+        ],
+        "contacts": 12,
+        "solver": 12,
+        "gauge": {
+          "count": 3,
+          "sequence": [
+            2,
+            1,
+            0
+          ],
+          "visits": [
+            {
+              "station": 2,
+              "first_s": 7.42305,
+              "peak_N": 0.413649155045504,
+              "max_error_mm": 0.05822691413952841,
+              "longest_ms": 158.05,
+              "stable_s": 7.57745,
+              "mean_N": 0.41341755909887057,
+              "mean_stroke_mm": 1.1343350616945669,
+              "mean_dz_um": -0.6717003788848996,
+              "mean_reaction_N": 0.7086006804118148,
+              "stroke_balance_mN": 0.02150295863628804
+            },
+            {
+              "station": 1,
+              "first_s": 9.42005,
+              "peak_N": 0.41984297851726127,
+              "max_error_mm": 0.051017220913010766,
+              "longest_ms": 157.85,
+              "stable_s": 9.57465,
+              "mean_N": 0.41971414072464364,
+              "mean_stroke_mm": 1.1531741477211055,
+              "mean_dz_um": -0.6298122058661693,
+              "mean_reaction_N": 0.4239262946700431,
+              "stroke_balance_mN": 0.019964756688362062
+            },
+            {
+              "station": 0,
+              "first_s": 10.96205,
+              "peak_N": 0.4187941160452874,
+              "max_error_mm": 0.049976472121288286,
+              "longest_ms": 157.9,
+              "stable_s": 11.1166,
+              "mean_N": 0.41863318812148564,
+              "mean_stroke_mm": 1.1499336717793935,
+              "mean_dz_um": -0.6316800409696255,
+              "mean_reaction_N": 0.44894006306619766,
+              "stroke_balance_mN": 0.019445775428061918
+            }
+          ],
+          "peak_N": 0.41984297851726127,
+          "mistarget": 0,
+          "free_um": -99.56418001216605,
+          "expected_um": -99.56417910447762
+        },
+        "geometry": {
+          "radius": 0.009999999999999787,
+          "primary_motion": 0.009999999999999787,
+          "secondary_motion": 0.039379695822761906,
+          "double_round": 0.019999999999999574,
+          "aligned": 0.04937969582276169,
+          "rectified": 0.04937969582276169
+        },
+        "checks": {
+          "source": true,
+          "proper_face": true,
+          "took": true,
+          "lifted": true,
+          "held_out": true,
+          "tool_clear": true,
+          "joint_limits": true,
+          "stroke": true,
+          "loads": true,
+          "numerical": true,
+          "primary": true,
+          "carried": true,
+          "both_locators": true,
+          "handover": true,
+          "supported_to_open": true,
+          "let_go": true,
+          "settled": true,
+          "three_rests": true,
+          "datum": true,
+          "in_tolerance": true
+        },
+        "passed": true,
+        "failed": []
+      }
+    },
+    "inspect": {
+      "strict": false,
+      "detail": {
+        "mode": "inspect",
+        "events_s": {
+          "stock": 0.0008,
+          "grasp": 0.959,
+          "lift": 1.4132,
+          "leader": 3.40985,
+          "dual": 3.6768,
+          "shared": 4.194,
+          "release": 4.5616,
+          "seated": 5.0514
+        },
+        "weight_N": 0.6351553872805006,
+        "grip_lapse_to_transfer_ms": 0.15,
+        "grip_lapse_to_primary_ms": 0.15,
+        "phase1_held_ms": 20.8,
+        "sharing_ms": 339.84999999999997,
+        "total_mount_force_N": 0.6351553872804994,
+        "support_N": [
+          0.1670470765757194,
+          0.16730174261042566,
+          0.3008065680943548
+        ],
+        "support_max_height_um": 0.052240843828068345,
+        "arm_speed_ratio": 0.558787498859972,
+        "arm_effort_ratio": 0.07237088969019796,
+        "min_straight": [
+          {
+            "index": 0,
+            "contained": true,
+            "clearance_um": 0.7135932116977273,
+            "straight_mm": 9.379997207349357
+          },
+          {
+            "index": 1,
+            "contained": true,
+            "clearance_um": 1.317370708929566,
+            "straight_mm": 2.240048056600039
+          }
+        ],
+        "final_error_um": [
+          6.442459180370008,
+          6.993936816285462,
+          -0.04052577295521331
+        ],
+        "bottom_depth_mm": [
+          16.550031598620357,
+          8.550049452925167
+        ],
+        "bottom_offset_um": [
+          9.28451275353866,
+          9.736060964051786
+        ],
+        "end_yaw_deg": 0.0005496945588662674,
+        "end_tilt_deg": 1.5926940848252804e-05,
+        "depth_um": 1.0060383410347846,
+        "pin_depth_um": [
+          0.2898007501951275,
+          0.0
+        ],
+        "peak_normal_N": 5.386015860001302,
+        "peak_jaw_N": 3.878549191539413,
+        "max_load_N": 11.827995558468128,
+        "max_pin_N": [
+          6.289807726038912,
+          0.0
+        ],
+        "contacts": 12,
+        "solver": 12,
+        "gauge": {
+          "count": 3,
+          "sequence": [
+            2,
+            1,
+            0
+          ],
+          "visits": [
+            {
+              "station": 2,
+              "first_s": 7.42305,
+              "peak_N": 0.413649155045504,
+              "max_error_mm": 0.05822691413952841,
+              "longest_ms": 158.05,
+              "stable_s": 7.57745,
+              "mean_N": 0.41341755909887057,
+              "mean_stroke_mm": 1.1343350616945669,
+              "mean_dz_um": -0.6717003788848996,
+              "mean_reaction_N": 0.7086006804118148,
+              "stroke_balance_mN": 0.02150295863628804
+            },
+            {
+              "station": 1,
+              "first_s": 9.42005,
+              "peak_N": 0.41984297851726127,
+              "max_error_mm": 0.051017220913010766,
+              "longest_ms": 157.85,
+              "stable_s": 9.57465,
+              "mean_N": 0.41971414072464364,
+              "mean_stroke_mm": 1.1531741477211055,
+              "mean_dz_um": -0.6298122058661693,
+              "mean_reaction_N": 0.4239262946700431,
+              "stroke_balance_mN": 0.019964756688362062
+            },
+            {
+              "station": 0,
+              "first_s": 10.96205,
+              "peak_N": 0.4187941160452874,
+              "max_error_mm": 0.049976472121288286,
+              "longest_ms": 157.9,
+              "stable_s": 11.1166,
+              "mean_N": 0.41863318812148564,
+              "mean_stroke_mm": 1.1499336717793935,
+              "mean_dz_um": -0.6316800409696255,
+              "mean_reaction_N": 0.44894006306619766,
+              "stroke_balance_mN": 0.019445775428061918
+            }
+          ],
+          "peak_N": 0.41984297851726127,
+          "mistarget": 0,
+          "free_um": -99.56418001216605,
+          "expected_um": -99.56417910447762
+        },
+        "geometry": {
+          "radius": 0.009999999999999787,
+          "primary_motion": 0.009999999999999787,
+          "secondary_motion": 0.039379695822761906,
+          "double_round": 0.019999999999999574,
+          "aligned": 0.04937969582276169,
+          "rectified": 0.04937969582276169
+        },
+        "checks": {
+          "source": true,
+          "proper_face": true,
+          "took": true,
+          "lifted": true,
+          "held_out": true,
+          "tool_clear": true,
+          "joint_limits": true,
+          "stroke": true,
+          "loads": true,
+          "numerical": true,
+          "primary": true,
+          "carried": true,
+          "both_locators": true,
+          "handover": true,
+          "supported_to_open": true,
+          "let_go": true,
+          "settled": true,
+          "three_rests": true,
+          "datum": true,
+          "in_tolerance": true,
+          "gauge_after_stability": true,
+          "gauge_addresses": true,
+          "ordered": false,
+          "gauge_settled": true,
+          "stylus_force": true,
+          "gauge_retracted": true
+        },
+        "passed": false,
+        "failed": [
+          "ordered"
+        ]
+      }
+    }
+  },
+  "balance": {
+    "peak_Ns": 6.945670167485263e-18,
+    "total_Ns": -2.635312554214745e-16,
+    "bound_Ns": 1e-08
+  }
+}

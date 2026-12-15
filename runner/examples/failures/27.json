@@ -1,0 +1,30 @@
+{
+  "key": "C11",
+  "source": "reports/PrecisionBench-MS14-regrade.csv",
+  "source_sha256": "87aa19ee5b88258226db3de8be3ad0af90b450fe33f6d96fb0185b04a8b52b6c",
+  "type": "既有记录重判",
+  "note": "取错玻片，指定单片取出条件未满足。",
+  "failed_record": {
+    "key": "C11",
+    "condition": "wrong_front",
+    "task": "guided",
+    "before": "False",
+    "revised": "False",
+    "extract": "False",
+    "seat": "False",
+    "guided": "False",
+    "cycle": "False",
+    "revised_failures": "label_at_pick|extracted|lifted|held_together|only_target|transfer|arrival|let_go|spring_and_rail|aligned|supported|held_free|end_installed|lever_first|guide_entry|guided|sequence|stage_overlap|gripped_to_seat",
+    "first_s": "",
+    "supported_ms": "0.0",
+    "until_open_ms": "",
+    "stable": "False",
+    "carried": "False",
+    "return_ms": "0.0",
+    "return_to_open_ms": "",
+    "returned": "False",
+    "carried_back": "False",
+    "loss_before_exit_ms": "",
+    "loss_outside_ms": ""
+  }
+}
