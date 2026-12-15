@@ -39,7 +39,8 @@ def build(out):
         print(f'[{index}/{len(specs)}] {dst.as_posix()}', flush=True)
         source = (HERE if src.parent != Path('.') else out) / src
         tmp = out / f'{index}.so'
-        cmd = ['c++', '-std=c++17'] if src.suffix == '.cpp' else ['cc', '-std=gnu11']
+        cmd = ([os.getenv('CXX') or 'c++', '-std=c++17'] if src.suffix == '.cpp'
+               else [os.getenv('CC') or 'cc', '-std=gnu11'])
         if src.name == 'sensors.c':
             cmd.append('-ffp-contract=off')
         if DARWIN:

@@ -13,10 +13,12 @@ esac
 system=$(uname -s)
 arch=$(uname -m)
 case "$system/$arch" in
-  Linux/x86_64) required="gcc g++ sha256sum" ;;
-  Linux/aarch64|Linux/arm64) required="cc c++" ;;
+  Linux/x86_64) required=(gcc g++ sha256sum) ;;
+  Linux/aarch64|Linux/arm64)
+    export CC="${CC:-cc}" CXX="${CXX:-c++}"
+    required=("$CC" "$CXX") ;;
   Darwin/arm64|Darwin/x86_64)
-    required="cc c++ xcrun"
+    required=("${CC:-cc}" "${CXX:-c++}" xcrun)
     if [[ "$(sysctl -in sysctl.proc_translated 2>/dev/null || true)" == 1 ]]; then
       echo 'Open a native Apple Silicon terminal. MuJoCo cannot run under Rosetta.' >&2
       exit 2
@@ -27,7 +29,7 @@ case "$system/$arch" in
     } ;;
   *) echo "Unsupported platform $system/$arch. On Windows x64 run install.cmd." >&2; exit 2 ;;
 esac
-for c in $required; do
+for c in "${required[@]}"; do
   command -v "$c" >/dev/null || { echo "Missing $c. See docs/platforms.md." >&2; exit 1; }
 done
 unset PYTHONHOME PYTHONPATH VIRTUAL_ENV MILLI_ROOT PYTHONOPTIMIZE
