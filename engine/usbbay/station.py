@@ -1,6 +1,7 @@
 """AC-One dual arm carrier. USB-C coupon at the edge of a mounted PCB. Human units mm.
 Two articulated arms, dynamic plug, two jaw contacts, no fixture constraint on the plug.
 """
+from model_paths import model_path
 from .bimanual import DATA,cams,parked,solve,offset,H,P,C,A,dual
 from .components import Build,Model,body,node,xml,mm,MALE,INSERT,LATCH,LEAF,GROUND,BOARD,OTHER,ROBOT,WIRE,OUTER,PLASTIC,np,mj,dataclass,time,sys,replace
 from scipy.spatial.transform import Rotation as Rot
@@ -11,7 +12,7 @@ SHELL_CONTACT=MALE|INSERT|LATCH|LEAF|GROUND
 AMBIENT=BOARD|OTHER
 def robot():
     x=xml.parse(DATA/'dual.xml').getroot()
-    x.find('compiler').set('meshdir',str(DATA.resolve()))
+    x.find('compiler').set('meshdir',model_path(DATA.resolve()))
     for g in x.findall('.//worldbody//geom'):
         if g.get('group')=='3':
             g.attrib.update(contype=str(ROBOT),conaffinity=str(SHELL_CONTACT|AMBIENT|WIRE|OUTER|PLASTIC))

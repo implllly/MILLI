@@ -1,6 +1,7 @@
 """Parametric AC-One workcells. Internal drawing dimensions in mm and radians.
 The dynamic simulation uses SI units. Every interaction is by mechanical contact.
 """
+from model_paths import model_path
 from pathlib import Path
 from dataclasses import dataclass
 from xml.etree import ElementTree as X
@@ -347,7 +348,7 @@ class Scene:
                     if (e.tag=='mesh' and e.get('file')) or (e.tag=='geom' and e.get('group')=='2'):
                         p.remove(e)
         else:
-            root.find('compiler').set('meshdir',str(DATA))
+            root.find('compiler').set('meshdir',model_path(DATA))
             vis=root.find('visual')
             add(vis,'global',offwidth=1024,offheight=768)
             add(vis,'quality',shadowsize=1024,offsamples=4,numslices=32,numstacks=16)

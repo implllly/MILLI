@@ -6,6 +6,7 @@ to the task. The arm links are unmodified visual meshes. Consequently this
 workcell is for local unobstructed motions, not obstacle avoidance.
 """
 
+from model_paths import model_path
 from math import acos, atan2, cos, hypot, pi, sin, sqrt
 import os
 from pathlib import Path
@@ -75,7 +76,7 @@ def add_arm(root, *, visual=False, assets=None):
 
     def attach(body, name, color=".105 .12 .14 1"):
         if visual:
-            _add(asset, "mesh", name=name, file=directory / "meshes" / (name + ".STL"))
+            _add(asset, "mesh", name=name, file=model_path(directory / "meshes" / (name + ".STL")))
             _add(body, "geom", type="mesh", mesh=name, rgba=color,
                  contype=0, conaffinity=0, group=2, mass=0)
 

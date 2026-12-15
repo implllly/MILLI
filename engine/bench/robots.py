@@ -2,6 +2,7 @@
 SI units. Keep original joint structure, masses, ranges, force limits and shapes.
 The precision controller uses modified simulated drives, logged per actuator.
 """
+from model_paths import model_path
 import os,hashlib,json
 import numpy as np
 import xml.etree.ElementTree as ET
@@ -68,7 +69,7 @@ class Rig:
     def root(self,dt):
         spec=self.spec
         root=ET.parse(PATH/spec.folder/spec.xml).getroot()
-        root.find('compiler').set('meshdir',str((PATH/spec.folder/'assets').resolve()))
+        root.find('compiler').set('meshdir',model_path((PATH/spec.folder/'assets').resolve()))
         opt=root.find('option')
         for k,v in dict(timestep=dt,integrator='implicitfast',cone='elliptic',impratio=10,
                         iterations=55,tolerance=1.e-10,gravity='0 0 -9.81').items():opt.set(k,str(v))

@@ -5,6 +5,7 @@ use static_camera_list, a world view or the fallback first link. The robot's
 camera housing is not reimported as additional collision or inertial bodies.
 The unmodified Menagerie variant stays camera-free for these two robots.
 """
+from model_paths import model_path
 from .robots import Rig,REGISTRY,inventory,Rotation,mj,ET,Path,np,numbers
 from . import station,front
 import hashlib,threading
@@ -72,7 +73,7 @@ def calibrate_from_urdf(key):
     # including reversed coordinates for PiPER's negative right slide.
     from .robots import PATH
     spec=REGISTRY[key]
-    model=mj.MjModel.from_xml_path(str(PATH/spec.folder/spec.xml))
+    model=mj.MjModel.from_xml_path(model_path(PATH/spec.folder/spec.xml))
     assert model.ncam==0
     def parent(n):
         b=model.body(n)

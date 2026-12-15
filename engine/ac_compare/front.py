@@ -1,6 +1,7 @@
 """Opt-in AC-One RJ45 variants. Unchanged contact-based latch, connector mechanics and scoring.
 Frozen all-bodies comparisons continue to refer to the original right station in a separate checkout.
 """
+from model_paths import model_path
 from dataclasses import dataclass,asdict,replace
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -39,8 +40,8 @@ def left_root(c):
     if c.k!='ac' or c.side!='L':raise ValueError('expected AC-One left geometry')
     # Use the calibrated left arm's own STLs, inertias, jaw hulls and optical transform.
     path=DATA/'dual.xml';root=ET.parse(path).getroot()
-    root.find('compiler').set('meshdir',str(DATA.resolve()))
-    m=mj.MjModel.from_xml_path(str(path));d=mj.MjData(m);d.qpos[8:16]=PARK;mj.mj_forward(m,d)
+    root.find('compiler').set('meshdir',model_path(DATA.resolve()))
+    m=mj.MjModel.from_xml_path(model_path(path));d=mj.MjData(m);d.qpos[8:16]=PARK;mj.mj_forward(m,d)
     asset=root.find('asset');act=root.find('actuator')
     for a in list(act):
         if a.get('joint','').startswith('right_'):act.remove(a)

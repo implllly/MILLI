@@ -1,10 +1,11 @@
 """AC-One held still for feasibility checks only. No policy, no external camera."""
+from model_paths import model_path
 import sys,json,mujoco as mj,numpy as np
 from pathlib import Path
 sys.path.insert(0,str(Path("workbench").resolve()))
 from precisioncell.control import ik,LOW,HIGH
 from precisioncell.vision import ft,project,DATA
-m=mj.MjModel.from_xml_path(str(DATA/'robot.xml'))
+m=mj.MjModel.from_xml_path(model_path(DATA/'robot.xml'))
 d=mj.MjData(m)
 F=Path('experiments/h235')
 def move(t):

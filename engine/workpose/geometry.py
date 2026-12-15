@@ -1,5 +1,6 @@
 """Independent clearance audit on the real fixture collision shapes and dual-arm hulls."""
 
+from model_paths import model_path
 from runtime_paths import native_name
 import ctypes as ct
 import itertools
@@ -26,7 +27,7 @@ def scene(v):
     asset = xml.find('asset')
     for elem in asset.iter('mesh'):
         if 'file' in elem.attrib:
-            elem.set('file', str((DATA / elem.get('file')).resolve()))
+            elem.set('file', model_path((DATA / elem.get('file')).resolve()))
     for elem in wr.iter('body'):
         name = elem.get('name')
         if 'link' in name and name != 'base_link':

@@ -1,6 +1,7 @@
 """Existing AC-One calibration and source Menagerie L5, PiPER and Panda models.
 Positions in mm for assembly, m for simulation. Rotations map local to world.
 """
+from model_paths import model_path
 import sys
 from pathlib import Path
 import numpy as np
@@ -21,7 +22,7 @@ def rot(y=0,yaw=0,roll=0):return R.from_euler('xyz',[roll,y,yaw],degrees=True).a
 def make_root(k,dt,base=None,head=None):
     if k=='ac':
         root=xml.parse(ROOT/'robot.xml').getroot()
-        root.find('compiler').set('meshdir',str(ROOT))
+        root.find('compiler').set('meshdir',model_path(ROOT))
         spec=type('Arm',(),dict(wrist='right_link16',fingers=['right_link17','right_link18'],tcp=(.15297,.001786,0.),n=6,sign=1,bias=0.,rotation=[[0,0,-1],[0,-1,0],[-1,0,0]]))
         for g in root.findall('.//worldbody//geom'):
             if g.get('group')=='3':
