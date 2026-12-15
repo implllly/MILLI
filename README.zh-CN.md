@@ -1,18 +1,18 @@
 <p align="center">
   <a href="https://milli-project.github.io/?lang=zh#workcells/10/0/ac/head">
     <picture>
-      <source media="(max-width: 720px)" srcset="docs/media/readme/milli-zh-compact.webp">
+      <source media="(max-width: 660px)" srcset="docs/media/readme/milli-zh-compact.webp">
       <img src="docs/media/readme/milli-zh.webp" width="100%" alt="毫厘 MILLI · 机器人能否掌握最后一毫米？精密装配与检验基准，15 个工位、33 项任务、4 种机器人、934 个可运行配置。右侧为轴承、挡圈与立轴的分解示意图。">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://milli-project.github.io/?lang=zh#workcells">工位图册</a></strong>&ensp;
-  <a href="https://milli-project.github.io/?lang=zh#environments">视频</a>&ensp;
-  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0">下载</a>&ensp;
-  <a href="docs/guide.md">指南</a>&ensp;
-  <a href="README.md" lang="en">English</a>
+  <a href="README.md" lang="en" title="English README">English</a>&ensp;
+  <strong><a href="https://milli-project.github.io/?lang=zh#workcells" title="浏览全部 15 个工位">工位</a></strong>&ensp;
+  <a href="https://milli-project.github.io/?lang=zh#environments" title="观看仿真视频">视频</a>&ensp;
+  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0" title="下载 MILLI v1.2.0">下载</a>&ensp;
+  <a href="docs/guide.md" title="开发指南（英文）">指南</a>
 </p>
 
 **毫厘（MILLI）** 在仿真中评测安装、插接、锁紧、松脱和检验五项能力。以[轴承工位](https://milli-project.github.io/?lang=zh#workcells/10/0/ac/head)为例，20&nbsp;mm 的轴承内孔套在 19.972&nbsp;mm 的立轴上，**单边间隙仅 14&nbsp;µm**。机器人要让轴承落座，装好挡圈，还要通过轴向拉力测试。
@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://milli-project.github.io/?lang=zh#matrix">
     <picture>
-      <source media="(max-width: 720px)" srcset="docs/media/readme/skills-zh-compact.webp">
+      <source media="(max-width: 660px)" srcset="docs/media/readme/skills-zh-compact.webp">
       <img src="docs/media/readme/skills-zh.webp" width="100%" alt="打开五项能力矩阵。AC-One 机载相机拍摄的光学镜片、USB-C 插头、排线锁扣、M3 螺钉和双销检具仿真画面。">
     </picture>
   </a>

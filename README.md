@@ -1,18 +1,17 @@
 <p align="center">
   <a href="https://milli-project.github.io/?lang=en#workcells/10/0/ac/head">
     <picture>
-      <source media="(max-width: 720px)" srcset="docs/media/readme/milli-en-compact.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 959px)" srcset="docs/media/readme/milli-en-compact.webp">
       <img src="docs/media/readme/milli-en.webp" width="100%" alt="MILLI — Can robots master the last millimeter? Robotic assembly benchmark with 15 workcells, 33 tasks, 4 robots and 934 runnable cases. Exploded view of the bearing, circlip and shaft.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://milli-project.github.io/?lang=en#workcells">Workcells</a></strong>&ensp;
-  <a href="https://milli-project.github.io/?lang=en#environments">Demos</a>&ensp;
-  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0">Download</a>&ensp;
-  <a href="docs/guide.md">Guide</a>&ensp;
-  <a href="README.zh-CN.md" lang="zh-CN">中文</a>
+  <a href="README.zh-CN.md" lang="zh-CN" title="简体中文">中文</a>&ensp;
+  <strong><a href="https://milli-project.github.io/?lang=en#workcells" title="Explore all 15 workcells">Tasks</a></strong>&ensp;
+  <a href="https://milli-project.github.io/?lang=en#environments" title="Watch simulation videos">Demos</a>&ensp;
+  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0" title="Download MILLI v1.2.0">Download</a>&nbsp;&nbsp;&nbsp;<a href="docs/guide.md" title="Developer guide">Docs</a>
 </p>
 
 **MILLI** tests mounting, insertion, locking, loosening and inspection in simulation. In the [bearing workcell](https://milli-project.github.io/?lang=en#workcells/10/0/ac/head), a 20&nbsp;mm bore fits over a 19.972&nbsp;mm shaft with just **14&nbsp;µm of radial clearance**. The robot must seat the bearing, fit the circlip and pass a pull test.
@@ -20,7 +19,7 @@
 <p align="center">
   <a href="https://milli-project.github.io/?lang=en#matrix">
     <picture>
-      <source media="(max-width: 720px)" srcset="docs/media/readme/skills-en-compact.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 959px)" srcset="docs/media/readme/skills-en-compact.webp">
       <img src="docs/media/readme/skills-en.webp" width="100%" alt="Open the capability matrix. AC-One camera views of an optical lens, a USB-C plug, a ribbon cable latch, an M3 screw and a two-pin gauge.">
     </picture>
   </a>
