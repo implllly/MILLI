@@ -1,0 +1,266 @@
+"""MILLI Everyday command line. Run through milli / milli.cmd."""
+import argparse
+from dataclasses import asdict, replace
+import json
+from pathlib import Path
+import sys
+import time
+
+import numpy as np
+
+import milli_sim
+from runner.milli import load, require, sha, write
+
+
+def catalog(_):
+    with milli_sim.session():
+        from milli_living import PLATFORMS, TASKS, VERSION, task
+        return dict(version=VERSION,
+                    robots={k: task("life/lens", k).cameras for k in PLATFORMS},
+                    tasks={k: dict(zh=s.instruction[0], en=s.instruction[1],
+                                   seconds=s.seconds, faults=f) for k, (s, _, f) in TASKS.items()})
+
+
+def key(name):
+    return name if name.startswith("life/") else "life/"+name
+
+
+def evaluate(args):
+    from runner.capture import Stream
+    dest = args.directory.resolve()
+    if dest.exists():
+        raise FileExistsError(f"choose a new output directory: {dest}")
+    example = args.operation == "demo"
+    if example:
+        args.action = "joint"
+        args.hz = 50
+        args.agent = "privileged-reference"
+        args.frames = None
+        args.plugins = None
+    else:
+        args.fault = ""
+    if args.plugins:
+        sys.path.append(str(args.plugins.resolve(strict=True)))
+    if args.agent in ("hold", "route"):
+        require(args.frames and args.frames > 0, "stationary diagnostics require --frames")
+    options = dict(
+        observation=args.observation, command=args.action, hz=args.hz, horizon=args.frames,
+        language=args.language, maximum_chunk=args.chunk, width=args.width,
+        samples=args.samples, stride=args.stride, render_threads=args.threads)
+    start = time.monotonic()
+    with milli_sim.environment(key(args.task), arm=args.arm, **options) as (case, env):
+        from precisionbench import Harness
+        from precisionbench.evaluation import factory
+        from milli_living import VERSION
+        from milli_living.reference import example as plan_example
+        seed = env.prepare(args.seed)
+        if example:
+            plan = plan_example(env, args.fault)
+            options["horizon"] = len(plan.commands)
+            env.protocol = replace(env.protocol, horizon=len(plan.commands)).validate()
+        port = env.interface()
+        if example:
+            it = iter(plan.commands)
+            fn, skills = lambda observation: next(it), None
+        else:
+            candidate = factory(args.agent)(port)
+            fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
+        dest.mkdir(parents=True)
+        write(dest / "layout.json", env.manifest)
+        tag = dict(
+            track=VERSION, case=dict(key=case.task, arm=case.arm), seed=seed, posture="home",
+            layout_sha=sha(dest / "layout.json"), options=options, method=args.agent,
+            budget="example" if example else "diagnostic" if args.frames else "full-budget",
+            privileged=example or args.observation == "state", fault=args.fault, capture=args.record)
+        write(dest / "launch.json", tag)
+        write(dest / "interface.json", asdict(port))
+        stream = Stream(env, dest, port, tag) if args.record else None
+        try:
+            h = Harness(stream if stream is not None else env, fn, skills=skills)
+            report = h.run(seed, save=dest / "episode.npz")
+            success = bool(report["metrics"]["success"])
+            require(success == bool(h.rewards[-1]), "inconsistent objective")
+            env.save_trace(dest / "trace.npz")
+            require(set(h.current.get("images", ())) == set(port.cameras), "wrong sensors")
+            outcome = dict(strict=success, steps=report["steps"], cameras=list(port.cameras),
+                           n_action=env.action_space.shape[0], instruction=h.current["instruction"])
+            if stream is not None:
+                outcome["recording"] = stream.finish(dest, success)
+            if example:
+                write(dest / "reference.json", dict(sides=plan.side, phases=plan.phases[:env.ticks]))
+        finally:
+            if stream is not None:
+                stream.close()
+    write(dest / "report.json", report)
+    value = dict(**tag, **outcome, archive=sha(dest / "episode.npz"), trace_sha=sha(dest / "trace.npz"),
+                 interface_sha=sha(dest / "interface.json"), elapsed=time.monotonic()-start,
+                 launch_sha=sha(dest / "launch.json"))
+    write(dest / "result.json", value)
+    return dict(directory=str(dest), method=args.agent, privileged=tag["privileged"],
+                case=tag["case"], seed=seed, steps=outcome["steps"], cameras=outcome["cameras"],
+                metrics=report["metrics"], recording=outcome.get("recording"))
+
+
+def audit(args):
+    """Resimulate every command. Do not import the policy or accept its verdict."""
+    dest = args.directory.resolve()
+    launch = load(dest / "launch.json")
+    saved = load(dest / "result.json")
+    require(all(saved[k] == value for k, value in launch.items()), "launch mismatch")
+    for item, name in (("archive", "episode.npz"), ("launch_sha", "launch.json"),
+                       ("layout_sha", "layout.json"), ("trace_sha", "trace.npz"),
+                       ("interface_sha", "interface.json")):
+        require(saved[item] == sha(dest / name), name+" checksum")
+    with np.load(dest / "episode.npz", allow_pickle=False) as z:
+        actions, rewards, hashes = z["actions"], z["rewards"], z["observations"]
+        report = json.loads(str(z["report"]))
+    require(load(dest / "report.json") == report, "report mismatch")
+    options = dict(saved["options"])
+    visual = options["observation"].startswith("rgb")
+    compare = not visual or args.with_images
+    if not compare:
+        options["observation"] = "proprio"
+    seed, case = saved["seed"], saved["case"]
+    with milli_sim.environment(case["key"], arm=case["arm"], **options) as (_, env):
+        from precisionbench.core import fingerprint, hash_array
+        from milli_living import VERSION
+        from milli_living.replay import read_trace
+        require(saved["track"] == VERSION, "unsupported release")
+        trace = read_trace(dest / "trace.npz")
+        require(str(trace["version"]) == VERSION
+                and str(trace["command"]) == env.protocol.command
+                and int(trace["hz"]) == env.protocol.hz, "wrong trace protocol")
+        n = saved["steps"]
+        require(n == len(actions) == len(rewards) == len(hashes)-1 == report["steps"], "length")
+        require(hash_array(actions) == report["action_sha256"] and
+                np.array_equal(actions, trace["actions"]), "actions")
+        require(fingerprint(tuple(map(str, hashes))) == report["observation_chain"], "observation chain")
+        require(int(trace["seed"]) == seed == report["seed"] and str(trace["task"]) == case["key"]
+                and str(trace["robot"]) == case["arm"], "source")
+        require(np.array_equal(trace["time"], np.arange(n+1)/env.protocol.hz), "time base")
+        obs, _ = env.reset(seed=seed)
+        port = load(dest / "interface.json")
+        require(port["cameras"] == saved["cameras"] == (list(env.task.cameras) if visual else [])
+                and actions.shape[1:] == (saved["n_action"],) == env.action_space.shape,
+                "observation or action interface")
+        if compare:
+            require(port == json.loads(json.dumps(asdict(env.interface())))
+                    and report["config"] == json.loads(json.dumps(env.specification())),
+                    "reconstructed configuration")
+        require(env.manifest == load(dest / "layout.json") == report["config"]["random_layout"]
+                and env.manifest["model_sha"] == str(trace["model_sha"]), "drawing mismatch")
+        for i in range(n+1):
+            if i:
+                obs, reward, done, cut, _ = env.step(actions[i-1])
+                require(rewards[i-1] == reward and (done or cut) == (i == n),
+                        f"termination or reward at {i}")
+            require(np.array_equal(trace["qpos"][i], env.d.qpos), f"state at {i}")
+            if compare:
+                require(fingerprint(obs) == hashes[i], f"observation at {i}")
+        metrics = env.report()
+        require(report["metrics"] == metrics and metrics["success"] == saved["strict"], "verdict")
+    rec = None
+    if saved["capture"]:
+        from runner.capture import check_file
+        rec = check_file(dest)
+    return dict(physics=True, regenerated_observations=compare, steps=n, success=saved["strict"],
+                case=case, seed=seed, recording=rec)
+
+
+def replay(args):
+    from PIL import Image
+    dest = args.output.resolve()
+    trace = args.source.resolve()
+    if trace.is_dir():
+        trace = trace / "trace.npz"
+    if dest.exists():
+        raise FileExistsError(f"choose a new output: {dest}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with milli_sim.session():
+        from milli_living.replay import play
+        if args.frame is not None:
+            require(dest.suffix.lower() == ".png", "use a .png filename for one frame")
+            with play(trace, args.view, args.width, args.samples, args.threads) as player:
+                data = player.frame(args.frame)
+                Image.fromarray(data).save(dest)
+                info = dict(view=args.view, frame=args.frame, shape=data.shape)
+        else:
+            require(dest.suffix.lower() == ".mp4", "use --frame N for PNG or a .mp4 filename")
+            with play(trace, args.view, args.width, args.samples, args.threads) as player:
+                info = player.video(dest, args.fps)
+    return dict(output=str(dest), **info)
+
+
+def stills(args):
+    """Write exactly the pixels from the first policy observation."""
+    from PIL import Image
+    target = args.directory.resolve()
+    if target.exists():
+        raise FileExistsError(f"choose a fresh output: {target}")
+    with milli_sim.environment(key(args.task), arm=args.arm, observation="rgb",
+                               width=args.width, samples=args.samples,
+                               render_threads=args.threads) as (case, env):
+        obs, _ = env.reset(seed=args.seed)
+        assert tuple(obs["images"]) == case.cameras
+        target.mkdir(parents=True)
+        for name, pixels in obs["images"].items():
+            Image.fromarray(pixels).save(target/(name+".png"))
+        write(target/"interface.json", asdict(env.interface()))
+        return dict(directory=str(target), case=case.task, robot=case.arm,
+                    seed=env.manifest["seed"], cameras=case.cameras)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="milli life", description="MILLI Everyday")
+    sub = p.add_subparsers(dest="operation", required=True)
+    sub.add_parser("list", help="List the six workcells and mounted cameras").set_defaults(fn=catalog)
+    for name, help_text in (
+            ("demo", "Replay a privileged engineering example in the physics engine"),
+            ("test", "Run a policy from the home posture, with a fresh layout by default"),
+            ("views", "Save only the reset observation from the mounted cameras")):
+        a = sub.add_parser(name, help=help_text)
+        a.set_defaults(fn=stills if name == "views" else evaluate)
+        a.add_argument("task", help="lens, earbuds, binder, stapler, zipper or lint-filter")
+        a.add_argument("directory", type=Path)
+        a.add_argument("--arm", default="ac", help="ac, piper, dual_piper, l5, panda or tianji")
+        a.add_argument("--seed", type=int, default=4 if name == "demo" else None)
+        a.add_argument("--width", type=int, default=640 if name == "views" else 320)
+        a.add_argument("--samples", type=int, default=12 if name == "views" else 4)
+        a.add_argument("--threads", type=int, default=2)
+        if name == "views":
+            continue
+        a.add_argument("--observation", choices=("rgb", "proprio", "rgb_proprio", "state"),
+                       default="proprio" if name == "demo" else "rgb_proprio")
+        a.add_argument("--chunk", type=int, default=12)
+        a.add_argument("--stride", type=int, default=1)
+        a.add_argument("--language", choices=("zh", "en"), default="zh")
+        a.add_argument("--record", action="store_true", help="Write observations.h5")
+        if name == "demo":
+            a.add_argument("--fault", default="", help="See milli life list for negative controls")
+        else:
+            a.add_argument("--agent", required=True, help="module:factory, hold or route")
+            a.add_argument("--plugins", type=Path)
+            a.add_argument("--frames", type=int, help="Set a diagnostic action budget")
+            a.add_argument("--hz", type=int, default=20)
+            a.add_argument("--action", choices=("joint", "pose_base", "delta_base", "delta_tool"),
+                           default="joint")
+    a = sub.add_parser("audit", help="Rebuild the episode from saved actions")
+    a.set_defaults(fn=audit)
+    a.add_argument("directory", type=Path)
+    a.add_argument("--with-images", action="store_true", help="Also regenerate RGB pixel hashes")
+    a = sub.add_parser("replay", help="Render a PNG or MP4 after the episode")
+    a.set_defaults(fn=replay)
+    a.add_argument("source", type=Path, help="Saved episode directory or trace.npz")
+    a.add_argument("output", type=Path)
+    a.add_argument("--view", default="review", help="review or one mounted camera name")
+    a.add_argument("--frame", type=int, help="One saved state, 0 for reset, -1 for the last")
+    a.add_argument("--width", type=int, default=640)
+    a.add_argument("--samples", type=int, default=12)
+    a.add_argument("--threads", type=int, default=2)
+    a.add_argument("--fps", type=int, default=10)
+    args = p.parse_args(argv)
+    print(json.dumps(args.fn(args), ensure_ascii=False, allow_nan=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

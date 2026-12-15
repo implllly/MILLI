@@ -39,9 +39,15 @@ def environment(key=None, *, number=None, arm=None, **settings):
     Resolve output paths before entering this context. For random episodes call
     reset() to draw a seed or reset(seed=n) to reproduce it. Read env.manifest
     on the evaluator side only. The active wrist can change between episodes.
+    Everyday keys such as "life/lens" take arm= and expose all mounted cameras.
     """
     with session() as wc:
-        if isinstance(key, str):
+        if isinstance(key, str) and key.startswith("life/"):
+            if number is not None:
+                raise ValueError("an Everyday key already specifies the task")
+            from milli_living import task
+            case = task(key, "ac" if arm is None else arm)
+        elif isinstance(key, str):
             if number is not None or arm is not None:
                 raise ValueError("a registered key already specifies the task and robot")
             case = wc.index()[key]

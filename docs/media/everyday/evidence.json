@@ -1,0 +1,2012 @@
+{
+  "version": "everyday-1",
+  "seed": 4,
+  "simulator": "3.16.0",
+  "reference_hz": 50,
+  "examples": true,
+  "rows": [
+    {
+      "task": "life/lens",
+      "arm": "ac",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          350.3,
+          305.0
+        ],
+        "right_wrist": [
+          349.4,
+          304.0
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 339,
+        "sides": "left",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "inserted": true,
+          "latched": true,
+          "released": true,
+          "lateral_mm": 0.10870864245166147,
+          "height_mm": -2.033460615169512e-06,
+          "turn_deg": 46.905577354853946,
+          "tilt_deg": 2.4148365394514667e-06,
+          "lock_bolt_mm": 1.1633434907249145,
+          "stable_s": 0.16400000000000012
+        }
+      },
+      "negative": {
+        "fault": "misindex",
+        "planned": true,
+        "steps": 358,
+        "sides": "left",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "inserted": false,
+          "latched": false,
+          "released": true,
+          "lateral_mm": 0.3395228128108888,
+          "height_mm": 4.899986739250541,
+          "turn_deg": 63.21084934719655,
+          "tilt_deg": 6.097163388881822e-06,
+          "lock_bolt_mm": 1.1633434907249138,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/earbuds",
+      "arm": "ac",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          350.3,
+          305.0
+        ],
+        "right_wrist": [
+          349.4,
+          304.0
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 837,
+        "sides": "left+right",
+        "metrics": {
+          "L": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698135881169416,
+              0.7698088375628315
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.022995428366976264,
+            "z_mm": -0.0001342058606610408,
+            "yaw_deg": -0.00013419657791013606
+          },
+          "R": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.769811432277147,
+              0.7698095091279172
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.05617769873028693,
+            "z_mm": -0.00013358816069697355,
+            "yaw_deg": 0.0004270514169045129
+          },
+          "success": true,
+          "lid_deg": -0.00020747553565151564,
+          "released": true,
+          "stable_s": 0.16200000000000012
+        }
+      },
+      "negative": {
+        "fault": "swapped",
+        "planned": true,
+        "steps": 650,
+        "sides": "left+right",
+        "metrics": {
+          "L": {
+            "lifted": true,
+            "engaged": false,
+            "pins_mm": [
+              -0.00018134112240140795,
+              -0.00018134112240140795
+            ],
+            "both_pins_touch": false,
+            "xy_mm": 32.803909578032226,
+            "z_mm": 5.874506176096775,
+            "yaw_deg": -0.3046329944276042
+          },
+          "R": {
+            "lifted": true,
+            "engaged": false,
+            "pins_mm": [
+              -0.00018134112240140795,
+              -0.00018134112240140795
+            ],
+            "both_pins_touch": false,
+            "xy_mm": 32.80287144061172,
+            "z_mm": 5.853432833885689,
+            "yaw_deg": 0.9533753842907972
+          },
+          "success": false,
+          "lid_deg": 108.00270270160703,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/binder",
+      "arm": "ac",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          350.3,
+          305.0
+        ],
+        "right_wrist": [
+          349.4,
+          304.0
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 512,
+        "sides": "left+right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "threaded": true,
+          "holes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_holes": 6,
+          "offsets_mm": [
+            0.09021725147494211,
+            0.08831084435157227,
+            0.0877797602111388,
+            0.090031707946989,
+            0.0931382233366173,
+            0.09741959332185476
+          ],
+          "heights_mm": [
+            5.402604850760649,
+            5.402608619259399,
+            5.40261238775815,
+            5.402618734703412,
+            5.4026225032021635,
+            5.402626271700914
+          ],
+          "open_deg": -0.00026146088057304415,
+          "released": true,
+          "stable_s": 0.17800000000000013
+        }
+      },
+      "negative": {
+        "fault": "skew",
+        "planned": true,
+        "steps": 367,
+        "sides": "left+right",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "threaded": false,
+          "holes": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "n_holes": 0,
+          "offsets_mm": [
+            4.265916374260734,
+            2.957730691365147,
+            1.6495450127726288,
+            0.5537151524238572,
+            1.8619008048298864,
+            3.1700864846389876
+          ],
+          "heights_mm": [
+            26.20827113174554,
+            25.941465174508227,
+            25.674659217270918,
+            25.225301815608077,
+            24.95849585837077,
+            24.691689901133458
+          ],
+          "open_deg": 65.31751510282469,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/stapler",
+      "arm": "ac",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          350.3,
+          305.0
+        ],
+        "right_wrist": [
+          349.4,
+          304.0
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 542,
+        "sides": "left+right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "loaded": true,
+          "in_guide": true,
+          "tip_offsets_mm": [
+            0.0013568664064709732,
+            0.0013568664064709732
+          ],
+          "delta_z_mm": 0.0035819812544879426,
+          "stop_gap_mm": -0.00026663834015039356,
+          "follower_mm": -13.400436231955235,
+          "in_feed_contact": true,
+          "open_deg": -0.0017068536953404206,
+          "released": true,
+          "stable_s": 0.16800000000000012
+        }
+      },
+      "negative": {
+        "fault": "edge",
+        "planned": true,
+        "steps": 394,
+        "sides": "left+right",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "loaded": false,
+          "in_guide": false,
+          "tip_offsets_mm": [
+            26.32427256182782,
+            26.319477520973464
+          ],
+          "delta_z_mm": -13.090125386739555,
+          "stop_gap_mm": 22.145188056495307,
+          "follower_mm": 36.12117189853878,
+          "in_feed_contact": false,
+          "open_deg": 109.43515609976478,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/zipper",
+      "arm": "ac",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          350.3,
+          305.0
+        ],
+        "right_wrist": [
+          349.4,
+          304.0
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 469,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "inserted": true,
+          "captured_pin": true,
+          "seated_before_pull": true,
+          "moved_slider": true,
+          "pin_xy_mm": [
+            0.34004095426444636,
+            -0.05278603875288337
+          ],
+          "slider_mm": 130.38806926206476,
+          "closed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_closed": 18,
+          "released": true,
+          "stable_s": 0.18600000000000014
+        }
+      },
+      "negative": {
+        "fault": "unseated",
+        "planned": true,
+        "steps": 276,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "inserted": false,
+          "captured_pin": false,
+          "seated_before_pull": false,
+          "moved_slider": false,
+          "pin_xy_mm": [
+            -17.040998788486824,
+            22.628826998394036
+          ],
+          "slider_mm": 50.53553103556779,
+          "closed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "n_closed": 0,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/lint-filter",
+      "arm": "ac",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          350.3,
+          305.0
+        ],
+        "right_wrist": [
+          349.4,
+          304.0
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 368,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "hooks": [
+            true,
+            true
+          ],
+          "pressed": true,
+          "latched": true,
+          "flush": true,
+          "offset_mm": [
+            0.07949531171465138,
+            -0.0008378797836585775,
+            -5.975576590835914e-05
+          ],
+          "angle_deg": -0.0020292461953870435,
+          "travel_mm": -0.0006973187568860512,
+          "peak_travel_mm": 0.9744895724625063,
+          "corner_heights_mm": [
+            -6.112726537359074e-05,
+            -5.838426644365269e-05,
+            -6.112726537306559e-05,
+            -5.8384266443127546e-05
+          ],
+          "released": true,
+          "stable_s": 0.1560000000000001
+        }
+      },
+      "negative": {
+        "fault": "miss",
+        "planned": true,
+        "steps": 362,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "hooks": [
+            false,
+            false
+          ],
+          "pressed": false,
+          "latched": false,
+          "flush": false,
+          "offset_mm": [
+            0.02805068645481205,
+            7.934190530869557,
+            6.409469178261521
+          ],
+          "angle_deg": 0.003151232003935636,
+          "travel_mm": -0.0006973187528577982,
+          "peak_travel_mm": 0.0,
+          "corner_heights_mm": [
+            0.29803840281720095,
+            12.520900190484333,
+            0.29803816603870725,
+            12.52089995370584
+          ],
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/lens",
+      "arm": "piper",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 339,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "inserted": true,
+          "latched": true,
+          "released": true,
+          "lateral_mm": 0.09169926450214984,
+          "height_mm": -2.0851607385186087e-06,
+          "turn_deg": 46.86543724415726,
+          "tilt_deg": 1.2074182697257333e-06,
+          "lock_bolt_mm": 1.1633434907249174,
+          "stable_s": 0.16200000000000012
+        }
+      }
+    },
+    {
+      "task": "life/earbuds",
+      "arm": "piper",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 837,
+        "sides": "right",
+        "metrics": {
+          "L": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698103129390943,
+              0.769810513289348
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.027529018283979252,
+            "z_mm": -0.00013363775765107277,
+            "yaw_deg": 0.0025769029675004546
+          },
+          "R": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698104015847552,
+              0.7698095600998776
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.040239484926392566,
+            "z_mm": -0.000133013311449659,
+            "yaw_deg": -0.008385336073261621
+          },
+          "success": true,
+          "lid_deg": -0.00020747553565103613,
+          "released": true,
+          "stable_s": 0.16000000000000011
+        }
+      }
+    },
+    {
+      "task": "life/binder",
+      "arm": "piper",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 512,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "threaded": true,
+          "holes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_holes": 6,
+          "offsets_mm": [
+            0.01525409949902044,
+            0.01518738621034912,
+            0.015120836345021376,
+            0.015009127793297028,
+            0.014943027398730909,
+            0.014877098576576299
+          ],
+          "heights_mm": [
+            5.402616094393186,
+            5.402616066171787,
+            5.40261603795039,
+            5.402615990419613,
+            5.402615962198214,
+            5.402615933976816
+          ],
+          "open_deg": -0.00026146088057293985,
+          "released": true,
+          "stable_s": 0.17800000000000013
+        }
+      }
+    },
+    {
+      "task": "life/stapler",
+      "arm": "piper",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 625,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "loaded": true,
+          "in_guide": true,
+          "tip_offsets_mm": [
+            0.0018938071933012844,
+            0.002001451974113528
+          ],
+          "delta_z_mm": -0.00011951134391807727,
+          "stop_gap_mm": 22.410999670295,
+          "follower_mm": 36.12117189853875,
+          "in_feed_contact": false,
+          "open_deg": 109.43515609976454,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/zipper",
+      "arm": "piper",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 469,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "inserted": true,
+          "captured_pin": true,
+          "seated_before_pull": true,
+          "moved_slider": true,
+          "pin_xy_mm": [
+            0.34004095117605826,
+            -0.048451593367836006
+          ],
+          "slider_mm": 130.38154081358758,
+          "closed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_closed": 18,
+          "released": true,
+          "stable_s": 0.18600000000000014
+        }
+      }
+    },
+    {
+      "task": "life/lint-filter",
+      "arm": "piper",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 386,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "hooks": [
+            false,
+            false
+          ],
+          "pressed": false,
+          "latched": false,
+          "flush": false,
+          "offset_mm": [
+            -0.08833375984526305,
+            7.35349610174028,
+            6.409469177303336
+          ],
+          "angle_deg": 0.0011578217478070971,
+          "travel_mm": -0.0006973187527928468,
+          "peak_travel_mm": 0.0,
+          "corner_heights_mm": [
+            0.29803787658499736,
+            12.520899662424599,
+            0.29803869218207346,
+            12.520900478021675
+          ],
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/lens",
+      "arm": "dual_piper",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          424.6,
+          261.8
+        ],
+        "right_wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 339,
+        "sides": "left",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "inserted": true,
+          "latched": true,
+          "released": true,
+          "lateral_mm": 0.15665832510876285,
+          "height_mm": -2.0398454314562984e-06,
+          "turn_deg": 46.8124240254617,
+          "tilt_deg": 2.9575586669421963e-06,
+          "lock_bolt_mm": 1.1633434907249067,
+          "stable_s": 0.16400000000000012
+        }
+      }
+    },
+    {
+      "task": "life/earbuds",
+      "arm": "dual_piper",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          424.6,
+          261.8
+        ],
+        "right_wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 837,
+        "sides": "left+right",
+        "metrics": {
+          "L": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698119673012795,
+              0.7698091818976638
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.025694631776086118,
+            "z_mm": -0.00013365835847878316,
+            "yaw_deg": 0.0008918098393977552
+          },
+          "R": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698098013850528,
+              0.7698099540076594
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.06469807217271849,
+            "z_mm": -0.0001329967173706592,
+            "yaw_deg": 0.00601547189063937
+          },
+          "success": true,
+          "lid_deg": -0.00020747553565136188,
+          "released": true,
+          "stable_s": 0.16200000000000012
+        }
+      }
+    },
+    {
+      "task": "life/binder",
+      "arm": "dual_piper",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          424.6,
+          261.8
+        ],
+        "right_wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 512,
+        "sides": "left+right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "threaded": true,
+          "holes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_holes": 6,
+          "offsets_mm": [
+            0.017661231155410156,
+            0.017588209982325936,
+            0.017515270590205596,
+            0.01739261301048174,
+            0.01731989825328963,
+            0.01724726913701094
+          ],
+          "heights_mm": [
+            5.402617262084734,
+            5.4026172341849685,
+            5.402617206285202,
+            5.402617159296121,
+            5.4026171313963545,
+            5.402617103496589
+          ],
+          "open_deg": -0.0002614608805725068,
+          "released": true,
+          "stable_s": 0.17800000000000013
+        }
+      }
+    },
+    {
+      "task": "life/stapler",
+      "arm": "dual_piper",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          424.6,
+          261.8
+        ],
+        "right_wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 541,
+        "sides": "left+right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "loaded": true,
+          "in_guide": true,
+          "tip_offsets_mm": [
+            0.003226190582436132,
+            0.003226191118271908
+          ],
+          "delta_z_mm": 0.004902301589723379,
+          "stop_gap_mm": -0.0007762995504805303,
+          "follower_mm": -13.39997236990473,
+          "in_feed_contact": true,
+          "open_deg": -0.0017068536953414027,
+          "released": true,
+          "stable_s": 0.1520000000000001
+        }
+      }
+    },
+    {
+      "task": "life/zipper",
+      "arm": "dual_piper",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          424.6,
+          261.8
+        ],
+        "right_wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 469,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "inserted": true,
+          "captured_pin": true,
+          "seated_before_pull": true,
+          "moved_slider": true,
+          "pin_xy_mm": [
+            0.3400409549000176,
+            -0.048428118141348814
+          ],
+          "slider_mm": 130.36183570156808,
+          "closed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_closed": 18,
+          "released": true,
+          "stable_s": 0.18600000000000014
+        }
+      }
+    },
+    {
+      "task": "life/lint-filter",
+      "arm": "dual_piper",
+      "action_dim": 14,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          424.6,
+          261.8
+        ],
+        "right_wrist": [
+          424.6,
+          261.8
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 368,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "hooks": [
+            true,
+            true
+          ],
+          "pressed": true,
+          "latched": true,
+          "flush": true,
+          "offset_mm": [
+            0.1417002910835565,
+            -0.0003955625593778016,
+            -5.975576588407301e-05
+          ],
+          "angle_deg": -0.0013188406711480965,
+          "travel_mm": -0.0006973187569196572,
+          "peak_travel_mm": 0.9920524831515571,
+          "corner_heights_mm": [
+            -6.112726575449167e-05,
+            -5.8384266012894636e-05,
+            -6.112726575525138e-05,
+            -5.8384266013654364e-05
+          ],
+          "released": true,
+          "stable_s": 0.1540000000000001
+        }
+      }
+    },
+    {
+      "task": "life/lens",
+      "arm": "l5",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          299.6
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 339,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "inserted": true,
+          "latched": true,
+          "released": true,
+          "lateral_mm": 0.12740764505515498,
+          "height_mm": -2.077274970091468e-06,
+          "turn_deg": 46.85723259369769,
+          "tilt_deg": 1.7075472925031877e-06,
+          "lock_bolt_mm": 1.1633434907249072,
+          "stable_s": 0.16400000000000012
+        }
+      }
+    },
+    {
+      "task": "life/earbuds",
+      "arm": "l5",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          299.6
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 837,
+        "sides": "right",
+        "metrics": {
+          "L": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698115011689926,
+              0.7698089824989564
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.026535352779320266,
+            "z_mm": -0.00013334490245675568,
+            "yaw_deg": 0.009022713825203215
+          },
+          "R": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698141966614813,
+              0.7698081540143501
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.019628280949363853,
+            "z_mm": -0.0001342437780635919,
+            "yaw_deg": -0.05309227625807208
+          },
+          "success": true,
+          "lid_deg": -0.00020747553565120142,
+          "released": true,
+          "stable_s": 0.16200000000000012
+        }
+      }
+    },
+    {
+      "task": "life/binder",
+      "arm": "l5",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          299.6
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 512,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "threaded": true,
+          "holes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_holes": 6,
+          "offsets_mm": [
+            0.01987320472076495,
+            0.019861883558258898,
+            0.019850563980151864,
+            0.01983150301644042,
+            0.019820187704619584,
+            0.019808873987222104
+          ],
+          "heights_mm": [
+            5.402617981352487,
+            5.402617977065321,
+            5.402617972778155,
+            5.402617965557666,
+            5.402617961270501,
+            5.4026179569833355
+          ],
+          "open_deg": -0.00026146088057252227,
+          "released": true,
+          "stable_s": 0.17800000000000013
+        }
+      }
+    },
+    {
+      "task": "life/stapler",
+      "arm": "l5",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          299.6
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 542,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "loaded": true,
+          "in_guide": true,
+          "tip_offsets_mm": [
+            0.00013434248571369544,
+            0.00013438301891955385
+          ],
+          "delta_z_mm": 0.003789166786674514,
+          "stop_gap_mm": -0.0007762820766572531,
+          "follower_mm": -13.4000044526164,
+          "in_feed_contact": true,
+          "open_deg": -0.001706853695340162,
+          "released": true,
+          "stable_s": 0.16600000000000012
+        }
+      }
+    },
+    {
+      "task": "life/zipper",
+      "arm": "l5",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          299.6
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 469,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "inserted": true,
+          "captured_pin": true,
+          "seated_before_pull": true,
+          "moved_slider": true,
+          "pin_xy_mm": [
+            0.3400409542133841,
+            -0.04921606880741343
+          ],
+          "slider_mm": 130.39038144978537,
+          "closed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_closed": 18,
+          "released": true,
+          "stable_s": 0.18600000000000014
+        }
+      }
+    },
+    {
+      "task": "life/lint-filter",
+      "arm": "l5",
+      "action_dim": 7,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          299.6
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 386,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "hooks": [
+            false,
+            false
+          ],
+          "pressed": false,
+          "latched": false,
+          "flush": false,
+          "offset_mm": [
+            0.02223490705339392,
+            6.9084461264891335,
+            8.867385449604555
+          ],
+          "angle_deg": -0.11137746495245529,
+          "travel_mm": -0.001077495345493415,
+          "peak_travel_mm": 0.0,
+          "corner_heights_mm": [
+            0.5681235609265762,
+            10.569492187375111,
+            7.165278711833998,
+            17.166647338282534
+          ],
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/lens",
+      "arm": "panda",
+      "action_dim": 8,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          289.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 339,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "inserted": true,
+          "latched": true,
+          "released": true,
+          "lateral_mm": 0.007041193659039187,
+          "height_mm": -2.0740056755341728e-06,
+          "turn_deg": 47.728665412942306,
+          "tilt_deg": 2.091309789151873e-06,
+          "lock_bolt_mm": 1.1633434907249163,
+          "stable_s": 0.1580000000000001
+        }
+      }
+    },
+    {
+      "task": "life/earbuds",
+      "arm": "panda",
+      "action_dim": 8,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          289.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 876,
+        "sides": "right",
+        "metrics": {
+          "L": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698145785471193,
+              0.7698037165152662
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.5248532103978204,
+            "z_mm": -0.00013405486758166774,
+            "yaw_deg": -2.113385676533557
+          },
+          "R": {
+            "lifted": true,
+            "engaged": false,
+            "pins_mm": [
+              0.7697966127810331,
+              0.7698136432646533
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 1.2068516219473961,
+            "z_mm": -0.0001345792958833414,
+            "yaw_deg": -4.180946601803968
+          },
+          "success": false,
+          "lid_deg": -0.00020747553565102504,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/binder",
+      "arm": "panda",
+      "action_dim": 8,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          289.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 512,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "threaded": true,
+          "holes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_holes": 6,
+          "offsets_mm": [
+            0.02264951696912352,
+            0.022443882079219907,
+            0.022238893793110136,
+            0.02189516232552354,
+            0.021692000611929954,
+            0.021489555098675835
+          ],
+          "heights_mm": [
+            5.402618587427713,
+            5.40261850667709,
+            5.402618425926467,
+            5.402618289925418,
+            5.402618209174794,
+            5.402618128424171
+          ],
+          "open_deg": -0.00026146088057206707,
+          "released": true,
+          "stable_s": 0.17200000000000013
+        }
+      }
+    },
+    {
+      "task": "life/stapler",
+      "arm": "panda",
+      "action_dim": 8,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          289.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 625,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "lifted": true,
+          "loaded": true,
+          "in_guide": true,
+          "tip_offsets_mm": [
+            0.0009939586182269298,
+            0.0009944932922609103
+          ],
+          "delta_z_mm": 0.0010159715446285134,
+          "stop_gap_mm": -0.00032469029538617633,
+          "follower_mm": -13.400427883802067,
+          "in_feed_contact": true,
+          "open_deg": 38.39137272772173,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/zipper",
+      "arm": "panda",
+      "action_dim": 8,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          289.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 491,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "inserted": false,
+          "captured_pin": true,
+          "seated_before_pull": true,
+          "moved_slider": true,
+          "pin_xy_mm": [
+            3.446500031002017,
+            28.943839039648033
+          ],
+          "slider_mm": 117.64259666951487,
+          "closed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_closed": 18,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/lint-filter",
+      "arm": "panda",
+      "action_dim": 8,
+      "wrist_tcp_uv640": {
+        "wrist": [
+          319.5,
+          289.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 368,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "hooks": [
+            true,
+            true
+          ],
+          "pressed": true,
+          "latched": true,
+          "flush": true,
+          "offset_mm": [
+            0.15849799820794822,
+            0.17322676491044775,
+            -5.975576590835914e-05
+          ],
+          "angle_deg": 0.014444129005548227,
+          "travel_mm": -0.0006973187568853287,
+          "peak_travel_mm": 1.2513262354127312,
+          "corner_heights_mm": [
+            -6.1127265491586e-05,
+            -5.8384266324610865e-05,
+            -6.112726549210741e-05,
+            -5.838426632513228e-05
+          ],
+          "released": true,
+          "stable_s": 0.1520000000000001
+        }
+      }
+    },
+    {
+      "task": "life/lens",
+      "arm": "tianji",
+      "action_dim": 16,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          353.1,
+          171.2
+        ],
+        "right_wrist": [
+          353.1,
+          171.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 339,
+        "sides": "left",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "inserted": true,
+          "latched": true,
+          "released": true,
+          "lateral_mm": 0.20344365758520935,
+          "height_mm": -2.033124196776369e-06,
+          "turn_deg": 46.930189860177826,
+          "tilt_deg": 3.306651113363206e-06,
+          "lock_bolt_mm": 1.163343490724907,
+          "stable_s": 0.16000000000000011
+        }
+      }
+    },
+    {
+      "task": "life/earbuds",
+      "arm": "tianji",
+      "action_dim": 16,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          353.1,
+          171.2
+        ],
+        "right_wrist": [
+          353.1,
+          171.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 837,
+        "sides": "left+right",
+        "metrics": {
+          "L": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.7698111489442683,
+              0.7698076037597262
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.4613972844710505,
+            "z_mm": -0.00013381625486985627,
+            "yaw_deg": -0.8828541676603393
+          },
+          "R": {
+            "lifted": true,
+            "engaged": true,
+            "pins_mm": [
+              0.769807271764781,
+              0.7698122703038938
+            ],
+            "both_pins_touch": true,
+            "xy_mm": 0.3709222103656164,
+            "z_mm": -0.00013305701454413565,
+            "yaw_deg": -0.614964168010915
+          },
+          "success": true,
+          "lid_deg": -0.00020747553565058518,
+          "released": true,
+          "stable_s": 0.1580000000000001
+        }
+      }
+    },
+    {
+      "task": "life/binder",
+      "arm": "tianji",
+      "action_dim": 16,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          353.1,
+          171.2
+        ],
+        "right_wrist": [
+          353.1,
+          171.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 512,
+        "sides": "left+right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "threaded": true,
+          "holes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "n_holes": 6,
+          "offsets_mm": [
+            1.9338501456148283,
+            1.936726576087721,
+            1.9396038708145615,
+            1.944451783779201,
+            1.9473313794155993,
+            1.9502118252629856
+          ],
+          "heights_mm": [
+            5.402013851116689,
+            5.402012781074066,
+            5.402011711031443,
+            5.402009908854394,
+            5.4020088388117715,
+            5.402007768769149
+          ],
+          "open_deg": -0.0002614608805730059,
+          "released": true,
+          "stable_s": 0.17400000000000013
+        }
+      }
+    },
+    {
+      "task": "life/stapler",
+      "arm": "tianji",
+      "action_dim": 16,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          353.1,
+          171.2
+        ],
+        "right_wrist": [
+          353.1,
+          171.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 530,
+        "sides": "left+right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "loaded": true,
+          "in_guide": true,
+          "tip_offsets_mm": [
+            0.39661073671443725,
+            0.3966824489194344
+          ],
+          "delta_z_mm": 0.004532624473046809,
+          "stop_gap_mm": -0.0002583387770584977,
+          "follower_mm": -13.40043722182391,
+          "in_feed_contact": true,
+          "open_deg": -0.0017068536953417336,
+          "released": true,
+          "stable_s": 0.1500000000000001
+        }
+      }
+    },
+    {
+      "task": "life/zipper",
+      "arm": "tianji",
+      "action_dim": 16,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          353.1,
+          171.2
+        ],
+        "right_wrist": [
+          353.1,
+          171.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 491,
+        "sides": "right",
+        "metrics": {
+          "success": false,
+          "inserted": false,
+          "captured_pin": true,
+          "seated_before_pull": false,
+          "moved_slider": false,
+          "pin_xy_mm": [
+            -11.12227636679811,
+            6.897417637818046
+          ],
+          "slider_mm": 52.09581006566472,
+          "closed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "n_closed": 0,
+          "released": true,
+          "stable_s": 0.0
+        }
+      }
+    },
+    {
+      "task": "life/lint-filter",
+      "arm": "tianji",
+      "action_dim": 16,
+      "wrist_tcp_uv640": {
+        "left_wrist": [
+          353.1,
+          171.2
+        ],
+        "right_wrist": [
+          353.1,
+          171.2
+        ]
+      },
+      "cameras": [
+        "head",
+        "left_wrist",
+        "right_wrist"
+      ],
+      "images_checked": false,
+      "reference": {
+        "fault": "",
+        "planned": true,
+        "steps": 368,
+        "sides": "right",
+        "metrics": {
+          "success": true,
+          "lifted": true,
+          "hooks": [
+            true,
+            true
+          ],
+          "pressed": true,
+          "latched": true,
+          "flush": true,
+          "offset_mm": [
+            0.30833806153370924,
+            -0.18286890444975148,
+            -5.975215179587763e-05
+          ],
+          "angle_deg": 0.007796347722226257,
+          "travel_mm": -0.0006973187568776947,
+          "peak_travel_mm": 0.9564056837685988,
+          "corner_heights_mm": [
+            -6.094916885828495e-05,
+            -5.851853880876372e-05,
+            -6.098576478299155e-05,
+            -5.8555134733470316e-05
+          ],
+          "released": true,
+          "stable_s": 0.1520000000000001
+        }
+      }
+    }
+  ]
+}

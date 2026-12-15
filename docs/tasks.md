@@ -1,5 +1,9 @@
 # Task catalog · 任务清单
 
+[MILLI Everyday · Six additional tasks on six robots](everyday.md) · [日常精细操作任务、相机与判决规则](everyday.zh-CN.md)
+
+## Industrial registry · 工业任务
+
 Each row links to the workcell and lists executable case counts for each robot. A dash means that robot has no registered case for the task. The columns sum to 934. Use `bash milli criteria N` for the per-task reference checks and `bash milli cases --number N` for launch keys.
 
 | No. | Workcell | Task | 能力 · Capability | AC-One | PiPER | L5 | Panda |

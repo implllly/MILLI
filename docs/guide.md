@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [中文](../README.zh-CN.md) · [Task catalog](tasks.md) · [Third-party notices](../THIRD_PARTY.md)
 
+For the separate six-task **[MILLI Everyday preview](everyday.md)**, install the preview package or a current checkout. Run `bash milli life list` or `.\milli.cmd life list` to see its tasks and mounted cameras. The frozen registry and `run` commands below retain the original industrial protocol.
+
 ## Installation
 
 See [Linux and macOS prerequisites](platforms.md) for x86-64 Linux, ARM64 Linux, Apple Silicon and Intel Macs. [Windows x64 instructions](windows.md) cover PowerShell and the prebuilt package. The examples below use Bash. Use a writable local filesystem.

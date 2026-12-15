@@ -37,6 +37,7 @@ def main(args):
     if op in ("--help", "-h"):
         print(r"""MILLI | Native Windows x64
   .\milli.cmd smoke               Check physics, capture and replay
+  .\milli.cmd life --help        Everyday workcells, mounted views and replay
   .\milli.cmd test N DIR --agent POLICY   New layout, or use --seed to reproduce one
   .\milli.cmd audit DIR           Replay a random or registered episode
   .\milli.cmd demo runs\first     Run and audit native reference actions (--number 1..33)
@@ -48,6 +49,11 @@ def main(args):
   .\milli.cmd python FILE         Project Python environment
 """, flush=True)
         return run(RUNNER, "--help")
+    if op == "life":
+        return run(ROOT / "tools/life.py", *args[1:])
+    if (op == "audit" and len(args) > 1 and (Path(args[1]) / "trace.npz").is_file()
+            and (Path(args[1]) / "layout.json").is_file()):
+        return run(ROOT / "tools/life.py", *args)
     if op == "test" or (
         op == "audit" and len(args) > 1 and (Path(args[1]) / "layout.json").is_file()
     ):

@@ -15,6 +15,7 @@ case "${1:-}" in
 MILLI v1.0    Robotic assembly and inspection
 
   milli smoke                       Test physics, HDF5 and replay
+  milli life --help                 Everyday workcells, mounted views and replay
   milli test N DIR --agent POLICY   New layout, or use --seed to reproduce one
   milli audit DIR                   Replay a random or registered episode
   milli demo DIR [--number 1..33]   Replay fixed reference actions
@@ -28,9 +29,15 @@ MILLI v1.0    Robotic assembly and inspection
 Simulation and catalog commands
 HELP
     exec "$py" "$root/runner/milli.py" --help ;;
+  life)
+    shift
+    exec "$py" "$root/tools/life.py" "$@" ;;
   test)
     exec "$py" "$root/tools/random_eval.py" "$@" ;;
   audit)
+    if [[ -f "${2:-}/trace.npz" && -f "${2:-}/layout.json" ]]; then
+      exec "$py" "$root/tools/life.py" "$@"
+    fi
     if [[ -f "${2:-}/layout.json" ]]; then
       exec "$py" "$root/tools/random_eval.py" "$@"
     fi

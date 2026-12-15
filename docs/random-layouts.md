@@ -50,11 +50,13 @@ def evaluate(policy, seed=None):
                 return env.report(), env.manifest
 ```
 
-Call `reset()` again for a new draw. To replay a layout call `reset(seed=n)`. Read camera names and action bounds after reset. A different wrist can be selected on the next draw. The evaluator can use `env.prepare(seed)` to bind the interface first. This caches the first observation until reset. Querying spaces before reset also prepares a draw. Use one environment per worker process because native assets are loaded relative to the engine directory.
+Call `reset()` again for a new draw. To replay a layout call `reset(seed=n)`. Read camera names and action bounds after reset. The active arm may change between draws. A parked wrist remains visible on a dual-arm robot. The evaluator can use `env.prepare(seed)` to bind the interface first. This caches the first observation until reset. Querying spaces before reset also prepares a draw. Use one environment per worker process because native assets are loaded relative to the engine directory.
 
 ## Controls and observations
 
-The default is `rgb_proprio` with onboard head and wrist views, 320-pixel image width, 20 Hz commands and one image set per control tick. `rgb` excludes joint readings. `proprio` omits images. `state` includes privileged geometry and must be reported separately. A policy sees the task instruction, time and its authorized sensors. Do not send `layout.json`, the seed or the environment object to a policy. In-process Python plugins are trusted code. A replay cannot establish sensor isolation.
+The default `--views mounted` gives AC-One three images (`head`, `left_wrist`, `right_wrist`) even when the adapter controls one arm. PiPER, L5 and Panda get the head and the active wrist. Use `env.interface()` or the saved `interface.json` for the actual keys and control limits. `--views active` reproduces the original task-specific subset, including the choice of wrist. Report that comparison separately. Auditing a legacy recording automatically uses the old subset. Fixed `run` cases retain their original camera map.
+
+The default is `rgb_proprio` with 320-pixel image width, 20 Hz commands and one image set per control tick. `rgb` excludes joint readings. `proprio` omits images. `state` includes privileged geometry and must be reported separately. A policy sees the task instruction, time and its authorized sensors. Do not send `layout.json`, the seed or the environment object to a policy. In-process Python plugins are trusted code. A replay cannot establish sensor isolation.
 
 | Mode | Per-arm vector, ending with an absolute jaw opening in metres |
 | --- | --- |

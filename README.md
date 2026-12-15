@@ -27,7 +27,17 @@
 
 [All 33 tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
 
-## Quick start
+## Everyday · Preview
+
+[**Watch the six tasks**](https://milli-project.github.io/everyday/?lang=en) · [Onboard cameras](https://milli-project.github.io/everyday/?lang=en#cameras/lens/dual_piper/left_wrist/operation) · [Trial log](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head) · [Run the preview](docs/everyday.md)
+
+[![MILLI Everyday. Mount a lens, return earbuds, thread a six-hole divider, reload a stapler, zip a denim jacket and fit a lint filter. Fixed replay cameras.](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en)
+
+The new track adds **six tasks on six robots**, including Dual PiPER and Tianji Marvin Pro. Single arms receive head and wrist images. Dual arms receive the head and both wrists. The video camera is available only after evaluation. The [examples](docs/media/everyday/evidence.json) use known poses and stay outside the industrial scorecard.
+
+[Preview source and assets](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-windows-x64.zip) · [Offline viewer](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-everyday.zip)
+
+## Quick start · Industrial tasks
 
 Install [uv](https://docs.astral.sh/uv/), extract the v1.2.0 ZIP for your platform into a writable folder and run the commands there. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
 

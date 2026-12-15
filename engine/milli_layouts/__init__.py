@@ -27,7 +27,7 @@ class Task:
 
     def open(self, observation="rgb_proprio", command="joint", *, hz=20, horizon=None,
              width=320, samples=4, stride=1, maximum_chunk=12, language="zh", render_threads=2,
-             posture=None):
+             posture=None, views="mounted"):
         from precisionbench.evaluation import seconds
 
         limit = seconds(self) * hz
@@ -49,7 +49,9 @@ class Task:
         valid = ("handoff",) if self.start == "handoff" else ("home", "ready")
         if posture not in valid:
             raise ValueError(f"allowed postures for this task: {valid}")
-        return RandomEnv(self, settings, posture)
+        if views not in ("mounted", "active"):
+            raise ValueError("expected mounted or active views")
+        return RandomEnv(self, settings, posture, views)
 
 
 def task(number, arm="ac"):
@@ -85,7 +87,9 @@ class RandomEnv:
     selection. On a failed action the evaluator never requests a second draw.
     """
 
-    def __init__(self, t, settings, posture):
+    def __init__(self, t, settings, posture, views):
+        self.views = views
+        self._interface = None
         self.posture = posture
         self.task = t
         self.settings = settings
@@ -97,6 +101,7 @@ class RandomEnv:
     def _release(self):
         old, self.native = self.native, None
         self._pending = None
+        self._interface = None
         if old is not None:
             old.close()
 
@@ -118,6 +123,8 @@ class RandomEnv:
             try:
                 candidate, summary = _build(self.task, draw, self.settings)
                 from .starts import initial_observation
+                from .cameras import install
+                self._interface = install(self.task, candidate, self.views == "mounted")
                 observation, info = initial_observation(self.task, candidate, seed, self.posture)
                 self._validate(candidate)
                 self.manifest = dict(sampler=VERSION, seed=seed, attempt=attempt, rejected=reasons,
@@ -183,6 +190,11 @@ class RandomEnv:
 
     def specification(self):
         return dict(self._get().specification(), random_layout=deepcopy(self.manifest))
+
+    def interface(self):
+        from precisionbench.evaluation import describe
+        native = self._get()
+        return self._interface or describe(native, self.task)
 
     def render(self):
         return self._get().render()

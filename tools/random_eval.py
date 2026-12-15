@@ -1,5 +1,6 @@
 """Policy evaluation and independent replay on a fresh MILLI layout."""
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 import sys
@@ -29,23 +30,25 @@ def evaluate(args):
         args.number, arm=args.arm, observation=args.observation, command=args.action,
         hz=args.hz, language=args.language, maximum_chunk=args.chunk, width=args.width,
         samples=args.samples, stride=args.stride, render_threads=1,
-        horizon=args.frames or None, posture=args.posture,
+        horizon=args.frames or None, posture=args.posture, views=args.views,
     ) as (case, env):
         from precisionbench import Harness
-        from precisionbench.evaluation import describe, factory
+        from precisionbench.evaluation import factory
 
         method = factory(args.agent)
         seed = env.prepare(args.seed)
-        interface = describe(env.native, case)
+        interface = env.interface()
         candidate = method(interface)
         fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
         dest.mkdir(parents=True, exist_ok=False)
         write(dest / "layout.json", env.manifest)
+        write(dest / "interface.json", asdict(interface))
         tag = dict(
             runner=milli.VERSION, revision="instruction-1", build=milli.BUILD,
             release=sha(milli.HERE / "inventory.json"), case=identity(case, env.manifest),
             track=env.manifest["sampler"], seed=seed, posture=env.posture,
-            layout_sha=sha(dest / "layout.json"),
+            layout_sha=sha(dest / "layout.json"), views=args.views,
+            interface_sha=sha(dest / "interface.json"),
             budget="diagnostic" if args.frames else "full-budget", options=env.settings,
             method=args.agent, label=args.label, capture=args.record,
         )
@@ -94,7 +97,7 @@ def audit(args):
     seed = launch["seed"]
     with milli_sim.environment(
         launch["case"]["number"], arm=launch["case"]["arm"], posture=launch["posture"],
-        **launch["options"],
+        views=launch.get("views", "active"), **launch["options"],
     ) as (case, env):
         from milli_layouts.sampling import VERSION
         from precisionbench.core import fingerprint
@@ -115,6 +118,10 @@ def audit(args):
             check_file(dest)
         o, _ = env.reset(seed=seed)
         require(layout == plain(env.manifest), "reconstructed layout")
+        if "interface_sha" in launch:
+            require(sha(dest / "interface.json") == launch["interface_sha"]
+                    and plain(asdict(env.interface())) == load(dest / "interface.json"),
+                    "reconstructed interface")
         require(plain(env.specification()) == record["config"], "episode configuration")
         require(fingerprint(o) == hashes[0], "initial observation")
         require(list(env.protocol.cameras) == saved["cameras"], "mounted cameras")
@@ -144,6 +151,8 @@ def main():
     p.add_argument("--seed", type=int, help="uint32, omit to draw a new seed")
     p.add_argument("--posture", choices=("home", "ready", "handoff"),
                    help="default home, except M3 tasks 6 and 7 which require handoff")
+    p.add_argument("--views", default="mounted", choices=("mounted", "active"),
+                   help="all mounted cameras, or the original task subset for old recordings")
     p.add_argument("--observation", default="rgb_proprio",
                    choices=("rgb", "rgb_proprio", "proprio", "state"))
     p.add_argument("--action", default="joint",

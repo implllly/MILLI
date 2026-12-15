@@ -28,7 +28,17 @@
 
 AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能操作 RJ45、USB-C、USB-A 和 ICSP 排针，合计 [45 种任务与本体组合](runner/data/MILLI-v1.0-robots.csv)。物理仿真使用 MuJoCo，机载相机画面由 Blender 渲染。
 
-## 快速开始
+## MILLI Everyday · 生活精细操作预览
+
+[**观看六项任务**](https://milli-project.github.io/everyday/?lang=zh) · [切换机载视角](https://milli-project.github.io/everyday/?lang=zh#cameras/lens/dual_piper/left_wrist/operation) · [逐项结果](https://milli-project.github.io/everyday/?lang=zh#records/zipper/panda/head) · [接入评测](docs/everyday.zh-CN.md)
+
+[![六个仿真回放近景。装镜头、放回耳机、装六孔活页、补订书钉、拉合拉链、装回绒毛滤网。](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh)
+
+新增 **6 项任务，每项均可选 6 种本体**，包括双臂 PiPER 和天机 Marvin Pro。单臂接收头部和腕部两路画面，双臂接收头部、左腕和右腕三路。外部机位只在评测结束后用于回放。[工程示例](docs/media/everyday/evidence.json)使用已知物体位姿，结果与工业任务评分分开。
+
+[预览版源码与资产](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-windows-x64.zip) · [离线预览页](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-everyday.zip)
+
+## 快速开始 · 工业任务
 
 先安装 [uv](https://docs.astral.sh/uv/)，把对应系统的 v1.2.0 压缩包解压到可写目录，在该目录运行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
 
