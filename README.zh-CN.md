@@ -1,88 +1,160 @@
-[![MILLI 毫厘](docs/media/overview.png)](https://milli-project.github.io/?lang=zh)
+<p align="center">
+  <a href="https://milli-project.github.io/?lang=zh#workcells/10/0/ac/head">
+    <picture>
+      <source media="(max-width: 720px)" srcset="docs/media/readme/milli-zh-compact.webp">
+      <img src="docs/media/readme/milli-zh.webp" width="100%" alt="毫厘 MILLI · 机器人能否掌握最后一毫米？精密装配与检验基准，15 个工位、33 项任务、4 种机器人、934 个可运行配置。右侧为轴承、挡圈与立轴的分解示意图。">
+    </picture>
+  </a>
+</p>
 
-# 毫厘 · 机器人精密装配与检验基准
+<p align="center">
+  <strong><a href="https://milli-project.github.io/?lang=zh#workcells">工位图册</a></strong>&ensp;
+  <a href="https://milli-project.github.io/?lang=zh#environments">视频</a>&ensp;
+  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0">下载</a>&ensp;
+  <a href="docs/guide.md">指南</a>&ensp;
+  <a href="README.md" lang="en">English</a>
+</p>
 
-**机器人能否掌握最后一毫米？** MILLI 把精密安装、插接、锁紧、松脱和检验分成五项能力。即使网线插到底并留在端口里，推进途中一根手指失去接触也会触发失败。每项任务都能查看对应的物理检查。
+**毫厘（MILLI）** 在仿真中评测安装、插接、锁紧、松脱和检验五项能力。以[轴承工位](https://milli-project.github.io/?lang=zh#workcells/10/0/ac/head)为例，20&nbsp;mm 的轴承内孔套在 19.972&nbsp;mm 的立轴上，**单边间隙仅 14&nbsp;µm**。机器人要让轴承落座，装好挡圈，还要通过轴向拉力测试。
 
-[English](README.md) · [工位图册](https://milli-project.github.io/?lang=zh) · [下载 v1.2.0](https://github.com/milli-project/MILLI/releases/tag/v1.2.0) · [任务清单](docs/tasks.md) · [接口与评测说明](docs/guide.md)
+<p align="center">
+  <a href="https://milli-project.github.io/?lang=zh#matrix">
+    <picture>
+      <source media="(max-width: 720px)" srcset="docs/media/readme/skills-zh-compact.webp">
+      <img src="docs/media/readme/skills-zh.webp" width="100%" alt="打开五项能力矩阵。AC-One 机载相机拍摄的光学镜片、USB-C 插头、排线锁扣、M3 螺钉和双销检具仿真画面。">
+    </picture>
+  </a>
+</p>
 
-## 在自己的电脑上运行
+AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能操作 RJ45、USB-C、USB-A 和 ICSP 排针，合计 [45 种任务与本体组合](runner/data/MILLI-v1.0-robots.csv)。物理仿真使用 MuJoCo，机载相机画面由 Blender 渲染。
 
-MILLI 支持Linux（x86-64、ARM64）、macOS（Apple 芯片、Intel）和 Windows x64，物理仿真和机载相机渲染都能用 CPU 完成。首次安装需要联网获取依赖，无需 GPU、显示器、ROS、实机、私有服务器或模型权重。
+## 快速开始
 
-### Windows x64
-
-下载 [**Windows 版压缩包，含模型与 28 个预编译动态库**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip)，解压到可写目录。准备好 [uv](https://docs.astral.sh/uv/) 后，在能看到 `install.cmd` 的文件夹里打开 PowerShell。
-
-```powershell
-.\install.cmd
-.\milli.cmd demo runs\first
-.\milli.cmd render runs\cameras
-```
-
-这个包无需 WSL 和 C++ 编译器。从 Git 克隆源码时需要安装 Visual Studio 2022 的 C++ x64 工具，运行命令相同。文中其他 Bash 示例在 PowerShell 下可将 `bash milli` 换成 `.\milli.cmd`。[Windows 中文指南](docs/windows.zh-CN.md)包含详细安装方式、回放差异、接入模型和计分命令。
+先安装 [uv](https://docs.astral.sh/uv/)，把对应系统的 v1.2.0 压缩包解压到可写目录，在该目录运行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
 
 ### Linux 和 macOS
 
-准备好 [uv](https://docs.astral.sh/uv/)。两个系统共用[**含本体和工位资产的源码包**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip)。解压后在包含 `install.sh` 的目录打开终端，从第三行开始执行。
+[**下载源码与仿真资产**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) · [Linux 和 macOS 安装指南](docs/platforms.zh-CN.md)
 
-- **Linux x86-64 和 ARM64** 均需 GCC 和 G++。Ubuntu 24.04 ARM64 可自动在项目内准备 Blender 相机环境。
-- **Apple 芯片和 Intel Mac** 均需 Apple 命令行工具。首次可用 `xcode-select --install` 安装。Apple 芯片请使用原生 arm64 终端。
-
-[Linux 和 macOS 安装指南](docs/platforms.zh-CN.md)列出了环境要求、相机差异以及回放判决的读法。
+Linux x86-64 和 ARM64 需安装 GCC 和 G++。Intel 和 Apple 芯片 Mac 需安装 Apple 命令行工具。
 
 ```bash
-git clone --depth 1 https://github.com/milli-project/MILLI.git
-cd MILLI
 bash install.sh
 bash milli demo runs/first
 ```
 
-### 第一次运行应该看到什么
+### Windows x64
 
-安装自检让 RJ45 夹爪保持不动两步，预期看到 `strict: false` 和 `Physics and capture OK`。默认示例则让 AC-One 从料架提起双销检具的桥板并稳定悬停，共执行 1,963 步。打开 `runs/first/verdict.json`，检查 11 项判据和 `strict: true`。示例执行固定指令，不计入策略成绩。
+[**下载 Windows 版**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip) · [Windows 安装指南](docs/windows.zh-CN.md)
 
-两个安装入口都接受 `--physics-only`。只装物理和计分后，重新完整安装即可添加相机渲染。每次运行选择新的输出目录。
+请使用 PowerShell。发行包内含 28 个预编译 DLL，无需 WSL 或编译器。
 
-## 查看工位和机器人视野
+```powershell
+.\install.cmd
+.\milli.cmd demo runs\first
+```
+
+<details>
+<summary><strong>源码安装、纯物理模式与自检</strong></summary>
+
+```bash
+git clone --depth 1 https://github.com/milli-project/MILLI.git
+cd MILLI
+```
+
+克隆后运行上方对应系统的安装命令。Windows 从源码编译需要 Visual Studio 2022 C++ x64 工具。Ubuntu 24.04 ARM64 可以由安装器在项目内准备 Blender。Apple 芯片 Mac 请使用原生终端。macOS 若缺少命令行工具，可执行 `xcode-select --install`。
+
+两个安装入口都支持 `--physics-only`，之后重新完整安装即可启用 RGB。完整安装的自检让夹爪握住网线插头，保持不动两步。依次看到 `strict: false` 和 `Physics and capture OK` 属于预期结果。
+
+[系统依赖](docs/guide.md#installation) · [复核命令](docs/guide.md#verification) · [SHA-256 校验值](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt)
+
+</details>
+
+## 读懂一次判决
+
+打开 `runs/first/verdict.json`，先看 `strict` 和 `failed`。第一次回放中，机器人提起了桥板。再试试插网线，看看为什么插头留在端口里，任务仍会失败。
+
+```bash
+bash milli demo runs/rj45 --number 1
+bash milli criteria 1
+```
+
+每次运行请使用新的输出目录。在 PowerShell 里，将 `bash milli` 换成 `.\milli.cmd`。
+
+| AC-One 回放 | 严格判决依据 |
+| :--- | :--- |
+| [提起桥板](https://milli-project.github.io/?lang=zh#workcells/15/1/ac/head)<br>**通过**&nbsp;11/11 | 执行 1,963 条指令后，机器人将桥板稳定地悬在料座上方。 |
+| [插入网线](https://milli-project.github.io/?lang=zh#workcells/1/0/ac/head)<br>**失败**&nbsp;6/7 | 插头留在端口里，终局奖励为 1。但推进时一侧夹指失去接触，未通过 `control` 检查。 |
+
+这两段回放使用固定参考指令，用于说明[物理判据](runner/data/metrics.csv)，不能据此计算策略成功率。
+
+<details>
+<summary><strong>参考回放、失败案例与共享初态</strong></summary>
+
+- 33 份 AC-One 原始参考回放中，32 份严格通过，RJ45 插接未通过。[失败反例包](diagnostics/failures)覆盖 33 个任务标签，包含 32 组不同的动作序列，其中部分为截段。
+- [注册表](runner/data/index.csv)列出 934 个可运行配置和 14 个排除项。688 个基础配置共用 [388 组物理初态](runner/data/MILLI-starts-388.csv)。扩展配置中有 49 个布局供四种本体共用。统计独立试验次数时需考虑初态复用。
+- Linux x86-64 默认逐步比对原始归档。其他平台执行相同动作，再在本机严格复核新轨迹。不同平台可能存在浮点差异，详见[回放模式](docs/guide.md#reference-replay)。
+
+```bash
+bash milli demo runs/both-pins --number 33
+bash milli example 1 --json
+bash milli python diagnostics/failures/failures.py compare 2 runner
+```
+
+</details>
+
+## 查看机载相机画面
+
+<p align="center">
+  <a href="https://milli-project.github.io/?lang=zh#workcells/2/0/ac/head/base"><img src="docs/media/usb-c-head.png" width="49%" alt="AC-One 头部相机中的 USB-C 供电工位"></a>
+  <a href="https://milli-project.github.io/?lang=zh#workcells/2/0/ac/left_wrist/base"><img src="docs/media/usb-c-left_wrist.png" width="49%" alt="AC-One 左腕相机中的 USB-C 插头"></a>
+</p>
+
+**AC-One · USB-C 供电**　左图来自头部相机，右图来自左腕相机。两张图均为同一时刻的 320 × 240 原始帧。点击图片可在工位图册中查看对应视角。[逐项相机表](runner/data/camera-map.csv)
 
 ```bash
 bash milli tasks
 bash milli station 2
-bash milli render runs/usb-c --key base/02-ac-n00
+bash milli render runs/usb-c
 bash milli record-info runs/usb-c
 ```
 
-| AC-One 头部 | 左腕 |
-|:--:|:--:|
-| ![头部相机](docs/media/usb-c-head.png) | ![左腕相机](docs/media/usb-c-left_wrist.png) |
+默认配置为 `base/02-ac-n00`。在 `runs/usb-c/frames/` 查看 PNG 原图，在 `runs/usb-c/observations.h5` 读取同步记录的无损 HDF5 数据。
 
-以上为录制文件中的原始机载画面。PNG 保存在 `runs/usb-c/frames/`，来自头部和左腕。相机组合随本体和工位变化，详见[逐项相机表](runner/data/camera-map.csv)。
+## 接入自己的策略
 
-## 复现完整动作与失败案例
-
-```bash
-bash milli demo runs/seat --number 33
-bash milli demo runs/ethernet --number 1
-bash milli criteria 1
-bash milli python diagnostics/failures/failures.py compare 2 runner
-```
-
-第 33 项是双销落座。第 1 项为 RJ45 的严格失败案例。每次回放都会重新执行动作并检查逐步观测、奖励和最终物理判决。同一组动作在不同 CPU 或数学库上可能出现浮点差异。用 `bash milli example 1 --json` 可以只查看历史记录。
-
-- 15 个工位共 33 项任务，覆盖 45 种任务与本体组合。AC-One 覆盖全部任务，PiPER、L5 和 Panda 覆盖网线、USB-C、USB-A 和 ICSP 排针。
-- 948 条注册配置中有 934 条可启动，14 条因视野或逆运动学条件排除。基础部分的 688 条配置按物理起点归并为 388 组。扩展部分包含 49 个四本体共用布局以及额外的排针案例。
-- Linux x86-64 原始记录中，33 份 AC-One 固定参考动作有 32 份严格通过。失败包中有 33 个任务标签、32 组不同动作，部分为截段。请将这些示例与新策略的评测结果分开报告。
-
-## 接入自己的方法
+先运行 [Python 环境示例](examples/environment.py)，再参照[示例策略](examples/hold_policy.py)接入自己的模型。接口支持 Gymnasium 风格的单步交互、动作序列、技能分发和[独立模型进程](link)。观测可选机载 RGB、本体感知或两者组合。使用特权状态时请单独报告成绩。
 
 ```bash
 bash milli python examples/environment.py
-bash milli run base/31-ac-n00 runs/probe --agent hold_policy:make --plugins examples --frames 3 --record
-bash milli audit runs/probe
 bash milli score catalog
 ```
 
-[示例策略](examples/hold_policy.py)演示单次动作、动作序列和技能分发。加入 `--frames` 会将本次运行标为短诊断。正式评测应使用完整动作预算并保留清单和结果目录。可以选择机载 RGB、RGB 加本体感知、本体感知或单独的特权状态。详细方式见[运行与计分](docs/guide.md)。
+<details>
+<summary><strong>用三帧录制检查策略接口</strong></summary>
 
-本仓库还提供[桌面进度组件源码](desktop/widget)。MILLI 原创部分采用 [MIT 许可](LICENSE)，第三方模型、素材及衍生资产的署名和条款见[来源清单](THIRD_PARTY.md)。仿真里的接触、锁止和承力检查只能说明所建模型内的情况。
+按终端选择一组命令。示例策略连续三帧保持关节目标值，用于检查接口，结果不计入正式成绩。
+
+```bash
+bash milli run base/31-ac-n00 \
+  runs/probe --agent hold_policy:make \
+  --plugins examples --frames 3 --record
+bash milli audit runs/probe
+```
+
+```powershell
+.\milli.cmd run base/31-ac-n00 `
+  runs\probe --agent hold_policy:make `
+  --plugins examples --frames 3 --record
+.\milli.cmd audit runs\probe
+```
+
+</details>
+
+[正式评测](docs/guide.md#recording-and-scoring)请使用完整动作预算，并报告提交版本、任务配置、本体、观测与指令模式、控制频率、数据划分、排除项和覆盖率。仿真结果不能证明真实机械公差或实机安全性。
+
+## 引用与许可
+
+[项目 BibTeX](https://milli-project.github.io/?lang=zh#cite) · [指标手册](https://milli-project.github.io/data/MILLI-report.pdf) · [Windows 桌面进度组件](desktop/widget)
+
+软件 v1.2.0 沿用 MILLI v1.0 的任务表和计分协议。原创代码和示例采用 [MIT 许可](LICENSE)。分发模型和素材时请保留[第三方来源与许可](THIRD_PARTY.md)。

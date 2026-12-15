@@ -1,85 +1,160 @@
 <p align="center">
-  <a href="https://milli-project.github.io/"><img src="docs/media/overview.png" alt="MILLI · Mounting, Insertion, Locking, Loosening and Inspection" width="950"></a>
+  <a href="https://milli-project.github.io/?lang=en#workcells/10/0/ac/head">
+    <picture>
+      <source media="(max-width: 720px)" srcset="docs/media/readme/milli-en-compact.webp">
+      <img src="docs/media/readme/milli-en.webp" width="100%" alt="MILLI — Can robots master the last millimeter? Robotic assembly benchmark with 15 workcells, 33 tasks, 4 robots and 934 runnable cases. Exploded view of the bearing, circlip and shaft.">
+    </picture>
+  </a>
 </p>
 
-# MILLI
+<p align="center">
+  <strong><a href="https://milli-project.github.io/?lang=en#workcells">Workcells</a></strong>&ensp;
+  <a href="https://milli-project.github.io/?lang=en#environments">Demos</a>&ensp;
+  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0">Download</a>&ensp;
+  <a href="docs/guide.md">Guide</a>&ensp;
+  <a href="README.zh-CN.md" lang="zh-CN">中文</a>
+</p>
 
-**Can robots master the last millimeter?** MILLI tests mounting, insertion, locking, loosening and inspection in robotic assembly. A connector can stay in its socket yet fail the test because a finger lost contact during insertion. MILLI records the physical checks behind each verdict.
+**MILLI** tests mounting, insertion, locking, loosening and inspection in simulation. In the [bearing workcell](https://milli-project.github.io/?lang=en#workcells/10/0/ac/head), a 20&nbsp;mm bore fits over a 19.972&nbsp;mm shaft with just **14&nbsp;µm of radial clearance**. The robot must seat the bearing, fit the circlip and pass a pull test.
 
-[中文快速开始](README.zh-CN.md) · [Explore the workcells](https://milli-project.github.io/) · [Download v1.2.0](https://github.com/milli-project/MILLI/releases/tag/v1.2.0) · [Python and evaluation guide](docs/guide.md) · [Task catalog](docs/tasks.md)
+<p align="center">
+  <a href="https://milli-project.github.io/?lang=en#matrix">
+    <picture>
+      <source media="(max-width: 720px)" srcset="docs/media/readme/skills-en-compact.webp">
+      <img src="docs/media/readme/skills-en.webp" width="100%" alt="Open the capability matrix. AC-One camera views of an optical lens, a USB-C plug, a ribbon cable latch, an M3 screw and a two-pin gauge.">
+    </picture>
+  </a>
+</p>
 
-## Run your first case
+[All 33 tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
 
-MILLI runs on CPU on Linux (x86-64 and ARM64), macOS (Apple Silicon and Intel) and Windows x64. The first installation downloads Python dependencies. It requires no GPU, display, ROS, physical robot, private service or model weights.
+## Quick start
 
-### Windows x64
-
-Download the [**Windows ZIP with models and prebuilt DLLs**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip). Extract it to a writable folder. With [uv](https://docs.astral.sh/uv/) installed, open PowerShell beside `install.cmd`.
-
-```powershell
-.\install.cmd
-.\milli.cmd demo runs\first
-.\milli.cmd render runs\cameras
-```
-
-The Windows ZIP runs without WSL or a compiler. Building a Git checkout uses the same commands with Visual Studio 2022 C++ x64 tools installed. See [Windows setup and troubleshooting](docs/windows.md), including the physics-only option and the inspection of native replays. For other commands on this page replace `bash milli` with `.\milli.cmd`.
+Install [uv](https://docs.astral.sh/uv/), extract the v1.2.0 ZIP for your platform into a writable folder and run the commands there. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
 
 ### Linux and macOS
 
-Use [uv](https://docs.astral.sh/uv/) and a native terminal. The [**source ZIP with robot models and workcells**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) works on both systems. If you extracted it, open the project folder and start at `bash install.sh`.
+[**Download source and assets**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) · [Platform guide](docs/platforms.md)
 
-- **Linux x86-64 or ARM64**. Install GCC and G++. For ARM cameras the installer can prepare a local Blender runtime on Ubuntu 24.04.
-- **Apple Silicon or Intel Mac**. Install the Apple Command Line Tools with `xcode-select --install` if needed. Use a native arm64 shell on Apple Silicon.
-
-See [Linux and macOS setup](docs/platforms.md) for prerequisites, replay modes and camera differences.
+Linux x86-64 and ARM64 require GCC and G++. Apple Silicon and Intel Macs require Apple Command Line Tools.
 
 ```bash
-git clone --depth 1 https://github.com/milli-project/MILLI.git
-cd MILLI
 bash install.sh
 bash milli demo runs/first
 ```
 
-### Check the result
+### Windows x64
 
-The installation test holds an RJ45 plug still for two actions. Expect `strict: false` followed by `Physics and capture OK`. The demo replays 1,963 AC-One commands to lift a bridge plate and hold it clear of the fixture. Look for `strict: true` and 11 checks in `runs/first/verdict.json`. These are fixed commands. Only user submissions count toward policy scores.
+[**Download Windows ZIP**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip) · [Windows guide](docs/windows.md)
 
-Use `--physics-only` on either installer for a smaller setup. Run the full installer later to add RGB. Choose a new output folder for each run. [Package list and replay guide](docs/guide.md#installation).
+Use PowerShell. The package includes 28 prebuilt DLLs and runs without WSL or a compiler.
 
-## See what the policy sees
+```powershell
+.\install.cmd
+.\milli.cmd demo runs\first
+```
+
+<details>
+<summary><strong>Source install, physics-only mode and verification</strong></summary>
+
+```bash
+git clone --depth 1 https://github.com/milli-project/MILLI.git
+cd MILLI
+```
+
+Run the installer above for your platform. Building a Windows checkout requires Visual Studio 2022 C++ x64 tools. On Ubuntu 24.04 ARM64 the installer can prepare a local Blender runtime. On macOS use `xcode-select --install` if needed. Use a native terminal on Apple Silicon.
+
+Both installers accept `--physics-only`. Rerun the full installer to enable RGB. The full install tests capture by holding an RJ45 plug still for two steps. Expect `strict: false` followed by `Physics and capture OK`.
+
+[Package requirements](docs/guide.md#installation) · [Verification commands](docs/guide.md#verification) · [SHA-256 checksums](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt)
+
+</details>
+
+## Read a verdict
+
+Open `runs/first/verdict.json` and look for `strict` and `failed`. The first demo lifts a bridge plate. Next, replay the RJ45 insertion. The plug stays in place, so why does the run fail?
+
+```bash
+bash milli demo runs/rj45 --number 1
+bash milli criteria 1
+```
+
+Use a fresh output folder for each run. In PowerShell, replace `bash milli` with `.\milli.cmd`.
+
+| AC-One replay | What determines the verdict |
+| :--- | :--- |
+| [Bridge lift](https://milli-project.github.io/?lang=en#workcells/15/1/ac/head)<br>**Pass**&nbsp;11/11 | After 1,963 commands, the robot holds the plate steady above the feeder. |
+| [RJ45 insertion](https://milli-project.github.io/?lang=en#workcells/1/0/ac/head)<br>**Fail**&nbsp;6/7 | The plug stays seated and earns a terminal reward of 1. One finger loses contact during insertion, failing the `control` check. |
+
+These are fixed reference commands. They illustrate the [physical checks](runner/data/metrics.csv) and do not measure policy success.
+
+<details>
+<summary><strong>Reference runs, failure cases and shared starts</strong></summary>
+
+- The 33 archived AC-One replays include 32 strict passes and the RJ45 failure. The [failure pack](diagnostics/failures) contains 33 task labels and 32 distinct command arrays, including truncated sequences.
+- The [registry](runner/data/index.csv) contains 934 runnable cases and 14 exclusions. The 688 base cases share [388 physical starts](runner/data/MILLI-starts-388.csv). The extension includes 49 layouts shared by all four robots. Case counts alone do not establish independent trials.
+- Linux x86-64 defaults to exact archive comparison. Other platforms replay the same commands and audit the new trajectory locally. See [replay modes](docs/guide.md#reference-replay) for floating-point differences.
+
+```bash
+bash milli demo runs/both-pins --number 33
+bash milli example 1 --json
+bash milli python diagnostics/failures/failures.py compare 2 runner
+```
+
+</details>
+
+## Onboard cameras
+
+<p align="center">
+  <a href="https://milli-project.github.io/?lang=en#workcells/2/0/ac/head/base"><img src="docs/media/usb-c-head.png" width="49%" alt="AC-One head camera facing the USB-C workcell"></a>
+  <a href="https://milli-project.github.io/?lang=en#workcells/2/0/ac/left_wrist/base"><img src="docs/media/usb-c-left_wrist.png" width="49%" alt="AC-One left wrist camera looking down at the USB-C plug"></a>
+</p>
+
+**AC-One · USB-C** &nbsp; The head camera (left) and left wrist camera (right) capture the same instant at 320 × 240. Select either image to open that view. [Camera map](runner/data/camera-map.csv)
 
 ```bash
 bash milli tasks
 bash milli station 2
-bash milli render runs/usb-c --key base/02-ac-n00
+bash milli render runs/usb-c
 bash milli record-info runs/usb-c
 ```
 
-| AC-One head | AC-One left wrist |
-|:--:|:--:|
-| ![USB-C workcell](docs/media/usb-c-head.png) | ![USB-C plug at the feeder](docs/media/usb-c-left_wrist.png) |
+The default case is `base/02-ac-n00`. Find the PNGs in `runs/usb-c/frames/` and the synchronized, lossless HDF5 recording in `runs/usb-c/observations.h5`.
 
-These are actual 320 × 240 frames from the capture stream. `render` exports the mounted views to `runs/usb-c/frames/`. Different robots have different mounts. [Camera map](runner/data/camera-map.csv).
+## Evaluate your policy
 
-## Reproduce, inspect, then evaluate
+Start with the [Python environment](examples/environment.py) or the [example agent](examples/hold_policy.py). The interface supports Gymnasium-style stepping, action chunks, skill dispatch and a [separate model process](link). Choose onboard RGB, proprioception, both, or a separately reported privileged state.
 
 ```bash
-bash milli demo runs/both-pins --number 33
-bash milli demo runs/rj45 --number 1
-bash milli criteria 1
 bash milli python examples/environment.py
-bash milli run base/31-ac-n00 runs/probe --agent hold_policy:make --plugins examples --frames 3 --record
-bash milli audit runs/probe
 bash milli score catalog
 ```
 
-* **15 workcells and 33 tasks.** The benchmarks include a threaded M3 cycle, a six-pin board header, a retaining ring, an optical lens and a two-pin gauge. [Mechanical checks](runner/data/metrics.csv) describe the limits.
-* **Four robots and 45 task–robot pairs.** AC-One covers all 33 tasks. PiPER, L5 and Panda extend RJ45, USB-C, USB-A and ICSP. The registry contains 934 executable cases and 14 explicitly excluded layouts. It includes shared starting conditions. A case count is not a count of independent trials.
-* **Reference evidence.** The 33 AC-One archives include 32 strict passes and one RJ45 rejection. They contain fixed commands from reference layouts. The [failure pack](diagnostics/failures) contains 33 labels and 32 distinct command arrays, including truncated sequences. Neither collection estimates policy performance.
-* **Policy interface.** Gymnasium-style stepping, action chunks, named skill dispatch, a separate Python model process, lossless HDF5 recording and offline scorecards are included. A short probe has a separate budget label and cannot claim a full evaluation score.
+<details>
+<summary><strong>Test the interface with a three-frame recording</strong></summary>
 
-See the [guide](docs/guide.md) for the complete workflow, [the test commands](docs/guide.md#verification) for release checks, and the [optional Windows progress widget](desktop/widget) for development status. Report the commit, case keys, robot, observation and command modes, control rate, split, exclusions and full-budget coverage with results. Simulated checks do not establish real-world tolerances or safety.
+Choose the command for your shell. The example agent repeats its joint targets for three frames. The scorecard excludes this short test.
 
-## License
+```bash
+bash milli run base/31-ac-n00 \
+  runs/probe --agent hold_policy:make \
+  --plugins examples --frames 3 --record
+bash milli audit runs/probe
+```
 
-MILLI's original code and examples are [MIT licensed](LICENSE). Retain the [upstream model and material notices](THIRD_PARTY.md) when redistributing the assets.
+```powershell
+.\milli.cmd run base/31-ac-n00 `
+  runs\probe --agent hold_policy:make `
+  --plugins examples --frames 3 --record
+.\milli.cmd audit runs\probe
+```
+
+</details>
+
+For [full evaluation](docs/guide.md#recording-and-scoring), record the commit, cases, robot, observations, command mode, rate, split, exclusions and coverage. Simulation results do not establish real-world tolerances or safety.
+
+## Citation and license
+
+[Project BibTeX](https://milli-project.github.io/?lang=en#cite) · [Metric guide](https://milli-project.github.io/data/MILLI-report.pdf) · [Optional Windows progress widget](desktop/widget)
+
+MILLI v1.2.0 uses the v1.0 task registry and scoring protocol. The original code and examples use the [MIT license](LICENSE). Keep the [third-party notices](THIRD_PARTY.md) when redistributing models and materials.
