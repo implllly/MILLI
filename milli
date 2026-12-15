@@ -15,6 +15,8 @@ case "${1:-}" in
 MILLI v1.0    Robotic assembly and inspection
 
   milli smoke                       Test physics, HDF5 and replay
+  milli test N DIR --agent POLICY   New layout, or use --seed to reproduce one
+  milli audit DIR                   Replay a random or registered episode
   milli demo DIR [--number 1..33]   Replay fixed reference actions
   milli render DIR [--key KEY]      Export onboard views from a new run
   milli frames DIR                  Export PNGs from recorded observations
@@ -26,6 +28,13 @@ MILLI v1.0    Robotic assembly and inspection
 Simulation and catalog commands
 HELP
     exec "$py" "$root/runner/milli.py" --help ;;
+  test)
+    exec "$py" "$root/tools/random_eval.py" "$@" ;;
+  audit)
+    if [[ -f "${2:-}/layout.json" ]]; then
+      exec "$py" "$root/tools/random_eval.py" "$@"
+    fi
+    exec "$py" "$root/runner/milli.py" "$@" ;;
   smoke)
     folder=$(mktemp -d "${TMPDIR:-/tmp}/milli-smoke.XXXXXXXX")
     echo "Testing two RJ45 hold actions in $folder"

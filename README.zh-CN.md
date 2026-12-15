@@ -123,6 +123,10 @@ bash milli record-info runs/usb-c
 
 ## 接入自己的策略
 
+**主分支新增随机布局** · [下载当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [布局与控制说明](docs/random-layouts.zh-CN.md)
+
+安装当前源码后，运行 `bash milli test 1 runs/new --agent hold --frames 2 --record`，Windows 用 `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`。省略种子每轮新摆，指定 `--seed 42` 可以复测。31 个任务默认从各自本体的待机位起步，加 `--posture ready` 可在相同摆位下对照预抓取起点。06 和 07 保留 M3 接触交接。固定 `run` 键和 v1.2.0 旧发布包沿用原协议。
+
 先运行 [Python 环境示例](examples/environment.py)，再参照[示例策略](examples/hold_policy.py)接入自己的模型。接口支持 Gymnasium 风格的单步交互、动作序列、技能分发和[独立模型进程](link)。观测可选机载 RGB、本体感知或两者组合。使用特权状态时请单独报告成绩。
 
 ```bash

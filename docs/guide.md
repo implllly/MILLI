@@ -29,6 +29,8 @@ bash milli --help
 
 ## Cases, starts and cameras
 
+For fresh test-time placements and a home versus pre-grasp comparison, see [Random layouts](random-layouts.md). The registered cases below use the original fixed keys.
+
 ```bash
 bash milli tasks --capability inspection
 bash milli cases --number 2 --arm piper

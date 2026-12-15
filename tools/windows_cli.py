@@ -37,6 +37,8 @@ def main(args):
     if op in ("--help", "-h"):
         print(r"""MILLI | Native Windows x64
   .\milli.cmd smoke               Check physics, capture and replay
+  .\milli.cmd test N DIR --agent POLICY   New layout, or use --seed to reproduce one
+  .\milli.cmd audit DIR           Replay a random or registered episode
   .\milli.cmd demo runs\first     Run and audit native reference actions (--number 1..33)
   .\milli.cmd render runs\usb     Export onboard RGB (optional --key KEY)
   .\milli.cmd frames DIR          Export images recorded in observations.h5
@@ -46,6 +48,10 @@ def main(args):
   .\milli.cmd python FILE         Project Python environment
 """, flush=True)
         return run(RUNNER, "--help")
+    if op == "test" or (
+        op == "audit" and len(args) > 1 and (Path(args[1]) / "layout.json").is_file()
+    ):
+        return run(ROOT / "tools/random_eval.py", *args)
     if op == "smoke":
         return smoke()
     if op in ("demo", "render", "frames", "check-tasks"):

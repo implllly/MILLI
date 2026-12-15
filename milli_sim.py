@@ -33,10 +33,23 @@ def session(*, legacy_instruction=False):
 
 
 @contextmanager
-def environment(key, **settings):
-    """Open a registered case and clean up the engine and render workers on exit."""
+def environment(key=None, *, number=None, arm=None, **settings):
+    """A task number draws a fresh layout on reset. A full key keeps the frozen case.
+
+    Resolve output paths before entering this context. For random episodes call
+    reset() to draw a seed or reset(seed=n) to reproduce it. Read env.manifest
+    on the evaluator side only. The active wrist can change between episodes.
+    """
     with session() as wc:
-        case = wc.index()[key]
+        if isinstance(key, str):
+            if number is not None or arm is not None:
+                raise ValueError("a registered key already specifies the task and robot")
+            case = wc.index()[key]
+        else:
+            from milli_layouts import task
+            if number is not None and key is not None:
+                raise ValueError("supply one task number")
+            case = task(number if key is None else key, "ac" if arm is None else arm)
         if settings.get('observation', 'rgb_proprio').startswith('rgb'):
             if not RGB_PYTHON.is_file():
                 raise RuntimeError('Run install.cmd on Windows or bash install.sh on Linux/macOS for camera support.')

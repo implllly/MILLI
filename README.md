@@ -122,6 +122,10 @@ The default case is `base/02-ac-n00`. Find the PNGs in `runs/usb-c/frames/` and 
 
 ## Evaluate your policy
 
+**Fresh layouts on `main`** · [Download current source](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [Layout and control guide](docs/random-layouts.md)
+
+After installing this checkout, try `bash milli test 1 runs/new --agent hold --frames 2 --record` (Windows `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`). Omit the seed to draw a new layout or add `--seed 42` to repeat one. The policy starts at the robot’s home posture for 31 tasks. `--posture ready` selects a pre-grasp comparison. Tasks 06 and 07 preserve their M3 handoffs. The fixed `run` keys and v1.2.0 release archives retain the original protocol.
+
 Start with the [Python environment](examples/environment.py) or the [example agent](examples/hold_policy.py). The interface supports Gymnasium-style stepping, action chunks, skill dispatch and a [separate model process](link). Choose onboard RGB, proprioception, both, or a separately reported privileged state.
 
 ```bash
