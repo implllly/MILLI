@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+case "$(uname -s)/$(uname -m)" in
+  Darwin/arm64|Darwin/x86_64|Linux/aarch64|Linux/arm64)
+    exec python build_posix.py ;;
+  Linux/x86_64) ;;
+  *) echo "Unsupported CPU build for $(uname -s)/$(uname -m)." >&2; exit 2 ;;
+esac
 mkdir -p experiments/{rj45,tht,pistongland} results/native
 bash precisionbench/build_meter.sh
 bash usbbay/build.sh

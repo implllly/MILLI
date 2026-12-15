@@ -1,6 +1,7 @@
 """Native accounting for vertical M3 workcells with explicitly declared jaw axes.
 Keeps V1 audit and contact evidence distinct. Training sees only tool loads.
 """
+import sys,platform
 import os,ctypes as ct,subprocess,hashlib
 from functools import lru_cache
 from pathlib import Path
@@ -30,6 +31,8 @@ def _linux_binary():
 def load():
     if os.name == 'nt':
         out = Path(__file__).resolve().parents[1] / 'results/native/sensors.dll'
+    elif sys.platform == 'darwin' or platform.machine().lower() in ('arm64', 'aarch64'):
+        out = Path(__file__).resolve().parents[1] / 'results/native/sensors.so'
     else:
         out = _linux_binary()
     lib=ct.CDLL(str(out))

@@ -10,7 +10,8 @@ P=ct.c_void_p;I=ct.c_int;Z=ct.c_size_t;S=ct.c_char_p
 class Denoiser:
     def __init__(self,b):
         lib=Path(b.__file__).resolve()
-        name='OpenImageDenoise.dll' if sys.platform=='win32' else 'lib/libOpenImageDenoise.so.2'
+        name={'darwin':'lib/libOpenImageDenoise.dylib',
+              'win32':'OpenImageDenoise.dll'}.get(sys.platform,'lib/libOpenImageDenoise.so.2')
         lib=next(v/name for v in lib.parents if (v/name).is_file())
         self.oidn=ct.CDLL(str(lib))
         for name,ret,args in [

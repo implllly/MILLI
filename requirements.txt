@@ -7,7 +7,8 @@ glfw==2.11.1
 gymnasium==1.2.1
 h5py==3.16.0
 importlib-resources==7.1.0
-mapbox-earcut==1.0.3
+mapbox-earcut==1.0.3; sys_platform != "linux" or platform_machine != "aarch64"
+mapbox-earcut==2.1.0; sys_platform == "linux" and platform_machine == "aarch64"
 mujoco==3.16.0
 networkx==3.4.2
 numpy==1.26.0

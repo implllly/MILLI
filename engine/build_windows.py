@@ -17,6 +17,7 @@ import sys
 import tempfile
 
 import mujoco as mj
+from native_sources import generated as generate_sources, targets as native_targets
 
 HERE = Path(__file__).resolve().parent
 MJ = Path(mj.__file__).resolve().parent
@@ -33,7 +34,7 @@ def sha(p):
 def inputs():
     """Pin all native sources and all generators, including include-only files."""
     files = [Path(__file__).resolve().relative_to(HERE)]
-    files += list(map(Path, ['openports/build.py', 'precisionheader/build.py',
+    files += list(map(Path, ['native_sources.py', 'openports/build.py', 'precisionheader/build.py',
                              'pistongland/compile_curved.py', 'runtime_paths.py']))
     for pattern in ('*/*.c', '*/*.cpp', '*/*.h', '*/*.hpp'):
         files.extend(Path('.').glob(pattern))
@@ -41,48 +42,11 @@ def inputs():
 
 
 def targets():
-    # source name, output DLL path, exported symbol(s), special flags
-    specs = []
-
-    def job(src, dst, names, *opts):
-        specs.append((Path(src), Path(dst + '.dll'), names.split(), tuple(opts)))
-
-    job('ethernet/scope.c', 'experiments/rj45/scope', 'sweep')
-    job('usbbay/meter.c', 'experiments/usbbay/meter', 'stroke')
-    job('usbbay/contact_log.c', 'experiments/usbbay/log', 'measure')
-    job('usbbay/witness.c', 'experiments/usbbay/witness', 'witness')
-    job('usbbay/witness.c', 'experiments/usbbay/formed', 'formed_witness', '/DFORMED')
-    job('throughhole/measure.c', 'experiments/tht/observer', 'trace')
-    job('fastener/measure.cpp', 'experiments/fastener/measure', 'observe_key')
-    job('precision/sensors.c', 'results/native/sensors', 'sensor_header sensor_version monitor')
-    for site in ('flexlock', 'edgekey', 'railmount', 'springwire', 'spindlering'):
-        probe = 'sense' if site in ('spindlering', 'springwire') else 'watch'
-        job(f'{site}/{probe}.c', f'experiments/{site}/{probe}',
-            'witness' if site == 'flexlock' else 'collect')
-        job(f'{site}/monitor.c', f'experiments/{site}/monitor', 'tracked')
-    job('curved.cpp', 'experiments/pistongland/curved', 'simulate')
-    job('opticalseat/flexmeter.c', 'experiments/opticalseat/spring', 'padstep')
-    for site, fn in [('wirepath', 'run_wire'), ('microstage', 'run_stage'), ('datumplate', 'run_gauge')]:
-        job(f'{site}/monitor.cpp', f'experiments/{site}/monitor', fn)
-    job('workpose/clearance.cpp', 'workpose/clearance', 'sweep')
-    job('ports.c', 'openports/native/meter', 'witness')
-    job('ports.c', 'openports/native/shell', 'formed_witness', '/DFORMED')
-    job('range.cpp', 'openports/native/range', 'sweep')
-    job('readout.c', 'precisionheader/native/readout', 'trace')
-    assert len(specs) == len({dst for _, dst, _, _ in specs}) == 28
-    return specs
+    return native_targets('.dll')
 
 
 def generated(out):
-    from openports.build import generated as usb
-    from precisionheader.build import generated as header
-    from pistongland.compile_curved import generated as curved
-
-    _, _, _, meter, sweep = usb()
-    _, readout = header()
-    for name, text in [('ports.c', meter), ('range.cpp', sweep), ('readout.c', readout),
-                       ('curved.cpp', curved())]:
-        (out / name).write_text(text, encoding='utf-8', newline='\n')
+    generate_sources(out)
     # Single defined use in the frozen rod kernel: the input is a nonzero power of two.
     (out / 'bit_scan.h').write_text(
         '#include <intrin.h>\nstatic inline int milli_ctz(unsigned int x) {\n'
@@ -143,7 +107,7 @@ def compile_all(tmp):
             flags += ['/FIbit_scan.h']
         run('cl.exe', '/LD', '/O2', '/MD', '/fp:precise', '/utf-8', '/W3', '/WX',
             '/I' + str(inc), '/I' + str(HERE / 'pistongland'), *flags,
-            *opts, src, '/link', 'mujoco.lib', '/machine:x64', '/incremental:no',
+            *('/D' + name for name in opts), src, '/link', 'mujoco.lib', '/machine:x64', '/incremental:no',
             '/Brepro', f'/out:{i}.dll', *('/export:' + s for s in symbols))
     for i, (_, dst, _, _) in enumerate(targets(), 1):
         dst.parent.mkdir(parents=True, exist_ok=True)

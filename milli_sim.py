@@ -39,7 +39,7 @@ def environment(key, **settings):
         case = wc.index()[key]
         if settings.get('observation', 'rgb_proprio').startswith('rgb'):
             if not RGB_PYTHON.is_file():
-                raise RuntimeError('Run install.cmd on Windows or bash install.sh on Linux for camera support.')
+                raise RuntimeError('Run install.cmd on Windows or bash install.sh on Linux/macOS for camera support.')
         env = case.open(**settings)
         try:
             yield case, env

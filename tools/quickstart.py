@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 import tempfile
 import json
+import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -36,7 +37,7 @@ def frames(directory):
 
 def render(args):
     if not RGB_PYTHON.is_file():
-        raise SystemExit("Run install.cmd on Windows or bash install.sh on Linux without --physics-only.")
+        raise SystemExit("Run install.cmd on Windows or bash install.sh on Linux/macOS without --physics-only.")
     run_cli("run", args.key, args.directory, "--agent", "hold", "--frames", 1,
             "--observation", "rgb_proprio", "--samples", args.samples,
             "--width", args.width, "--record", "--language", "en")
@@ -97,7 +98,7 @@ def demo(args):
         reward = f["rewards"][-1]
     mode = args.mode
     if mode == "auto":
-        mode = "native" if sys.platform == "win32" else "archive"
+        mode = "archive" if sys.platform == "linux" and platform.machine() == "x86_64" else "native"
     print(f"Replaying {report['steps']} commands for {item['task']} ({mode}).", flush=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix="milli-demo-") as folder:
