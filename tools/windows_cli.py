@@ -38,6 +38,8 @@ def main(args):
         print(r"""MILLI | Native Windows x64
   .\milli.cmd smoke               Check physics, capture and replay
   .\milli.cmd life --help        Everyday workcells, mounted views and replay
+  .\milli.cmd cameras KEY         Inspect RGB sensors and available action chains
+  .\milli.cmd run KEY DIR --agent POLICY  Fixed layout, optional --hand auto|left|right
   .\milli.cmd test N DIR --agent POLICY   New layout, or use --seed to reproduce one
   .\milli.cmd audit DIR           Replay a random or registered episode
   .\milli.cmd demo runs\first     Run and audit native reference actions (--number 1..33)

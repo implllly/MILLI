@@ -260,12 +260,13 @@ cal = dataclasses.replace(
     arm='ac',
     task=task,
     wrist='both',
-    joints=[str(i) for i in range(16)],
+    joints=[side + '_j' + str(i + 1) for side in ('left', 'right') for i in range(8)],
     calibration_type='synthetic',
     calibration_sha256='a' * 64,
 )
 dual = dataclasses.replace(
-    port, arm='ac', task=task, calibration=cal, cameras=mounts, low=[-1] * 14, high=[1] * 14
+    port, arm='ac', task=task, calibration=cal, cameras=mounts, low=[-1] * 14, high=[1] * 14,
+    control_hand='both',
 )
 mock_public = contract.public(dual)
 dual_obs = {
@@ -298,6 +299,38 @@ with policy('digest', dual, dict(match=contract.signature(mock_public), width=64
         skills[req.name].act(dict(dual_obs, subtask=req.instruction)).shape == (14,), 'dual action shape'
     )
     log['synthetic_dual_fixture'] = {'cameras': mounts, 'action_dim': 14, 'fingerprint_match': True}
+
+
+# A three-camera AC-One connector has one active action block. Swapping the
+# selected arm must fail even when RGB-only observation keys are identical.
+for hand, other, offset in [('left', 'right', 0), ('right', 'left', 8)]:
+    name = 'industrial.rj45.port5/v1'
+    half = dataclasses.replace(cal, task=name, wrist=hand + '_wrist',
+                               joints=cal.joints[offset:offset + 8])
+    one = dataclasses.replace(dual, task=name, control_hand=hand, calibration=half,
+                              low=[-1] * 7, high=[1] * 7)
+    pp = contract.public(one)
+    pair = dataclasses.replace(one, cameras=['head', hand + '_wrist'])
+    check(contract.public(pair)['control_hand'] == hand, 'active pair')
+    reject('other wrist in legacy pair ' + hand,
+           lambda: contract.public(dataclasses.replace(pair, cameras=['head', other + '_wrist'])))
+    packed = dict(raw, images=dual_obs['images'])
+    contract.packet(pp, 64, packed, None)
+    with policy('digest', one, dict(match=contract.signature(pp), width=64)) as (p, skills):
+        p.reset()
+        req = p.act(packed)
+        check(req.instruction == '1/' + fingerprint(packed), 'single-hand RGB packet changed')
+        check(skills[req.name].act(dict(packed, subtask=req.instruction)).shape == (7,),
+              'single-hand action width')
+    reject('swapped ' + hand + ' joints',
+           lambda: contract.public(dataclasses.replace(one, control_hand=other)))
+    for mode in ('rgb', 'rgb_proprio', 'proprio'):
+        active = one if mode == 'rgb_proprio' else dataclasses.replace(
+            one, profile=mode, calibration=None, cameras=mounts if mode == 'rgb' else [])
+        pp = contract.public(active)
+        cfg = dict(match=dict(contract.signature(pp), control_hand=other), width=64)
+        reject('wrong hand for ' + hand + ' ' + mode, lambda: contract.match(pp, cfg),
+               ValueError, 'model mismatch: control_hand')
 
 
 def invalid(mode):

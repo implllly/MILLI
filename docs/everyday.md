@@ -12,7 +12,7 @@ This preview replaces the earbud task with AirPods Pro 2 (USB-C). Its scores are
 
 ## Run one task
 
-Use a [current checkout](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) with `tools/life.py` or the [v1.3.0-rc.2 preview](https://github.com/milli-project/MILLI/releases/tag/v1.3.0-rc.2). The v1.2.0 archives predate these commands. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
+Use a [current checkout](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) with `tools/life.py` or the [v1.3.0 package](https://github.com/milli-project/MILLI/releases/tag/v1.3.0). The v1.2.0 archives predate these commands. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
 
 **Linux and macOS** · See the [platform guide](platforms.md) for compiler requirements.
 

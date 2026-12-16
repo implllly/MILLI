@@ -22,7 +22,8 @@ TEXT={'zh':'抓住蓝色网线的护套，将水晶头插入交换机最上方�
       'en':'Grasp the blue cable by its boot. Insert its plug into port 5 at the top of the switch. Release and withdraw without disturbing the other cables.'}
 HELPED={'zh':'将夹持的蓝色水晶头插入交换机最上方的 5 号端口。松开并撤离，保持其余线缆不动。',
         'en':'Insert the held blue connector into port 5 at the top of the switch. Release and withdraw. Leave the other cables in place.'}
-CAM={'ac':('head','right_wrist'),'l5':('head','wrist_cam'),'piper':('head','robotwin_wrist'),'panda':('head','robotwin_wrist')}
+from robot_views import AC_VIEWS
+CAM={'ac':AC_VIEWS,'l5':('head','wrist_cam'),'piper':('head','robotwin_wrist'),'panda':('head','robotwin_wrist')}
 DTYPE=np.float64
 def bound(lo,hi):
     return spaces.Box(np.array(lo,DTYPE),np.array(hi,DTYPE),dtype=DTYPE)
@@ -30,6 +31,10 @@ def free(n):
     return spaces.Box(-np.inf,np.inf,shape=(n,),dtype=DTYPE)
 def aspose(p,r):return np.r_[p,Rot.from_matrix(r).as_quat()]
 def nominal(arm,precision,layout,seed):
+    if layout.startswith('fx2~'):
+        from workpose.registered import configuration
+        if arm!='ac':raise ValueError('expected AC-One')
+        return configuration(TASK,precision,'nominal',layout)
     options={'short':(100,1,0),'full':(25,14,1),'convergence':(12.5,14,1)}
     step,cord,pad=options[precision]
     c=setup(arm,step_us=step,cord=cord,pad=pad)
@@ -116,6 +121,9 @@ class RJ45(gym.Env):
         xyz=d.xpos[r.wrist]+w@r.local
         return xyz,w
     def reset(self,*,seed=None,options=None):
+        if self.layout.startswith('fx2~'):
+            from workpose.registered import parse
+            seed,_=parse(self.layout,seed)
         if self.layout.startswith('wp1~'):
             from workpose.design import check_seed
             seed=check_seed(self.layout,seed)

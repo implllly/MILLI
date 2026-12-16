@@ -2,7 +2,7 @@
 
 [中文说明](platforms.zh-CN.md) · [Windows x64](windows.md) · [Evaluation guide](guide.md)
 
-Start with the [source and assets ZIP](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) or a Git checkout. The same files support Linux and macOS. Unpack into a new writable directory on the machine that will run the simulator. Keep several GB free for the runtimes and your recordings. Compare the download with the [published checksums](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt) using `sha256sum` on Linux or `shasum -a 256` on macOS.
+Start with the [source and assets ZIP](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) or a Git checkout. The same files support Linux and macOS. Unpack into a new writable directory on the machine that will run the simulator. Keep several GB free for the runtimes and your recordings. Compare the download with the [published checksums](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt) using `sha256sum` on Linux or `shasum -a 256` on macOS.
 
 ## 1. Choose the native environment
 
@@ -31,7 +31,7 @@ bash milli record-info runs/usb
 The first install downloads dependencies. It builds 28 CPU libraries, checks the MuJoCo 3.16.0 ABI, and records two stationary RJ45 steps. The expected installation result includes `strict: false` and `Physics and capture OK`. For physics and scoring only, use `bash install.sh --physics-only`. Run the full installer later to enable camera observations. Each demo or recording needs an unused output directory.
 
 - `runs/first/verdict.json` shows the local outcome for 1,963 fixed commands. The bridge lift should pass all 11 checks. Run `bash milli demo runs/cable --number 1` to inspect a contrasting RJ45 example. The plug stays in the port and the terminal reward is 1, but the grasp loses controlled contact. Inspect `strict` and `failed`.
-- `runs/usb/observations.h5` stores two synchronized exposures for each mounted camera, before and after a hold. Open `runs/usb/frames/` to see the head and left wrist images. A hold is a capture test.
+- `runs/usb/observations.h5` stores two synchronized exposures for each mounted camera, before and after a hold. Open `runs/usb/frames/` to see the head, left wrist and right wrist images. A hold is a capture test.
 - `bash milli check-tasks` checks resets, one step and verdicts for the 33 base objectives and four additional cases. `bash milli python tools/check_grippers.py` compares three USB-C model signatures against the Linux x86-64 reference and rejects altered contact geometry. Neither command measures policy success.
 
 ## Platform details

@@ -12,8 +12,8 @@ import mujoco as mj
 from ethernet.cell import Setup
 from ethernet.mechanics import FINGER,JACK,PLUG,BLADE,TAB,CORD,FIX,NEAR,fmt,node
 DATA=Path('workbench/precisioncell/data')
-VIEWS=('head','left_wrist')
-# Keep yaw in degrees and location in mm. +y is the robot's left. Heights, port order and left wrist are fixed.
+from robot_views import AC_VIEWS as VIEWS
+# Keep yaw in degrees and location in mm. +y is the robot's left.
 CELLS={'left_inline':(340.,-30.,-108.,True),'left_flip':(322.,-119.,-88.,True),'left_across':(340.,-30.,-108.,False),
        'left_front':(400.,50.,40.,False),'left_center':(410.,45.,45.,False),
        'left_open':(310.,-105.,-110.,False)}
@@ -56,7 +56,7 @@ def left_root(c):
             quat=np.roll(R.from_matrix(mat.T@d.xmat[i].reshape(3,3)).as_quat(),1)
             b.attrib.update(pos=fmt(pos),quat=fmt(quat),gravcomp='0')
             for a in list(b):
-                if a.tag in ('inertial','joint','camera','site')or(a.tag=='geom'and a.get('group')=='3'):b.remove(a)
+                if a.tag in ('inertial','joint','site')or(a.tag=='geom'and a.get('group')=='3'):b.remove(a)
             # Include a separate idle-arm guard bit. A moving arm may hit a parked arm.
             node(b,'geom',name='guard_'+name,type='mesh',mesh=name,mass=0,contype=FINGER|1024,
                 conaffinity=mask|FINGER,group=3,rgba='0 0 0 0')

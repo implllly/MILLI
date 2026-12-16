@@ -10,6 +10,7 @@ from ethernet.mechanics import Structure, body, node
 from usbbay.station import robot as dual, solve
 from throughhole.model import target, feed, part, BOARD, ALL, REACH, mountings, vector
 from workpose.kinematics import SIDES
+from robot_views import AC_VIEWS
 from openports.scene import carrier, drive, flange, LINKS
 from .design import ARMS, setup
 from .post import orient
@@ -76,7 +77,8 @@ class Header:
             self.fingers = ('left_link7', 'left_link8') if not j else ('right_link17', 'right_link18')
             self.wrist = 'left_link6' if not j else 'right_link16'
             self.n = 6
-            self.cameras = ('head', SIDES[side] + '_wrist')
+            self.cameras = AC_VIEWS
+            self.active_wrist = SIDES[side] + '_wrist'
             self.C = AC_FRAME
             self.depth = REACH
             self.stock = np.array([0.15297, 0.001786, 0.0])
@@ -93,6 +95,7 @@ class Header:
             self.wrist = spec.wrist
             self.fingers = spec.fingers
             self.cameras = ('head', LINKS[arm])
+            self.active_wrist = LINKS[arm]
             self.C = p.wrist
             self.depth = p.depth
             self.stock = np.array(spec.tcp)

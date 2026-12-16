@@ -6,6 +6,7 @@ import sys,hashlib,json
 from PIL import Image
 import numpy as np
 from precisionbench.adapters import describe,packet
+from robot_views import AC_VIEWS, wrist_for
 from precisionbench.core import hash_array
 def inspect(out):
     out.mkdir(parents=True,exist_ok=False)
@@ -20,14 +21,15 @@ def inspect(out):
         x=connector(name,side,placement=placement,width=320,samples=4,threads=2)
         try:
             assert x.protocol.horizon==500 and x.protocol.start=='feed'
+            assert wrist == wrist_for(x)
             cfg=describe(x,wrist)
             assert all(j.startswith('right_'if right else'left_')for j in cfg.joints)and len(cfg.joints)==8
-            assert tuple(x.protocol.cameras)==('head',wrist)
+            assert tuple(x.protocol.cameras)==AC_VIEWS
             meta=dict(tag=tag,system=asdict(cfg),spec=x.specification(),images={})
             if placement is None:
                 obs,info=x.reset(seed=seed)
                 assert x.idx==0 and not info and x.observation_space.contains(obs)
-                assert set(obs['images'])=={'head',wrist}and not set(obs).intersection({'socket','actor_input','plug','leaf_rad'})
+                assert tuple(obs['images'])== AC_VIEWS and not set(obs).intersection({'socket','actor_input','plug','leaf_rad'})
                 bridge=packet(obs,wrist)
                 assert bridge['observation/state'].shape==(8,)and bridge['prompt']==obs['instruction']
                 for k,y in obs['images'].items():

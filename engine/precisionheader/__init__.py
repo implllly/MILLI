@@ -7,6 +7,7 @@ def make(
     placement=None,
     *,
     variant='nominal',
+    hand='auto',
     precision='full',
     observation='rgb_proprio',
     command='joint',
@@ -23,6 +24,8 @@ def make(
 
     if arm not in ARMS:
         raise ValueError('unknown embodiment')
+    from robot_views import check_hand
+    check_hand(hand, arm)
     seed = valid_seed(seed)
     where = sample(seed) if placement is None else placement
     if not isinstance(where, Layout):
@@ -40,5 +43,5 @@ def make(
         **opts,
     )
     return create(
-        ICSP, spec, arm=arm, layout=where.code(arm, seed), precision=precision, variant=variant
+        ICSP, spec, arm=arm, layout=where.code(arm, seed) + ('' if hand == 'auto' else '~' + hand), precision=precision, variant=variant
     )

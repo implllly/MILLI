@@ -81,12 +81,30 @@ class Trial:
         maximum_chunk=12,
         language='zh',
         render_threads=2,
+        hand='auto',
+        legacy=False,
     ):
         """Open a fresh environment. The caller submits every action after reset."""
         if not self.usable:
             raise ValueError('unavailable layout: ' + self.exclusion)
         if _keys().get(self.key) != self:
             raise ValueError('unregistered case')
+        from robot_views import check_hand
+        from .episode import FixedEpisode
+
+        check_hand(hand, self.arm)
+        if legacy and hand != 'auto':
+            raise ValueError('legacy replay uses its original action channels')
+        native = self._native(observation, command, hz, horizon, width, samples, stride,
+                              maximum_chunk, language, render_threads, hand, legacy)
+        try:
+            return FixedEpisode(native, self, hand, legacy)
+        except Exception:
+            native.close()
+            raise
+
+    def _native(self, observation, command, hz, horizon, width, samples, stride,
+                maximum_chunk, language, render_threads, hand, legacy):
         opts = dict(
             hz=hz,
             horizon=horizon,
@@ -98,10 +116,14 @@ class Trial:
             render_threads=render_threads,
         )
         if self.track == 'base':
-            return _original()[self.baseline].open(observation, command, **opts)
+            return _original()[self.baseline].open(
+                observation, command, hand=hand, legacy=legacy, **opts
+            )
         import toolspace
 
         if self.track == 'usb':
+            if hand != 'auto':
+                opts['side'] = hand[0].upper()
             return toolspace.make(
                 'usb_c' if self.station == 2 else 'usb_a',
                 self.arm,
@@ -113,6 +135,8 @@ class Trial:
             )
         if self.track == 'icsp':
             from precisionheader.design import sample
+            if hand != 'auto':
+                opts['hand'] = hand
 
             return toolspace.make(
                 'icsp',

@@ -19,7 +19,8 @@ class Space(Guard):
         self.m = m = s.m
         self.v = s
         self.scratch = mj.MjData(m)
-        self.eyes = [camera(s, key) for key in s.cameras]
+        # Approach feasibility tests the active wrist. The policy still sees the full rig.
+        self.eyes = [camera(s, key) for key in ('head', s.active_wrist)]
         fixed = np.flatnonzero(
             (m.geom_contype != 0) & (m.geom_contype != TOOL) & (m.body_weldid[m.geom_bodyid] == 0)
         )

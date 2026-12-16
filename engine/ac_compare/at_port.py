@@ -39,7 +39,7 @@ def capture(layout,path,dest):
         a=e.a;v=a.m;d=a.d;r=a.r
         u,origin,rot=prefix(path,a.c,e.base)
         assert [v.actuator(i).name for i in range(v.nu)]==['left_j'+str(j)for j in range(1,7)]+['left_finger1','left_finger2']
-        assert tuple(v.cam(j).name for j in range(v.ncam))==VIEWS and v.nq==80 and v.ngeom==187
+        assert {v.cam(j).name for j in range(v.ncam)}==set(VIEWS) and v.nq==80 and v.ngeom==187
         assert origin['seed']==seed and abs(v.opt.timestep-2.5e-5)<1.e-14
         assert not e.ended and e.idx==0 and not a.contacts()
         manifest=dict(layout=layout,version=h(__file__),installation=h('ac-left.json'),source=h(path),
@@ -78,7 +78,7 @@ def photos(layout,root,w,spp,threads,shots):
         try:
             data=np.load(where/'trace.npz')
             for t in shots:
-                idx=int(t[:-1]);name=VIEWS[0]if t[-1]=='h'else VIEWS[1]
+                idx=int(t[:-1]);name={'h':'head','w':'left_wrist','r':'right_wrist'}[t[-1]]
                 f=where/f'{t}.png';meta=e.capture(data['q'][idx],name,f)
                 save(f.with_suffix('.json'),dict(**meta,trace=d['trace'],state=hash_array(data['q'][idx]),
                      stamp=float(data['t'][idx]),layout=layout))

@@ -1,7 +1,7 @@
 """Public entry point for the opt-in AC-One hand comparison. Use only in a prepared checkout."""
 def connector(name,side=None,*,placement=None,jitter=False,observation='rgb_proprio',command='joint',
               hz=50,horizon=None,language='zh',width=640,samples=8,threads=3,stride=1):
-    """AC-One feed start with head and acting wrist only. Separate from the frozen release's scoring roster.
+    """AC-One feed start with head and both wrists. Separate from the frozen release's scoring roster.
     Names: rj45, usb_a, usb_c, icsp. Side L or R denotes the calibrated arm, not screen direction.
     The default is left except on the frontal USB-A instrument. Placement tail and archival A-D only applies to left RJ45.
     """
@@ -23,7 +23,8 @@ def connector(name,side=None,*,placement=None,jitter=False,observation='rgb_prop
         if placement is not None:raise ValueError('placement applies only to the left RJ45')
         if name=='usb_a'and side=='L':layout='usb_left_jitter'if jitter else'usb_left'
         else:layout='jitter'if jitter else'fixture'
-    cameras=('head','left_wrist'if side=='L'else'right_wrist')if observation in ('rgb','rgb_proprio')else()
+    from robot_views import AC_VIEWS
+    cameras=AC_VIEWS if observation in ('rgb','rgb_proprio')else()
     if horizon is None:horizon=hz*10
     if name=='rj45'and hz>50:raise ValueError('the RJ45 rate is at most 50 Hz')
     if name=='rj45'and horizon>hz*15:raise ValueError('at most 15 seconds')

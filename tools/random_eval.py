@@ -30,15 +30,14 @@ def evaluate(args):
         args.number, arm=args.arm, observation=args.observation, command=args.action,
         hz=args.hz, language=args.language, maximum_chunk=args.chunk, width=args.width,
         samples=args.samples, stride=args.stride, render_threads=1,
-        horizon=args.frames or None, posture=args.posture, views=args.views,
+        horizon=args.frames or None, posture=args.posture, views=args.views, hand=args.hand,
     ) as (case, env):
         from precisionbench import Harness
         from precisionbench.evaluation import factory
 
-        method = factory(args.agent)
         seed = env.prepare(args.seed)
         interface = env.interface()
-        candidate = method(interface)
+        candidate = factory(args.agent)(interface)
         fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
         dest.mkdir(parents=True, exist_ok=False)
         write(dest / "layout.json", env.manifest)
@@ -48,6 +47,7 @@ def evaluate(args):
             release=sha(milli.HERE / "inventory.json"), case=identity(case, env.manifest),
             track=env.manifest["sampler"], seed=seed, posture=env.posture,
             layout_sha=sha(dest / "layout.json"), views=args.views,
+            hand=args.hand, control_hand=interface.control_hand,
             interface_sha=sha(dest / "interface.json"),
             budget="diagnostic" if args.frames else "full-budget", options=env.settings,
             method=args.agent, label=args.label, capture=args.record,
@@ -97,7 +97,7 @@ def audit(args):
     seed = launch["seed"]
     with milli_sim.environment(
         launch["case"]["number"], arm=launch["case"]["arm"], posture=launch["posture"],
-        views=launch.get("views", "active"), **launch["options"],
+        views=launch["views"], hand=launch["hand"], **launch["options"],
     ) as (case, env):
         from milli_layouts.sampling import VERSION
         from precisionbench.core import fingerprint
@@ -118,10 +118,10 @@ def audit(args):
             check_file(dest)
         o, _ = env.reset(seed=seed)
         require(layout == plain(env.manifest), "reconstructed layout")
-        if "interface_sha" in launch:
-            require(sha(dest / "interface.json") == launch["interface_sha"]
-                    and plain(asdict(env.interface())) == load(dest / "interface.json"),
-                    "reconstructed interface")
+        require(launch['control_hand'] == env.control_hand, 'controlled hand')
+        require(sha(dest / "interface.json") == launch["interface_sha"]
+                and plain(asdict(env.interface())) == load(dest / "interface.json"),
+                "reconstructed interface")
         require(plain(env.specification()) == record["config"], "episode configuration")
         require(fingerprint(o) == hashes[0], "initial observation")
         require(list(env.protocol.cameras) == saved["cameras"], "mounted cameras")
@@ -136,6 +136,7 @@ def audit(args):
         require(o["instruction"] == saved["instruction"], "instruction")
         require(plain(env.report()) == record["metrics"], "mechanical outcome")
     return dict(verified=True, case=launch["case"]["key"], steps=len(actions),
+                control_hand=launch["control_hand"], cameras=saved["cameras"],
                 strict=saved["strict"], budget=launch["budget"], hash=saved["archive"])
 
 
@@ -149,6 +150,8 @@ def main():
     p.add_argument("--plugins", type=Path, help="directory of trusted policy modules")
     p.add_argument("--arm", choices=("ac", "l5", "piper", "panda"), default="ac")
     p.add_argument("--seed", type=int, help="uint32, omit to draw a new seed")
+    p.add_argument("--hand", default="auto", choices=("auto", "left", "right"),
+                   help="require this control hand on the same draw. Does not select cameras")
     p.add_argument("--posture", choices=("home", "ready", "handoff"),
                    help="default home, except M3 tasks 6 and 7 which require handoff")
     p.add_argument("--views", default="mounted", choices=("mounted", "active"),

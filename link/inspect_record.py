@@ -16,6 +16,14 @@ def main():
     args = parser.parse_args()
     with h5py.File(args.record, 'r') as f:
         p = decode(f['meta/interface'].asstr()[()])
+        if p['arm'] == 'ac' and 'control_hand' not in p:
+            # Historical RGB-only logs have no authoritative actuator labels.
+            joints = (p['calibration'] or {}).get('joints', [])
+            starts = tuple(joints[::8])
+            p['control_hand'] = {('left_j1',): 'left', ('right_j1',): 'right',
+                                 ('left_j1', 'right_j1'): 'both'}.get(starts, 'unknown')
+            if args.check:
+                require(p['control_hand'] != 'unknown', 'legacy record lacks joint labels')
         result = {'match': signature(p), 'chunk': p['chunk'], 'horizon': p['horizon']}
         if p['calibration']:
             c = p['calibration']

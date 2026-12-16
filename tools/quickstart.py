@@ -38,7 +38,7 @@ def frames(directory):
 def render(args):
     if not RGB_PYTHON.is_file():
         raise SystemExit("Run install.cmd on Windows or bash install.sh on Linux/macOS without --physics-only.")
-    run_cli("run", args.key, args.directory, "--agent", "hold", "--frames", 1,
+    run_cli("run", args.key, args.directory, "--hand", args.hand, "--agent", "hold", "--frames", 1,
             "--observation", "rgb_proprio", "--samples", args.samples,
             "--width", args.width, "--record", "--language", "en")
     frames(args.directory)
@@ -135,6 +135,7 @@ def main():
     r = actions.add_parser("render", help="run a one-action camera probe and export RGB PNGs")
     r.add_argument("directory", type=Path)
     r.add_argument("--key", default="base/02-ac-n00")
+    r.add_argument("--hand", default="auto", choices=("auto", "left", "right"))
     r.add_argument("--samples", default=4, type=int)
     r.add_argument("--width", type=int, default=320)
     r.set_defaults(func=render)

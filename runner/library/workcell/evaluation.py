@@ -30,12 +30,15 @@ class Result:
 
 def contract(spec):
     p = spec['protocol']
-    # Camera names change across carriers and active hands. Verify exact names
+    # Sensor profiles can differ across carriers. Verify exact names
     # against the actual instance in audit(). Compare sampling settings here.
     kept = ('observation', 'command', 'hz', 'horizon', 'maximum_chunk', 'language', 'reward', 'start')
     if p['observation'] in ('rgb_proprio', 'rgb'):
         kept += ('width', 'samples', 'stride')
-    return json.dumps({k: p[k] for k in kept}, sort_keys=True, separators=(',', ':'))
+    comparison = {k: p[k] for k in kept}
+    if 'routing' in spec:
+        comparison['hand'] = spec['routing']['hand']
+    return json.dumps(comparison, sort_keys=True, separators=(',', ':'))
 
 
 def check(ok, field):
@@ -59,7 +62,7 @@ def read(path):
     return data, sequence, obs, rewards
 
 
-def audit(trial, path):
+def audit(trial, path, *, hand=None, legacy=False, interface=None):
     """Strict same-build native replay. No metric is imported on trust."""
     check(index().get(trial.key) == trial and trial.usable, 'trial')
     path = Path(path)
@@ -82,8 +85,13 @@ def audit(trial, path):
             'render_threads',
         )
     }
-    env = trial.open(p['observation'], p['command'], **kwargs)
+    if hand is None:
+        hand = config.get('routing', {}).get('hand', 'auto')
+    env = trial.open(p['observation'], p['command'], hand=hand, legacy=legacy, **kwargs)
     try:
+        if interface is not None:
+            from dataclasses import asdict
+            check(json.loads(json.dumps(asdict(env.interface()))) == interface, 'policy interface')
         o, _ = env.reset(seed=trial.seed)
         check(
             json.loads(json.dumps(env.specification())) == config, 'scheduled layout, variant or camera'

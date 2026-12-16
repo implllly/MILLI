@@ -23,6 +23,9 @@ def instruction(task,p):
         ('zh','handoff'):'从当前夹持位置开始。',('en','handoff'):'Start with the part in hand. '}
     return lead[p.language,p.start]+CATALOG[task][int(p.language=='en')]
 def generate(task,precision,layout,variant,seed):
+    if layout.startswith('fx2~'):
+        from workpose.registered import configuration
+        return configuration(task,precision,variant,layout)
     if precision not in ('screen','full','convergence'):raise ValueError('precision')
     if layout.startswith('wp1~'):
         from workpose.design import usb,parse

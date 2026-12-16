@@ -19,6 +19,7 @@ from schedule import (
     open_plan,
     registry,
     run_options,
+    routing,
     save_plan,
     select,
     sensors,
@@ -48,7 +49,12 @@ class Files(unittest.TestCase):
         folder.mkdir()
         r = self.rows[i]
         p = self.p
+        interface = dict(control_hand=routing(p, r)['control_hand'], cameras=sensors(p, r),
+                         low=[-1.0]*7, high=[1.0]*7)
+        write(folder / 'interface.json', interface)
         launch = dict(
+            **routing(p, r),
+            interface_sha=checksum(folder / 'interface.json'),
             runner=RUNNER,
             build=BUILD,
             release=RELEASE,
@@ -69,14 +75,15 @@ class Files(unittest.TestCase):
         events = [
             dict(tick=i, planned=1, policy='direct', ms=1.0, hash=obs[i], request=None) for i in range(n)
         ]
-        options = dict(arm=r['arm'], precision='full', layout=r['profile'], variant=r['variant'])
+        layout = f"fx2~{r['seed']}~{p['hand']}"
+        options = dict(arm=r['arm'], precision='full', layout=layout, variant=r['variant'])
         rep = dict(
             seed=r['seed'],
             steps=n,
             queries=n,
             action_sha256=dig,
             observation_chain=sha(json.dumps(obs).encode()),
-            config=dict(task=r['task'], protocol=pr, options=options),
+            config=dict(task=r['task'], protocol=pr, options=options, routing=routing(p, r)),
             metrics=dict(
                 strict=False,
                 fault='unreachable_pose' if early else '',
@@ -159,7 +166,18 @@ class Files(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'empty'):
             select('specific', 2)
         self.assertEqual(sensors(dict(self.p, observation='state'), self.rows[0]), [])
-        self.assertEqual(sensors(self.p, self.rows[0]), ['head', 'left_wrist'])
+        self.assertEqual(sensors(self.p, self.rows[0]), ['head', 'left_wrist', 'right_wrist'])
+        for hand in ('left', 'right'):
+            data, rows = plan(dict(suite='test', task=1, arm='ac'), dict(self.p, hand=hand))
+            self.assertEqual(len(rows), 12)
+            self.assertEqual(data['protocol']['hand'], hand)
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            plan(dict(suite='matched', task=2, arm='ac'), dict(self.p, hand='left'))
+
+    def test_hand_mismatch(self):
+        self.one(arg=lambda r, a, e: r['config']['routing'].update(control_hand='right'))
+        with self.assertRaisesRegex(ValueError, 'action hand'):
+            collect(self.root, self.rows, self.p)
 
     def test_missing_and_early_stop(self):
         self.one()
@@ -227,6 +245,9 @@ class Files(unittest.TestCase):
         folder, v = self.one()
         e = dict(
             verified=True,
+            legacy=False,
+            control_hand=v['control_hand'],
+            cameras=v['cameras'],
             case=v['case']['key'],
             hash=v['archive'],
             steps=v['steps'],

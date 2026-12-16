@@ -18,6 +18,7 @@ from schedule import (
     canonical,
     run_options,
     sensors,
+    routing,
 )
 
 
@@ -157,7 +158,9 @@ def case_config(r, p, cfg):
     if n in (26, 27, 28, 29):
         opt['marking'] = 'color'
     actual = cfg['options'].copy()
-    require(sha(actual.pop('layout').encode()) == r['layout_sha256'], 'fixture layout')
+    same(cfg.get('routing'), routing(p, r), 'action hand')
+    key = 'layout_sha256' if p['hand'] == 'auto' else p['hand'] + '_layout_sha256'
+    require(sha(actual.pop('layout').encode()) == r[key], 'fixture layout')
     same(actual, opt, 'mechanics, robot or variant')
     require(cfg.get('timer') == ('long-1' if r['seconds'] > 15 else None), 'task timer')
 
@@ -186,6 +189,12 @@ def run(folder, rows, protocol):
     r = rows[key]
     same(launch['case'], {k: r[k] for k in CASE_FIELDS}, 'launch case')
     same(launch['options'], run_options(protocol, r), 'launch options')
+    route = routing(protocol, r)
+    same({k: launch.get(k) for k in route}, route, 'hand selection')
+    same(checksum(folder / 'interface.json'), launch['interface_sha'], 'interface digest')
+    interface = load(folder / 'interface.json')
+    same(interface['control_hand'], route['control_hand'], 'controlled joints')
+    same(interface['cameras'], sensors(protocol, r), 'interface cameras')
     submitted = load(folder / 'result.json')
     same(submitted['launch_sha'], checksum(folder / 'launch.json'), 'launch hash')
     same({k: submitted[k] for k in launch}, launch, 'launch copy')
@@ -200,6 +209,8 @@ def run(folder, rows, protocol):
     require(rep['steps'] == launch['options']['horizon'] or result['fault'], 'unexplained early stop')
     same({k: submitted[k] for k in result}, result, 'reported outcome')
     same(submitted['n_action'], dimension, 'action width')
+    same(len(interface['low']), dimension, 'interface action width')
+    same(len(interface['high']), dimension, 'interface action width')
     same(submitted['cameras'], sensors(protocol, r), 'sensor list')
     if r['number'] == 5:
         suffix = 'revised' if protocol['revision'] == 'instruction-1' else 'original'
@@ -217,6 +228,9 @@ def run(folder, rows, protocol):
     if receipt.exists():
         expected = dict(
             verified=True,
+            legacy=False,
+            control_hand=route['control_hand'],
+            cameras=interface['cameras'],
             case=key,
             hash=digest,
             steps=rep['steps'],

@@ -1,949 +1,949 @@
-﻿key,station,number,arm,track,split,start,variant,profile,seed,sensors,exclusion
-base/01-ac-n00,1,1,ac,base,dev,feed,nominal,jitter,6452900,head + right_wrist,
-base/01-ac-n01,1,1,ac,base,dev,feed,nominal,jitter,6452901,head + right_wrist,
-base/01-ac-n02,1,1,ac,base,dev,feed,nominal,jitter,6452902,head + right_wrist,
-base/01-ac-n03,1,1,ac,base,dev,feed,nominal,jitter,6452903,head + right_wrist,
-base/01-ac-n04,1,1,ac,base,val,feed,nominal,jitter,6452904,head + right_wrist,
-base/01-ac-n05,1,1,ac,base,val,feed,nominal,jitter,6452905,head + right_wrist,
-base/01-ac-n06,1,1,ac,base,val,feed,nominal,jitter,6452906,head + right_wrist,
-base/01-ac-n07,1,1,ac,base,val,feed,nominal,jitter,6452907,head + right_wrist,
-base/01-ac-n08,1,1,ac,base,test,feed,nominal,jitter,6452908,head + right_wrist,
-base/01-ac-n09,1,1,ac,base,test,feed,nominal,jitter,6452909,head + right_wrist,
-base/01-ac-n10,1,1,ac,base,test,feed,nominal,jitter,6452910,head + right_wrist,
-base/01-ac-n11,1,1,ac,base,test,feed,nominal,jitter,6452911,head + right_wrist,
-base/01-ac-n12,1,1,ac,base,test,feed,nominal,jitter,6452912,head + right_wrist,
-base/01-ac-n13,1,1,ac,base,test,feed,nominal,jitter,6452913,head + right_wrist,
-base/01-ac-n14,1,1,ac,base,test,feed,nominal,jitter,6452914,head + right_wrist,
-base/01-ac-n15,1,1,ac,base,test,feed,nominal,jitter,6452915,head + right_wrist,
-base/01-ac-n16,1,1,ac,base,test,feed,nominal,jitter,6452916,head + right_wrist,
-base/01-ac-n17,1,1,ac,base,test,feed,nominal,jitter,6452917,head + right_wrist,
-base/01-ac-n18,1,1,ac,base,test,feed,nominal,jitter,6452918,head + right_wrist,
-base/01-ac-n19,1,1,ac,base,test,feed,nominal,jitter,6452919,head + right_wrist,
-base/01-piper-n00,1,1,piper,base,dev,feed,nominal,jitter,6452900,head + robotwin_wrist,
-base/01-piper-n01,1,1,piper,base,dev,feed,nominal,jitter,6452901,head + robotwin_wrist,
-base/01-piper-n02,1,1,piper,base,dev,feed,nominal,jitter,6452902,head + robotwin_wrist,
-base/01-piper-n03,1,1,piper,base,dev,feed,nominal,jitter,6452903,head + robotwin_wrist,
-base/01-piper-n04,1,1,piper,base,val,feed,nominal,jitter,6452904,head + robotwin_wrist,
-base/01-piper-n05,1,1,piper,base,val,feed,nominal,jitter,6452905,head + robotwin_wrist,
-base/01-piper-n06,1,1,piper,base,val,feed,nominal,jitter,6452906,head + robotwin_wrist,
-base/01-piper-n07,1,1,piper,base,val,feed,nominal,jitter,6452907,head + robotwin_wrist,
-base/01-piper-n08,1,1,piper,base,test,feed,nominal,jitter,6452908,head + robotwin_wrist,
-base/01-piper-n09,1,1,piper,base,test,feed,nominal,jitter,6452909,head + robotwin_wrist,
-base/01-piper-n10,1,1,piper,base,test,feed,nominal,jitter,6452910,head + robotwin_wrist,
-base/01-piper-n11,1,1,piper,base,test,feed,nominal,jitter,6452911,head + robotwin_wrist,
-base/01-piper-n12,1,1,piper,base,test,feed,nominal,jitter,6452912,head + robotwin_wrist,
-base/01-piper-n13,1,1,piper,base,test,feed,nominal,jitter,6452913,head + robotwin_wrist,
-base/01-piper-n14,1,1,piper,base,test,feed,nominal,jitter,6452914,head + robotwin_wrist,
-base/01-piper-n15,1,1,piper,base,test,feed,nominal,jitter,6452915,head + robotwin_wrist,
-base/01-piper-n16,1,1,piper,base,test,feed,nominal,jitter,6452916,head + robotwin_wrist,
-base/01-piper-n17,1,1,piper,base,test,feed,nominal,jitter,6452917,head + robotwin_wrist,
-base/01-piper-n18,1,1,piper,base,test,feed,nominal,jitter,6452918,head + robotwin_wrist,
-base/01-piper-n19,1,1,piper,base,test,feed,nominal,jitter,6452919,head + robotwin_wrist,
-base/01-l5-n00,1,1,l5,base,dev,feed,nominal,jitter,6452900,head + wrist_cam,
-base/01-l5-n01,1,1,l5,base,dev,feed,nominal,jitter,6452901,head + wrist_cam,
-base/01-l5-n02,1,1,l5,base,dev,feed,nominal,jitter,6452902,head + wrist_cam,
-base/01-l5-n03,1,1,l5,base,dev,feed,nominal,jitter,6452903,head + wrist_cam,
-base/01-l5-n04,1,1,l5,base,val,feed,nominal,jitter,6452904,head + wrist_cam,
-base/01-l5-n05,1,1,l5,base,val,feed,nominal,jitter,6452905,head + wrist_cam,
-base/01-l5-n06,1,1,l5,base,val,feed,nominal,jitter,6452906,head + wrist_cam,
-base/01-l5-n07,1,1,l5,base,val,feed,nominal,jitter,6452907,head + wrist_cam,
-base/01-l5-n08,1,1,l5,base,test,feed,nominal,jitter,6452908,head + wrist_cam,
-base/01-l5-n09,1,1,l5,base,test,feed,nominal,jitter,6452909,head + wrist_cam,
-base/01-l5-n10,1,1,l5,base,test,feed,nominal,jitter,6452910,head + wrist_cam,
-base/01-l5-n11,1,1,l5,base,test,feed,nominal,jitter,6452911,head + wrist_cam,
-base/01-l5-n12,1,1,l5,base,test,feed,nominal,jitter,6452912,head + wrist_cam,
-base/01-l5-n13,1,1,l5,base,test,feed,nominal,jitter,6452913,head + wrist_cam,
-base/01-l5-n14,1,1,l5,base,test,feed,nominal,jitter,6452914,head + wrist_cam,
-base/01-l5-n15,1,1,l5,base,test,feed,nominal,jitter,6452915,head + wrist_cam,
-base/01-l5-n16,1,1,l5,base,test,feed,nominal,jitter,6452916,head + wrist_cam,
-base/01-l5-n17,1,1,l5,base,test,feed,nominal,jitter,6452917,head + wrist_cam,
-base/01-l5-n18,1,1,l5,base,test,feed,nominal,jitter,6452918,head + wrist_cam,
-base/01-l5-n19,1,1,l5,base,test,feed,nominal,jitter,6452919,head + wrist_cam,
-base/01-panda-n00,1,1,panda,base,dev,feed,nominal,jitter,6452900,head + robotwin_wrist,
-base/01-panda-n01,1,1,panda,base,dev,feed,nominal,jitter,6452901,head + robotwin_wrist,
-base/01-panda-n02,1,1,panda,base,dev,feed,nominal,jitter,6452902,head + robotwin_wrist,
-base/01-panda-n03,1,1,panda,base,dev,feed,nominal,jitter,6452903,head + robotwin_wrist,
-base/01-panda-n04,1,1,panda,base,val,feed,nominal,jitter,6452904,head + robotwin_wrist,
-base/01-panda-n05,1,1,panda,base,val,feed,nominal,jitter,6452905,head + robotwin_wrist,
-base/01-panda-n06,1,1,panda,base,val,feed,nominal,jitter,6452906,head + robotwin_wrist,
-base/01-panda-n07,1,1,panda,base,val,feed,nominal,jitter,6452907,head + robotwin_wrist,
-base/01-panda-n08,1,1,panda,base,test,feed,nominal,jitter,6452908,head + robotwin_wrist,
-base/01-panda-n09,1,1,panda,base,test,feed,nominal,jitter,6452909,head + robotwin_wrist,
-base/01-panda-n10,1,1,panda,base,test,feed,nominal,jitter,6452910,head + robotwin_wrist,
-base/01-panda-n11,1,1,panda,base,test,feed,nominal,jitter,6452911,head + robotwin_wrist,
-base/01-panda-n12,1,1,panda,base,test,feed,nominal,jitter,6452912,head + robotwin_wrist,
-base/01-panda-n13,1,1,panda,base,test,feed,nominal,jitter,6452913,head + robotwin_wrist,
-base/01-panda-n14,1,1,panda,base,test,feed,nominal,jitter,6452914,head + robotwin_wrist,
-base/01-panda-n15,1,1,panda,base,test,feed,nominal,jitter,6452915,head + robotwin_wrist,
-base/01-panda-n16,1,1,panda,base,test,feed,nominal,jitter,6452916,head + robotwin_wrist,
-base/01-panda-n17,1,1,panda,base,test,feed,nominal,jitter,6452917,head + robotwin_wrist,
-base/01-panda-n18,1,1,panda,base,test,feed,nominal,jitter,6452918,head + robotwin_wrist,
-base/01-panda-n19,1,1,panda,base,test,feed,nominal,jitter,6452919,head + robotwin_wrist,
-base/02-ac-n00,2,2,ac,base,dev,feed,nominal,jitter,6453000,head + left_wrist,
-base/02-ac-n01,2,2,ac,base,dev,feed,nominal,jitter,6453001,head + left_wrist,
-base/02-ac-n02,2,2,ac,base,dev,feed,nominal,jitter,6453002,head + left_wrist,
-base/02-ac-n03,2,2,ac,base,dev,feed,nominal,jitter,6453003,head + left_wrist,
-base/02-ac-n04,2,2,ac,base,val,feed,nominal,jitter,6453004,head + left_wrist,
-base/02-ac-n05,2,2,ac,base,val,feed,nominal,jitter,6453005,head + left_wrist,
-base/02-ac-n06,2,2,ac,base,val,feed,nominal,jitter,6453006,head + left_wrist,
-base/02-ac-n07,2,2,ac,base,val,feed,nominal,jitter,6453007,head + left_wrist,
-base/02-ac-n08,2,2,ac,base,test,feed,nominal,jitter,6453008,head + left_wrist,
-base/02-ac-s08,2,2,ac,base,stress,feed,inverted,jitter,6453008,head + left_wrist,
-base/02-ac-n09,2,2,ac,base,test,feed,nominal,jitter,6453009,head + left_wrist,
-base/02-ac-s09,2,2,ac,base,stress,feed,inverted,jitter,6453009,head + left_wrist,
-base/02-ac-n10,2,2,ac,base,test,feed,nominal,jitter,6453010,head + left_wrist,
-base/02-ac-s10,2,2,ac,base,stress,feed,inverted,jitter,6453010,head + left_wrist,
-base/02-ac-n11,2,2,ac,base,test,feed,nominal,jitter,6453011,head + left_wrist,
-base/02-ac-s11,2,2,ac,base,stress,feed,inverted,jitter,6453011,head + left_wrist,
-base/02-ac-n12,2,2,ac,base,test,feed,nominal,jitter,6453012,head + left_wrist,
-base/02-ac-n13,2,2,ac,base,test,feed,nominal,jitter,6453013,head + left_wrist,
-base/02-ac-n14,2,2,ac,base,test,feed,nominal,jitter,6453014,head + left_wrist,
-base/02-ac-n15,2,2,ac,base,test,feed,nominal,jitter,6453015,head + left_wrist,
-base/03-ac-n00,3,3,ac,base,dev,feed,nominal,jitter,6453100,head + right_wrist,
-base/03-ac-n01,3,3,ac,base,dev,feed,nominal,jitter,6453101,head + right_wrist,
-base/03-ac-n02,3,3,ac,base,dev,feed,nominal,jitter,6453102,head + right_wrist,
-base/03-ac-n03,3,3,ac,base,dev,feed,nominal,jitter,6453103,head + right_wrist,
-base/03-ac-n04,3,3,ac,base,val,feed,nominal,jitter,6453104,head + right_wrist,
-base/03-ac-n05,3,3,ac,base,val,feed,nominal,jitter,6453105,head + right_wrist,
-base/03-ac-n06,3,3,ac,base,val,feed,nominal,jitter,6453106,head + right_wrist,
-base/03-ac-n07,3,3,ac,base,val,feed,nominal,jitter,6453107,head + right_wrist,
-base/03-ac-n08,3,3,ac,base,test,feed,nominal,jitter,6453108,head + right_wrist,
-base/03-ac-n09,3,3,ac,base,test,feed,nominal,jitter,6453109,head + right_wrist,
-base/03-ac-n10,3,3,ac,base,test,feed,nominal,jitter,6453110,head + right_wrist,
-base/03-ac-n11,3,3,ac,base,test,feed,nominal,jitter,6453111,head + right_wrist,
-base/03-ac-n12,3,3,ac,base,test,feed,nominal,jitter,6453112,head + right_wrist,
-base/03-ac-n13,3,3,ac,base,test,feed,nominal,jitter,6453113,head + right_wrist,
-base/03-ac-n14,3,3,ac,base,test,feed,nominal,jitter,6453114,head + right_wrist,
-base/03-ac-n15,3,3,ac,base,test,feed,nominal,jitter,6453115,head + right_wrist,
-base/03-ac-n16,3,3,ac,base,test,feed,nominal,jitter,6453116,head + right_wrist,
-base/03-ac-n17,3,3,ac,base,test,feed,nominal,jitter,6453117,head + right_wrist,
-base/03-ac-n18,3,3,ac,base,test,feed,nominal,jitter,6453118,head + right_wrist,
-base/03-ac-n19,3,3,ac,base,test,feed,nominal,jitter,6453119,head + right_wrist,
-base/04-ac-n00,4,4,ac,base,dev,feed,nominal,jitter,6453200,head + right_wrist,
-base/04-ac-n01,4,4,ac,base,dev,feed,nominal,jitter,6453201,head + right_wrist,
-base/04-ac-n02,4,4,ac,base,dev,feed,nominal,jitter,6453202,head + right_wrist,
-base/04-ac-n03,4,4,ac,base,dev,feed,nominal,jitter,6453203,head + right_wrist,
-base/04-ac-n04,4,4,ac,base,val,feed,nominal,jitter,6453204,head + right_wrist,
-base/04-ac-n05,4,4,ac,base,val,feed,nominal,jitter,6453205,head + right_wrist,
-base/04-ac-n06,4,4,ac,base,val,feed,nominal,jitter,6453206,head + right_wrist,
-base/04-ac-n07,4,4,ac,base,val,feed,nominal,jitter,6453207,head + right_wrist,
-base/04-ac-n08,4,4,ac,base,test,feed,nominal,jitter,6453208,head + right_wrist,
-base/04-ac-s08,4,4,ac,base,stress,feed,bore_030,jitter,6453208,head + right_wrist,
-base/04-ac-n09,4,4,ac,base,test,feed,nominal,jitter,6453209,head + right_wrist,
-base/04-ac-s09,4,4,ac,base,stress,feed,bore_045,jitter,6453209,head + right_wrist,
-base/04-ac-n10,4,4,ac,base,test,feed,nominal,jitter,6453210,head + right_wrist,
-base/04-ac-s10,4,4,ac,base,stress,feed,bore_100,jitter,6453210,head + right_wrist,
-base/04-ac-n11,4,4,ac,base,test,feed,nominal,jitter,6453211,head + right_wrist,
-base/04-ac-s11,4,4,ac,base,stress,feed,bore_150,jitter,6453211,head + right_wrist,
-base/04-ac-n12,4,4,ac,base,test,feed,nominal,jitter,6453212,head + right_wrist,
-base/04-ac-n13,4,4,ac,base,test,feed,nominal,jitter,6453213,head + right_wrist,
-base/04-ac-n14,4,4,ac,base,test,feed,nominal,jitter,6453214,head + right_wrist,
-base/04-ac-n15,4,4,ac,base,test,feed,nominal,jitter,6453215,head + right_wrist,
-base/05-ac-n00,4,5,ac,base,dev,feed,nominal,jitter,6453200,head + right_wrist,
-base/05-ac-n01,4,5,ac,base,dev,feed,nominal,jitter,6453201,head + right_wrist,
-base/05-ac-n02,4,5,ac,base,dev,feed,nominal,jitter,6453202,head + right_wrist,
-base/05-ac-n03,4,5,ac,base,dev,feed,nominal,jitter,6453203,head + right_wrist,
-base/05-ac-n04,4,5,ac,base,val,feed,nominal,jitter,6453204,head + right_wrist,
-base/05-ac-n05,4,5,ac,base,val,feed,nominal,jitter,6453205,head + right_wrist,
-base/05-ac-n06,4,5,ac,base,val,feed,nominal,jitter,6453206,head + right_wrist,
-base/05-ac-n07,4,5,ac,base,val,feed,nominal,jitter,6453207,head + right_wrist,
-base/05-ac-n08,4,5,ac,base,test,feed,nominal,jitter,6453208,head + right_wrist,
-base/05-ac-s08,4,5,ac,base,stress,feed,bore_030,jitter,6453208,head + right_wrist,
-base/05-ac-n09,4,5,ac,base,test,feed,nominal,jitter,6453209,head + right_wrist,
-base/05-ac-s09,4,5,ac,base,stress,feed,bore_045,jitter,6453209,head + right_wrist,
-base/05-ac-n10,4,5,ac,base,test,feed,nominal,jitter,6453210,head + right_wrist,
-base/05-ac-s10,4,5,ac,base,stress,feed,bore_100,jitter,6453210,head + right_wrist,
-base/05-ac-n11,4,5,ac,base,test,feed,nominal,jitter,6453211,head + right_wrist,
-base/05-ac-s11,4,5,ac,base,stress,feed,bore_150,jitter,6453211,head + right_wrist,
-base/05-ac-n12,4,5,ac,base,test,feed,nominal,jitter,6453212,head + right_wrist,
-base/05-ac-n13,4,5,ac,base,test,feed,nominal,jitter,6453213,head + right_wrist,
-base/05-ac-n14,4,5,ac,base,test,feed,nominal,jitter,6453214,head + right_wrist,
-base/05-ac-n15,4,5,ac,base,test,feed,nominal,jitter,6453215,head + right_wrist,
-base/06-ac-c0,4,6,ac,base,dev,handoff,nominal,fixture,0,head + right_wrist,
-base/06-ac-c1,4,6,ac,base,val,handoff,nominal,fixture,1,head + right_wrist,
-base/06-ac-c2,4,6,ac,base,test,handoff,nominal,fixture,2,head + right_wrist,
-base/06-ac-c3,4,6,ac,base,test,handoff,nominal,fixture,3,head + right_wrist,
-base/07-ac-c0,4,7,ac,base,dev,handoff,nominal,fixture,0,head + right_wrist,
-base/07-ac-c1,4,7,ac,base,val,handoff,nominal,fixture,1,head + right_wrist,
-base/07-ac-c2,4,7,ac,base,test,handoff,nominal,fixture,2,head + right_wrist,
-base/07-ac-c3,4,7,ac,base,test,handoff,nominal,fixture,3,head + right_wrist,
-base/08-ac-n00,4,8,ac,base,dev,feed,nominal,jitter,6453200,head + right_wrist,
-base/08-ac-n01,4,8,ac,base,dev,feed,nominal,jitter,6453201,head + right_wrist,
-base/08-ac-n02,4,8,ac,base,dev,feed,nominal,jitter,6453202,head + right_wrist,
-base/08-ac-n03,4,8,ac,base,dev,feed,nominal,jitter,6453203,head + right_wrist,
-base/08-ac-n04,4,8,ac,base,val,feed,nominal,jitter,6453204,head + right_wrist,
-base/08-ac-n05,4,8,ac,base,val,feed,nominal,jitter,6453205,head + right_wrist,
-base/08-ac-n06,4,8,ac,base,val,feed,nominal,jitter,6453206,head + right_wrist,
-base/08-ac-n07,4,8,ac,base,val,feed,nominal,jitter,6453207,head + right_wrist,
-base/08-ac-n08,4,8,ac,base,test,feed,nominal,jitter,6453208,head + right_wrist,
-base/08-ac-s08,4,8,ac,base,stress,feed,bore_030,jitter,6453208,head + right_wrist,
-base/08-ac-n09,4,8,ac,base,test,feed,nominal,jitter,6453209,head + right_wrist,
-base/08-ac-s09,4,8,ac,base,stress,feed,bore_045,jitter,6453209,head + right_wrist,
-base/08-ac-n10,4,8,ac,base,test,feed,nominal,jitter,6453210,head + right_wrist,
-base/08-ac-s10,4,8,ac,base,stress,feed,bore_100,jitter,6453210,head + right_wrist,
-base/08-ac-n11,4,8,ac,base,test,feed,nominal,jitter,6453211,head + right_wrist,
-base/08-ac-s11,4,8,ac,base,stress,feed,bore_150,jitter,6453211,head + right_wrist,
-base/08-ac-n12,4,8,ac,base,test,feed,nominal,jitter,6453212,head + right_wrist,
-base/08-ac-n13,4,8,ac,base,test,feed,nominal,jitter,6453213,head + right_wrist,
-base/08-ac-n14,4,8,ac,base,test,feed,nominal,jitter,6453214,head + right_wrist,
-base/08-ac-n15,4,8,ac,base,test,feed,nominal,jitter,6453215,head + right_wrist,
-base/09-ac-n00,5,9,ac,base,dev,feed,nominal,jitter,6453300,head + left_wrist,
-base/09-ac-n01,5,9,ac,base,dev,feed,nominal,jitter,6453301,head + left_wrist,
-base/09-ac-n02,5,9,ac,base,dev,feed,nominal,jitter,6453302,head + left_wrist,
-base/09-ac-n03,5,9,ac,base,dev,feed,nominal,jitter,6453303,head + left_wrist,
-base/09-ac-n04,5,9,ac,base,val,feed,nominal,jitter,6453304,head + left_wrist,
-base/09-ac-n05,5,9,ac,base,val,feed,nominal,jitter,6453305,head + left_wrist,
-base/09-ac-n06,5,9,ac,base,val,feed,nominal,jitter,6453306,head + left_wrist,
-base/09-ac-n07,5,9,ac,base,val,feed,nominal,jitter,6453307,head + left_wrist,
-base/09-ac-n08,5,9,ac,base,test,feed,nominal,jitter,6453308,head + left_wrist,
-base/09-ac-s08,5,9,ac,base,stress,feed,tight,jitter,6453308,head + left_wrist,
-base/09-ac-n09,5,9,ac,base,test,feed,nominal,jitter,6453309,head + left_wrist,
-base/09-ac-s09,5,9,ac,base,stress,feed,roomy,jitter,6453309,head + left_wrist,
-base/09-ac-n10,5,9,ac,base,test,feed,nominal,jitter,6453310,head + left_wrist,
-base/09-ac-s10,5,9,ac,base,stress,feed,tight,jitter,6453310,head + left_wrist,
-base/09-ac-n11,5,9,ac,base,test,feed,nominal,jitter,6453311,head + left_wrist,
-base/09-ac-s11,5,9,ac,base,stress,feed,roomy,jitter,6453311,head + left_wrist,
-base/09-ac-n12,5,9,ac,base,test,feed,nominal,jitter,6453312,head + left_wrist,
-base/09-ac-n13,5,9,ac,base,test,feed,nominal,jitter,6453313,head + left_wrist,
-base/09-ac-n14,5,9,ac,base,test,feed,nominal,jitter,6453314,head + left_wrist,
-base/09-ac-n15,5,9,ac,base,test,feed,nominal,jitter,6453315,head + left_wrist,
-base/10-ac-n00,6,10,ac,base,dev,feed,nominal,jitter,6453400,head + left_wrist + right_wrist,
-base/10-ac-n01,6,10,ac,base,dev,feed,nominal,jitter,6453401,head + left_wrist + right_wrist,
-base/10-ac-n02,6,10,ac,base,dev,feed,nominal,jitter,6453402,head + left_wrist + right_wrist,
-base/10-ac-n03,6,10,ac,base,dev,feed,nominal,jitter,6453403,head + left_wrist + right_wrist,
-base/10-ac-n04,6,10,ac,base,val,feed,nominal,jitter,6453404,head + left_wrist + right_wrist,
-base/10-ac-n05,6,10,ac,base,val,feed,nominal,jitter,6453405,head + left_wrist + right_wrist,
-base/10-ac-n06,6,10,ac,base,val,feed,nominal,jitter,6453406,head + left_wrist + right_wrist,
-base/10-ac-n07,6,10,ac,base,val,feed,nominal,jitter,6453407,head + left_wrist + right_wrist,
-base/10-ac-n08,6,10,ac,base,test,feed,nominal,jitter,6453408,head + left_wrist + right_wrist,
-base/10-ac-s08,6,10,ac,base,stress,feed,thin,jitter,6453408,head + left_wrist + right_wrist,
-base/10-ac-n09,6,10,ac,base,test,feed,nominal,jitter,6453409,head + left_wrist + right_wrist,
-base/10-ac-s09,6,10,ac,base,stress,feed,thick,jitter,6453409,head + left_wrist + right_wrist,
-base/10-ac-n10,6,10,ac,base,test,feed,nominal,jitter,6453410,head + left_wrist + right_wrist,
-base/10-ac-s10,6,10,ac,base,stress,feed,soft,jitter,6453410,head + left_wrist + right_wrist,
-base/10-ac-n11,6,10,ac,base,test,feed,nominal,jitter,6453411,head + left_wrist + right_wrist,
-base/10-ac-s11,6,10,ac,base,stress,feed,stiff,jitter,6453411,head + left_wrist + right_wrist,
-base/10-ac-n12,6,10,ac,base,test,feed,nominal,jitter,6453412,head + left_wrist + right_wrist,
-base/10-ac-n13,6,10,ac,base,test,feed,nominal,jitter,6453413,head + left_wrist + right_wrist,
-base/10-ac-n14,6,10,ac,base,test,feed,nominal,jitter,6453414,head + left_wrist + right_wrist,
-base/10-ac-n15,6,10,ac,base,test,feed,nominal,jitter,6453415,head + left_wrist + right_wrist,
-base/11-ac-n00,7,11,ac,base,dev,feed,nominal,jitter,6453500,head + left_wrist + right_wrist,
-base/11-ac-n01,7,11,ac,base,dev,feed,nominal,jitter,6453501,head + left_wrist + right_wrist,
-base/11-ac-n02,7,11,ac,base,dev,feed,nominal,jitter,6453502,head + left_wrist + right_wrist,
-base/11-ac-n03,7,11,ac,base,dev,feed,nominal,jitter,6453503,head + left_wrist + right_wrist,
-base/11-ac-n04,7,11,ac,base,val,feed,nominal,jitter,6453504,head + left_wrist + right_wrist,
-base/11-ac-n05,7,11,ac,base,val,feed,nominal,jitter,6453505,head + left_wrist + right_wrist,
-base/11-ac-n06,7,11,ac,base,val,feed,nominal,jitter,6453506,head + left_wrist + right_wrist,
-base/11-ac-n07,7,11,ac,base,val,feed,nominal,jitter,6453507,head + left_wrist + right_wrist,
-base/11-ac-n08,7,11,ac,base,test,feed,nominal,jitter,6453508,head + left_wrist + right_wrist,
-base/11-ac-s08,7,11,ac,base,stress,feed,snug_key,jitter,6453508,head + left_wrist + right_wrist,
-base/11-ac-n09,7,11,ac,base,test,feed,nominal,jitter,6453509,head + left_wrist + right_wrist,
-base/11-ac-s09,7,11,ac,base,stress,feed,relaxed_key,jitter,6453509,head + left_wrist + right_wrist,
-base/11-ac-n10,7,11,ac,base,test,feed,nominal,jitter,6453510,head + left_wrist + right_wrist,
-base/11-ac-s10,7,11,ac,base,stress,feed,thin,jitter,6453510,head + left_wrist + right_wrist,
-base/11-ac-n11,7,11,ac,base,test,feed,nominal,jitter,6453511,head + left_wrist + right_wrist,
-base/11-ac-s11,7,11,ac,base,stress,feed,boundary,jitter,6453511,head + left_wrist + right_wrist,
-base/11-ac-n12,7,11,ac,base,test,feed,nominal,jitter,6453512,head + left_wrist + right_wrist,
-base/11-ac-n13,7,11,ac,base,test,feed,nominal,jitter,6453513,head + left_wrist + right_wrist,
-base/11-ac-n14,7,11,ac,base,test,feed,nominal,jitter,6453514,head + left_wrist + right_wrist,
-base/11-ac-n15,7,11,ac,base,test,feed,nominal,jitter,6453515,head + left_wrist + right_wrist,
-base/12-ac-n00,8,12,ac,base,dev,feed,nominal,jitter,6453600,head + left_wrist + right_wrist,
-base/12-ac-n01,8,12,ac,base,dev,feed,nominal,jitter,6453601,head + left_wrist + right_wrist,
-base/12-ac-n02,8,12,ac,base,dev,feed,nominal,jitter,6453602,head + left_wrist + right_wrist,
-base/12-ac-n03,8,12,ac,base,dev,feed,nominal,jitter,6453603,head + left_wrist + right_wrist,
-base/12-ac-n04,8,12,ac,base,val,feed,nominal,jitter,6453604,head + left_wrist + right_wrist,
-base/12-ac-n05,8,12,ac,base,val,feed,nominal,jitter,6453605,head + left_wrist + right_wrist,
-base/12-ac-n06,8,12,ac,base,val,feed,nominal,jitter,6453606,head + left_wrist + right_wrist,
-base/12-ac-n07,8,12,ac,base,val,feed,nominal,jitter,6453607,head + left_wrist + right_wrist,
-base/12-ac-n08,8,12,ac,base,test,feed,nominal,jitter,6453608,head + left_wrist + right_wrist,
-base/12-ac-s08,8,12,ac,base,stress,feed,rail_348,jitter,6453608,head + left_wrist + right_wrist,
-base/12-ac-n09,8,12,ac,base,test,feed,nominal,jitter,6453609,head + left_wrist + right_wrist,
-base/12-ac-s09,8,12,ac,base,stress,feed,rail_352,jitter,6453609,head + left_wrist + right_wrist,
-base/12-ac-n10,8,12,ac,base,test,feed,nominal,jitter,6453610,head + left_wrist + right_wrist,
-base/12-ac-s10,8,12,ac,base,stress,feed,hard,jitter,6453610,head + left_wrist + right_wrist,
-base/12-ac-n11,8,12,ac,base,test,feed,nominal,jitter,6453611,head + left_wrist + right_wrist,
-base/12-ac-s11,8,12,ac,base,stress,feed,soft,jitter,6453611,head + left_wrist + right_wrist,
-base/12-ac-n12,8,12,ac,base,test,feed,nominal,jitter,6453612,head + left_wrist + right_wrist,
-base/12-ac-n13,8,12,ac,base,test,feed,nominal,jitter,6453613,head + left_wrist + right_wrist,
-base/12-ac-n14,8,12,ac,base,test,feed,nominal,jitter,6453614,head + left_wrist + right_wrist,
-base/12-ac-n15,8,12,ac,base,test,feed,nominal,jitter,6453615,head + left_wrist + right_wrist,
-base/13-ac-n00,9,13,ac,base,dev,feed,nominal,jitter,6453700,head + left_wrist + right_wrist,
-base/13-ac-n01,9,13,ac,base,dev,feed,nominal,jitter,6453701,head + left_wrist + right_wrist,
-base/13-ac-n02,9,13,ac,base,dev,feed,nominal,jitter,6453702,head + left_wrist + right_wrist,
-base/13-ac-n03,9,13,ac,base,dev,feed,nominal,jitter,6453703,head + left_wrist + right_wrist,
-base/13-ac-n04,9,13,ac,base,val,feed,nominal,jitter,6453704,head + left_wrist + right_wrist,
-base/13-ac-n05,9,13,ac,base,val,feed,nominal,jitter,6453705,head + left_wrist + right_wrist,
-base/13-ac-n06,9,13,ac,base,val,feed,nominal,jitter,6453706,head + left_wrist + right_wrist,
-base/13-ac-n07,9,13,ac,base,val,feed,nominal,jitter,6453707,head + left_wrist + right_wrist,
-base/13-ac-n08,9,13,ac,base,test,feed,nominal,jitter,6453708,head + left_wrist + right_wrist,
-base/13-ac-s08,9,13,ac,base,stress,feed,tight,jitter,6453708,head + left_wrist + right_wrist,
-base/13-ac-n09,9,13,ac,base,test,feed,nominal,jitter,6453709,head + left_wrist + right_wrist,
-base/13-ac-s09,9,13,ac,base,stress,feed,wide,jitter,6453709,head + left_wrist + right_wrist,
-base/13-ac-n10,9,13,ac,base,test,feed,nominal,jitter,6453710,head + left_wrist + right_wrist,
-base/13-ac-s10,9,13,ac,base,stress,feed,soft_leaf,jitter,6453710,head + left_wrist + right_wrist,
-base/13-ac-n11,9,13,ac,base,test,feed,nominal,jitter,6453711,head + left_wrist + right_wrist,
-base/13-ac-s11,9,13,ac,base,stress,feed,hard_leaf,jitter,6453711,head + left_wrist + right_wrist,
-base/13-ac-n12,9,13,ac,base,test,feed,nominal,jitter,6453712,head + left_wrist + right_wrist,
-base/13-ac-n13,9,13,ac,base,test,feed,nominal,jitter,6453713,head + left_wrist + right_wrist,
-base/13-ac-n14,9,13,ac,base,test,feed,nominal,jitter,6453714,head + left_wrist + right_wrist,
-base/13-ac-n15,9,13,ac,base,test,feed,nominal,jitter,6453715,head + left_wrist + right_wrist,
-base/14-ac-n00,9,14,ac,base,dev,feed,nominal,jitter,6453700,head + left_wrist + right_wrist,
-base/14-ac-n01,9,14,ac,base,dev,feed,nominal,jitter,6453701,head + left_wrist + right_wrist,
-base/14-ac-n02,9,14,ac,base,dev,feed,nominal,jitter,6453702,head + left_wrist + right_wrist,
-base/14-ac-n03,9,14,ac,base,dev,feed,nominal,jitter,6453703,head + left_wrist + right_wrist,
-base/14-ac-n04,9,14,ac,base,val,feed,nominal,jitter,6453704,head + left_wrist + right_wrist,
-base/14-ac-n05,9,14,ac,base,val,feed,nominal,jitter,6453705,head + left_wrist + right_wrist,
-base/14-ac-n06,9,14,ac,base,val,feed,nominal,jitter,6453706,head + left_wrist + right_wrist,
-base/14-ac-n07,9,14,ac,base,val,feed,nominal,jitter,6453707,head + left_wrist + right_wrist,
-base/14-ac-n08,9,14,ac,base,test,feed,nominal,jitter,6453708,head + left_wrist + right_wrist,
-base/14-ac-s08,9,14,ac,base,stress,feed,tight,jitter,6453708,head + left_wrist + right_wrist,
-base/14-ac-n09,9,14,ac,base,test,feed,nominal,jitter,6453709,head + left_wrist + right_wrist,
-base/14-ac-s09,9,14,ac,base,stress,feed,wide,jitter,6453709,head + left_wrist + right_wrist,
-base/14-ac-n10,9,14,ac,base,test,feed,nominal,jitter,6453710,head + left_wrist + right_wrist,
-base/14-ac-s10,9,14,ac,base,stress,feed,soft_leaf,jitter,6453710,head + left_wrist + right_wrist,
-base/14-ac-n11,9,14,ac,base,test,feed,nominal,jitter,6453711,head + left_wrist + right_wrist,
-base/14-ac-s11,9,14,ac,base,stress,feed,hard_leaf,jitter,6453711,head + left_wrist + right_wrist,
-base/14-ac-n12,9,14,ac,base,test,feed,nominal,jitter,6453712,head + left_wrist + right_wrist,
-base/14-ac-n13,9,14,ac,base,test,feed,nominal,jitter,6453713,head + left_wrist + right_wrist,
-base/14-ac-n14,9,14,ac,base,test,feed,nominal,jitter,6453714,head + left_wrist + right_wrist,
-base/14-ac-n15,9,14,ac,base,test,feed,nominal,jitter,6453715,head + left_wrist + right_wrist,
-base/15-ac-n00,10,15,ac,base,dev,feed,nominal,jitter,6453800,head + left_wrist + right_wrist,
-base/15-ac-n01,10,15,ac,base,dev,feed,nominal,jitter,6453801,head + left_wrist + right_wrist,
-base/15-ac-n02,10,15,ac,base,dev,feed,nominal,jitter,6453802,head + left_wrist + right_wrist,
-base/15-ac-n03,10,15,ac,base,dev,feed,nominal,jitter,6453803,head + left_wrist + right_wrist,
-base/15-ac-n04,10,15,ac,base,val,feed,nominal,jitter,6453804,head + left_wrist + right_wrist,
-base/15-ac-n05,10,15,ac,base,val,feed,nominal,jitter,6453805,head + left_wrist + right_wrist,
-base/15-ac-n06,10,15,ac,base,val,feed,nominal,jitter,6453806,head + left_wrist + right_wrist,
-base/15-ac-n07,10,15,ac,base,val,feed,nominal,jitter,6453807,head + left_wrist + right_wrist,
-base/15-ac-n08,10,15,ac,base,test,feed,nominal,jitter,6453808,head + left_wrist + right_wrist,
-base/15-ac-s08,10,15,ac,base,stress,feed,tight,jitter,6453808,head + left_wrist + right_wrist,
-base/15-ac-n09,10,15,ac,base,test,feed,nominal,jitter,6453809,head + left_wrist + right_wrist,
-base/15-ac-s09,10,15,ac,base,stress,feed,easy,jitter,6453809,head + left_wrist + right_wrist,
-base/15-ac-n10,10,15,ac,base,test,feed,nominal,jitter,6453810,head + left_wrist + right_wrist,
-base/15-ac-s10,10,15,ac,base,stress,feed,wide_channel,jitter,6453810,head + left_wrist + right_wrist,
-base/15-ac-n11,10,15,ac,base,test,feed,nominal,jitter,6453811,head + left_wrist + right_wrist,
-base/15-ac-s11,10,15,ac,base,stress,feed,soft,jitter,6453811,head + left_wrist + right_wrist,
-base/15-ac-n12,10,15,ac,base,test,feed,nominal,jitter,6453812,head + left_wrist + right_wrist,
-base/15-ac-n13,10,15,ac,base,test,feed,nominal,jitter,6453813,head + left_wrist + right_wrist,
-base/15-ac-n14,10,15,ac,base,test,feed,nominal,jitter,6453814,head + left_wrist + right_wrist,
-base/15-ac-n15,10,15,ac,base,test,feed,nominal,jitter,6453815,head + left_wrist + right_wrist,
-base/16-ac-n00,10,16,ac,base,dev,feed,nominal,jitter,6453800,head + left_wrist + right_wrist,
-base/16-ac-n01,10,16,ac,base,dev,feed,nominal,jitter,6453801,head + left_wrist + right_wrist,
-base/16-ac-n02,10,16,ac,base,dev,feed,nominal,jitter,6453802,head + left_wrist + right_wrist,
-base/16-ac-n03,10,16,ac,base,dev,feed,nominal,jitter,6453803,head + left_wrist + right_wrist,
-base/16-ac-n04,10,16,ac,base,val,feed,nominal,jitter,6453804,head + left_wrist + right_wrist,
-base/16-ac-n05,10,16,ac,base,val,feed,nominal,jitter,6453805,head + left_wrist + right_wrist,
-base/16-ac-n06,10,16,ac,base,val,feed,nominal,jitter,6453806,head + left_wrist + right_wrist,
-base/16-ac-n07,10,16,ac,base,val,feed,nominal,jitter,6453807,head + left_wrist + right_wrist,
-base/16-ac-n08,10,16,ac,base,test,feed,nominal,jitter,6453808,head + left_wrist + right_wrist,
-base/16-ac-s08,10,16,ac,base,stress,feed,tight,jitter,6453808,head + left_wrist + right_wrist,
-base/16-ac-n09,10,16,ac,base,test,feed,nominal,jitter,6453809,head + left_wrist + right_wrist,
-base/16-ac-s09,10,16,ac,base,stress,feed,easy,jitter,6453809,head + left_wrist + right_wrist,
-base/16-ac-n10,10,16,ac,base,test,feed,nominal,jitter,6453810,head + left_wrist + right_wrist,
-base/16-ac-s10,10,16,ac,base,stress,feed,wide_channel,jitter,6453810,head + left_wrist + right_wrist,
-base/16-ac-n11,10,16,ac,base,test,feed,nominal,jitter,6453811,head + left_wrist + right_wrist,
-base/16-ac-s11,10,16,ac,base,stress,feed,soft,jitter,6453811,head + left_wrist + right_wrist,
-base/16-ac-n12,10,16,ac,base,test,feed,nominal,jitter,6453812,head + left_wrist + right_wrist,
-base/16-ac-n13,10,16,ac,base,test,feed,nominal,jitter,6453813,head + left_wrist + right_wrist,
-base/16-ac-n14,10,16,ac,base,test,feed,nominal,jitter,6453814,head + left_wrist + right_wrist,
-base/16-ac-n15,10,16,ac,base,test,feed,nominal,jitter,6453815,head + left_wrist + right_wrist,
-base/17-ac-n00,10,17,ac,base,dev,feed,nominal,jitter,6453800,head + left_wrist + right_wrist,
-base/17-ac-n01,10,17,ac,base,dev,feed,nominal,jitter,6453801,head + left_wrist + right_wrist,
-base/17-ac-n02,10,17,ac,base,dev,feed,nominal,jitter,6453802,head + left_wrist + right_wrist,
-base/17-ac-n03,10,17,ac,base,dev,feed,nominal,jitter,6453803,head + left_wrist + right_wrist,
-base/17-ac-n04,10,17,ac,base,val,feed,nominal,jitter,6453804,head + left_wrist + right_wrist,
-base/17-ac-n05,10,17,ac,base,val,feed,nominal,jitter,6453805,head + left_wrist + right_wrist,
-base/17-ac-n06,10,17,ac,base,val,feed,nominal,jitter,6453806,head + left_wrist + right_wrist,
-base/17-ac-n07,10,17,ac,base,val,feed,nominal,jitter,6453807,head + left_wrist + right_wrist,
-base/17-ac-n08,10,17,ac,base,test,feed,nominal,jitter,6453808,head + left_wrist + right_wrist,
-base/17-ac-s08,10,17,ac,base,stress,feed,tight,jitter,6453808,head + left_wrist + right_wrist,
-base/17-ac-n09,10,17,ac,base,test,feed,nominal,jitter,6453809,head + left_wrist + right_wrist,
-base/17-ac-s09,10,17,ac,base,stress,feed,easy,jitter,6453809,head + left_wrist + right_wrist,
-base/17-ac-n10,10,17,ac,base,test,feed,nominal,jitter,6453810,head + left_wrist + right_wrist,
-base/17-ac-s10,10,17,ac,base,stress,feed,wide_channel,jitter,6453810,head + left_wrist + right_wrist,
-base/17-ac-n11,10,17,ac,base,test,feed,nominal,jitter,6453811,head + left_wrist + right_wrist,
-base/17-ac-s11,10,17,ac,base,stress,feed,soft,jitter,6453811,head + left_wrist + right_wrist,
-base/17-ac-n12,10,17,ac,base,test,feed,nominal,jitter,6453812,head + left_wrist + right_wrist,
-base/17-ac-n13,10,17,ac,base,test,feed,nominal,jitter,6453813,head + left_wrist + right_wrist,
-base/17-ac-n14,10,17,ac,base,test,feed,nominal,jitter,6453814,head + left_wrist + right_wrist,
-base/17-ac-n15,10,17,ac,base,test,feed,nominal,jitter,6453815,head + left_wrist + right_wrist,
-base/18-ac-n00,11,18,ac,base,dev,feed,nominal,jitter,6453900,head + left_wrist + right_wrist,
-base/18-ac-n01,11,18,ac,base,dev,feed,nominal,jitter,6453901,head + left_wrist + right_wrist,
-base/18-ac-n02,11,18,ac,base,dev,feed,nominal,jitter,6453902,head + left_wrist + right_wrist,
-base/18-ac-n03,11,18,ac,base,dev,feed,nominal,jitter,6453903,head + left_wrist + right_wrist,
-base/18-ac-n04,11,18,ac,base,val,feed,nominal,jitter,6453904,head + left_wrist + right_wrist,
-base/18-ac-n05,11,18,ac,base,val,feed,nominal,jitter,6453905,head + left_wrist + right_wrist,
-base/18-ac-n06,11,18,ac,base,val,feed,nominal,jitter,6453906,head + left_wrist + right_wrist,
-base/18-ac-n07,11,18,ac,base,val,feed,nominal,jitter,6453907,head + left_wrist + right_wrist,
-base/18-ac-n08,11,18,ac,base,test,feed,nominal,jitter,6453908,head + left_wrist + right_wrist,
-base/18-ac-s08,11,18,ac,base,stress,feed,dry,jitter,6453908,head + left_wrist + right_wrist,
-base/18-ac-n09,11,18,ac,base,test,feed,nominal,jitter,6453909,head + left_wrist + right_wrist,
-base/18-ac-s09,11,18,ac,base,stress,feed,oiled,jitter,6453909,head + left_wrist + right_wrist,
-base/18-ac-n10,11,18,ac,base,test,feed,nominal,jitter,6453910,head + left_wrist + right_wrist,
-base/18-ac-s10,11,18,ac,base,stress,feed,deep,jitter,6453910,head + left_wrist + right_wrist,
-base/18-ac-n11,11,18,ac,base,test,feed,nominal,jitter,6453911,head + left_wrist + right_wrist,
-base/18-ac-s11,11,18,ac,base,stress,feed,narrow,jitter,6453911,head + left_wrist + right_wrist,
-base/18-ac-n12,11,18,ac,base,test,feed,nominal,jitter,6453912,head + left_wrist + right_wrist,
-base/18-ac-n13,11,18,ac,base,test,feed,nominal,jitter,6453913,head + left_wrist + right_wrist,
-base/18-ac-n14,11,18,ac,base,test,feed,nominal,jitter,6453914,head + left_wrist + right_wrist,
-base/18-ac-n15,11,18,ac,base,test,feed,nominal,jitter,6453915,head + left_wrist + right_wrist,
-base/19-ac-n00,11,19,ac,base,dev,feed,nominal,jitter,6453900,head + left_wrist + right_wrist,
-base/19-ac-n01,11,19,ac,base,dev,feed,nominal,jitter,6453901,head + left_wrist + right_wrist,
-base/19-ac-n02,11,19,ac,base,dev,feed,nominal,jitter,6453902,head + left_wrist + right_wrist,
-base/19-ac-n03,11,19,ac,base,dev,feed,nominal,jitter,6453903,head + left_wrist + right_wrist,
-base/19-ac-n04,11,19,ac,base,val,feed,nominal,jitter,6453904,head + left_wrist + right_wrist,
-base/19-ac-n05,11,19,ac,base,val,feed,nominal,jitter,6453905,head + left_wrist + right_wrist,
-base/19-ac-n06,11,19,ac,base,val,feed,nominal,jitter,6453906,head + left_wrist + right_wrist,
-base/19-ac-n07,11,19,ac,base,val,feed,nominal,jitter,6453907,head + left_wrist + right_wrist,
-base/19-ac-n08,11,19,ac,base,test,feed,nominal,jitter,6453908,head + left_wrist + right_wrist,
-base/19-ac-s08,11,19,ac,base,stress,feed,dry,jitter,6453908,head + left_wrist + right_wrist,
-base/19-ac-n09,11,19,ac,base,test,feed,nominal,jitter,6453909,head + left_wrist + right_wrist,
-base/19-ac-s09,11,19,ac,base,stress,feed,oiled,jitter,6453909,head + left_wrist + right_wrist,
-base/19-ac-n10,11,19,ac,base,test,feed,nominal,jitter,6453910,head + left_wrist + right_wrist,
-base/19-ac-s10,11,19,ac,base,stress,feed,deep,jitter,6453910,head + left_wrist + right_wrist,
-base/19-ac-n11,11,19,ac,base,test,feed,nominal,jitter,6453911,head + left_wrist + right_wrist,
-base/19-ac-s11,11,19,ac,base,stress,feed,narrow,jitter,6453911,head + left_wrist + right_wrist,
-base/19-ac-n12,11,19,ac,base,test,feed,nominal,jitter,6453912,head + left_wrist + right_wrist,
-base/19-ac-n13,11,19,ac,base,test,feed,nominal,jitter,6453913,head + left_wrist + right_wrist,
-base/19-ac-n14,11,19,ac,base,test,feed,nominal,jitter,6453914,head + left_wrist + right_wrist,
-base/19-ac-n15,11,19,ac,base,test,feed,nominal,jitter,6453915,head + left_wrist + right_wrist,
-base/20-ac-n00,11,20,ac,base,dev,feed,nominal,r070,6453900,head + left_wrist + right_wrist,
-base/20-ac-n01,11,20,ac,base,dev,feed,nominal,r070,6453901,head + left_wrist + right_wrist,
-base/20-ac-n02,11,20,ac,base,dev,feed,nominal,r070,6453902,head + left_wrist + right_wrist,
-base/20-ac-n03,11,20,ac,base,dev,feed,nominal,r070,6453903,head + left_wrist + right_wrist,
-base/20-ac-n04,11,20,ac,base,val,feed,nominal,r070,6453904,head + left_wrist + right_wrist,
-base/20-ac-n05,11,20,ac,base,val,feed,nominal,r070,6453905,head + left_wrist + right_wrist,
-base/20-ac-n06,11,20,ac,base,val,feed,nominal,r070,6453906,head + left_wrist + right_wrist,
-base/20-ac-n07,11,20,ac,base,val,feed,nominal,r070,6453907,head + left_wrist + right_wrist,
-base/20-ac-n08,11,20,ac,base,test,feed,nominal,r070,6453908,head + left_wrist + right_wrist,
-base/20-ac-s08,11,20,ac,base,stress,feed,nominal,r120,6453908,head + left_wrist + right_wrist,
-base/20-ac-n09,11,20,ac,base,test,feed,nominal,r070,6453909,head + left_wrist + right_wrist,
-base/20-ac-s09,11,20,ac,base,stress,feed,nominal,r200,6453909,head + left_wrist + right_wrist,
-base/20-ac-n10,11,20,ac,base,test,feed,nominal,r070,6453910,head + left_wrist + right_wrist,
-base/20-ac-s10,11,20,ac,base,stress,feed,nominal,r120,6453910,head + left_wrist + right_wrist,
-base/20-ac-n11,11,20,ac,base,test,feed,nominal,r070,6453911,head + left_wrist + right_wrist,
-base/20-ac-s11,11,20,ac,base,stress,feed,nominal,r200,6453911,head + left_wrist + right_wrist,
-base/20-ac-n12,11,20,ac,base,test,feed,nominal,r070,6453912,head + left_wrist + right_wrist,
-base/20-ac-n13,11,20,ac,base,test,feed,nominal,r070,6453913,head + left_wrist + right_wrist,
-base/20-ac-n14,11,20,ac,base,test,feed,nominal,r070,6453914,head + left_wrist + right_wrist,
-base/20-ac-n15,11,20,ac,base,test,feed,nominal,r070,6453915,head + left_wrist + right_wrist,
-base/21-ac-n00,12,21,ac,base,dev,feed,nominal,jitter,6454000,head + left_wrist + right_wrist,
-base/21-ac-n01,12,21,ac,base,dev,feed,nominal,jitter,6454001,head + left_wrist + right_wrist,
-base/21-ac-n02,12,21,ac,base,dev,feed,nominal,jitter,6454002,head + left_wrist + right_wrist,
-base/21-ac-n03,12,21,ac,base,dev,feed,nominal,jitter,6454003,head + left_wrist + right_wrist,
-base/21-ac-n04,12,21,ac,base,val,feed,nominal,jitter,6454004,head + left_wrist + right_wrist,
-base/21-ac-n05,12,21,ac,base,val,feed,nominal,jitter,6454005,head + left_wrist + right_wrist,
-base/21-ac-n06,12,21,ac,base,val,feed,nominal,jitter,6454006,head + left_wrist + right_wrist,
-base/21-ac-n07,12,21,ac,base,val,feed,nominal,jitter,6454007,head + left_wrist + right_wrist,
-base/21-ac-n08,12,21,ac,base,test,feed,nominal,jitter,6454008,head + left_wrist + right_wrist,
-base/21-ac-s08,12,21,ac,base,stress,feed,soft,jitter,6454008,head + left_wrist + right_wrist,
-base/21-ac-n09,12,21,ac,base,test,feed,nominal,jitter,6454009,head + left_wrist + right_wrist,
-base/21-ac-s09,12,21,ac,base,stress,feed,hard,jitter,6454009,head + left_wrist + right_wrist,
-base/21-ac-n10,12,21,ac,base,test,feed,nominal,jitter,6454010,head + left_wrist + right_wrist,
-base/21-ac-s10,12,21,ac,base,stress,feed,thin,jitter,6454010,head + left_wrist + right_wrist,
-base/21-ac-n11,12,21,ac,base,test,feed,nominal,jitter,6454011,head + left_wrist + right_wrist,
-base/21-ac-s11,12,21,ac,base,stress,feed,thick,jitter,6454011,head + left_wrist + right_wrist,
-base/21-ac-n12,12,21,ac,base,test,feed,nominal,jitter,6454012,head + left_wrist + right_wrist,
-base/21-ac-n13,12,21,ac,base,test,feed,nominal,jitter,6454013,head + left_wrist + right_wrist,
-base/21-ac-n14,12,21,ac,base,test,feed,nominal,jitter,6454014,head + left_wrist + right_wrist,
-base/21-ac-n15,12,21,ac,base,test,feed,nominal,jitter,6454015,head + left_wrist + right_wrist,
-base/22-ac-n00,12,22,ac,base,dev,feed,nominal,jitter,6454000,head + left_wrist + right_wrist,
-base/22-ac-n01,12,22,ac,base,dev,feed,nominal,jitter,6454001,head + left_wrist + right_wrist,
-base/22-ac-n02,12,22,ac,base,dev,feed,nominal,jitter,6454002,head + left_wrist + right_wrist,
-base/22-ac-n03,12,22,ac,base,dev,feed,nominal,jitter,6454003,head + left_wrist + right_wrist,
-base/22-ac-n04,12,22,ac,base,val,feed,nominal,jitter,6454004,head + left_wrist + right_wrist,
-base/22-ac-n05,12,22,ac,base,val,feed,nominal,jitter,6454005,head + left_wrist + right_wrist,
-base/22-ac-n06,12,22,ac,base,val,feed,nominal,jitter,6454006,head + left_wrist + right_wrist,
-base/22-ac-n07,12,22,ac,base,val,feed,nominal,jitter,6454007,head + left_wrist + right_wrist,
-base/22-ac-n08,12,22,ac,base,test,feed,nominal,jitter,6454008,head + left_wrist + right_wrist,
-base/22-ac-s08,12,22,ac,base,stress,feed,soft,jitter,6454008,head + left_wrist + right_wrist,
-base/22-ac-n09,12,22,ac,base,test,feed,nominal,jitter,6454009,head + left_wrist + right_wrist,
-base/22-ac-s09,12,22,ac,base,stress,feed,hard,jitter,6454009,head + left_wrist + right_wrist,
-base/22-ac-n10,12,22,ac,base,test,feed,nominal,jitter,6454010,head + left_wrist + right_wrist,
-base/22-ac-s10,12,22,ac,base,stress,feed,thin,jitter,6454010,head + left_wrist + right_wrist,
-base/22-ac-n11,12,22,ac,base,test,feed,nominal,jitter,6454011,head + left_wrist + right_wrist,
-base/22-ac-s11,12,22,ac,base,stress,feed,thick,jitter,6454011,head + left_wrist + right_wrist,
-base/22-ac-n12,12,22,ac,base,test,feed,nominal,jitter,6454012,head + left_wrist + right_wrist,
-base/22-ac-n13,12,22,ac,base,test,feed,nominal,jitter,6454013,head + left_wrist + right_wrist,
-base/22-ac-n14,12,22,ac,base,test,feed,nominal,jitter,6454014,head + left_wrist + right_wrist,
-base/22-ac-n15,12,22,ac,base,test,feed,nominal,jitter,6454015,head + left_wrist + right_wrist,
-base/23-ac-n00,13,23,ac,base,dev,feed,nominal,jitter,6454100,head + left_wrist + right_wrist,
-base/23-ac-n01,13,23,ac,base,dev,feed,nominal,jitter,6454101,head + left_wrist + right_wrist,
-base/23-ac-n02,13,23,ac,base,dev,feed,nominal,jitter,6454102,head + left_wrist + right_wrist,
-base/23-ac-n03,13,23,ac,base,dev,feed,nominal,jitter,6454103,head + left_wrist + right_wrist,
-base/23-ac-n04,13,23,ac,base,val,feed,nominal,jitter,6454104,head + left_wrist + right_wrist,
-base/23-ac-n05,13,23,ac,base,val,feed,nominal,jitter,6454105,head + left_wrist + right_wrist,
-base/23-ac-n06,13,23,ac,base,val,feed,nominal,jitter,6454106,head + left_wrist + right_wrist,
-base/23-ac-n07,13,23,ac,base,val,feed,nominal,jitter,6454107,head + left_wrist + right_wrist,
-base/23-ac-n08,13,23,ac,base,test,feed,nominal,jitter,6454108,head + left_wrist + right_wrist,
-base/23-ac-s08,13,23,ac,base,stress,feed,weak,jitter,6454108,head + left_wrist + right_wrist,
-base/23-ac-n09,13,23,ac,base,test,feed,nominal,jitter,6454109,head + left_wrist + right_wrist,
-base/23-ac-s09,13,23,ac,base,stress,feed,firm,jitter,6454109,head + left_wrist + right_wrist,
-base/23-ac-n10,13,23,ac,base,test,feed,nominal,jitter,6454110,head + left_wrist + right_wrist,
-base/23-ac-s10,13,23,ac,base,stress,feed,loose,jitter,6454110,head + left_wrist + right_wrist,
-base/23-ac-n11,13,23,ac,base,test,feed,nominal,jitter,6454111,head + left_wrist + right_wrist,
-base/23-ac-s11,13,23,ac,base,stress,feed,narrow,jitter,6454111,head + left_wrist + right_wrist,
-base/23-ac-n12,13,23,ac,base,test,feed,nominal,jitter,6454112,head + left_wrist + right_wrist,
-base/23-ac-n13,13,23,ac,base,test,feed,nominal,jitter,6454113,head + left_wrist + right_wrist,
-base/23-ac-n14,13,23,ac,base,test,feed,nominal,jitter,6454114,head + left_wrist + right_wrist,
-base/23-ac-n15,13,23,ac,base,test,feed,nominal,jitter,6454115,head + left_wrist + right_wrist,
-base/24-ac-n00,13,24,ac,base,dev,feed,nominal,jitter,6454100,head + left_wrist + right_wrist,
-base/24-ac-n01,13,24,ac,base,dev,feed,nominal,jitter,6454101,head + left_wrist + right_wrist,
-base/24-ac-n02,13,24,ac,base,dev,feed,nominal,jitter,6454102,head + left_wrist + right_wrist,
-base/24-ac-n03,13,24,ac,base,dev,feed,nominal,jitter,6454103,head + left_wrist + right_wrist,
-base/24-ac-n04,13,24,ac,base,val,feed,nominal,jitter,6454104,head + left_wrist + right_wrist,
-base/24-ac-n05,13,24,ac,base,val,feed,nominal,jitter,6454105,head + left_wrist + right_wrist,
-base/24-ac-n06,13,24,ac,base,val,feed,nominal,jitter,6454106,head + left_wrist + right_wrist,
-base/24-ac-n07,13,24,ac,base,val,feed,nominal,jitter,6454107,head + left_wrist + right_wrist,
-base/24-ac-n08,13,24,ac,base,test,feed,nominal,jitter,6454108,head + left_wrist + right_wrist,
-base/24-ac-s08,13,24,ac,base,stress,feed,weak,jitter,6454108,head + left_wrist + right_wrist,
-base/24-ac-n09,13,24,ac,base,test,feed,nominal,jitter,6454109,head + left_wrist + right_wrist,
-base/24-ac-s09,13,24,ac,base,stress,feed,firm,jitter,6454109,head + left_wrist + right_wrist,
-base/24-ac-n10,13,24,ac,base,test,feed,nominal,jitter,6454110,head + left_wrist + right_wrist,
-base/24-ac-s10,13,24,ac,base,stress,feed,loose,jitter,6454110,head + left_wrist + right_wrist,
-base/24-ac-n11,13,24,ac,base,test,feed,nominal,jitter,6454111,head + left_wrist + right_wrist,
-base/24-ac-s11,13,24,ac,base,stress,feed,narrow,jitter,6454111,head + left_wrist + right_wrist,
-base/24-ac-n12,13,24,ac,base,test,feed,nominal,jitter,6454112,head + left_wrist + right_wrist,
-base/24-ac-n13,13,24,ac,base,test,feed,nominal,jitter,6454113,head + left_wrist + right_wrist,
-base/24-ac-n14,13,24,ac,base,test,feed,nominal,jitter,6454114,head + left_wrist + right_wrist,
-base/24-ac-n15,13,24,ac,base,test,feed,nominal,jitter,6454115,head + left_wrist + right_wrist,
-base/25-ac-n00,13,25,ac,base,dev,feed,nominal,jitter,6454100,head + left_wrist + right_wrist,
-base/25-ac-n01,13,25,ac,base,dev,feed,nominal,jitter,6454101,head + left_wrist + right_wrist,
-base/25-ac-n02,13,25,ac,base,dev,feed,nominal,jitter,6454102,head + left_wrist + right_wrist,
-base/25-ac-n03,13,25,ac,base,dev,feed,nominal,jitter,6454103,head + left_wrist + right_wrist,
-base/25-ac-n04,13,25,ac,base,val,feed,nominal,jitter,6454104,head + left_wrist + right_wrist,
-base/25-ac-n05,13,25,ac,base,val,feed,nominal,jitter,6454105,head + left_wrist + right_wrist,
-base/25-ac-n06,13,25,ac,base,val,feed,nominal,jitter,6454106,head + left_wrist + right_wrist,
-base/25-ac-n07,13,25,ac,base,val,feed,nominal,jitter,6454107,head + left_wrist + right_wrist,
-base/25-ac-n08,13,25,ac,base,test,feed,nominal,jitter,6454108,head + left_wrist + right_wrist,
-base/25-ac-s08,13,25,ac,base,stress,feed,weak,jitter,6454108,head + left_wrist + right_wrist,
-base/25-ac-n09,13,25,ac,base,test,feed,nominal,jitter,6454109,head + left_wrist + right_wrist,
-base/25-ac-s09,13,25,ac,base,stress,feed,firm,jitter,6454109,head + left_wrist + right_wrist,
-base/25-ac-n10,13,25,ac,base,test,feed,nominal,jitter,6454110,head + left_wrist + right_wrist,
-base/25-ac-s10,13,25,ac,base,stress,feed,loose,jitter,6454110,head + left_wrist + right_wrist,
-base/25-ac-n11,13,25,ac,base,test,feed,nominal,jitter,6454111,head + left_wrist + right_wrist,
-base/25-ac-s11,13,25,ac,base,stress,feed,narrow,jitter,6454111,head + left_wrist + right_wrist,
-base/25-ac-n12,13,25,ac,base,test,feed,nominal,jitter,6454112,head + left_wrist + right_wrist,
-base/25-ac-n13,13,25,ac,base,test,feed,nominal,jitter,6454113,head + left_wrist + right_wrist,
-base/25-ac-n14,13,25,ac,base,test,feed,nominal,jitter,6454114,head + left_wrist + right_wrist,
-base/25-ac-n15,13,25,ac,base,test,feed,nominal,jitter,6454115,head + left_wrist + right_wrist,
-base/26-ac-n00,14,26,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,
-base/26-ac-n01,14,26,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,
-base/26-ac-n02,14,26,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,
-base/26-ac-n03,14,26,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,
-base/26-ac-n04,14,26,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,
-base/26-ac-n05,14,26,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,
-base/26-ac-n06,14,26,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,
-base/26-ac-n07,14,26,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,
-base/26-ac-n08,14,26,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,
-base/26-ac-s08,14,26,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,
-base/26-ac-n09,14,26,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,
-base/26-ac-s09,14,26,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,
-base/26-ac-n10,14,26,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,
-base/26-ac-s10,14,26,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,
-base/26-ac-n11,14,26,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,
-base/26-ac-s11,14,26,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,
-base/26-ac-n12,14,26,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,
-base/26-ac-n13,14,26,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,
-base/26-ac-n14,14,26,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,
-base/26-ac-n15,14,26,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,
-base/27-ac-n00,14,27,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,
-base/27-ac-n01,14,27,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,
-base/27-ac-n02,14,27,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,
-base/27-ac-n03,14,27,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,
-base/27-ac-n04,14,27,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,
-base/27-ac-n05,14,27,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,
-base/27-ac-n06,14,27,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,
-base/27-ac-n07,14,27,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,
-base/27-ac-n08,14,27,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,
-base/27-ac-s08,14,27,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,
-base/27-ac-n09,14,27,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,
-base/27-ac-s09,14,27,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,
-base/27-ac-n10,14,27,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,
-base/27-ac-s10,14,27,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,
-base/27-ac-n11,14,27,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,
-base/27-ac-s11,14,27,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,
-base/27-ac-n12,14,27,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,
-base/27-ac-n13,14,27,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,
-base/27-ac-n14,14,27,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,
-base/27-ac-n15,14,27,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,
-base/28-ac-n00,14,28,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,
-base/28-ac-n01,14,28,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,
-base/28-ac-n02,14,28,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,
-base/28-ac-n03,14,28,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,
-base/28-ac-n04,14,28,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,
-base/28-ac-n05,14,28,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,
-base/28-ac-n06,14,28,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,
-base/28-ac-n07,14,28,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,
-base/28-ac-n08,14,28,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,
-base/28-ac-s08,14,28,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,
-base/28-ac-n09,14,28,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,
-base/28-ac-s09,14,28,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,
-base/28-ac-n10,14,28,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,
-base/28-ac-s10,14,28,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,
-base/28-ac-n11,14,28,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,
-base/28-ac-s11,14,28,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,
-base/28-ac-n12,14,28,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,
-base/28-ac-n13,14,28,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,
-base/28-ac-n14,14,28,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,
-base/28-ac-n15,14,28,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,
-base/29-ac-n00,14,29,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,
-base/29-ac-n01,14,29,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,
-base/29-ac-n02,14,29,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,
-base/29-ac-n03,14,29,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,
-base/29-ac-n04,14,29,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,
-base/29-ac-n05,14,29,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,
-base/29-ac-n06,14,29,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,
-base/29-ac-n07,14,29,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,
-base/29-ac-n08,14,29,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,
-base/29-ac-s08,14,29,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,
-base/29-ac-n09,14,29,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,
-base/29-ac-s09,14,29,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,
-base/29-ac-n10,14,29,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,
-base/29-ac-s10,14,29,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,
-base/29-ac-n11,14,29,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,
-base/29-ac-s11,14,29,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,
-base/29-ac-n12,14,29,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,
-base/29-ac-n13,14,29,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,
-base/29-ac-n14,14,29,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,
-base/29-ac-n15,14,29,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,
-base/30-ac-n00,15,30,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,
-base/30-ac-n01,15,30,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,
-base/30-ac-n02,15,30,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,
-base/30-ac-n03,15,30,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,
-base/30-ac-n04,15,30,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,
-base/30-ac-n05,15,30,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,
-base/30-ac-n06,15,30,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,
-base/30-ac-n07,15,30,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,
-base/30-ac-n08,15,30,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,
-base/30-ac-s08,15,30,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,
-base/30-ac-n09,15,30,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,
-base/30-ac-s09,15,30,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,
-base/30-ac-n10,15,30,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,
-base/30-ac-s10,15,30,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,
-base/30-ac-n11,15,30,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,
-base/30-ac-s11,15,30,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,
-base/30-ac-n12,15,30,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,
-base/30-ac-n13,15,30,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,
-base/30-ac-n14,15,30,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,
-base/30-ac-n15,15,30,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,
-base/31-ac-n00,15,31,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,
-base/31-ac-n01,15,31,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,
-base/31-ac-n02,15,31,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,
-base/31-ac-n03,15,31,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,
-base/31-ac-n04,15,31,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,
-base/31-ac-n05,15,31,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,
-base/31-ac-n06,15,31,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,
-base/31-ac-n07,15,31,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,
-base/31-ac-n08,15,31,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,
-base/31-ac-s08,15,31,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,
-base/31-ac-n09,15,31,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,
-base/31-ac-s09,15,31,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,
-base/31-ac-n10,15,31,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,
-base/31-ac-s10,15,31,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,
-base/31-ac-n11,15,31,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,
-base/31-ac-s11,15,31,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,
-base/31-ac-n12,15,31,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,
-base/31-ac-n13,15,31,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,
-base/31-ac-n14,15,31,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,
-base/31-ac-n15,15,31,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,
-base/32-ac-n00,15,32,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,
-base/32-ac-n01,15,32,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,
-base/32-ac-n02,15,32,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,
-base/32-ac-n03,15,32,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,
-base/32-ac-n04,15,32,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,
-base/32-ac-n05,15,32,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,
-base/32-ac-n06,15,32,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,
-base/32-ac-n07,15,32,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,
-base/32-ac-n08,15,32,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,
-base/32-ac-s08,15,32,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,
-base/32-ac-n09,15,32,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,
-base/32-ac-s09,15,32,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,
-base/32-ac-n10,15,32,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,
-base/32-ac-s10,15,32,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,
-base/32-ac-n11,15,32,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,
-base/32-ac-s11,15,32,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,
-base/32-ac-n12,15,32,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,
-base/32-ac-n13,15,32,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,
-base/32-ac-n14,15,32,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,
-base/32-ac-n15,15,32,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,
-base/33-ac-n00,15,33,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,
-base/33-ac-n01,15,33,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,
-base/33-ac-n02,15,33,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,
-base/33-ac-n03,15,33,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,
-base/33-ac-n04,15,33,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,
-base/33-ac-n05,15,33,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,
-base/33-ac-n06,15,33,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,
-base/33-ac-n07,15,33,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,
-base/33-ac-n08,15,33,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,
-base/33-ac-s08,15,33,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,
-base/33-ac-n09,15,33,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,
-base/33-ac-s09,15,33,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,
-base/33-ac-n10,15,33,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,
-base/33-ac-s10,15,33,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,
-base/33-ac-n11,15,33,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,
-base/33-ac-s11,15,33,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,
-base/33-ac-n12,15,33,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,
-base/33-ac-n13,15,33,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,
-base/33-ac-n14,15,33,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,
-base/33-ac-n15,15,33,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,
-usb_c/common/00/ac,2,2,ac,usb,matched,feed,nominal,common,0,head + left_wrist,
-usb_c/common/00/l5,2,2,l5,usb,matched,feed,nominal,common,0,head + wrist_cam,
-usb_c/common/00/piper,2,2,piper,usb,matched,feed,nominal,common,0,head + robotwin_wrist,
-usb_c/common/00/panda,2,2,panda,usb,matched,feed,nominal,common,0,head + hand_camera,
-usb_c/common/01/ac,2,2,ac,usb,matched,feed,nominal,common,1,head + right_wrist,
-usb_c/common/01/l5,2,2,l5,usb,matched,feed,nominal,common,1,head + wrist_cam,
-usb_c/common/01/piper,2,2,piper,usb,matched,feed,nominal,common,1,head + robotwin_wrist,
-usb_c/common/01/panda,2,2,panda,usb,matched,feed,nominal,common,1,head + hand_camera,
-usb_c/common/02/ac,2,2,ac,usb,matched,feed,nominal,common,2,head + right_wrist,
-usb_c/common/02/l5,2,2,l5,usb,matched,feed,nominal,common,2,head + wrist_cam,
-usb_c/common/02/piper,2,2,piper,usb,matched,feed,nominal,common,2,head + robotwin_wrist,
-usb_c/common/02/panda,2,2,panda,usb,matched,feed,nominal,common,2,head + hand_camera,
-usb_c/common/03/ac,2,2,ac,usb,matched,feed,nominal,common,3,head + left_wrist,
-usb_c/common/03/l5,2,2,l5,usb,matched,feed,nominal,common,3,head + wrist_cam,
-usb_c/common/03/piper,2,2,piper,usb,matched,feed,nominal,common,3,head + robotwin_wrist,
-usb_c/common/03/panda,2,2,panda,usb,matched,feed,nominal,common,3,head + hand_camera,
-usb_c/common/04/ac,2,2,ac,usb,matched,feed,nominal,common,4,head + right_wrist,
-usb_c/common/04/l5,2,2,l5,usb,matched,feed,nominal,common,4,head + wrist_cam,
-usb_c/common/04/piper,2,2,piper,usb,matched,feed,nominal,common,4,head + robotwin_wrist,
-usb_c/common/04/panda,2,2,panda,usb,matched,feed,nominal,common,4,head + hand_camera,
-usb_c/common/05/ac,2,2,ac,usb,matched,feed,nominal,common,5,head + right_wrist,
-usb_c/common/05/l5,2,2,l5,usb,matched,feed,nominal,common,5,head + wrist_cam,
-usb_c/common/05/piper,2,2,piper,usb,matched,feed,nominal,common,5,head + robotwin_wrist,
-usb_c/common/05/panda,2,2,panda,usb,matched,feed,nominal,common,5,head + hand_camera,
-usb_c/common/06/ac,2,2,ac,usb,matched,feed,nominal,common,6,head + left_wrist,
-usb_c/common/06/l5,2,2,l5,usb,matched,feed,nominal,common,6,head + wrist_cam,
-usb_c/common/06/piper,2,2,piper,usb,matched,feed,nominal,common,6,head + robotwin_wrist,
-usb_c/common/06/panda,2,2,panda,usb,matched,feed,nominal,common,6,head + hand_camera,
-usb_c/common/07/ac,2,2,ac,usb,matched,feed,nominal,common,7,head + left_wrist,
-usb_c/common/07/l5,2,2,l5,usb,matched,feed,nominal,common,7,head + wrist_cam,
-usb_c/common/07/piper,2,2,piper,usb,matched,feed,nominal,common,7,head + robotwin_wrist,
-usb_c/common/07/panda,2,2,panda,usb,matched,feed,nominal,common,7,head + hand_camera,
-usb_c/common/08/ac,2,2,ac,usb,matched,feed,nominal,common,8,head + left_wrist,
-usb_c/common/08/l5,2,2,l5,usb,matched,feed,nominal,common,8,head + wrist_cam,
-usb_c/common/08/piper,2,2,piper,usb,matched,feed,nominal,common,8,head + robotwin_wrist,
-usb_c/common/08/panda,2,2,panda,usb,matched,feed,nominal,common,8,head + hand_camera,
-usb_c/common/09/ac,2,2,ac,usb,matched,feed,nominal,common,9,head + left_wrist,
-usb_c/common/09/l5,2,2,l5,usb,matched,feed,nominal,common,9,head + wrist_cam,
-usb_c/common/09/piper,2,2,piper,usb,matched,feed,nominal,common,9,head + robotwin_wrist,
-usb_c/common/09/panda,2,2,panda,usb,matched,feed,nominal,common,9,head + hand_camera,
-usb_c/common/10/ac,2,2,ac,usb,matched,feed,nominal,common,10,head + left_wrist,
-usb_c/common/10/l5,2,2,l5,usb,matched,feed,nominal,common,10,head + wrist_cam,
-usb_c/common/10/piper,2,2,piper,usb,matched,feed,nominal,common,10,head + robotwin_wrist,
-usb_c/common/10/panda,2,2,panda,usb,matched,feed,nominal,common,10,head + hand_camera,
-usb_c/common/11/ac,2,2,ac,usb,matched,feed,nominal,common,11,head + right_wrist,
-usb_c/common/11/l5,2,2,l5,usb,matched,feed,nominal,common,11,head + wrist_cam,
-usb_c/common/11/piper,2,2,piper,usb,matched,feed,nominal,common,11,head + robotwin_wrist,
-usb_c/common/11/panda,2,2,panda,usb,matched,feed,nominal,common,11,head + hand_camera,
-usb_c/offset/00/ac,2,2,ac,usb,matched,feed,nominal,offset,0,head + right_wrist,
-usb_c/offset/00/l5,2,2,l5,usb,matched,feed,nominal,offset,0,head + wrist_cam,
-usb_c/offset/00/piper,2,2,piper,usb,matched,feed,nominal,offset,0,head + robotwin_wrist,
-usb_c/offset/00/panda,2,2,panda,usb,matched,feed,nominal,offset,0,head + hand_camera,
-usb_c/offset/01/ac,2,2,ac,usb,matched,feed,nominal,offset,1,head + right_wrist,
-usb_c/offset/01/l5,2,2,l5,usb,matched,feed,nominal,offset,1,head + wrist_cam,
-usb_c/offset/01/piper,2,2,piper,usb,matched,feed,nominal,offset,1,head + robotwin_wrist,
-usb_c/offset/01/panda,2,2,panda,usb,matched,feed,nominal,offset,1,head + hand_camera,
-usb_c/offset/02/ac,2,2,ac,usb,matched,feed,nominal,offset,2,head + right_wrist,
-usb_c/offset/02/l5,2,2,l5,usb,matched,feed,nominal,offset,2,head + wrist_cam,
-usb_c/offset/02/piper,2,2,piper,usb,matched,feed,nominal,offset,2,head + robotwin_wrist,
-usb_c/offset/02/panda,2,2,panda,usb,matched,feed,nominal,offset,2,head + hand_camera,
-usb_c/offset/03/ac,2,2,ac,usb,matched,feed,nominal,offset,3,head + right_wrist,
-usb_c/offset/03/l5,2,2,l5,usb,matched,feed,nominal,offset,3,head + wrist_cam,
-usb_c/offset/03/piper,2,2,piper,usb,matched,feed,nominal,offset,3,head + robotwin_wrist,
-usb_c/offset/03/panda,2,2,panda,usb,matched,feed,nominal,offset,3,head + hand_camera,
-usb_c/offset/04/ac,2,2,ac,usb,matched,feed,nominal,offset,4,head + right_wrist,
-usb_c/offset/04/l5,2,2,l5,usb,matched,feed,nominal,offset,4,head + wrist_cam,
-usb_c/offset/04/piper,2,2,piper,usb,matched,feed,nominal,offset,4,head + robotwin_wrist,
-usb_c/offset/04/panda,2,2,panda,usb,matched,feed,nominal,offset,4,head + hand_camera,
-usb_c/offset/05/ac,2,2,ac,usb,matched,feed,nominal,offset,5,head + right_wrist,
-usb_c/offset/05/l5,2,2,l5,usb,matched,feed,nominal,offset,5,head + wrist_cam,
-usb_c/offset/05/piper,2,2,piper,usb,matched,feed,nominal,offset,5,head + robotwin_wrist,
-usb_c/offset/05/panda,2,2,panda,usb,matched,feed,nominal,offset,5,head + hand_camera,
-usb_a/common/00/ac,3,3,ac,usb,matched,feed,nominal,common,0,head + left_wrist,
-usb_a/common/00/l5,3,3,l5,usb,matched,feed,nominal,common,0,head + wrist_cam,
-usb_a/common/00/piper,3,3,piper,usb,matched,feed,nominal,common,0,head + robotwin_wrist,
-usb_a/common/00/panda,3,3,panda,usb,matched,feed,nominal,common,0,head + hand_camera,
-usb_a/common/01/ac,3,3,ac,usb,matched,feed,nominal,common,1,head + left_wrist,
-usb_a/common/01/l5,3,3,l5,usb,matched,feed,nominal,common,1,head + wrist_cam,
-usb_a/common/01/piper,3,3,piper,usb,matched,feed,nominal,common,1,head + robotwin_wrist,
-usb_a/common/01/panda,3,3,panda,usb,matched,feed,nominal,common,1,head + hand_camera,
-usb_a/common/02/ac,3,3,ac,usb,matched,feed,nominal,common,2,head + left_wrist,
-usb_a/common/02/l5,3,3,l5,usb,matched,feed,nominal,common,2,head + wrist_cam,
-usb_a/common/02/piper,3,3,piper,usb,matched,feed,nominal,common,2,head + robotwin_wrist,
-usb_a/common/02/panda,3,3,panda,usb,matched,feed,nominal,common,2,head + hand_camera,
-usb_a/common/03/ac,3,3,ac,usb,matched,feed,nominal,common,3,head + left_wrist,
-usb_a/common/03/l5,3,3,l5,usb,matched,feed,nominal,common,3,head + wrist_cam,
-usb_a/common/03/piper,3,3,piper,usb,matched,feed,nominal,common,3,head + robotwin_wrist,
-usb_a/common/03/panda,3,3,panda,usb,matched,feed,nominal,common,3,head + hand_camera,
-usb_a/common/04/ac,3,3,ac,usb,matched,feed,nominal,common,4,head + right_wrist,
-usb_a/common/04/l5,3,3,l5,usb,matched,feed,nominal,common,4,head + wrist_cam,
-usb_a/common/04/piper,3,3,piper,usb,matched,feed,nominal,common,4,head + robotwin_wrist,
-usb_a/common/04/panda,3,3,panda,usb,matched,feed,nominal,common,4,head + hand_camera,
-usb_a/common/05/ac,3,3,ac,usb,matched,feed,nominal,common,5,head + right_wrist,
-usb_a/common/05/l5,3,3,l5,usb,matched,feed,nominal,common,5,head + wrist_cam,
-usb_a/common/05/piper,3,3,piper,usb,matched,feed,nominal,common,5,head + robotwin_wrist,
-usb_a/common/05/panda,3,3,panda,usb,matched,feed,nominal,common,5,head + hand_camera,
-usb_a/common/06/ac,3,3,ac,usb,matched,feed,nominal,common,6,head + right_wrist,
-usb_a/common/06/l5,3,3,l5,usb,matched,feed,nominal,common,6,head + wrist_cam,
-usb_a/common/06/piper,3,3,piper,usb,matched,feed,nominal,common,6,head + robotwin_wrist,
-usb_a/common/06/panda,3,3,panda,usb,matched,feed,nominal,common,6,head + hand_camera,
-usb_a/common/07/ac,3,3,ac,usb,matched,feed,nominal,common,7,head + right_wrist,
-usb_a/common/07/l5,3,3,l5,usb,matched,feed,nominal,common,7,head + wrist_cam,
-usb_a/common/07/piper,3,3,piper,usb,matched,feed,nominal,common,7,head + robotwin_wrist,
-usb_a/common/07/panda,3,3,panda,usb,matched,feed,nominal,common,7,head + hand_camera,
-usb_a/common/08/ac,3,3,ac,usb,matched,feed,nominal,common,8,head + right_wrist,
-usb_a/common/08/l5,3,3,l5,usb,matched,feed,nominal,common,8,head + wrist_cam,
-usb_a/common/08/piper,3,3,piper,usb,matched,feed,nominal,common,8,head + robotwin_wrist,
-usb_a/common/08/panda,3,3,panda,usb,matched,feed,nominal,common,8,head + hand_camera,
-usb_a/common/09/ac,3,3,ac,usb,matched,feed,nominal,common,9,head + left_wrist,
-usb_a/common/09/l5,3,3,l5,usb,matched,feed,nominal,common,9,head + wrist_cam,
-usb_a/common/09/piper,3,3,piper,usb,matched,feed,nominal,common,9,head + robotwin_wrist,
-usb_a/common/09/panda,3,3,panda,usb,matched,feed,nominal,common,9,head + hand_camera,
-usb_a/common/10/ac,3,3,ac,usb,matched,feed,nominal,common,10,head + right_wrist,
-usb_a/common/10/l5,3,3,l5,usb,matched,feed,nominal,common,10,head + wrist_cam,
-usb_a/common/10/piper,3,3,piper,usb,matched,feed,nominal,common,10,head + robotwin_wrist,
-usb_a/common/10/panda,3,3,panda,usb,matched,feed,nominal,common,10,head + hand_camera,
-usb_a/common/11/ac,3,3,ac,usb,matched,feed,nominal,common,11,head + left_wrist,
-usb_a/common/11/l5,3,3,l5,usb,matched,feed,nominal,common,11,head + wrist_cam,
-usb_a/common/11/piper,3,3,piper,usb,matched,feed,nominal,common,11,head + robotwin_wrist,
-usb_a/common/11/panda,3,3,panda,usb,matched,feed,nominal,common,11,head + hand_camera,
-usb_a/offset/00/ac,3,3,ac,usb,matched,feed,nominal,offset,0,head + right_wrist,
-usb_a/offset/00/l5,3,3,l5,usb,matched,feed,nominal,offset,0,head + wrist_cam,
-usb_a/offset/00/piper,3,3,piper,usb,matched,feed,nominal,offset,0,head + robotwin_wrist,
-usb_a/offset/00/panda,3,3,panda,usb,matched,feed,nominal,offset,0,head + hand_camera,
-usb_a/offset/01/ac,3,3,ac,usb,matched,feed,nominal,offset,1,head + right_wrist,
-usb_a/offset/01/l5,3,3,l5,usb,matched,feed,nominal,offset,1,head + wrist_cam,
-usb_a/offset/01/piper,3,3,piper,usb,matched,feed,nominal,offset,1,head + robotwin_wrist,
-usb_a/offset/01/panda,3,3,panda,usb,matched,feed,nominal,offset,1,head + hand_camera,
-usb_a/offset/02/ac,3,3,ac,usb,matched,feed,nominal,offset,2,head + right_wrist,
-usb_a/offset/02/l5,3,3,l5,usb,matched,feed,nominal,offset,2,head + wrist_cam,
-usb_a/offset/02/piper,3,3,piper,usb,matched,feed,nominal,offset,2,head + robotwin_wrist,
-usb_a/offset/02/panda,3,3,panda,usb,matched,feed,nominal,offset,2,head + hand_camera,
-usb_a/offset/03/ac,3,3,ac,usb,matched,feed,nominal,offset,3,head + right_wrist,
-usb_a/offset/03/l5,3,3,l5,usb,matched,feed,nominal,offset,3,head + wrist_cam,
-usb_a/offset/03/piper,3,3,piper,usb,matched,feed,nominal,offset,3,head + robotwin_wrist,
-usb_a/offset/03/panda,3,3,panda,usb,matched,feed,nominal,offset,3,head + hand_camera,
-usb_a/offset/04/ac,3,3,ac,usb,matched,feed,nominal,offset,4,head + right_wrist,
-usb_a/offset/04/l5,3,3,l5,usb,matched,feed,nominal,offset,4,head + wrist_cam,
-usb_a/offset/04/piper,3,3,piper,usb,matched,feed,nominal,offset,4,head + robotwin_wrist,
-usb_a/offset/04/panda,3,3,panda,usb,matched,feed,nominal,offset,4,head + hand_camera,
-usb_a/offset/05/ac,3,3,ac,usb,matched,feed,nominal,offset,5,head + right_wrist,
-usb_a/offset/05/l5,3,3,l5,usb,matched,feed,nominal,offset,5,head + wrist_cam,
-usb_a/offset/05/piper,3,3,piper,usb,matched,feed,nominal,offset,5,head + robotwin_wrist,
-usb_a/offset/05/panda,3,3,panda,usb,matched,feed,nominal,offset,5,head + hand_camera,
-icsp/centre/00/ac,5,9,ac,icsp,matched,feed,nominal,centre,0,head + right_wrist,
-icsp/centre/00/l5,5,9,l5,icsp,matched,feed,nominal,centre,0,head + wrist_cam,
-icsp/centre/00/piper,5,9,piper,icsp,matched,feed,nominal,centre,0,head + robotwin_wrist,
-icsp/centre/00/panda,5,9,panda,icsp,matched,feed,nominal,centre,0,head + hand_camera,
-icsp/centre/01/ac,5,9,ac,icsp,matched,feed,nominal,centre,1,head + left_wrist,
-icsp/centre/01/ac/limit,5,9,ac,icsp,tolerance,feed,limit,centre,1,head + left_wrist,
-icsp/centre/01/ac/tight,5,9,ac,icsp,tolerance,feed,tight,centre,1,head + left_wrist,
-icsp/centre/01/ac/roomy,5,9,ac,icsp,tolerance,feed,roomy,centre,1,head + left_wrist,
-icsp/centre/01/ac/missing,5,9,ac,icsp,fault,feed,missing,centre,1,head + left_wrist,
-icsp/centre/01/ac/bent,5,9,ac,icsp,fault,feed,bent,centre,1,head + left_wrist,
-icsp/centre/01/l5,5,9,l5,icsp,matched,feed,nominal,centre,1,head + wrist_cam,
-icsp/centre/01/l5/limit,5,9,l5,icsp,tolerance,feed,limit,centre,1,head + wrist_cam,
-icsp/centre/01/l5/tight,5,9,l5,icsp,tolerance,feed,tight,centre,1,head + wrist_cam,
-icsp/centre/01/l5/roomy,5,9,l5,icsp,tolerance,feed,roomy,centre,1,head + wrist_cam,
-icsp/centre/01/l5/missing,5,9,l5,icsp,fault,feed,missing,centre,1,head + wrist_cam,
-icsp/centre/01/l5/bent,5,9,l5,icsp,fault,feed,bent,centre,1,head + wrist_cam,
-icsp/centre/01/piper,5,9,piper,icsp,matched,feed,nominal,centre,1,head + robotwin_wrist,
-icsp/centre/01/piper/limit,5,9,piper,icsp,tolerance,feed,limit,centre,1,head + robotwin_wrist,
-icsp/centre/01/piper/tight,5,9,piper,icsp,tolerance,feed,tight,centre,1,head + robotwin_wrist,
-icsp/centre/01/piper/roomy,5,9,piper,icsp,tolerance,feed,roomy,centre,1,head + robotwin_wrist,
-icsp/centre/01/piper/missing,5,9,piper,icsp,fault,feed,missing,centre,1,head + robotwin_wrist,
-icsp/centre/01/piper/bent,5,9,piper,icsp,fault,feed,bent,centre,1,head + robotwin_wrist,
-icsp/centre/01/panda,5,9,panda,icsp,matched,feed,nominal,centre,1,head + hand_camera,
-icsp/centre/01/panda/limit,5,9,panda,icsp,tolerance,feed,limit,centre,1,head + hand_camera,
-icsp/centre/01/panda/tight,5,9,panda,icsp,tolerance,feed,tight,centre,1,head + hand_camera,
-icsp/centre/01/panda/roomy,5,9,panda,icsp,tolerance,feed,roomy,centre,1,head + hand_camera,
-icsp/centre/01/panda/missing,5,9,panda,icsp,fault,feed,missing,centre,1,head + hand_camera,
-icsp/centre/01/panda/bent,5,9,panda,icsp,fault,feed,bent,centre,1,head + hand_camera,
-icsp/centre/02/ac,5,9,ac,icsp,matched,feed,nominal,centre,2,head + right_wrist,
-icsp/centre/02/l5,5,9,l5,icsp,matched,feed,nominal,centre,2,head + wrist_cam,
-icsp/centre/02/piper,5,9,piper,icsp,matched,feed,nominal,centre,2,head + robotwin_wrist,
-icsp/centre/02/panda,5,9,panda,icsp,matched,feed,nominal,centre,2,head + hand_camera,
-icsp/centre/03/ac,5,9,ac,icsp,matched,feed,nominal,centre,3,head + left_wrist,
-icsp/centre/03/l5,5,9,l5,icsp,matched,feed,nominal,centre,3,head + wrist_cam,
-icsp/centre/03/piper,5,9,piper,icsp,matched,feed,nominal,centre,3,head + robotwin_wrist,
-icsp/centre/03/panda,5,9,panda,icsp,matched,feed,nominal,centre,3,head + hand_camera,
-icsp/centre/04/ac,5,9,ac,icsp,matched,feed,nominal,centre,4,head + right_wrist,
-icsp/centre/04/l5,5,9,l5,icsp,matched,feed,nominal,centre,4,head + wrist_cam,
-icsp/centre/04/piper,5,9,piper,icsp,matched,feed,nominal,centre,4,head + robotwin_wrist,
-icsp/centre/04/panda,5,9,panda,icsp,matched,feed,nominal,centre,4,head + hand_camera,
-icsp/centre/05/ac,5,9,ac,icsp,matched,feed,nominal,centre,5,head + left_wrist,
-icsp/centre/05/l5,5,9,l5,icsp,matched,feed,nominal,centre,5,head + wrist_cam,
-icsp/centre/05/piper,5,9,piper,icsp,matched,feed,nominal,centre,5,head + robotwin_wrist,
-icsp/centre/05/panda,5,9,panda,icsp,matched,feed,nominal,centre,5,head + hand_camera,
-icsp/centre/06/ac,5,9,ac,icsp,matched,feed,nominal,centre,6,head + right_wrist,
-icsp/centre/06/l5,5,9,l5,icsp,matched,feed,nominal,centre,6,head + wrist_cam,
-icsp/centre/06/piper,5,9,piper,icsp,matched,feed,nominal,centre,6,head + robotwin_wrist,
-icsp/centre/06/panda,5,9,panda,icsp,matched,feed,nominal,centre,6,head + hand_camera,
-icsp/centre/07/ac,5,9,ac,icsp,matched,feed,nominal,centre,7,head + left_wrist,
-icsp/centre/07/l5,5,9,l5,icsp,matched,feed,nominal,centre,7,head + wrist_cam,
-icsp/centre/07/piper,5,9,piper,icsp,matched,feed,nominal,centre,7,head + robotwin_wrist,
-icsp/centre/07/panda,5,9,panda,icsp,matched,feed,nominal,centre,7,head + hand_camera,
-icsp/transfer/00/ac,5,9,ac,icsp,unavailable,feed,nominal,transfer,0,,view
-icsp/transfer/00/l5,5,9,l5,icsp,specific,feed,nominal,transfer,0,head + wrist_cam,
-icsp/transfer/00/piper,5,9,piper,icsp,specific,feed,nominal,transfer,0,head + robotwin_wrist,
-icsp/transfer/00/panda,5,9,panda,icsp,specific,feed,nominal,transfer,0,head + hand_camera,
-icsp/transfer/01/ac,5,9,ac,icsp,specific,feed,nominal,transfer,1,head + right_wrist,
-icsp/transfer/01/l5,5,9,l5,icsp,specific,feed,nominal,transfer,1,head + wrist_cam,
-icsp/transfer/01/piper,5,9,piper,icsp,specific,feed,nominal,transfer,1,head + robotwin_wrist,
-icsp/transfer/01/panda,5,9,panda,icsp,unavailable,feed,nominal,transfer,1,,view
-icsp/transfer/02/ac,5,9,ac,icsp,matched,feed,nominal,transfer,2,head + left_wrist,
-icsp/transfer/02/l5,5,9,l5,icsp,matched,feed,nominal,transfer,2,head + wrist_cam,
-icsp/transfer/02/piper,5,9,piper,icsp,matched,feed,nominal,transfer,2,head + robotwin_wrist,
-icsp/transfer/02/panda,5,9,panda,icsp,matched,feed,nominal,transfer,2,head + hand_camera,
-icsp/transfer/03/ac,5,9,ac,icsp,matched,feed,nominal,transfer,3,head + right_wrist,
-icsp/transfer/03/l5,5,9,l5,icsp,matched,feed,nominal,transfer,3,head + wrist_cam,
-icsp/transfer/03/piper,5,9,piper,icsp,matched,feed,nominal,transfer,3,head + robotwin_wrist,
-icsp/transfer/03/panda,5,9,panda,icsp,matched,feed,nominal,transfer,3,head + hand_camera,
-icsp/transfer/04/ac,5,9,ac,icsp,matched,feed,nominal,transfer,4,head + right_wrist,
-icsp/transfer/04/l5,5,9,l5,icsp,matched,feed,nominal,transfer,4,head + wrist_cam,
-icsp/transfer/04/piper,5,9,piper,icsp,matched,feed,nominal,transfer,4,head + robotwin_wrist,
-icsp/transfer/04/panda,5,9,panda,icsp,matched,feed,nominal,transfer,4,head + hand_camera,
-icsp/transfer/05/ac,5,9,ac,icsp,specific,feed,nominal,transfer,5,head + left_wrist,
-icsp/transfer/05/l5,5,9,l5,icsp,specific,feed,nominal,transfer,5,head + wrist_cam,
-icsp/transfer/05/piper,5,9,piper,icsp,specific,feed,nominal,transfer,5,head + robotwin_wrist,
-icsp/transfer/05/panda,5,9,panda,icsp,unavailable,feed,nominal,transfer,5,,view
-icsp/transfer/06/ac,5,9,ac,icsp,matched,feed,nominal,transfer,6,head + left_wrist,
-icsp/transfer/06/l5,5,9,l5,icsp,matched,feed,nominal,transfer,6,head + wrist_cam,
-icsp/transfer/06/piper,5,9,piper,icsp,matched,feed,nominal,transfer,6,head + robotwin_wrist,
-icsp/transfer/06/panda,5,9,panda,icsp,matched,feed,nominal,transfer,6,head + hand_camera,
-icsp/transfer/07/ac,5,9,ac,icsp,matched,feed,nominal,transfer,7,head + right_wrist,
-icsp/transfer/07/l5,5,9,l5,icsp,matched,feed,nominal,transfer,7,head + wrist_cam,
-icsp/transfer/07/piper,5,9,piper,icsp,matched,feed,nominal,transfer,7,head + robotwin_wrist,
-icsp/transfer/07/panda,5,9,panda,icsp,matched,feed,nominal,transfer,7,head + hand_camera,
-icsp/extended/00/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,0,,view
-icsp/extended/00/l5,5,9,l5,icsp,specific,feed,nominal,extended,0,head + wrist_cam,
-icsp/extended/00/piper,5,9,piper,icsp,specific,feed,nominal,extended,0,head + robotwin_wrist,
-icsp/extended/00/panda,5,9,panda,icsp,specific,feed,nominal,extended,0,head + hand_camera,
-icsp/extended/01/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,1,,ik
-icsp/extended/01/l5,5,9,l5,icsp,unavailable,feed,nominal,extended,1,,view
-icsp/extended/01/piper,5,9,piper,icsp,specific,feed,nominal,extended,1,head + robotwin_wrist,
-icsp/extended/01/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,1,,view
-icsp/extended/02/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,2,,ik
-icsp/extended/02/l5,5,9,l5,icsp,specific,feed,nominal,extended,2,head + wrist_cam,
-icsp/extended/02/piper,5,9,piper,icsp,specific,feed,nominal,extended,2,head + robotwin_wrist,
-icsp/extended/02/panda,5,9,panda,icsp,specific,feed,nominal,extended,2,head + hand_camera,
-icsp/extended/03/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,3,,ik
-icsp/extended/03/l5,5,9,l5,icsp,specific,feed,nominal,extended,3,head + wrist_cam,
-icsp/extended/03/piper,5,9,piper,icsp,specific,feed,nominal,extended,3,head + robotwin_wrist,
-icsp/extended/03/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,3,,view
-icsp/extended/04/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,4,,ik
-icsp/extended/04/l5,5,9,l5,icsp,specific,feed,nominal,extended,4,head + wrist_cam,
-icsp/extended/04/piper,5,9,piper,icsp,specific,feed,nominal,extended,4,head + robotwin_wrist,
-icsp/extended/04/panda,5,9,panda,icsp,specific,feed,nominal,extended,4,head + hand_camera,
-icsp/extended/05/ac,5,9,ac,icsp,specific,feed,nominal,extended,5,head + left_wrist,
-icsp/extended/05/l5,5,9,l5,icsp,specific,feed,nominal,extended,5,head + wrist_cam,
-icsp/extended/05/piper,5,9,piper,icsp,specific,feed,nominal,extended,5,head + robotwin_wrist,
-icsp/extended/05/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,5,,view
-icsp/extended/06/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,6,,ik
-icsp/extended/06/l5,5,9,l5,icsp,specific,feed,nominal,extended,6,head + wrist_cam,
-icsp/extended/06/piper,5,9,piper,icsp,specific,feed,nominal,extended,6,head + robotwin_wrist,
-icsp/extended/06/panda,5,9,panda,icsp,specific,feed,nominal,extended,6,head + hand_camera,
-icsp/extended/07/ac,5,9,ac,icsp,specific,feed,nominal,extended,7,head + left_wrist,
-icsp/extended/07/l5,5,9,l5,icsp,specific,feed,nominal,extended,7,head + wrist_cam,
-icsp/extended/07/piper,5,9,piper,icsp,specific,feed,nominal,extended,7,head + robotwin_wrist,
-icsp/extended/07/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,7,,view
+﻿key,station,number,arm,track,split,start,variant,profile,seed,sensors,exclusion,control_hand,available_hands
+base/01-ac-n00,1,1,ac,base,dev,feed,nominal,jitter,6452900,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n01,1,1,ac,base,dev,feed,nominal,jitter,6452901,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n02,1,1,ac,base,dev,feed,nominal,jitter,6452902,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n03,1,1,ac,base,dev,feed,nominal,jitter,6452903,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n04,1,1,ac,base,val,feed,nominal,jitter,6452904,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n05,1,1,ac,base,val,feed,nominal,jitter,6452905,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n06,1,1,ac,base,val,feed,nominal,jitter,6452906,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n07,1,1,ac,base,val,feed,nominal,jitter,6452907,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n08,1,1,ac,base,test,feed,nominal,jitter,6452908,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n09,1,1,ac,base,test,feed,nominal,jitter,6452909,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n10,1,1,ac,base,test,feed,nominal,jitter,6452910,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n11,1,1,ac,base,test,feed,nominal,jitter,6452911,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n12,1,1,ac,base,test,feed,nominal,jitter,6452912,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n13,1,1,ac,base,test,feed,nominal,jitter,6452913,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n14,1,1,ac,base,test,feed,nominal,jitter,6452914,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n15,1,1,ac,base,test,feed,nominal,jitter,6452915,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n16,1,1,ac,base,test,feed,nominal,jitter,6452916,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n17,1,1,ac,base,test,feed,nominal,jitter,6452917,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n18,1,1,ac,base,test,feed,nominal,jitter,6452918,head + left_wrist + right_wrist,,left,left right
+base/01-ac-n19,1,1,ac,base,test,feed,nominal,jitter,6452919,head + left_wrist + right_wrist,,left,left right
+base/01-piper-n00,1,1,piper,base,dev,feed,nominal,jitter,6452900,head + robotwin_wrist,,single,single
+base/01-piper-n01,1,1,piper,base,dev,feed,nominal,jitter,6452901,head + robotwin_wrist,,single,single
+base/01-piper-n02,1,1,piper,base,dev,feed,nominal,jitter,6452902,head + robotwin_wrist,,single,single
+base/01-piper-n03,1,1,piper,base,dev,feed,nominal,jitter,6452903,head + robotwin_wrist,,single,single
+base/01-piper-n04,1,1,piper,base,val,feed,nominal,jitter,6452904,head + robotwin_wrist,,single,single
+base/01-piper-n05,1,1,piper,base,val,feed,nominal,jitter,6452905,head + robotwin_wrist,,single,single
+base/01-piper-n06,1,1,piper,base,val,feed,nominal,jitter,6452906,head + robotwin_wrist,,single,single
+base/01-piper-n07,1,1,piper,base,val,feed,nominal,jitter,6452907,head + robotwin_wrist,,single,single
+base/01-piper-n08,1,1,piper,base,test,feed,nominal,jitter,6452908,head + robotwin_wrist,,single,single
+base/01-piper-n09,1,1,piper,base,test,feed,nominal,jitter,6452909,head + robotwin_wrist,,single,single
+base/01-piper-n10,1,1,piper,base,test,feed,nominal,jitter,6452910,head + robotwin_wrist,,single,single
+base/01-piper-n11,1,1,piper,base,test,feed,nominal,jitter,6452911,head + robotwin_wrist,,single,single
+base/01-piper-n12,1,1,piper,base,test,feed,nominal,jitter,6452912,head + robotwin_wrist,,single,single
+base/01-piper-n13,1,1,piper,base,test,feed,nominal,jitter,6452913,head + robotwin_wrist,,single,single
+base/01-piper-n14,1,1,piper,base,test,feed,nominal,jitter,6452914,head + robotwin_wrist,,single,single
+base/01-piper-n15,1,1,piper,base,test,feed,nominal,jitter,6452915,head + robotwin_wrist,,single,single
+base/01-piper-n16,1,1,piper,base,test,feed,nominal,jitter,6452916,head + robotwin_wrist,,single,single
+base/01-piper-n17,1,1,piper,base,test,feed,nominal,jitter,6452917,head + robotwin_wrist,,single,single
+base/01-piper-n18,1,1,piper,base,test,feed,nominal,jitter,6452918,head + robotwin_wrist,,single,single
+base/01-piper-n19,1,1,piper,base,test,feed,nominal,jitter,6452919,head + robotwin_wrist,,single,single
+base/01-l5-n00,1,1,l5,base,dev,feed,nominal,jitter,6452900,head + wrist_cam,,single,single
+base/01-l5-n01,1,1,l5,base,dev,feed,nominal,jitter,6452901,head + wrist_cam,,single,single
+base/01-l5-n02,1,1,l5,base,dev,feed,nominal,jitter,6452902,head + wrist_cam,,single,single
+base/01-l5-n03,1,1,l5,base,dev,feed,nominal,jitter,6452903,head + wrist_cam,,single,single
+base/01-l5-n04,1,1,l5,base,val,feed,nominal,jitter,6452904,head + wrist_cam,,single,single
+base/01-l5-n05,1,1,l5,base,val,feed,nominal,jitter,6452905,head + wrist_cam,,single,single
+base/01-l5-n06,1,1,l5,base,val,feed,nominal,jitter,6452906,head + wrist_cam,,single,single
+base/01-l5-n07,1,1,l5,base,val,feed,nominal,jitter,6452907,head + wrist_cam,,single,single
+base/01-l5-n08,1,1,l5,base,test,feed,nominal,jitter,6452908,head + wrist_cam,,single,single
+base/01-l5-n09,1,1,l5,base,test,feed,nominal,jitter,6452909,head + wrist_cam,,single,single
+base/01-l5-n10,1,1,l5,base,test,feed,nominal,jitter,6452910,head + wrist_cam,,single,single
+base/01-l5-n11,1,1,l5,base,test,feed,nominal,jitter,6452911,head + wrist_cam,,single,single
+base/01-l5-n12,1,1,l5,base,test,feed,nominal,jitter,6452912,head + wrist_cam,,single,single
+base/01-l5-n13,1,1,l5,base,test,feed,nominal,jitter,6452913,head + wrist_cam,,single,single
+base/01-l5-n14,1,1,l5,base,test,feed,nominal,jitter,6452914,head + wrist_cam,,single,single
+base/01-l5-n15,1,1,l5,base,test,feed,nominal,jitter,6452915,head + wrist_cam,,single,single
+base/01-l5-n16,1,1,l5,base,test,feed,nominal,jitter,6452916,head + wrist_cam,,single,single
+base/01-l5-n17,1,1,l5,base,test,feed,nominal,jitter,6452917,head + wrist_cam,,single,single
+base/01-l5-n18,1,1,l5,base,test,feed,nominal,jitter,6452918,head + wrist_cam,,single,single
+base/01-l5-n19,1,1,l5,base,test,feed,nominal,jitter,6452919,head + wrist_cam,,single,single
+base/01-panda-n00,1,1,panda,base,dev,feed,nominal,jitter,6452900,head + robotwin_wrist,,single,single
+base/01-panda-n01,1,1,panda,base,dev,feed,nominal,jitter,6452901,head + robotwin_wrist,,single,single
+base/01-panda-n02,1,1,panda,base,dev,feed,nominal,jitter,6452902,head + robotwin_wrist,,single,single
+base/01-panda-n03,1,1,panda,base,dev,feed,nominal,jitter,6452903,head + robotwin_wrist,,single,single
+base/01-panda-n04,1,1,panda,base,val,feed,nominal,jitter,6452904,head + robotwin_wrist,,single,single
+base/01-panda-n05,1,1,panda,base,val,feed,nominal,jitter,6452905,head + robotwin_wrist,,single,single
+base/01-panda-n06,1,1,panda,base,val,feed,nominal,jitter,6452906,head + robotwin_wrist,,single,single
+base/01-panda-n07,1,1,panda,base,val,feed,nominal,jitter,6452907,head + robotwin_wrist,,single,single
+base/01-panda-n08,1,1,panda,base,test,feed,nominal,jitter,6452908,head + robotwin_wrist,,single,single
+base/01-panda-n09,1,1,panda,base,test,feed,nominal,jitter,6452909,head + robotwin_wrist,,single,single
+base/01-panda-n10,1,1,panda,base,test,feed,nominal,jitter,6452910,head + robotwin_wrist,,single,single
+base/01-panda-n11,1,1,panda,base,test,feed,nominal,jitter,6452911,head + robotwin_wrist,,single,single
+base/01-panda-n12,1,1,panda,base,test,feed,nominal,jitter,6452912,head + robotwin_wrist,,single,single
+base/01-panda-n13,1,1,panda,base,test,feed,nominal,jitter,6452913,head + robotwin_wrist,,single,single
+base/01-panda-n14,1,1,panda,base,test,feed,nominal,jitter,6452914,head + robotwin_wrist,,single,single
+base/01-panda-n15,1,1,panda,base,test,feed,nominal,jitter,6452915,head + robotwin_wrist,,single,single
+base/01-panda-n16,1,1,panda,base,test,feed,nominal,jitter,6452916,head + robotwin_wrist,,single,single
+base/01-panda-n17,1,1,panda,base,test,feed,nominal,jitter,6452917,head + robotwin_wrist,,single,single
+base/01-panda-n18,1,1,panda,base,test,feed,nominal,jitter,6452918,head + robotwin_wrist,,single,single
+base/01-panda-n19,1,1,panda,base,test,feed,nominal,jitter,6452919,head + robotwin_wrist,,single,single
+base/02-ac-n00,2,2,ac,base,dev,feed,nominal,jitter,6453000,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n01,2,2,ac,base,dev,feed,nominal,jitter,6453001,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n02,2,2,ac,base,dev,feed,nominal,jitter,6453002,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n03,2,2,ac,base,dev,feed,nominal,jitter,6453003,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n04,2,2,ac,base,val,feed,nominal,jitter,6453004,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n05,2,2,ac,base,val,feed,nominal,jitter,6453005,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n06,2,2,ac,base,val,feed,nominal,jitter,6453006,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n07,2,2,ac,base,val,feed,nominal,jitter,6453007,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n08,2,2,ac,base,test,feed,nominal,jitter,6453008,head + left_wrist + right_wrist,,left,left right
+base/02-ac-s08,2,2,ac,base,stress,feed,inverted,jitter,6453008,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n09,2,2,ac,base,test,feed,nominal,jitter,6453009,head + left_wrist + right_wrist,,left,left right
+base/02-ac-s09,2,2,ac,base,stress,feed,inverted,jitter,6453009,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n10,2,2,ac,base,test,feed,nominal,jitter,6453010,head + left_wrist + right_wrist,,left,left right
+base/02-ac-s10,2,2,ac,base,stress,feed,inverted,jitter,6453010,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n11,2,2,ac,base,test,feed,nominal,jitter,6453011,head + left_wrist + right_wrist,,left,left right
+base/02-ac-s11,2,2,ac,base,stress,feed,inverted,jitter,6453011,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n12,2,2,ac,base,test,feed,nominal,jitter,6453012,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n13,2,2,ac,base,test,feed,nominal,jitter,6453013,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n14,2,2,ac,base,test,feed,nominal,jitter,6453014,head + left_wrist + right_wrist,,left,left right
+base/02-ac-n15,2,2,ac,base,test,feed,nominal,jitter,6453015,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n00,3,3,ac,base,dev,feed,nominal,jitter,6453100,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n01,3,3,ac,base,dev,feed,nominal,jitter,6453101,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n02,3,3,ac,base,dev,feed,nominal,jitter,6453102,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n03,3,3,ac,base,dev,feed,nominal,jitter,6453103,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n04,3,3,ac,base,val,feed,nominal,jitter,6453104,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n05,3,3,ac,base,val,feed,nominal,jitter,6453105,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n06,3,3,ac,base,val,feed,nominal,jitter,6453106,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n07,3,3,ac,base,val,feed,nominal,jitter,6453107,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n08,3,3,ac,base,test,feed,nominal,jitter,6453108,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n09,3,3,ac,base,test,feed,nominal,jitter,6453109,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n10,3,3,ac,base,test,feed,nominal,jitter,6453110,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n11,3,3,ac,base,test,feed,nominal,jitter,6453111,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n12,3,3,ac,base,test,feed,nominal,jitter,6453112,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n13,3,3,ac,base,test,feed,nominal,jitter,6453113,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n14,3,3,ac,base,test,feed,nominal,jitter,6453114,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n15,3,3,ac,base,test,feed,nominal,jitter,6453115,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n16,3,3,ac,base,test,feed,nominal,jitter,6453116,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n17,3,3,ac,base,test,feed,nominal,jitter,6453117,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n18,3,3,ac,base,test,feed,nominal,jitter,6453118,head + left_wrist + right_wrist,,left,left right
+base/03-ac-n19,3,3,ac,base,test,feed,nominal,jitter,6453119,head + left_wrist + right_wrist,,left,left right
+base/04-ac-n00,4,4,ac,base,dev,feed,nominal,jitter,6453200,head + left_wrist + right_wrist,,right,right
+base/04-ac-n01,4,4,ac,base,dev,feed,nominal,jitter,6453201,head + left_wrist + right_wrist,,right,right
+base/04-ac-n02,4,4,ac,base,dev,feed,nominal,jitter,6453202,head + left_wrist + right_wrist,,right,right
+base/04-ac-n03,4,4,ac,base,dev,feed,nominal,jitter,6453203,head + left_wrist + right_wrist,,right,right
+base/04-ac-n04,4,4,ac,base,val,feed,nominal,jitter,6453204,head + left_wrist + right_wrist,,right,right
+base/04-ac-n05,4,4,ac,base,val,feed,nominal,jitter,6453205,head + left_wrist + right_wrist,,right,right
+base/04-ac-n06,4,4,ac,base,val,feed,nominal,jitter,6453206,head + left_wrist + right_wrist,,right,right
+base/04-ac-n07,4,4,ac,base,val,feed,nominal,jitter,6453207,head + left_wrist + right_wrist,,right,right
+base/04-ac-n08,4,4,ac,base,test,feed,nominal,jitter,6453208,head + left_wrist + right_wrist,,right,right
+base/04-ac-s08,4,4,ac,base,stress,feed,bore_030,jitter,6453208,head + left_wrist + right_wrist,,right,right
+base/04-ac-n09,4,4,ac,base,test,feed,nominal,jitter,6453209,head + left_wrist + right_wrist,,right,right
+base/04-ac-s09,4,4,ac,base,stress,feed,bore_045,jitter,6453209,head + left_wrist + right_wrist,,right,right
+base/04-ac-n10,4,4,ac,base,test,feed,nominal,jitter,6453210,head + left_wrist + right_wrist,,right,right
+base/04-ac-s10,4,4,ac,base,stress,feed,bore_100,jitter,6453210,head + left_wrist + right_wrist,,right,right
+base/04-ac-n11,4,4,ac,base,test,feed,nominal,jitter,6453211,head + left_wrist + right_wrist,,right,right
+base/04-ac-s11,4,4,ac,base,stress,feed,bore_150,jitter,6453211,head + left_wrist + right_wrist,,right,right
+base/04-ac-n12,4,4,ac,base,test,feed,nominal,jitter,6453212,head + left_wrist + right_wrist,,right,right
+base/04-ac-n13,4,4,ac,base,test,feed,nominal,jitter,6453213,head + left_wrist + right_wrist,,right,right
+base/04-ac-n14,4,4,ac,base,test,feed,nominal,jitter,6453214,head + left_wrist + right_wrist,,right,right
+base/04-ac-n15,4,4,ac,base,test,feed,nominal,jitter,6453215,head + left_wrist + right_wrist,,right,right
+base/05-ac-n00,4,5,ac,base,dev,feed,nominal,jitter,6453200,head + left_wrist + right_wrist,,right,right
+base/05-ac-n01,4,5,ac,base,dev,feed,nominal,jitter,6453201,head + left_wrist + right_wrist,,right,right
+base/05-ac-n02,4,5,ac,base,dev,feed,nominal,jitter,6453202,head + left_wrist + right_wrist,,right,right
+base/05-ac-n03,4,5,ac,base,dev,feed,nominal,jitter,6453203,head + left_wrist + right_wrist,,right,right
+base/05-ac-n04,4,5,ac,base,val,feed,nominal,jitter,6453204,head + left_wrist + right_wrist,,right,right
+base/05-ac-n05,4,5,ac,base,val,feed,nominal,jitter,6453205,head + left_wrist + right_wrist,,right,right
+base/05-ac-n06,4,5,ac,base,val,feed,nominal,jitter,6453206,head + left_wrist + right_wrist,,right,right
+base/05-ac-n07,4,5,ac,base,val,feed,nominal,jitter,6453207,head + left_wrist + right_wrist,,right,right
+base/05-ac-n08,4,5,ac,base,test,feed,nominal,jitter,6453208,head + left_wrist + right_wrist,,right,right
+base/05-ac-s08,4,5,ac,base,stress,feed,bore_030,jitter,6453208,head + left_wrist + right_wrist,,right,right
+base/05-ac-n09,4,5,ac,base,test,feed,nominal,jitter,6453209,head + left_wrist + right_wrist,,right,right
+base/05-ac-s09,4,5,ac,base,stress,feed,bore_045,jitter,6453209,head + left_wrist + right_wrist,,right,right
+base/05-ac-n10,4,5,ac,base,test,feed,nominal,jitter,6453210,head + left_wrist + right_wrist,,right,right
+base/05-ac-s10,4,5,ac,base,stress,feed,bore_100,jitter,6453210,head + left_wrist + right_wrist,,right,right
+base/05-ac-n11,4,5,ac,base,test,feed,nominal,jitter,6453211,head + left_wrist + right_wrist,,right,right
+base/05-ac-s11,4,5,ac,base,stress,feed,bore_150,jitter,6453211,head + left_wrist + right_wrist,,right,right
+base/05-ac-n12,4,5,ac,base,test,feed,nominal,jitter,6453212,head + left_wrist + right_wrist,,right,right
+base/05-ac-n13,4,5,ac,base,test,feed,nominal,jitter,6453213,head + left_wrist + right_wrist,,right,right
+base/05-ac-n14,4,5,ac,base,test,feed,nominal,jitter,6453214,head + left_wrist + right_wrist,,right,right
+base/05-ac-n15,4,5,ac,base,test,feed,nominal,jitter,6453215,head + left_wrist + right_wrist,,right,right
+base/06-ac-c0,4,6,ac,base,dev,handoff,nominal,fixture,0,head + left_wrist + right_wrist,,right,right
+base/06-ac-c1,4,6,ac,base,val,handoff,nominal,fixture,1,head + left_wrist + right_wrist,,right,right
+base/06-ac-c2,4,6,ac,base,test,handoff,nominal,fixture,2,head + left_wrist + right_wrist,,right,right
+base/06-ac-c3,4,6,ac,base,test,handoff,nominal,fixture,3,head + left_wrist + right_wrist,,right,right
+base/07-ac-c0,4,7,ac,base,dev,handoff,nominal,fixture,0,head + left_wrist + right_wrist,,right,right
+base/07-ac-c1,4,7,ac,base,val,handoff,nominal,fixture,1,head + left_wrist + right_wrist,,right,right
+base/07-ac-c2,4,7,ac,base,test,handoff,nominal,fixture,2,head + left_wrist + right_wrist,,right,right
+base/07-ac-c3,4,7,ac,base,test,handoff,nominal,fixture,3,head + left_wrist + right_wrist,,right,right
+base/08-ac-n00,4,8,ac,base,dev,feed,nominal,jitter,6453200,head + left_wrist + right_wrist,,right,right
+base/08-ac-n01,4,8,ac,base,dev,feed,nominal,jitter,6453201,head + left_wrist + right_wrist,,right,right
+base/08-ac-n02,4,8,ac,base,dev,feed,nominal,jitter,6453202,head + left_wrist + right_wrist,,right,right
+base/08-ac-n03,4,8,ac,base,dev,feed,nominal,jitter,6453203,head + left_wrist + right_wrist,,right,right
+base/08-ac-n04,4,8,ac,base,val,feed,nominal,jitter,6453204,head + left_wrist + right_wrist,,right,right
+base/08-ac-n05,4,8,ac,base,val,feed,nominal,jitter,6453205,head + left_wrist + right_wrist,,right,right
+base/08-ac-n06,4,8,ac,base,val,feed,nominal,jitter,6453206,head + left_wrist + right_wrist,,right,right
+base/08-ac-n07,4,8,ac,base,val,feed,nominal,jitter,6453207,head + left_wrist + right_wrist,,right,right
+base/08-ac-n08,4,8,ac,base,test,feed,nominal,jitter,6453208,head + left_wrist + right_wrist,,right,right
+base/08-ac-s08,4,8,ac,base,stress,feed,bore_030,jitter,6453208,head + left_wrist + right_wrist,,right,right
+base/08-ac-n09,4,8,ac,base,test,feed,nominal,jitter,6453209,head + left_wrist + right_wrist,,right,right
+base/08-ac-s09,4,8,ac,base,stress,feed,bore_045,jitter,6453209,head + left_wrist + right_wrist,,right,right
+base/08-ac-n10,4,8,ac,base,test,feed,nominal,jitter,6453210,head + left_wrist + right_wrist,,right,right
+base/08-ac-s10,4,8,ac,base,stress,feed,bore_100,jitter,6453210,head + left_wrist + right_wrist,,right,right
+base/08-ac-n11,4,8,ac,base,test,feed,nominal,jitter,6453211,head + left_wrist + right_wrist,,right,right
+base/08-ac-s11,4,8,ac,base,stress,feed,bore_150,jitter,6453211,head + left_wrist + right_wrist,,right,right
+base/08-ac-n12,4,8,ac,base,test,feed,nominal,jitter,6453212,head + left_wrist + right_wrist,,right,right
+base/08-ac-n13,4,8,ac,base,test,feed,nominal,jitter,6453213,head + left_wrist + right_wrist,,right,right
+base/08-ac-n14,4,8,ac,base,test,feed,nominal,jitter,6453214,head + left_wrist + right_wrist,,right,right
+base/08-ac-n15,4,8,ac,base,test,feed,nominal,jitter,6453215,head + left_wrist + right_wrist,,right,right
+base/09-ac-n00,5,9,ac,base,dev,feed,nominal,jitter,6453300,head + left_wrist + right_wrist,,left,left
+base/09-ac-n01,5,9,ac,base,dev,feed,nominal,jitter,6453301,head + left_wrist + right_wrist,,left,left
+base/09-ac-n02,5,9,ac,base,dev,feed,nominal,jitter,6453302,head + left_wrist + right_wrist,,left,left
+base/09-ac-n03,5,9,ac,base,dev,feed,nominal,jitter,6453303,head + left_wrist + right_wrist,,left,left
+base/09-ac-n04,5,9,ac,base,val,feed,nominal,jitter,6453304,head + left_wrist + right_wrist,,left,left
+base/09-ac-n05,5,9,ac,base,val,feed,nominal,jitter,6453305,head + left_wrist + right_wrist,,left,left
+base/09-ac-n06,5,9,ac,base,val,feed,nominal,jitter,6453306,head + left_wrist + right_wrist,,left,left
+base/09-ac-n07,5,9,ac,base,val,feed,nominal,jitter,6453307,head + left_wrist + right_wrist,,left,left
+base/09-ac-n08,5,9,ac,base,test,feed,nominal,jitter,6453308,head + left_wrist + right_wrist,,left,left
+base/09-ac-s08,5,9,ac,base,stress,feed,tight,jitter,6453308,head + left_wrist + right_wrist,,left,left
+base/09-ac-n09,5,9,ac,base,test,feed,nominal,jitter,6453309,head + left_wrist + right_wrist,,left,left
+base/09-ac-s09,5,9,ac,base,stress,feed,roomy,jitter,6453309,head + left_wrist + right_wrist,,left,left
+base/09-ac-n10,5,9,ac,base,test,feed,nominal,jitter,6453310,head + left_wrist + right_wrist,,left,left
+base/09-ac-s10,5,9,ac,base,stress,feed,tight,jitter,6453310,head + left_wrist + right_wrist,,left,left
+base/09-ac-n11,5,9,ac,base,test,feed,nominal,jitter,6453311,head + left_wrist + right_wrist,,left,left
+base/09-ac-s11,5,9,ac,base,stress,feed,roomy,jitter,6453311,head + left_wrist + right_wrist,,left,left
+base/09-ac-n12,5,9,ac,base,test,feed,nominal,jitter,6453312,head + left_wrist + right_wrist,,left,left
+base/09-ac-n13,5,9,ac,base,test,feed,nominal,jitter,6453313,head + left_wrist + right_wrist,,left,left
+base/09-ac-n14,5,9,ac,base,test,feed,nominal,jitter,6453314,head + left_wrist + right_wrist,,left,left
+base/09-ac-n15,5,9,ac,base,test,feed,nominal,jitter,6453315,head + left_wrist + right_wrist,,left,left
+base/10-ac-n00,6,10,ac,base,dev,feed,nominal,jitter,6453400,head + left_wrist + right_wrist,,both,both
+base/10-ac-n01,6,10,ac,base,dev,feed,nominal,jitter,6453401,head + left_wrist + right_wrist,,both,both
+base/10-ac-n02,6,10,ac,base,dev,feed,nominal,jitter,6453402,head + left_wrist + right_wrist,,both,both
+base/10-ac-n03,6,10,ac,base,dev,feed,nominal,jitter,6453403,head + left_wrist + right_wrist,,both,both
+base/10-ac-n04,6,10,ac,base,val,feed,nominal,jitter,6453404,head + left_wrist + right_wrist,,both,both
+base/10-ac-n05,6,10,ac,base,val,feed,nominal,jitter,6453405,head + left_wrist + right_wrist,,both,both
+base/10-ac-n06,6,10,ac,base,val,feed,nominal,jitter,6453406,head + left_wrist + right_wrist,,both,both
+base/10-ac-n07,6,10,ac,base,val,feed,nominal,jitter,6453407,head + left_wrist + right_wrist,,both,both
+base/10-ac-n08,6,10,ac,base,test,feed,nominal,jitter,6453408,head + left_wrist + right_wrist,,both,both
+base/10-ac-s08,6,10,ac,base,stress,feed,thin,jitter,6453408,head + left_wrist + right_wrist,,both,both
+base/10-ac-n09,6,10,ac,base,test,feed,nominal,jitter,6453409,head + left_wrist + right_wrist,,both,both
+base/10-ac-s09,6,10,ac,base,stress,feed,thick,jitter,6453409,head + left_wrist + right_wrist,,both,both
+base/10-ac-n10,6,10,ac,base,test,feed,nominal,jitter,6453410,head + left_wrist + right_wrist,,both,both
+base/10-ac-s10,6,10,ac,base,stress,feed,soft,jitter,6453410,head + left_wrist + right_wrist,,both,both
+base/10-ac-n11,6,10,ac,base,test,feed,nominal,jitter,6453411,head + left_wrist + right_wrist,,both,both
+base/10-ac-s11,6,10,ac,base,stress,feed,stiff,jitter,6453411,head + left_wrist + right_wrist,,both,both
+base/10-ac-n12,6,10,ac,base,test,feed,nominal,jitter,6453412,head + left_wrist + right_wrist,,both,both
+base/10-ac-n13,6,10,ac,base,test,feed,nominal,jitter,6453413,head + left_wrist + right_wrist,,both,both
+base/10-ac-n14,6,10,ac,base,test,feed,nominal,jitter,6453414,head + left_wrist + right_wrist,,both,both
+base/10-ac-n15,6,10,ac,base,test,feed,nominal,jitter,6453415,head + left_wrist + right_wrist,,both,both
+base/11-ac-n00,7,11,ac,base,dev,feed,nominal,jitter,6453500,head + left_wrist + right_wrist,,both,both
+base/11-ac-n01,7,11,ac,base,dev,feed,nominal,jitter,6453501,head + left_wrist + right_wrist,,both,both
+base/11-ac-n02,7,11,ac,base,dev,feed,nominal,jitter,6453502,head + left_wrist + right_wrist,,both,both
+base/11-ac-n03,7,11,ac,base,dev,feed,nominal,jitter,6453503,head + left_wrist + right_wrist,,both,both
+base/11-ac-n04,7,11,ac,base,val,feed,nominal,jitter,6453504,head + left_wrist + right_wrist,,both,both
+base/11-ac-n05,7,11,ac,base,val,feed,nominal,jitter,6453505,head + left_wrist + right_wrist,,both,both
+base/11-ac-n06,7,11,ac,base,val,feed,nominal,jitter,6453506,head + left_wrist + right_wrist,,both,both
+base/11-ac-n07,7,11,ac,base,val,feed,nominal,jitter,6453507,head + left_wrist + right_wrist,,both,both
+base/11-ac-n08,7,11,ac,base,test,feed,nominal,jitter,6453508,head + left_wrist + right_wrist,,both,both
+base/11-ac-s08,7,11,ac,base,stress,feed,snug_key,jitter,6453508,head + left_wrist + right_wrist,,both,both
+base/11-ac-n09,7,11,ac,base,test,feed,nominal,jitter,6453509,head + left_wrist + right_wrist,,both,both
+base/11-ac-s09,7,11,ac,base,stress,feed,relaxed_key,jitter,6453509,head + left_wrist + right_wrist,,both,both
+base/11-ac-n10,7,11,ac,base,test,feed,nominal,jitter,6453510,head + left_wrist + right_wrist,,both,both
+base/11-ac-s10,7,11,ac,base,stress,feed,thin,jitter,6453510,head + left_wrist + right_wrist,,both,both
+base/11-ac-n11,7,11,ac,base,test,feed,nominal,jitter,6453511,head + left_wrist + right_wrist,,both,both
+base/11-ac-s11,7,11,ac,base,stress,feed,boundary,jitter,6453511,head + left_wrist + right_wrist,,both,both
+base/11-ac-n12,7,11,ac,base,test,feed,nominal,jitter,6453512,head + left_wrist + right_wrist,,both,both
+base/11-ac-n13,7,11,ac,base,test,feed,nominal,jitter,6453513,head + left_wrist + right_wrist,,both,both
+base/11-ac-n14,7,11,ac,base,test,feed,nominal,jitter,6453514,head + left_wrist + right_wrist,,both,both
+base/11-ac-n15,7,11,ac,base,test,feed,nominal,jitter,6453515,head + left_wrist + right_wrist,,both,both
+base/12-ac-n00,8,12,ac,base,dev,feed,nominal,jitter,6453600,head + left_wrist + right_wrist,,both,both
+base/12-ac-n01,8,12,ac,base,dev,feed,nominal,jitter,6453601,head + left_wrist + right_wrist,,both,both
+base/12-ac-n02,8,12,ac,base,dev,feed,nominal,jitter,6453602,head + left_wrist + right_wrist,,both,both
+base/12-ac-n03,8,12,ac,base,dev,feed,nominal,jitter,6453603,head + left_wrist + right_wrist,,both,both
+base/12-ac-n04,8,12,ac,base,val,feed,nominal,jitter,6453604,head + left_wrist + right_wrist,,both,both
+base/12-ac-n05,8,12,ac,base,val,feed,nominal,jitter,6453605,head + left_wrist + right_wrist,,both,both
+base/12-ac-n06,8,12,ac,base,val,feed,nominal,jitter,6453606,head + left_wrist + right_wrist,,both,both
+base/12-ac-n07,8,12,ac,base,val,feed,nominal,jitter,6453607,head + left_wrist + right_wrist,,both,both
+base/12-ac-n08,8,12,ac,base,test,feed,nominal,jitter,6453608,head + left_wrist + right_wrist,,both,both
+base/12-ac-s08,8,12,ac,base,stress,feed,rail_348,jitter,6453608,head + left_wrist + right_wrist,,both,both
+base/12-ac-n09,8,12,ac,base,test,feed,nominal,jitter,6453609,head + left_wrist + right_wrist,,both,both
+base/12-ac-s09,8,12,ac,base,stress,feed,rail_352,jitter,6453609,head + left_wrist + right_wrist,,both,both
+base/12-ac-n10,8,12,ac,base,test,feed,nominal,jitter,6453610,head + left_wrist + right_wrist,,both,both
+base/12-ac-s10,8,12,ac,base,stress,feed,hard,jitter,6453610,head + left_wrist + right_wrist,,both,both
+base/12-ac-n11,8,12,ac,base,test,feed,nominal,jitter,6453611,head + left_wrist + right_wrist,,both,both
+base/12-ac-s11,8,12,ac,base,stress,feed,soft,jitter,6453611,head + left_wrist + right_wrist,,both,both
+base/12-ac-n12,8,12,ac,base,test,feed,nominal,jitter,6453612,head + left_wrist + right_wrist,,both,both
+base/12-ac-n13,8,12,ac,base,test,feed,nominal,jitter,6453613,head + left_wrist + right_wrist,,both,both
+base/12-ac-n14,8,12,ac,base,test,feed,nominal,jitter,6453614,head + left_wrist + right_wrist,,both,both
+base/12-ac-n15,8,12,ac,base,test,feed,nominal,jitter,6453615,head + left_wrist + right_wrist,,both,both
+base/13-ac-n00,9,13,ac,base,dev,feed,nominal,jitter,6453700,head + left_wrist + right_wrist,,both,both
+base/13-ac-n01,9,13,ac,base,dev,feed,nominal,jitter,6453701,head + left_wrist + right_wrist,,both,both
+base/13-ac-n02,9,13,ac,base,dev,feed,nominal,jitter,6453702,head + left_wrist + right_wrist,,both,both
+base/13-ac-n03,9,13,ac,base,dev,feed,nominal,jitter,6453703,head + left_wrist + right_wrist,,both,both
+base/13-ac-n04,9,13,ac,base,val,feed,nominal,jitter,6453704,head + left_wrist + right_wrist,,both,both
+base/13-ac-n05,9,13,ac,base,val,feed,nominal,jitter,6453705,head + left_wrist + right_wrist,,both,both
+base/13-ac-n06,9,13,ac,base,val,feed,nominal,jitter,6453706,head + left_wrist + right_wrist,,both,both
+base/13-ac-n07,9,13,ac,base,val,feed,nominal,jitter,6453707,head + left_wrist + right_wrist,,both,both
+base/13-ac-n08,9,13,ac,base,test,feed,nominal,jitter,6453708,head + left_wrist + right_wrist,,both,both
+base/13-ac-s08,9,13,ac,base,stress,feed,tight,jitter,6453708,head + left_wrist + right_wrist,,both,both
+base/13-ac-n09,9,13,ac,base,test,feed,nominal,jitter,6453709,head + left_wrist + right_wrist,,both,both
+base/13-ac-s09,9,13,ac,base,stress,feed,wide,jitter,6453709,head + left_wrist + right_wrist,,both,both
+base/13-ac-n10,9,13,ac,base,test,feed,nominal,jitter,6453710,head + left_wrist + right_wrist,,both,both
+base/13-ac-s10,9,13,ac,base,stress,feed,soft_leaf,jitter,6453710,head + left_wrist + right_wrist,,both,both
+base/13-ac-n11,9,13,ac,base,test,feed,nominal,jitter,6453711,head + left_wrist + right_wrist,,both,both
+base/13-ac-s11,9,13,ac,base,stress,feed,hard_leaf,jitter,6453711,head + left_wrist + right_wrist,,both,both
+base/13-ac-n12,9,13,ac,base,test,feed,nominal,jitter,6453712,head + left_wrist + right_wrist,,both,both
+base/13-ac-n13,9,13,ac,base,test,feed,nominal,jitter,6453713,head + left_wrist + right_wrist,,both,both
+base/13-ac-n14,9,13,ac,base,test,feed,nominal,jitter,6453714,head + left_wrist + right_wrist,,both,both
+base/13-ac-n15,9,13,ac,base,test,feed,nominal,jitter,6453715,head + left_wrist + right_wrist,,both,both
+base/14-ac-n00,9,14,ac,base,dev,feed,nominal,jitter,6453700,head + left_wrist + right_wrist,,both,both
+base/14-ac-n01,9,14,ac,base,dev,feed,nominal,jitter,6453701,head + left_wrist + right_wrist,,both,both
+base/14-ac-n02,9,14,ac,base,dev,feed,nominal,jitter,6453702,head + left_wrist + right_wrist,,both,both
+base/14-ac-n03,9,14,ac,base,dev,feed,nominal,jitter,6453703,head + left_wrist + right_wrist,,both,both
+base/14-ac-n04,9,14,ac,base,val,feed,nominal,jitter,6453704,head + left_wrist + right_wrist,,both,both
+base/14-ac-n05,9,14,ac,base,val,feed,nominal,jitter,6453705,head + left_wrist + right_wrist,,both,both
+base/14-ac-n06,9,14,ac,base,val,feed,nominal,jitter,6453706,head + left_wrist + right_wrist,,both,both
+base/14-ac-n07,9,14,ac,base,val,feed,nominal,jitter,6453707,head + left_wrist + right_wrist,,both,both
+base/14-ac-n08,9,14,ac,base,test,feed,nominal,jitter,6453708,head + left_wrist + right_wrist,,both,both
+base/14-ac-s08,9,14,ac,base,stress,feed,tight,jitter,6453708,head + left_wrist + right_wrist,,both,both
+base/14-ac-n09,9,14,ac,base,test,feed,nominal,jitter,6453709,head + left_wrist + right_wrist,,both,both
+base/14-ac-s09,9,14,ac,base,stress,feed,wide,jitter,6453709,head + left_wrist + right_wrist,,both,both
+base/14-ac-n10,9,14,ac,base,test,feed,nominal,jitter,6453710,head + left_wrist + right_wrist,,both,both
+base/14-ac-s10,9,14,ac,base,stress,feed,soft_leaf,jitter,6453710,head + left_wrist + right_wrist,,both,both
+base/14-ac-n11,9,14,ac,base,test,feed,nominal,jitter,6453711,head + left_wrist + right_wrist,,both,both
+base/14-ac-s11,9,14,ac,base,stress,feed,hard_leaf,jitter,6453711,head + left_wrist + right_wrist,,both,both
+base/14-ac-n12,9,14,ac,base,test,feed,nominal,jitter,6453712,head + left_wrist + right_wrist,,both,both
+base/14-ac-n13,9,14,ac,base,test,feed,nominal,jitter,6453713,head + left_wrist + right_wrist,,both,both
+base/14-ac-n14,9,14,ac,base,test,feed,nominal,jitter,6453714,head + left_wrist + right_wrist,,both,both
+base/14-ac-n15,9,14,ac,base,test,feed,nominal,jitter,6453715,head + left_wrist + right_wrist,,both,both
+base/15-ac-n00,10,15,ac,base,dev,feed,nominal,jitter,6453800,head + left_wrist + right_wrist,,both,both
+base/15-ac-n01,10,15,ac,base,dev,feed,nominal,jitter,6453801,head + left_wrist + right_wrist,,both,both
+base/15-ac-n02,10,15,ac,base,dev,feed,nominal,jitter,6453802,head + left_wrist + right_wrist,,both,both
+base/15-ac-n03,10,15,ac,base,dev,feed,nominal,jitter,6453803,head + left_wrist + right_wrist,,both,both
+base/15-ac-n04,10,15,ac,base,val,feed,nominal,jitter,6453804,head + left_wrist + right_wrist,,both,both
+base/15-ac-n05,10,15,ac,base,val,feed,nominal,jitter,6453805,head + left_wrist + right_wrist,,both,both
+base/15-ac-n06,10,15,ac,base,val,feed,nominal,jitter,6453806,head + left_wrist + right_wrist,,both,both
+base/15-ac-n07,10,15,ac,base,val,feed,nominal,jitter,6453807,head + left_wrist + right_wrist,,both,both
+base/15-ac-n08,10,15,ac,base,test,feed,nominal,jitter,6453808,head + left_wrist + right_wrist,,both,both
+base/15-ac-s08,10,15,ac,base,stress,feed,tight,jitter,6453808,head + left_wrist + right_wrist,,both,both
+base/15-ac-n09,10,15,ac,base,test,feed,nominal,jitter,6453809,head + left_wrist + right_wrist,,both,both
+base/15-ac-s09,10,15,ac,base,stress,feed,easy,jitter,6453809,head + left_wrist + right_wrist,,both,both
+base/15-ac-n10,10,15,ac,base,test,feed,nominal,jitter,6453810,head + left_wrist + right_wrist,,both,both
+base/15-ac-s10,10,15,ac,base,stress,feed,wide_channel,jitter,6453810,head + left_wrist + right_wrist,,both,both
+base/15-ac-n11,10,15,ac,base,test,feed,nominal,jitter,6453811,head + left_wrist + right_wrist,,both,both
+base/15-ac-s11,10,15,ac,base,stress,feed,soft,jitter,6453811,head + left_wrist + right_wrist,,both,both
+base/15-ac-n12,10,15,ac,base,test,feed,nominal,jitter,6453812,head + left_wrist + right_wrist,,both,both
+base/15-ac-n13,10,15,ac,base,test,feed,nominal,jitter,6453813,head + left_wrist + right_wrist,,both,both
+base/15-ac-n14,10,15,ac,base,test,feed,nominal,jitter,6453814,head + left_wrist + right_wrist,,both,both
+base/15-ac-n15,10,15,ac,base,test,feed,nominal,jitter,6453815,head + left_wrist + right_wrist,,both,both
+base/16-ac-n00,10,16,ac,base,dev,feed,nominal,jitter,6453800,head + left_wrist + right_wrist,,both,both
+base/16-ac-n01,10,16,ac,base,dev,feed,nominal,jitter,6453801,head + left_wrist + right_wrist,,both,both
+base/16-ac-n02,10,16,ac,base,dev,feed,nominal,jitter,6453802,head + left_wrist + right_wrist,,both,both
+base/16-ac-n03,10,16,ac,base,dev,feed,nominal,jitter,6453803,head + left_wrist + right_wrist,,both,both
+base/16-ac-n04,10,16,ac,base,val,feed,nominal,jitter,6453804,head + left_wrist + right_wrist,,both,both
+base/16-ac-n05,10,16,ac,base,val,feed,nominal,jitter,6453805,head + left_wrist + right_wrist,,both,both
+base/16-ac-n06,10,16,ac,base,val,feed,nominal,jitter,6453806,head + left_wrist + right_wrist,,both,both
+base/16-ac-n07,10,16,ac,base,val,feed,nominal,jitter,6453807,head + left_wrist + right_wrist,,both,both
+base/16-ac-n08,10,16,ac,base,test,feed,nominal,jitter,6453808,head + left_wrist + right_wrist,,both,both
+base/16-ac-s08,10,16,ac,base,stress,feed,tight,jitter,6453808,head + left_wrist + right_wrist,,both,both
+base/16-ac-n09,10,16,ac,base,test,feed,nominal,jitter,6453809,head + left_wrist + right_wrist,,both,both
+base/16-ac-s09,10,16,ac,base,stress,feed,easy,jitter,6453809,head + left_wrist + right_wrist,,both,both
+base/16-ac-n10,10,16,ac,base,test,feed,nominal,jitter,6453810,head + left_wrist + right_wrist,,both,both
+base/16-ac-s10,10,16,ac,base,stress,feed,wide_channel,jitter,6453810,head + left_wrist + right_wrist,,both,both
+base/16-ac-n11,10,16,ac,base,test,feed,nominal,jitter,6453811,head + left_wrist + right_wrist,,both,both
+base/16-ac-s11,10,16,ac,base,stress,feed,soft,jitter,6453811,head + left_wrist + right_wrist,,both,both
+base/16-ac-n12,10,16,ac,base,test,feed,nominal,jitter,6453812,head + left_wrist + right_wrist,,both,both
+base/16-ac-n13,10,16,ac,base,test,feed,nominal,jitter,6453813,head + left_wrist + right_wrist,,both,both
+base/16-ac-n14,10,16,ac,base,test,feed,nominal,jitter,6453814,head + left_wrist + right_wrist,,both,both
+base/16-ac-n15,10,16,ac,base,test,feed,nominal,jitter,6453815,head + left_wrist + right_wrist,,both,both
+base/17-ac-n00,10,17,ac,base,dev,feed,nominal,jitter,6453800,head + left_wrist + right_wrist,,both,both
+base/17-ac-n01,10,17,ac,base,dev,feed,nominal,jitter,6453801,head + left_wrist + right_wrist,,both,both
+base/17-ac-n02,10,17,ac,base,dev,feed,nominal,jitter,6453802,head + left_wrist + right_wrist,,both,both
+base/17-ac-n03,10,17,ac,base,dev,feed,nominal,jitter,6453803,head + left_wrist + right_wrist,,both,both
+base/17-ac-n04,10,17,ac,base,val,feed,nominal,jitter,6453804,head + left_wrist + right_wrist,,both,both
+base/17-ac-n05,10,17,ac,base,val,feed,nominal,jitter,6453805,head + left_wrist + right_wrist,,both,both
+base/17-ac-n06,10,17,ac,base,val,feed,nominal,jitter,6453806,head + left_wrist + right_wrist,,both,both
+base/17-ac-n07,10,17,ac,base,val,feed,nominal,jitter,6453807,head + left_wrist + right_wrist,,both,both
+base/17-ac-n08,10,17,ac,base,test,feed,nominal,jitter,6453808,head + left_wrist + right_wrist,,both,both
+base/17-ac-s08,10,17,ac,base,stress,feed,tight,jitter,6453808,head + left_wrist + right_wrist,,both,both
+base/17-ac-n09,10,17,ac,base,test,feed,nominal,jitter,6453809,head + left_wrist + right_wrist,,both,both
+base/17-ac-s09,10,17,ac,base,stress,feed,easy,jitter,6453809,head + left_wrist + right_wrist,,both,both
+base/17-ac-n10,10,17,ac,base,test,feed,nominal,jitter,6453810,head + left_wrist + right_wrist,,both,both
+base/17-ac-s10,10,17,ac,base,stress,feed,wide_channel,jitter,6453810,head + left_wrist + right_wrist,,both,both
+base/17-ac-n11,10,17,ac,base,test,feed,nominal,jitter,6453811,head + left_wrist + right_wrist,,both,both
+base/17-ac-s11,10,17,ac,base,stress,feed,soft,jitter,6453811,head + left_wrist + right_wrist,,both,both
+base/17-ac-n12,10,17,ac,base,test,feed,nominal,jitter,6453812,head + left_wrist + right_wrist,,both,both
+base/17-ac-n13,10,17,ac,base,test,feed,nominal,jitter,6453813,head + left_wrist + right_wrist,,both,both
+base/17-ac-n14,10,17,ac,base,test,feed,nominal,jitter,6453814,head + left_wrist + right_wrist,,both,both
+base/17-ac-n15,10,17,ac,base,test,feed,nominal,jitter,6453815,head + left_wrist + right_wrist,,both,both
+base/18-ac-n00,11,18,ac,base,dev,feed,nominal,jitter,6453900,head + left_wrist + right_wrist,,both,both
+base/18-ac-n01,11,18,ac,base,dev,feed,nominal,jitter,6453901,head + left_wrist + right_wrist,,both,both
+base/18-ac-n02,11,18,ac,base,dev,feed,nominal,jitter,6453902,head + left_wrist + right_wrist,,both,both
+base/18-ac-n03,11,18,ac,base,dev,feed,nominal,jitter,6453903,head + left_wrist + right_wrist,,both,both
+base/18-ac-n04,11,18,ac,base,val,feed,nominal,jitter,6453904,head + left_wrist + right_wrist,,both,both
+base/18-ac-n05,11,18,ac,base,val,feed,nominal,jitter,6453905,head + left_wrist + right_wrist,,both,both
+base/18-ac-n06,11,18,ac,base,val,feed,nominal,jitter,6453906,head + left_wrist + right_wrist,,both,both
+base/18-ac-n07,11,18,ac,base,val,feed,nominal,jitter,6453907,head + left_wrist + right_wrist,,both,both
+base/18-ac-n08,11,18,ac,base,test,feed,nominal,jitter,6453908,head + left_wrist + right_wrist,,both,both
+base/18-ac-s08,11,18,ac,base,stress,feed,dry,jitter,6453908,head + left_wrist + right_wrist,,both,both
+base/18-ac-n09,11,18,ac,base,test,feed,nominal,jitter,6453909,head + left_wrist + right_wrist,,both,both
+base/18-ac-s09,11,18,ac,base,stress,feed,oiled,jitter,6453909,head + left_wrist + right_wrist,,both,both
+base/18-ac-n10,11,18,ac,base,test,feed,nominal,jitter,6453910,head + left_wrist + right_wrist,,both,both
+base/18-ac-s10,11,18,ac,base,stress,feed,deep,jitter,6453910,head + left_wrist + right_wrist,,both,both
+base/18-ac-n11,11,18,ac,base,test,feed,nominal,jitter,6453911,head + left_wrist + right_wrist,,both,both
+base/18-ac-s11,11,18,ac,base,stress,feed,narrow,jitter,6453911,head + left_wrist + right_wrist,,both,both
+base/18-ac-n12,11,18,ac,base,test,feed,nominal,jitter,6453912,head + left_wrist + right_wrist,,both,both
+base/18-ac-n13,11,18,ac,base,test,feed,nominal,jitter,6453913,head + left_wrist + right_wrist,,both,both
+base/18-ac-n14,11,18,ac,base,test,feed,nominal,jitter,6453914,head + left_wrist + right_wrist,,both,both
+base/18-ac-n15,11,18,ac,base,test,feed,nominal,jitter,6453915,head + left_wrist + right_wrist,,both,both
+base/19-ac-n00,11,19,ac,base,dev,feed,nominal,jitter,6453900,head + left_wrist + right_wrist,,both,both
+base/19-ac-n01,11,19,ac,base,dev,feed,nominal,jitter,6453901,head + left_wrist + right_wrist,,both,both
+base/19-ac-n02,11,19,ac,base,dev,feed,nominal,jitter,6453902,head + left_wrist + right_wrist,,both,both
+base/19-ac-n03,11,19,ac,base,dev,feed,nominal,jitter,6453903,head + left_wrist + right_wrist,,both,both
+base/19-ac-n04,11,19,ac,base,val,feed,nominal,jitter,6453904,head + left_wrist + right_wrist,,both,both
+base/19-ac-n05,11,19,ac,base,val,feed,nominal,jitter,6453905,head + left_wrist + right_wrist,,both,both
+base/19-ac-n06,11,19,ac,base,val,feed,nominal,jitter,6453906,head + left_wrist + right_wrist,,both,both
+base/19-ac-n07,11,19,ac,base,val,feed,nominal,jitter,6453907,head + left_wrist + right_wrist,,both,both
+base/19-ac-n08,11,19,ac,base,test,feed,nominal,jitter,6453908,head + left_wrist + right_wrist,,both,both
+base/19-ac-s08,11,19,ac,base,stress,feed,dry,jitter,6453908,head + left_wrist + right_wrist,,both,both
+base/19-ac-n09,11,19,ac,base,test,feed,nominal,jitter,6453909,head + left_wrist + right_wrist,,both,both
+base/19-ac-s09,11,19,ac,base,stress,feed,oiled,jitter,6453909,head + left_wrist + right_wrist,,both,both
+base/19-ac-n10,11,19,ac,base,test,feed,nominal,jitter,6453910,head + left_wrist + right_wrist,,both,both
+base/19-ac-s10,11,19,ac,base,stress,feed,deep,jitter,6453910,head + left_wrist + right_wrist,,both,both
+base/19-ac-n11,11,19,ac,base,test,feed,nominal,jitter,6453911,head + left_wrist + right_wrist,,both,both
+base/19-ac-s11,11,19,ac,base,stress,feed,narrow,jitter,6453911,head + left_wrist + right_wrist,,both,both
+base/19-ac-n12,11,19,ac,base,test,feed,nominal,jitter,6453912,head + left_wrist + right_wrist,,both,both
+base/19-ac-n13,11,19,ac,base,test,feed,nominal,jitter,6453913,head + left_wrist + right_wrist,,both,both
+base/19-ac-n14,11,19,ac,base,test,feed,nominal,jitter,6453914,head + left_wrist + right_wrist,,both,both
+base/19-ac-n15,11,19,ac,base,test,feed,nominal,jitter,6453915,head + left_wrist + right_wrist,,both,both
+base/20-ac-n00,11,20,ac,base,dev,feed,nominal,r070,6453900,head + left_wrist + right_wrist,,both,both
+base/20-ac-n01,11,20,ac,base,dev,feed,nominal,r070,6453901,head + left_wrist + right_wrist,,both,both
+base/20-ac-n02,11,20,ac,base,dev,feed,nominal,r070,6453902,head + left_wrist + right_wrist,,both,both
+base/20-ac-n03,11,20,ac,base,dev,feed,nominal,r070,6453903,head + left_wrist + right_wrist,,both,both
+base/20-ac-n04,11,20,ac,base,val,feed,nominal,r070,6453904,head + left_wrist + right_wrist,,both,both
+base/20-ac-n05,11,20,ac,base,val,feed,nominal,r070,6453905,head + left_wrist + right_wrist,,both,both
+base/20-ac-n06,11,20,ac,base,val,feed,nominal,r070,6453906,head + left_wrist + right_wrist,,both,both
+base/20-ac-n07,11,20,ac,base,val,feed,nominal,r070,6453907,head + left_wrist + right_wrist,,both,both
+base/20-ac-n08,11,20,ac,base,test,feed,nominal,r070,6453908,head + left_wrist + right_wrist,,both,both
+base/20-ac-s08,11,20,ac,base,stress,feed,nominal,r120,6453908,head + left_wrist + right_wrist,,both,both
+base/20-ac-n09,11,20,ac,base,test,feed,nominal,r070,6453909,head + left_wrist + right_wrist,,both,both
+base/20-ac-s09,11,20,ac,base,stress,feed,nominal,r200,6453909,head + left_wrist + right_wrist,,both,both
+base/20-ac-n10,11,20,ac,base,test,feed,nominal,r070,6453910,head + left_wrist + right_wrist,,both,both
+base/20-ac-s10,11,20,ac,base,stress,feed,nominal,r120,6453910,head + left_wrist + right_wrist,,both,both
+base/20-ac-n11,11,20,ac,base,test,feed,nominal,r070,6453911,head + left_wrist + right_wrist,,both,both
+base/20-ac-s11,11,20,ac,base,stress,feed,nominal,r200,6453911,head + left_wrist + right_wrist,,both,both
+base/20-ac-n12,11,20,ac,base,test,feed,nominal,r070,6453912,head + left_wrist + right_wrist,,both,both
+base/20-ac-n13,11,20,ac,base,test,feed,nominal,r070,6453913,head + left_wrist + right_wrist,,both,both
+base/20-ac-n14,11,20,ac,base,test,feed,nominal,r070,6453914,head + left_wrist + right_wrist,,both,both
+base/20-ac-n15,11,20,ac,base,test,feed,nominal,r070,6453915,head + left_wrist + right_wrist,,both,both
+base/21-ac-n00,12,21,ac,base,dev,feed,nominal,jitter,6454000,head + left_wrist + right_wrist,,both,both
+base/21-ac-n01,12,21,ac,base,dev,feed,nominal,jitter,6454001,head + left_wrist + right_wrist,,both,both
+base/21-ac-n02,12,21,ac,base,dev,feed,nominal,jitter,6454002,head + left_wrist + right_wrist,,both,both
+base/21-ac-n03,12,21,ac,base,dev,feed,nominal,jitter,6454003,head + left_wrist + right_wrist,,both,both
+base/21-ac-n04,12,21,ac,base,val,feed,nominal,jitter,6454004,head + left_wrist + right_wrist,,both,both
+base/21-ac-n05,12,21,ac,base,val,feed,nominal,jitter,6454005,head + left_wrist + right_wrist,,both,both
+base/21-ac-n06,12,21,ac,base,val,feed,nominal,jitter,6454006,head + left_wrist + right_wrist,,both,both
+base/21-ac-n07,12,21,ac,base,val,feed,nominal,jitter,6454007,head + left_wrist + right_wrist,,both,both
+base/21-ac-n08,12,21,ac,base,test,feed,nominal,jitter,6454008,head + left_wrist + right_wrist,,both,both
+base/21-ac-s08,12,21,ac,base,stress,feed,soft,jitter,6454008,head + left_wrist + right_wrist,,both,both
+base/21-ac-n09,12,21,ac,base,test,feed,nominal,jitter,6454009,head + left_wrist + right_wrist,,both,both
+base/21-ac-s09,12,21,ac,base,stress,feed,hard,jitter,6454009,head + left_wrist + right_wrist,,both,both
+base/21-ac-n10,12,21,ac,base,test,feed,nominal,jitter,6454010,head + left_wrist + right_wrist,,both,both
+base/21-ac-s10,12,21,ac,base,stress,feed,thin,jitter,6454010,head + left_wrist + right_wrist,,both,both
+base/21-ac-n11,12,21,ac,base,test,feed,nominal,jitter,6454011,head + left_wrist + right_wrist,,both,both
+base/21-ac-s11,12,21,ac,base,stress,feed,thick,jitter,6454011,head + left_wrist + right_wrist,,both,both
+base/21-ac-n12,12,21,ac,base,test,feed,nominal,jitter,6454012,head + left_wrist + right_wrist,,both,both
+base/21-ac-n13,12,21,ac,base,test,feed,nominal,jitter,6454013,head + left_wrist + right_wrist,,both,both
+base/21-ac-n14,12,21,ac,base,test,feed,nominal,jitter,6454014,head + left_wrist + right_wrist,,both,both
+base/21-ac-n15,12,21,ac,base,test,feed,nominal,jitter,6454015,head + left_wrist + right_wrist,,both,both
+base/22-ac-n00,12,22,ac,base,dev,feed,nominal,jitter,6454000,head + left_wrist + right_wrist,,both,both
+base/22-ac-n01,12,22,ac,base,dev,feed,nominal,jitter,6454001,head + left_wrist + right_wrist,,both,both
+base/22-ac-n02,12,22,ac,base,dev,feed,nominal,jitter,6454002,head + left_wrist + right_wrist,,both,both
+base/22-ac-n03,12,22,ac,base,dev,feed,nominal,jitter,6454003,head + left_wrist + right_wrist,,both,both
+base/22-ac-n04,12,22,ac,base,val,feed,nominal,jitter,6454004,head + left_wrist + right_wrist,,both,both
+base/22-ac-n05,12,22,ac,base,val,feed,nominal,jitter,6454005,head + left_wrist + right_wrist,,both,both
+base/22-ac-n06,12,22,ac,base,val,feed,nominal,jitter,6454006,head + left_wrist + right_wrist,,both,both
+base/22-ac-n07,12,22,ac,base,val,feed,nominal,jitter,6454007,head + left_wrist + right_wrist,,both,both
+base/22-ac-n08,12,22,ac,base,test,feed,nominal,jitter,6454008,head + left_wrist + right_wrist,,both,both
+base/22-ac-s08,12,22,ac,base,stress,feed,soft,jitter,6454008,head + left_wrist + right_wrist,,both,both
+base/22-ac-n09,12,22,ac,base,test,feed,nominal,jitter,6454009,head + left_wrist + right_wrist,,both,both
+base/22-ac-s09,12,22,ac,base,stress,feed,hard,jitter,6454009,head + left_wrist + right_wrist,,both,both
+base/22-ac-n10,12,22,ac,base,test,feed,nominal,jitter,6454010,head + left_wrist + right_wrist,,both,both
+base/22-ac-s10,12,22,ac,base,stress,feed,thin,jitter,6454010,head + left_wrist + right_wrist,,both,both
+base/22-ac-n11,12,22,ac,base,test,feed,nominal,jitter,6454011,head + left_wrist + right_wrist,,both,both
+base/22-ac-s11,12,22,ac,base,stress,feed,thick,jitter,6454011,head + left_wrist + right_wrist,,both,both
+base/22-ac-n12,12,22,ac,base,test,feed,nominal,jitter,6454012,head + left_wrist + right_wrist,,both,both
+base/22-ac-n13,12,22,ac,base,test,feed,nominal,jitter,6454013,head + left_wrist + right_wrist,,both,both
+base/22-ac-n14,12,22,ac,base,test,feed,nominal,jitter,6454014,head + left_wrist + right_wrist,,both,both
+base/22-ac-n15,12,22,ac,base,test,feed,nominal,jitter,6454015,head + left_wrist + right_wrist,,both,both
+base/23-ac-n00,13,23,ac,base,dev,feed,nominal,jitter,6454100,head + left_wrist + right_wrist,,both,both
+base/23-ac-n01,13,23,ac,base,dev,feed,nominal,jitter,6454101,head + left_wrist + right_wrist,,both,both
+base/23-ac-n02,13,23,ac,base,dev,feed,nominal,jitter,6454102,head + left_wrist + right_wrist,,both,both
+base/23-ac-n03,13,23,ac,base,dev,feed,nominal,jitter,6454103,head + left_wrist + right_wrist,,both,both
+base/23-ac-n04,13,23,ac,base,val,feed,nominal,jitter,6454104,head + left_wrist + right_wrist,,both,both
+base/23-ac-n05,13,23,ac,base,val,feed,nominal,jitter,6454105,head + left_wrist + right_wrist,,both,both
+base/23-ac-n06,13,23,ac,base,val,feed,nominal,jitter,6454106,head + left_wrist + right_wrist,,both,both
+base/23-ac-n07,13,23,ac,base,val,feed,nominal,jitter,6454107,head + left_wrist + right_wrist,,both,both
+base/23-ac-n08,13,23,ac,base,test,feed,nominal,jitter,6454108,head + left_wrist + right_wrist,,both,both
+base/23-ac-s08,13,23,ac,base,stress,feed,weak,jitter,6454108,head + left_wrist + right_wrist,,both,both
+base/23-ac-n09,13,23,ac,base,test,feed,nominal,jitter,6454109,head + left_wrist + right_wrist,,both,both
+base/23-ac-s09,13,23,ac,base,stress,feed,firm,jitter,6454109,head + left_wrist + right_wrist,,both,both
+base/23-ac-n10,13,23,ac,base,test,feed,nominal,jitter,6454110,head + left_wrist + right_wrist,,both,both
+base/23-ac-s10,13,23,ac,base,stress,feed,loose,jitter,6454110,head + left_wrist + right_wrist,,both,both
+base/23-ac-n11,13,23,ac,base,test,feed,nominal,jitter,6454111,head + left_wrist + right_wrist,,both,both
+base/23-ac-s11,13,23,ac,base,stress,feed,narrow,jitter,6454111,head + left_wrist + right_wrist,,both,both
+base/23-ac-n12,13,23,ac,base,test,feed,nominal,jitter,6454112,head + left_wrist + right_wrist,,both,both
+base/23-ac-n13,13,23,ac,base,test,feed,nominal,jitter,6454113,head + left_wrist + right_wrist,,both,both
+base/23-ac-n14,13,23,ac,base,test,feed,nominal,jitter,6454114,head + left_wrist + right_wrist,,both,both
+base/23-ac-n15,13,23,ac,base,test,feed,nominal,jitter,6454115,head + left_wrist + right_wrist,,both,both
+base/24-ac-n00,13,24,ac,base,dev,feed,nominal,jitter,6454100,head + left_wrist + right_wrist,,both,both
+base/24-ac-n01,13,24,ac,base,dev,feed,nominal,jitter,6454101,head + left_wrist + right_wrist,,both,both
+base/24-ac-n02,13,24,ac,base,dev,feed,nominal,jitter,6454102,head + left_wrist + right_wrist,,both,both
+base/24-ac-n03,13,24,ac,base,dev,feed,nominal,jitter,6454103,head + left_wrist + right_wrist,,both,both
+base/24-ac-n04,13,24,ac,base,val,feed,nominal,jitter,6454104,head + left_wrist + right_wrist,,both,both
+base/24-ac-n05,13,24,ac,base,val,feed,nominal,jitter,6454105,head + left_wrist + right_wrist,,both,both
+base/24-ac-n06,13,24,ac,base,val,feed,nominal,jitter,6454106,head + left_wrist + right_wrist,,both,both
+base/24-ac-n07,13,24,ac,base,val,feed,nominal,jitter,6454107,head + left_wrist + right_wrist,,both,both
+base/24-ac-n08,13,24,ac,base,test,feed,nominal,jitter,6454108,head + left_wrist + right_wrist,,both,both
+base/24-ac-s08,13,24,ac,base,stress,feed,weak,jitter,6454108,head + left_wrist + right_wrist,,both,both
+base/24-ac-n09,13,24,ac,base,test,feed,nominal,jitter,6454109,head + left_wrist + right_wrist,,both,both
+base/24-ac-s09,13,24,ac,base,stress,feed,firm,jitter,6454109,head + left_wrist + right_wrist,,both,both
+base/24-ac-n10,13,24,ac,base,test,feed,nominal,jitter,6454110,head + left_wrist + right_wrist,,both,both
+base/24-ac-s10,13,24,ac,base,stress,feed,loose,jitter,6454110,head + left_wrist + right_wrist,,both,both
+base/24-ac-n11,13,24,ac,base,test,feed,nominal,jitter,6454111,head + left_wrist + right_wrist,,both,both
+base/24-ac-s11,13,24,ac,base,stress,feed,narrow,jitter,6454111,head + left_wrist + right_wrist,,both,both
+base/24-ac-n12,13,24,ac,base,test,feed,nominal,jitter,6454112,head + left_wrist + right_wrist,,both,both
+base/24-ac-n13,13,24,ac,base,test,feed,nominal,jitter,6454113,head + left_wrist + right_wrist,,both,both
+base/24-ac-n14,13,24,ac,base,test,feed,nominal,jitter,6454114,head + left_wrist + right_wrist,,both,both
+base/24-ac-n15,13,24,ac,base,test,feed,nominal,jitter,6454115,head + left_wrist + right_wrist,,both,both
+base/25-ac-n00,13,25,ac,base,dev,feed,nominal,jitter,6454100,head + left_wrist + right_wrist,,both,both
+base/25-ac-n01,13,25,ac,base,dev,feed,nominal,jitter,6454101,head + left_wrist + right_wrist,,both,both
+base/25-ac-n02,13,25,ac,base,dev,feed,nominal,jitter,6454102,head + left_wrist + right_wrist,,both,both
+base/25-ac-n03,13,25,ac,base,dev,feed,nominal,jitter,6454103,head + left_wrist + right_wrist,,both,both
+base/25-ac-n04,13,25,ac,base,val,feed,nominal,jitter,6454104,head + left_wrist + right_wrist,,both,both
+base/25-ac-n05,13,25,ac,base,val,feed,nominal,jitter,6454105,head + left_wrist + right_wrist,,both,both
+base/25-ac-n06,13,25,ac,base,val,feed,nominal,jitter,6454106,head + left_wrist + right_wrist,,both,both
+base/25-ac-n07,13,25,ac,base,val,feed,nominal,jitter,6454107,head + left_wrist + right_wrist,,both,both
+base/25-ac-n08,13,25,ac,base,test,feed,nominal,jitter,6454108,head + left_wrist + right_wrist,,both,both
+base/25-ac-s08,13,25,ac,base,stress,feed,weak,jitter,6454108,head + left_wrist + right_wrist,,both,both
+base/25-ac-n09,13,25,ac,base,test,feed,nominal,jitter,6454109,head + left_wrist + right_wrist,,both,both
+base/25-ac-s09,13,25,ac,base,stress,feed,firm,jitter,6454109,head + left_wrist + right_wrist,,both,both
+base/25-ac-n10,13,25,ac,base,test,feed,nominal,jitter,6454110,head + left_wrist + right_wrist,,both,both
+base/25-ac-s10,13,25,ac,base,stress,feed,loose,jitter,6454110,head + left_wrist + right_wrist,,both,both
+base/25-ac-n11,13,25,ac,base,test,feed,nominal,jitter,6454111,head + left_wrist + right_wrist,,both,both
+base/25-ac-s11,13,25,ac,base,stress,feed,narrow,jitter,6454111,head + left_wrist + right_wrist,,both,both
+base/25-ac-n12,13,25,ac,base,test,feed,nominal,jitter,6454112,head + left_wrist + right_wrist,,both,both
+base/25-ac-n13,13,25,ac,base,test,feed,nominal,jitter,6454113,head + left_wrist + right_wrist,,both,both
+base/25-ac-n14,13,25,ac,base,test,feed,nominal,jitter,6454114,head + left_wrist + right_wrist,,both,both
+base/25-ac-n15,13,25,ac,base,test,feed,nominal,jitter,6454115,head + left_wrist + right_wrist,,both,both
+base/26-ac-n00,14,26,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,,both,both
+base/26-ac-n01,14,26,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,,both,both
+base/26-ac-n02,14,26,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,,both,both
+base/26-ac-n03,14,26,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,,both,both
+base/26-ac-n04,14,26,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,,both,both
+base/26-ac-n05,14,26,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,,both,both
+base/26-ac-n06,14,26,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,,both,both
+base/26-ac-n07,14,26,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,,both,both
+base/26-ac-n08,14,26,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/26-ac-s08,14,26,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/26-ac-n09,14,26,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/26-ac-s09,14,26,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/26-ac-n10,14,26,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/26-ac-s10,14,26,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/26-ac-n11,14,26,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/26-ac-s11,14,26,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/26-ac-n12,14,26,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,,both,both
+base/26-ac-n13,14,26,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,,both,both
+base/26-ac-n14,14,26,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,,both,both
+base/26-ac-n15,14,26,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,,both,both
+base/27-ac-n00,14,27,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,,both,both
+base/27-ac-n01,14,27,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,,both,both
+base/27-ac-n02,14,27,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,,both,both
+base/27-ac-n03,14,27,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,,both,both
+base/27-ac-n04,14,27,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,,both,both
+base/27-ac-n05,14,27,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,,both,both
+base/27-ac-n06,14,27,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,,both,both
+base/27-ac-n07,14,27,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,,both,both
+base/27-ac-n08,14,27,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/27-ac-s08,14,27,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/27-ac-n09,14,27,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/27-ac-s09,14,27,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/27-ac-n10,14,27,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/27-ac-s10,14,27,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/27-ac-n11,14,27,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/27-ac-s11,14,27,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/27-ac-n12,14,27,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,,both,both
+base/27-ac-n13,14,27,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,,both,both
+base/27-ac-n14,14,27,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,,both,both
+base/27-ac-n15,14,27,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,,both,both
+base/28-ac-n00,14,28,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,,both,both
+base/28-ac-n01,14,28,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,,both,both
+base/28-ac-n02,14,28,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,,both,both
+base/28-ac-n03,14,28,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,,both,both
+base/28-ac-n04,14,28,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,,both,both
+base/28-ac-n05,14,28,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,,both,both
+base/28-ac-n06,14,28,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,,both,both
+base/28-ac-n07,14,28,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,,both,both
+base/28-ac-n08,14,28,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/28-ac-s08,14,28,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/28-ac-n09,14,28,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/28-ac-s09,14,28,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/28-ac-n10,14,28,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/28-ac-s10,14,28,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/28-ac-n11,14,28,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/28-ac-s11,14,28,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/28-ac-n12,14,28,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,,both,both
+base/28-ac-n13,14,28,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,,both,both
+base/28-ac-n14,14,28,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,,both,both
+base/28-ac-n15,14,28,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,,both,both
+base/29-ac-n00,14,29,ac,base,dev,feed,nominal,jitter,6454200,head + left_wrist + right_wrist,,both,both
+base/29-ac-n01,14,29,ac,base,dev,feed,nominal,jitter,6454201,head + left_wrist + right_wrist,,both,both
+base/29-ac-n02,14,29,ac,base,dev,feed,nominal,jitter,6454202,head + left_wrist + right_wrist,,both,both
+base/29-ac-n03,14,29,ac,base,dev,feed,nominal,jitter,6454203,head + left_wrist + right_wrist,,both,both
+base/29-ac-n04,14,29,ac,base,val,feed,nominal,jitter,6454204,head + left_wrist + right_wrist,,both,both
+base/29-ac-n05,14,29,ac,base,val,feed,nominal,jitter,6454205,head + left_wrist + right_wrist,,both,both
+base/29-ac-n06,14,29,ac,base,val,feed,nominal,jitter,6454206,head + left_wrist + right_wrist,,both,both
+base/29-ac-n07,14,29,ac,base,val,feed,nominal,jitter,6454207,head + left_wrist + right_wrist,,both,both
+base/29-ac-n08,14,29,ac,base,test,feed,nominal,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/29-ac-s08,14,29,ac,base,stress,feed,slim,jitter,6454208,head + left_wrist + right_wrist,,both,both
+base/29-ac-n09,14,29,ac,base,test,feed,nominal,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/29-ac-s09,14,29,ac,base,stress,feed,thick,jitter,6454209,head + left_wrist + right_wrist,,both,both
+base/29-ac-n10,14,29,ac,base,test,feed,nominal,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/29-ac-s10,14,29,ac,base,stress,feed,deep,jitter,6454210,head + left_wrist + right_wrist,,both,both
+base/29-ac-n11,14,29,ac,base,test,feed,nominal,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/29-ac-s11,14,29,ac,base,stress,feed,hard,jitter,6454211,head + left_wrist + right_wrist,,both,both
+base/29-ac-n12,14,29,ac,base,test,feed,nominal,jitter,6454212,head + left_wrist + right_wrist,,both,both
+base/29-ac-n13,14,29,ac,base,test,feed,nominal,jitter,6454213,head + left_wrist + right_wrist,,both,both
+base/29-ac-n14,14,29,ac,base,test,feed,nominal,jitter,6454214,head + left_wrist + right_wrist,,both,both
+base/29-ac-n15,14,29,ac,base,test,feed,nominal,jitter,6454215,head + left_wrist + right_wrist,,both,both
+base/30-ac-n00,15,30,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,,both,both
+base/30-ac-n01,15,30,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,,both,both
+base/30-ac-n02,15,30,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,,both,both
+base/30-ac-n03,15,30,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,,both,both
+base/30-ac-n04,15,30,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,,both,both
+base/30-ac-n05,15,30,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,,both,both
+base/30-ac-n06,15,30,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,,both,both
+base/30-ac-n07,15,30,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,,both,both
+base/30-ac-n08,15,30,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/30-ac-s08,15,30,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/30-ac-n09,15,30,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/30-ac-s09,15,30,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/30-ac-n10,15,30,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/30-ac-s10,15,30,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/30-ac-n11,15,30,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/30-ac-s11,15,30,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/30-ac-n12,15,30,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,,both,both
+base/30-ac-n13,15,30,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,,both,both
+base/30-ac-n14,15,30,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,,both,both
+base/30-ac-n15,15,30,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,,both,both
+base/31-ac-n00,15,31,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,,both,both
+base/31-ac-n01,15,31,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,,both,both
+base/31-ac-n02,15,31,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,,both,both
+base/31-ac-n03,15,31,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,,both,both
+base/31-ac-n04,15,31,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,,both,both
+base/31-ac-n05,15,31,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,,both,both
+base/31-ac-n06,15,31,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,,both,both
+base/31-ac-n07,15,31,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,,both,both
+base/31-ac-n08,15,31,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/31-ac-s08,15,31,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/31-ac-n09,15,31,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/31-ac-s09,15,31,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/31-ac-n10,15,31,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/31-ac-s10,15,31,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/31-ac-n11,15,31,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/31-ac-s11,15,31,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/31-ac-n12,15,31,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,,both,both
+base/31-ac-n13,15,31,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,,both,both
+base/31-ac-n14,15,31,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,,both,both
+base/31-ac-n15,15,31,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,,both,both
+base/32-ac-n00,15,32,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,,both,both
+base/32-ac-n01,15,32,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,,both,both
+base/32-ac-n02,15,32,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,,both,both
+base/32-ac-n03,15,32,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,,both,both
+base/32-ac-n04,15,32,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,,both,both
+base/32-ac-n05,15,32,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,,both,both
+base/32-ac-n06,15,32,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,,both,both
+base/32-ac-n07,15,32,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,,both,both
+base/32-ac-n08,15,32,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/32-ac-s08,15,32,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/32-ac-n09,15,32,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/32-ac-s09,15,32,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/32-ac-n10,15,32,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/32-ac-s10,15,32,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/32-ac-n11,15,32,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/32-ac-s11,15,32,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/32-ac-n12,15,32,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,,both,both
+base/32-ac-n13,15,32,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,,both,both
+base/32-ac-n14,15,32,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,,both,both
+base/32-ac-n15,15,32,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,,both,both
+base/33-ac-n00,15,33,ac,base,dev,feed,nominal,jitter,6454300,head + left_wrist + right_wrist,,both,both
+base/33-ac-n01,15,33,ac,base,dev,feed,nominal,jitter,6454301,head + left_wrist + right_wrist,,both,both
+base/33-ac-n02,15,33,ac,base,dev,feed,nominal,jitter,6454302,head + left_wrist + right_wrist,,both,both
+base/33-ac-n03,15,33,ac,base,dev,feed,nominal,jitter,6454303,head + left_wrist + right_wrist,,both,both
+base/33-ac-n04,15,33,ac,base,val,feed,nominal,jitter,6454304,head + left_wrist + right_wrist,,both,both
+base/33-ac-n05,15,33,ac,base,val,feed,nominal,jitter,6454305,head + left_wrist + right_wrist,,both,both
+base/33-ac-n06,15,33,ac,base,val,feed,nominal,jitter,6454306,head + left_wrist + right_wrist,,both,both
+base/33-ac-n07,15,33,ac,base,val,feed,nominal,jitter,6454307,head + left_wrist + right_wrist,,both,both
+base/33-ac-n08,15,33,ac,base,test,feed,nominal,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/33-ac-s08,15,33,ac,base,stress,feed,d-19,jitter,6454308,head + left_wrist + right_wrist,,both,both
+base/33-ac-n09,15,33,ac,base,test,feed,nominal,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/33-ac-s09,15,33,ac,base,stress,feed,d+19,jitter,6454309,head + left_wrist + right_wrist,,both,both
+base/33-ac-n10,15,33,ac,base,test,feed,nominal,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/33-ac-s10,15,33,ac,base,stress,feed,tight,jitter,6454310,head + left_wrist + right_wrist,,both,both
+base/33-ac-n11,15,33,ac,base,test,feed,nominal,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/33-ac-s11,15,33,ac,base,stress,feed,limit,jitter,6454311,head + left_wrist + right_wrist,,both,both
+base/33-ac-n12,15,33,ac,base,test,feed,nominal,jitter,6454312,head + left_wrist + right_wrist,,both,both
+base/33-ac-n13,15,33,ac,base,test,feed,nominal,jitter,6454313,head + left_wrist + right_wrist,,both,both
+base/33-ac-n14,15,33,ac,base,test,feed,nominal,jitter,6454314,head + left_wrist + right_wrist,,both,both
+base/33-ac-n15,15,33,ac,base,test,feed,nominal,jitter,6454315,head + left_wrist + right_wrist,,both,both
+usb_c/common/00/ac,2,2,ac,usb,matched,feed,nominal,common,0,head + left_wrist + right_wrist,,left,left
+usb_c/common/00/l5,2,2,l5,usb,matched,feed,nominal,common,0,head + wrist_cam,,single,single
+usb_c/common/00/piper,2,2,piper,usb,matched,feed,nominal,common,0,head + robotwin_wrist,,single,single
+usb_c/common/00/panda,2,2,panda,usb,matched,feed,nominal,common,0,head + hand_camera,,single,single
+usb_c/common/01/ac,2,2,ac,usb,matched,feed,nominal,common,1,head + left_wrist + right_wrist,,right,left right
+usb_c/common/01/l5,2,2,l5,usb,matched,feed,nominal,common,1,head + wrist_cam,,single,single
+usb_c/common/01/piper,2,2,piper,usb,matched,feed,nominal,common,1,head + robotwin_wrist,,single,single
+usb_c/common/01/panda,2,2,panda,usb,matched,feed,nominal,common,1,head + hand_camera,,single,single
+usb_c/common/02/ac,2,2,ac,usb,matched,feed,nominal,common,2,head + left_wrist + right_wrist,,right,left right
+usb_c/common/02/l5,2,2,l5,usb,matched,feed,nominal,common,2,head + wrist_cam,,single,single
+usb_c/common/02/piper,2,2,piper,usb,matched,feed,nominal,common,2,head + robotwin_wrist,,single,single
+usb_c/common/02/panda,2,2,panda,usb,matched,feed,nominal,common,2,head + hand_camera,,single,single
+usb_c/common/03/ac,2,2,ac,usb,matched,feed,nominal,common,3,head + left_wrist + right_wrist,,left,left
+usb_c/common/03/l5,2,2,l5,usb,matched,feed,nominal,common,3,head + wrist_cam,,single,single
+usb_c/common/03/piper,2,2,piper,usb,matched,feed,nominal,common,3,head + robotwin_wrist,,single,single
+usb_c/common/03/panda,2,2,panda,usb,matched,feed,nominal,common,3,head + hand_camera,,single,single
+usb_c/common/04/ac,2,2,ac,usb,matched,feed,nominal,common,4,head + left_wrist + right_wrist,,right,right
+usb_c/common/04/l5,2,2,l5,usb,matched,feed,nominal,common,4,head + wrist_cam,,single,single
+usb_c/common/04/piper,2,2,piper,usb,matched,feed,nominal,common,4,head + robotwin_wrist,,single,single
+usb_c/common/04/panda,2,2,panda,usb,matched,feed,nominal,common,4,head + hand_camera,,single,single
+usb_c/common/05/ac,2,2,ac,usb,matched,feed,nominal,common,5,head + left_wrist + right_wrist,,right,right
+usb_c/common/05/l5,2,2,l5,usb,matched,feed,nominal,common,5,head + wrist_cam,,single,single
+usb_c/common/05/piper,2,2,piper,usb,matched,feed,nominal,common,5,head + robotwin_wrist,,single,single
+usb_c/common/05/panda,2,2,panda,usb,matched,feed,nominal,common,5,head + hand_camera,,single,single
+usb_c/common/06/ac,2,2,ac,usb,matched,feed,nominal,common,6,head + left_wrist + right_wrist,,left,left right
+usb_c/common/06/l5,2,2,l5,usb,matched,feed,nominal,common,6,head + wrist_cam,,single,single
+usb_c/common/06/piper,2,2,piper,usb,matched,feed,nominal,common,6,head + robotwin_wrist,,single,single
+usb_c/common/06/panda,2,2,panda,usb,matched,feed,nominal,common,6,head + hand_camera,,single,single
+usb_c/common/07/ac,2,2,ac,usb,matched,feed,nominal,common,7,head + left_wrist + right_wrist,,left,left
+usb_c/common/07/l5,2,2,l5,usb,matched,feed,nominal,common,7,head + wrist_cam,,single,single
+usb_c/common/07/piper,2,2,piper,usb,matched,feed,nominal,common,7,head + robotwin_wrist,,single,single
+usb_c/common/07/panda,2,2,panda,usb,matched,feed,nominal,common,7,head + hand_camera,,single,single
+usb_c/common/08/ac,2,2,ac,usb,matched,feed,nominal,common,8,head + left_wrist + right_wrist,,left,left
+usb_c/common/08/l5,2,2,l5,usb,matched,feed,nominal,common,8,head + wrist_cam,,single,single
+usb_c/common/08/piper,2,2,piper,usb,matched,feed,nominal,common,8,head + robotwin_wrist,,single,single
+usb_c/common/08/panda,2,2,panda,usb,matched,feed,nominal,common,8,head + hand_camera,,single,single
+usb_c/common/09/ac,2,2,ac,usb,matched,feed,nominal,common,9,head + left_wrist + right_wrist,,left,left
+usb_c/common/09/l5,2,2,l5,usb,matched,feed,nominal,common,9,head + wrist_cam,,single,single
+usb_c/common/09/piper,2,2,piper,usb,matched,feed,nominal,common,9,head + robotwin_wrist,,single,single
+usb_c/common/09/panda,2,2,panda,usb,matched,feed,nominal,common,9,head + hand_camera,,single,single
+usb_c/common/10/ac,2,2,ac,usb,matched,feed,nominal,common,10,head + left_wrist + right_wrist,,left,left
+usb_c/common/10/l5,2,2,l5,usb,matched,feed,nominal,common,10,head + wrist_cam,,single,single
+usb_c/common/10/piper,2,2,piper,usb,matched,feed,nominal,common,10,head + robotwin_wrist,,single,single
+usb_c/common/10/panda,2,2,panda,usb,matched,feed,nominal,common,10,head + hand_camera,,single,single
+usb_c/common/11/ac,2,2,ac,usb,matched,feed,nominal,common,11,head + left_wrist + right_wrist,,right,left right
+usb_c/common/11/l5,2,2,l5,usb,matched,feed,nominal,common,11,head + wrist_cam,,single,single
+usb_c/common/11/piper,2,2,piper,usb,matched,feed,nominal,common,11,head + robotwin_wrist,,single,single
+usb_c/common/11/panda,2,2,panda,usb,matched,feed,nominal,common,11,head + hand_camera,,single,single
+usb_c/offset/00/ac,2,2,ac,usb,matched,feed,nominal,offset,0,head + left_wrist + right_wrist,,right,left right
+usb_c/offset/00/l5,2,2,l5,usb,matched,feed,nominal,offset,0,head + wrist_cam,,single,single
+usb_c/offset/00/piper,2,2,piper,usb,matched,feed,nominal,offset,0,head + robotwin_wrist,,single,single
+usb_c/offset/00/panda,2,2,panda,usb,matched,feed,nominal,offset,0,head + hand_camera,,single,single
+usb_c/offset/01/ac,2,2,ac,usb,matched,feed,nominal,offset,1,head + left_wrist + right_wrist,,right,left right
+usb_c/offset/01/l5,2,2,l5,usb,matched,feed,nominal,offset,1,head + wrist_cam,,single,single
+usb_c/offset/01/piper,2,2,piper,usb,matched,feed,nominal,offset,1,head + robotwin_wrist,,single,single
+usb_c/offset/01/panda,2,2,panda,usb,matched,feed,nominal,offset,1,head + hand_camera,,single,single
+usb_c/offset/02/ac,2,2,ac,usb,matched,feed,nominal,offset,2,head + left_wrist + right_wrist,,right,left right
+usb_c/offset/02/l5,2,2,l5,usb,matched,feed,nominal,offset,2,head + wrist_cam,,single,single
+usb_c/offset/02/piper,2,2,piper,usb,matched,feed,nominal,offset,2,head + robotwin_wrist,,single,single
+usb_c/offset/02/panda,2,2,panda,usb,matched,feed,nominal,offset,2,head + hand_camera,,single,single
+usb_c/offset/03/ac,2,2,ac,usb,matched,feed,nominal,offset,3,head + left_wrist + right_wrist,,right,left right
+usb_c/offset/03/l5,2,2,l5,usb,matched,feed,nominal,offset,3,head + wrist_cam,,single,single
+usb_c/offset/03/piper,2,2,piper,usb,matched,feed,nominal,offset,3,head + robotwin_wrist,,single,single
+usb_c/offset/03/panda,2,2,panda,usb,matched,feed,nominal,offset,3,head + hand_camera,,single,single
+usb_c/offset/04/ac,2,2,ac,usb,matched,feed,nominal,offset,4,head + left_wrist + right_wrist,,right,left right
+usb_c/offset/04/l5,2,2,l5,usb,matched,feed,nominal,offset,4,head + wrist_cam,,single,single
+usb_c/offset/04/piper,2,2,piper,usb,matched,feed,nominal,offset,4,head + robotwin_wrist,,single,single
+usb_c/offset/04/panda,2,2,panda,usb,matched,feed,nominal,offset,4,head + hand_camera,,single,single
+usb_c/offset/05/ac,2,2,ac,usb,matched,feed,nominal,offset,5,head + left_wrist + right_wrist,,right,left right
+usb_c/offset/05/l5,2,2,l5,usb,matched,feed,nominal,offset,5,head + wrist_cam,,single,single
+usb_c/offset/05/piper,2,2,piper,usb,matched,feed,nominal,offset,5,head + robotwin_wrist,,single,single
+usb_c/offset/05/panda,2,2,panda,usb,matched,feed,nominal,offset,5,head + hand_camera,,single,single
+usb_a/common/00/ac,3,3,ac,usb,matched,feed,nominal,common,0,head + left_wrist + right_wrist,,left,left
+usb_a/common/00/l5,3,3,l5,usb,matched,feed,nominal,common,0,head + wrist_cam,,single,single
+usb_a/common/00/piper,3,3,piper,usb,matched,feed,nominal,common,0,head + robotwin_wrist,,single,single
+usb_a/common/00/panda,3,3,panda,usb,matched,feed,nominal,common,0,head + hand_camera,,single,single
+usb_a/common/01/ac,3,3,ac,usb,matched,feed,nominal,common,1,head + left_wrist + right_wrist,,left,left
+usb_a/common/01/l5,3,3,l5,usb,matched,feed,nominal,common,1,head + wrist_cam,,single,single
+usb_a/common/01/piper,3,3,piper,usb,matched,feed,nominal,common,1,head + robotwin_wrist,,single,single
+usb_a/common/01/panda,3,3,panda,usb,matched,feed,nominal,common,1,head + hand_camera,,single,single
+usb_a/common/02/ac,3,3,ac,usb,matched,feed,nominal,common,2,head + left_wrist + right_wrist,,left,left
+usb_a/common/02/l5,3,3,l5,usb,matched,feed,nominal,common,2,head + wrist_cam,,single,single
+usb_a/common/02/piper,3,3,piper,usb,matched,feed,nominal,common,2,head + robotwin_wrist,,single,single
+usb_a/common/02/panda,3,3,panda,usb,matched,feed,nominal,common,2,head + hand_camera,,single,single
+usb_a/common/03/ac,3,3,ac,usb,matched,feed,nominal,common,3,head + left_wrist + right_wrist,,left,left
+usb_a/common/03/l5,3,3,l5,usb,matched,feed,nominal,common,3,head + wrist_cam,,single,single
+usb_a/common/03/piper,3,3,piper,usb,matched,feed,nominal,common,3,head + robotwin_wrist,,single,single
+usb_a/common/03/panda,3,3,panda,usb,matched,feed,nominal,common,3,head + hand_camera,,single,single
+usb_a/common/04/ac,3,3,ac,usb,matched,feed,nominal,common,4,head + left_wrist + right_wrist,,right,left right
+usb_a/common/04/l5,3,3,l5,usb,matched,feed,nominal,common,4,head + wrist_cam,,single,single
+usb_a/common/04/piper,3,3,piper,usb,matched,feed,nominal,common,4,head + robotwin_wrist,,single,single
+usb_a/common/04/panda,3,3,panda,usb,matched,feed,nominal,common,4,head + hand_camera,,single,single
+usb_a/common/05/ac,3,3,ac,usb,matched,feed,nominal,common,5,head + left_wrist + right_wrist,,right,left right
+usb_a/common/05/l5,3,3,l5,usb,matched,feed,nominal,common,5,head + wrist_cam,,single,single
+usb_a/common/05/piper,3,3,piper,usb,matched,feed,nominal,common,5,head + robotwin_wrist,,single,single
+usb_a/common/05/panda,3,3,panda,usb,matched,feed,nominal,common,5,head + hand_camera,,single,single
+usb_a/common/06/ac,3,3,ac,usb,matched,feed,nominal,common,6,head + left_wrist + right_wrist,,right,left right
+usb_a/common/06/l5,3,3,l5,usb,matched,feed,nominal,common,6,head + wrist_cam,,single,single
+usb_a/common/06/piper,3,3,piper,usb,matched,feed,nominal,common,6,head + robotwin_wrist,,single,single
+usb_a/common/06/panda,3,3,panda,usb,matched,feed,nominal,common,6,head + hand_camera,,single,single
+usb_a/common/07/ac,3,3,ac,usb,matched,feed,nominal,common,7,head + left_wrist + right_wrist,,right,left right
+usb_a/common/07/l5,3,3,l5,usb,matched,feed,nominal,common,7,head + wrist_cam,,single,single
+usb_a/common/07/piper,3,3,piper,usb,matched,feed,nominal,common,7,head + robotwin_wrist,,single,single
+usb_a/common/07/panda,3,3,panda,usb,matched,feed,nominal,common,7,head + hand_camera,,single,single
+usb_a/common/08/ac,3,3,ac,usb,matched,feed,nominal,common,8,head + left_wrist + right_wrist,,right,left right
+usb_a/common/08/l5,3,3,l5,usb,matched,feed,nominal,common,8,head + wrist_cam,,single,single
+usb_a/common/08/piper,3,3,piper,usb,matched,feed,nominal,common,8,head + robotwin_wrist,,single,single
+usb_a/common/08/panda,3,3,panda,usb,matched,feed,nominal,common,8,head + hand_camera,,single,single
+usb_a/common/09/ac,3,3,ac,usb,matched,feed,nominal,common,9,head + left_wrist + right_wrist,,left,left
+usb_a/common/09/l5,3,3,l5,usb,matched,feed,nominal,common,9,head + wrist_cam,,single,single
+usb_a/common/09/piper,3,3,piper,usb,matched,feed,nominal,common,9,head + robotwin_wrist,,single,single
+usb_a/common/09/panda,3,3,panda,usb,matched,feed,nominal,common,9,head + hand_camera,,single,single
+usb_a/common/10/ac,3,3,ac,usb,matched,feed,nominal,common,10,head + left_wrist + right_wrist,,right,left right
+usb_a/common/10/l5,3,3,l5,usb,matched,feed,nominal,common,10,head + wrist_cam,,single,single
+usb_a/common/10/piper,3,3,piper,usb,matched,feed,nominal,common,10,head + robotwin_wrist,,single,single
+usb_a/common/10/panda,3,3,panda,usb,matched,feed,nominal,common,10,head + hand_camera,,single,single
+usb_a/common/11/ac,3,3,ac,usb,matched,feed,nominal,common,11,head + left_wrist + right_wrist,,left,left
+usb_a/common/11/l5,3,3,l5,usb,matched,feed,nominal,common,11,head + wrist_cam,,single,single
+usb_a/common/11/piper,3,3,piper,usb,matched,feed,nominal,common,11,head + robotwin_wrist,,single,single
+usb_a/common/11/panda,3,3,panda,usb,matched,feed,nominal,common,11,head + hand_camera,,single,single
+usb_a/offset/00/ac,3,3,ac,usb,matched,feed,nominal,offset,0,head + left_wrist + right_wrist,,right,left right
+usb_a/offset/00/l5,3,3,l5,usb,matched,feed,nominal,offset,0,head + wrist_cam,,single,single
+usb_a/offset/00/piper,3,3,piper,usb,matched,feed,nominal,offset,0,head + robotwin_wrist,,single,single
+usb_a/offset/00/panda,3,3,panda,usb,matched,feed,nominal,offset,0,head + hand_camera,,single,single
+usb_a/offset/01/ac,3,3,ac,usb,matched,feed,nominal,offset,1,head + left_wrist + right_wrist,,right,left right
+usb_a/offset/01/l5,3,3,l5,usb,matched,feed,nominal,offset,1,head + wrist_cam,,single,single
+usb_a/offset/01/piper,3,3,piper,usb,matched,feed,nominal,offset,1,head + robotwin_wrist,,single,single
+usb_a/offset/01/panda,3,3,panda,usb,matched,feed,nominal,offset,1,head + hand_camera,,single,single
+usb_a/offset/02/ac,3,3,ac,usb,matched,feed,nominal,offset,2,head + left_wrist + right_wrist,,right,left right
+usb_a/offset/02/l5,3,3,l5,usb,matched,feed,nominal,offset,2,head + wrist_cam,,single,single
+usb_a/offset/02/piper,3,3,piper,usb,matched,feed,nominal,offset,2,head + robotwin_wrist,,single,single
+usb_a/offset/02/panda,3,3,panda,usb,matched,feed,nominal,offset,2,head + hand_camera,,single,single
+usb_a/offset/03/ac,3,3,ac,usb,matched,feed,nominal,offset,3,head + left_wrist + right_wrist,,right,left right
+usb_a/offset/03/l5,3,3,l5,usb,matched,feed,nominal,offset,3,head + wrist_cam,,single,single
+usb_a/offset/03/piper,3,3,piper,usb,matched,feed,nominal,offset,3,head + robotwin_wrist,,single,single
+usb_a/offset/03/panda,3,3,panda,usb,matched,feed,nominal,offset,3,head + hand_camera,,single,single
+usb_a/offset/04/ac,3,3,ac,usb,matched,feed,nominal,offset,4,head + left_wrist + right_wrist,,right,left right
+usb_a/offset/04/l5,3,3,l5,usb,matched,feed,nominal,offset,4,head + wrist_cam,,single,single
+usb_a/offset/04/piper,3,3,piper,usb,matched,feed,nominal,offset,4,head + robotwin_wrist,,single,single
+usb_a/offset/04/panda,3,3,panda,usb,matched,feed,nominal,offset,4,head + hand_camera,,single,single
+usb_a/offset/05/ac,3,3,ac,usb,matched,feed,nominal,offset,5,head + left_wrist + right_wrist,,right,left right
+usb_a/offset/05/l5,3,3,l5,usb,matched,feed,nominal,offset,5,head + wrist_cam,,single,single
+usb_a/offset/05/piper,3,3,piper,usb,matched,feed,nominal,offset,5,head + robotwin_wrist,,single,single
+usb_a/offset/05/panda,3,3,panda,usb,matched,feed,nominal,offset,5,head + hand_camera,,single,single
+icsp/centre/00/ac,5,9,ac,icsp,matched,feed,nominal,centre,0,head + left_wrist + right_wrist,,right,right
+icsp/centre/00/l5,5,9,l5,icsp,matched,feed,nominal,centre,0,head + wrist_cam,,single,single
+icsp/centre/00/piper,5,9,piper,icsp,matched,feed,nominal,centre,0,head + robotwin_wrist,,single,single
+icsp/centre/00/panda,5,9,panda,icsp,matched,feed,nominal,centre,0,head + hand_camera,,single,single
+icsp/centre/01/ac,5,9,ac,icsp,matched,feed,nominal,centre,1,head + left_wrist + right_wrist,,left,left
+icsp/centre/01/ac/limit,5,9,ac,icsp,tolerance,feed,limit,centre,1,head + left_wrist + right_wrist,,left,left
+icsp/centre/01/ac/tight,5,9,ac,icsp,tolerance,feed,tight,centre,1,head + left_wrist + right_wrist,,left,left
+icsp/centre/01/ac/roomy,5,9,ac,icsp,tolerance,feed,roomy,centre,1,head + left_wrist + right_wrist,,left,left
+icsp/centre/01/ac/missing,5,9,ac,icsp,fault,feed,missing,centre,1,head + left_wrist + right_wrist,,left,left
+icsp/centre/01/ac/bent,5,9,ac,icsp,fault,feed,bent,centre,1,head + left_wrist + right_wrist,,left,left
+icsp/centre/01/l5,5,9,l5,icsp,matched,feed,nominal,centre,1,head + wrist_cam,,single,single
+icsp/centre/01/l5/limit,5,9,l5,icsp,tolerance,feed,limit,centre,1,head + wrist_cam,,single,single
+icsp/centre/01/l5/tight,5,9,l5,icsp,tolerance,feed,tight,centre,1,head + wrist_cam,,single,single
+icsp/centre/01/l5/roomy,5,9,l5,icsp,tolerance,feed,roomy,centre,1,head + wrist_cam,,single,single
+icsp/centre/01/l5/missing,5,9,l5,icsp,fault,feed,missing,centre,1,head + wrist_cam,,single,single
+icsp/centre/01/l5/bent,5,9,l5,icsp,fault,feed,bent,centre,1,head + wrist_cam,,single,single
+icsp/centre/01/piper,5,9,piper,icsp,matched,feed,nominal,centre,1,head + robotwin_wrist,,single,single
+icsp/centre/01/piper/limit,5,9,piper,icsp,tolerance,feed,limit,centre,1,head + robotwin_wrist,,single,single
+icsp/centre/01/piper/tight,5,9,piper,icsp,tolerance,feed,tight,centre,1,head + robotwin_wrist,,single,single
+icsp/centre/01/piper/roomy,5,9,piper,icsp,tolerance,feed,roomy,centre,1,head + robotwin_wrist,,single,single
+icsp/centre/01/piper/missing,5,9,piper,icsp,fault,feed,missing,centre,1,head + robotwin_wrist,,single,single
+icsp/centre/01/piper/bent,5,9,piper,icsp,fault,feed,bent,centre,1,head + robotwin_wrist,,single,single
+icsp/centre/01/panda,5,9,panda,icsp,matched,feed,nominal,centre,1,head + hand_camera,,single,single
+icsp/centre/01/panda/limit,5,9,panda,icsp,tolerance,feed,limit,centre,1,head + hand_camera,,single,single
+icsp/centre/01/panda/tight,5,9,panda,icsp,tolerance,feed,tight,centre,1,head + hand_camera,,single,single
+icsp/centre/01/panda/roomy,5,9,panda,icsp,tolerance,feed,roomy,centre,1,head + hand_camera,,single,single
+icsp/centre/01/panda/missing,5,9,panda,icsp,fault,feed,missing,centre,1,head + hand_camera,,single,single
+icsp/centre/01/panda/bent,5,9,panda,icsp,fault,feed,bent,centre,1,head + hand_camera,,single,single
+icsp/centre/02/ac,5,9,ac,icsp,matched,feed,nominal,centre,2,head + left_wrist + right_wrist,,right,right
+icsp/centre/02/l5,5,9,l5,icsp,matched,feed,nominal,centre,2,head + wrist_cam,,single,single
+icsp/centre/02/piper,5,9,piper,icsp,matched,feed,nominal,centre,2,head + robotwin_wrist,,single,single
+icsp/centre/02/panda,5,9,panda,icsp,matched,feed,nominal,centre,2,head + hand_camera,,single,single
+icsp/centre/03/ac,5,9,ac,icsp,matched,feed,nominal,centre,3,head + left_wrist + right_wrist,,left,left
+icsp/centre/03/l5,5,9,l5,icsp,matched,feed,nominal,centre,3,head + wrist_cam,,single,single
+icsp/centre/03/piper,5,9,piper,icsp,matched,feed,nominal,centre,3,head + robotwin_wrist,,single,single
+icsp/centre/03/panda,5,9,panda,icsp,matched,feed,nominal,centre,3,head + hand_camera,,single,single
+icsp/centre/04/ac,5,9,ac,icsp,matched,feed,nominal,centre,4,head + left_wrist + right_wrist,,right,right
+icsp/centre/04/l5,5,9,l5,icsp,matched,feed,nominal,centre,4,head + wrist_cam,,single,single
+icsp/centre/04/piper,5,9,piper,icsp,matched,feed,nominal,centre,4,head + robotwin_wrist,,single,single
+icsp/centre/04/panda,5,9,panda,icsp,matched,feed,nominal,centre,4,head + hand_camera,,single,single
+icsp/centre/05/ac,5,9,ac,icsp,matched,feed,nominal,centre,5,head + left_wrist + right_wrist,,left,left
+icsp/centre/05/l5,5,9,l5,icsp,matched,feed,nominal,centre,5,head + wrist_cam,,single,single
+icsp/centre/05/piper,5,9,piper,icsp,matched,feed,nominal,centre,5,head + robotwin_wrist,,single,single
+icsp/centre/05/panda,5,9,panda,icsp,matched,feed,nominal,centre,5,head + hand_camera,,single,single
+icsp/centre/06/ac,5,9,ac,icsp,matched,feed,nominal,centre,6,head + left_wrist + right_wrist,,right,right
+icsp/centre/06/l5,5,9,l5,icsp,matched,feed,nominal,centre,6,head + wrist_cam,,single,single
+icsp/centre/06/piper,5,9,piper,icsp,matched,feed,nominal,centre,6,head + robotwin_wrist,,single,single
+icsp/centre/06/panda,5,9,panda,icsp,matched,feed,nominal,centre,6,head + hand_camera,,single,single
+icsp/centre/07/ac,5,9,ac,icsp,matched,feed,nominal,centre,7,head + left_wrist + right_wrist,,left,left
+icsp/centre/07/l5,5,9,l5,icsp,matched,feed,nominal,centre,7,head + wrist_cam,,single,single
+icsp/centre/07/piper,5,9,piper,icsp,matched,feed,nominal,centre,7,head + robotwin_wrist,,single,single
+icsp/centre/07/panda,5,9,panda,icsp,matched,feed,nominal,centre,7,head + hand_camera,,single,single
+icsp/transfer/00/ac,5,9,ac,icsp,unavailable,feed,nominal,transfer,0,,view,,
+icsp/transfer/00/l5,5,9,l5,icsp,specific,feed,nominal,transfer,0,head + wrist_cam,,single,single
+icsp/transfer/00/piper,5,9,piper,icsp,specific,feed,nominal,transfer,0,head + robotwin_wrist,,single,single
+icsp/transfer/00/panda,5,9,panda,icsp,specific,feed,nominal,transfer,0,head + hand_camera,,single,single
+icsp/transfer/01/ac,5,9,ac,icsp,specific,feed,nominal,transfer,1,head + left_wrist + right_wrist,,right,left right
+icsp/transfer/01/l5,5,9,l5,icsp,specific,feed,nominal,transfer,1,head + wrist_cam,,single,single
+icsp/transfer/01/piper,5,9,piper,icsp,specific,feed,nominal,transfer,1,head + robotwin_wrist,,single,single
+icsp/transfer/01/panda,5,9,panda,icsp,unavailable,feed,nominal,transfer,1,,view,,
+icsp/transfer/02/ac,5,9,ac,icsp,matched,feed,nominal,transfer,2,head + left_wrist + right_wrist,,left,left right
+icsp/transfer/02/l5,5,9,l5,icsp,matched,feed,nominal,transfer,2,head + wrist_cam,,single,single
+icsp/transfer/02/piper,5,9,piper,icsp,matched,feed,nominal,transfer,2,head + robotwin_wrist,,single,single
+icsp/transfer/02/panda,5,9,panda,icsp,matched,feed,nominal,transfer,2,head + hand_camera,,single,single
+icsp/transfer/03/ac,5,9,ac,icsp,matched,feed,nominal,transfer,3,head + left_wrist + right_wrist,,right,left right
+icsp/transfer/03/l5,5,9,l5,icsp,matched,feed,nominal,transfer,3,head + wrist_cam,,single,single
+icsp/transfer/03/piper,5,9,piper,icsp,matched,feed,nominal,transfer,3,head + robotwin_wrist,,single,single
+icsp/transfer/03/panda,5,9,panda,icsp,matched,feed,nominal,transfer,3,head + hand_camera,,single,single
+icsp/transfer/04/ac,5,9,ac,icsp,matched,feed,nominal,transfer,4,head + left_wrist + right_wrist,,right,left right
+icsp/transfer/04/l5,5,9,l5,icsp,matched,feed,nominal,transfer,4,head + wrist_cam,,single,single
+icsp/transfer/04/piper,5,9,piper,icsp,matched,feed,nominal,transfer,4,head + robotwin_wrist,,single,single
+icsp/transfer/04/panda,5,9,panda,icsp,matched,feed,nominal,transfer,4,head + hand_camera,,single,single
+icsp/transfer/05/ac,5,9,ac,icsp,specific,feed,nominal,transfer,5,head + left_wrist + right_wrist,,left,left right
+icsp/transfer/05/l5,5,9,l5,icsp,specific,feed,nominal,transfer,5,head + wrist_cam,,single,single
+icsp/transfer/05/piper,5,9,piper,icsp,specific,feed,nominal,transfer,5,head + robotwin_wrist,,single,single
+icsp/transfer/05/panda,5,9,panda,icsp,unavailable,feed,nominal,transfer,5,,view,,
+icsp/transfer/06/ac,5,9,ac,icsp,matched,feed,nominal,transfer,6,head + left_wrist + right_wrist,,left,left right
+icsp/transfer/06/l5,5,9,l5,icsp,matched,feed,nominal,transfer,6,head + wrist_cam,,single,single
+icsp/transfer/06/piper,5,9,piper,icsp,matched,feed,nominal,transfer,6,head + robotwin_wrist,,single,single
+icsp/transfer/06/panda,5,9,panda,icsp,matched,feed,nominal,transfer,6,head + hand_camera,,single,single
+icsp/transfer/07/ac,5,9,ac,icsp,matched,feed,nominal,transfer,7,head + left_wrist + right_wrist,,right,left right
+icsp/transfer/07/l5,5,9,l5,icsp,matched,feed,nominal,transfer,7,head + wrist_cam,,single,single
+icsp/transfer/07/piper,5,9,piper,icsp,matched,feed,nominal,transfer,7,head + robotwin_wrist,,single,single
+icsp/transfer/07/panda,5,9,panda,icsp,matched,feed,nominal,transfer,7,head + hand_camera,,single,single
+icsp/extended/00/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,0,,view,,
+icsp/extended/00/l5,5,9,l5,icsp,specific,feed,nominal,extended,0,head + wrist_cam,,single,single
+icsp/extended/00/piper,5,9,piper,icsp,specific,feed,nominal,extended,0,head + robotwin_wrist,,single,single
+icsp/extended/00/panda,5,9,panda,icsp,specific,feed,nominal,extended,0,head + hand_camera,,single,single
+icsp/extended/01/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,1,,ik,,
+icsp/extended/01/l5,5,9,l5,icsp,unavailable,feed,nominal,extended,1,,view,,
+icsp/extended/01/piper,5,9,piper,icsp,specific,feed,nominal,extended,1,head + robotwin_wrist,,single,single
+icsp/extended/01/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,1,,view,,
+icsp/extended/02/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,2,,ik,,
+icsp/extended/02/l5,5,9,l5,icsp,specific,feed,nominal,extended,2,head + wrist_cam,,single,single
+icsp/extended/02/piper,5,9,piper,icsp,specific,feed,nominal,extended,2,head + robotwin_wrist,,single,single
+icsp/extended/02/panda,5,9,panda,icsp,specific,feed,nominal,extended,2,head + hand_camera,,single,single
+icsp/extended/03/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,3,,ik,,
+icsp/extended/03/l5,5,9,l5,icsp,specific,feed,nominal,extended,3,head + wrist_cam,,single,single
+icsp/extended/03/piper,5,9,piper,icsp,specific,feed,nominal,extended,3,head + robotwin_wrist,,single,single
+icsp/extended/03/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,3,,view,,
+icsp/extended/04/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,4,,ik,,
+icsp/extended/04/l5,5,9,l5,icsp,specific,feed,nominal,extended,4,head + wrist_cam,,single,single
+icsp/extended/04/piper,5,9,piper,icsp,specific,feed,nominal,extended,4,head + robotwin_wrist,,single,single
+icsp/extended/04/panda,5,9,panda,icsp,specific,feed,nominal,extended,4,head + hand_camera,,single,single
+icsp/extended/05/ac,5,9,ac,icsp,specific,feed,nominal,extended,5,head + left_wrist + right_wrist,,left,left
+icsp/extended/05/l5,5,9,l5,icsp,specific,feed,nominal,extended,5,head + wrist_cam,,single,single
+icsp/extended/05/piper,5,9,piper,icsp,specific,feed,nominal,extended,5,head + robotwin_wrist,,single,single
+icsp/extended/05/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,5,,view,,
+icsp/extended/06/ac,5,9,ac,icsp,unavailable,feed,nominal,extended,6,,ik,,
+icsp/extended/06/l5,5,9,l5,icsp,specific,feed,nominal,extended,6,head + wrist_cam,,single,single
+icsp/extended/06/piper,5,9,piper,icsp,specific,feed,nominal,extended,6,head + robotwin_wrist,,single,single
+icsp/extended/06/panda,5,9,panda,icsp,specific,feed,nominal,extended,6,head + hand_camera,,single,single
+icsp/extended/07/ac,5,9,ac,icsp,specific,feed,nominal,extended,7,head + left_wrist + right_wrist,,left,left
+icsp/extended/07/l5,5,9,l5,icsp,specific,feed,nominal,extended,7,head + wrist_cam,,single,single
+icsp/extended/07/piper,5,9,piper,icsp,specific,feed,nominal,extended,7,head + robotwin_wrist,,single,single
+icsp/extended/07/panda,5,9,panda,icsp,unavailable,feed,nominal,extended,7,,view,,

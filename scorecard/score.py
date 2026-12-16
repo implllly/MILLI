@@ -1,4 +1,4 @@
-"""MILLI v1.0 portable scorecard. Reads files only and never imports the simulation engine."""
+"""MILLI v1.3 portable scorecard. Reads files only and never imports the simulation engine."""
 
 import argparse
 import json
@@ -99,6 +99,7 @@ def main():
     c.add_argument('output', type=Path)
     c.add_argument('--task', type=int, metavar='NUMBER')
     c.add_argument('--arm', choices=ARMS)
+    c.add_argument('--hand', choices=('auto', 'left', 'right'))
     c.add_argument('--capability', choices=TAGS)
     c.add_argument('--profile')
     c.add_argument('--observation', choices=MODES)

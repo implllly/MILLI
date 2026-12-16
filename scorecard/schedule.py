@@ -1,4 +1,4 @@
-"""MILLI v1.0 frozen manifests. This module has no simulator dependency."""
+"""MILLI v1.3 fixed manifests. This module has no simulator dependency."""
 
 from collections import Counter
 import csv
@@ -10,10 +10,10 @@ from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parent
 BUILD = '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57'
-RELEASE = 'b5b622779cd35b08df13f613f2e0b2cde77c6ceb29ed827b6847a60c21c92a0d'
-REGISTRY = '69a3338f505bae1fc867f6ec788c47cb43aa2a966826b2998f68d94ceb4a106e'
-VERSION = 'milli-scorecard-1.0'
-RUNNER = 'milli-1.0.0'
+RELEASE = '23eaaf3bf6fe9c387612058a482d6d129094ce5d8158cd85c19d3ae0be58be76'
+REGISTRY = 'cf2f0cbdad94b57a898476c2ce0f6b87646dcab8663997a40716b15eea2e76d5'
+VERSION = 'milli-scorecard-1.3'
+RUNNER = 'milli-1.3.0'
 SUITES = 'dev val test stress matched specific tolerance fault base all'.split()
 ARMS = ['ac', 'piper', 'l5', 'panda']
 TAGS = 'mounting insertion locking loosening inspection'.split()
@@ -25,6 +25,7 @@ GROUP = 'track number task arm split start profile variant'.split()
 DEFAULTS = dict(
     observation='rgb_proprio',
     command='joint',
+    hand='auto',
     hz=20,
     language='zh',
     maximum_chunk=12,
@@ -167,6 +168,11 @@ def validate_protocol(p, rows):
         'revision or language',
     )
     require(p['observation'] in MODES and p['command'] in ACTIONS, 'action or observation')
+    require(p['hand'] in ('auto', 'left', 'right'), 'hand')
+    if p['hand'] != 'auto':
+        missing = [r['key'] for r in rows if p['hand'] not in r['available_hands'].split()]
+        require(not missing, f"requested {p['hand']} hand unavailable on {missing}. "
+                "The plan cannot silently change hands or omit cases.")
     require(p['hz'] in FREQ and 1 <= p['maximum_chunk'] <= 64, 'clock or chunk')
     require(
         p['width'] % 16 == 0
@@ -186,7 +192,12 @@ def validate_protocol(p, rows):
 
 
 def run_options(p, r):
-    return {**{k: v for k, v in p.items() if k != 'revision'}, 'horizon': r['seconds'] * p['hz']}
+    return {**{k: v for k, v in p.items() if k not in ('revision', 'hand')}, 'horizon': r['seconds'] * p['hz']}
+
+
+def routing(p, r):
+    selected = r['control_hand'] if p['hand'] == 'auto' else p['hand']
+    return dict(hand=p['hand'], control_hand=selected)
 
 
 def sensors(p, r):
@@ -220,6 +231,7 @@ def external_rows(rows, protocol):
                 for k in 'key number workcell_zh task_zh tags track split arm start profile variant seed paired base_group seconds'.split()
             },
             layout_group=physical(r),
+            **routing(protocol, r),
             horizon=run_options(protocol, r)['horizon'],
             sensors=' + '.join(sensors(protocol, r)),
         )

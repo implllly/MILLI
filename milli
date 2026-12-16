@@ -12,10 +12,12 @@ export PATH="$root/.venv/bin:$PATH" PYTHONPATH="$root:$root/runner:$root/link"
 case "${1:-}" in
   --help|-h|'')
     cat <<'HELP'
-MILLI v1.0    Robotic assembly and inspection
+MILLI v1.3.0  Robotic assembly and inspection
 
   milli smoke                       Test physics, HDF5 and replay
   milli life --help                 Everyday workcells, mounted views and replay
+  milli cameras KEY                 List RGB sensors, default and available action chains
+  milli run KEY DIR --agent POLICY  Fixed layout, optional --hand auto|left|right
   milli test N DIR --agent POLICY   New layout, or use --seed to reproduce one
   milli audit DIR                   Replay a random or registered episode
   milli demo DIR [--number 1..33]   Replay fixed reference actions

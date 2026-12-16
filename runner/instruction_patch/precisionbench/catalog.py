@@ -1,4 +1,4 @@
-"""Version-locked development suite. Camera profiles identify active hands, not frame selection by the policy."""
+"""Version-locked development suite. All AC-One tasks expose the full mounted camera rig."""
 from dataclasses import dataclass
 from .core import TASKS,ProtocolSpec,make
 from .longform import LongProtocol
@@ -19,7 +19,7 @@ class Site:
             if arm not in CAM:raise ValueError('unknown embodiment')
             return CAM[arm]
         if arm!='ac':raise ValueError('embodiment not integrated here')
-        return {'L':('head','left_wrist'),'R':('head','right_wrist'),'LR':CAMERAS}[self.side]
+        return CAMERAS
     def role(self,name=None):
         if name is not None and name not in self.names:raise ValueError('wrong task')
         task=name or self.primary
@@ -41,9 +41,9 @@ class Site:
 def s(n,code,title,side,ids):
     return Site(n,code,title,side,tuple(ids.split()))
 SITES=(
- s(1,'RJ45','工业交换机网线','R','industrial.rj45.port5/v1'),
- s(2,'USBC','USB-C 板端连接','L','electronics.power.type_c/v2'),
- s(3,'USBA','USB-A 数据采集仪','R','instrument.daq.type_a/v1'),
+ s(1,'RJ45','工业交换机网线','auto','industrial.rj45.port5/v1'),
+ s(2,'USBC','USB-C 板端连接','auto','electronics.power.type_c/v2'),
+ s(3,'USBA','USB-A 数据采集仪','auto','instrument.daq.type_a/v1'),
  s(4,'M3','M3 螺钉与扳手','R','mechanical.m3.half/v1 mechanical.m3.drive/v1 mechanical.m3.undo/v1 mechanical.m3.store/v1 mechanical.m3.cycle/v1'),
  s(5,'ICSP','开发板排针','L','electronics.uno.icsp/v1'),
  s(6,'FFC','翻盖排线','LR','electronics.ffc.flip_lock/v2'),

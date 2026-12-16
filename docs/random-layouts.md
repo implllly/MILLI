@@ -32,7 +32,7 @@ bash milli test 1 runs/ready --seed 42 --posture ready --agent hold --frames 1 -
 - `test N` samples a placement at episode reset. Omit `--seed` for a new unsigned 32-bit seed. Use the same seed, version, task and robot for a paired comparison. Do not assume identical coordinates across robots or builds.
 - The 31 feed objectives start with the part in its stock fixture. The default `home` uses a constant waiting posture on each arm. The agent must locate, approach and grasp the part. `ready` starts near the supply fixture with the part still free. For multiple candidate slots it may start above the tray, preserving the need to identify the requested item.
 - For M3 undo and return (06 and 07), `handoff` is mandatory and selected automatically. One of four recorded contact states is loaded by seed. The threaded fixture and grasp are preserved. Only the empty return pockets move. They are not new threaded contact states.
-- `run base/01-ac-n00` still runs the registered v1.2 case with its original start. Report all three postures and the frozen registry separately. Random cases are excluded from the frozen scorecard.
+- `run base/01-ac-n00` selects the registered fixture and seed. Score these cases separately from random layouts. Distinguish home, ready and handoff starts.
 
 ## Python
 
@@ -54,7 +54,9 @@ Call `reset()` again for a new draw. To replay a layout call `reset(seed=n)`. Re
 
 ## Controls and observations
 
-The default `--views mounted` gives AC-One three images (`head`, `left_wrist`, `right_wrist`) even when the adapter controls one arm. PiPER, L5 and Panda get the head and the active wrist. Use `env.interface()` or the saved `interface.json` for the actual keys and control limits. `--views active` reproduces the original task-specific subset, including the choice of wrist. Report that comparison separately. Auditing a legacy recording automatically uses the old subset. Fixed `run` cases retain their original camera map.
+Both registered `run` and random `test` RGB profiles expose `head`, `left_wrist` and `right_wrist` on AC-One. PiPER, L5 and Panda use two cameras. The random runner defaults to `--views mounted`. Explicit `--views active` restricts a single-chain task to its active wrist and head. A two-chain task keeps all three. Report reduced-view runs separately.
+
+Use `--hand left` or `--hand right` for a side-specific AC-One policy. This binds the same draw as automatic selection first. If no approach exists for that side, record the seed and proposal reported by the error. Do not redraw a replacement. Read the actuator chain from `env.interface().control_hand` or `interface.json` independently of the image keys.
 
 The default is `rgb_proprio` with 320-pixel image width, 20 Hz commands and one image set per control tick. `rgb` excludes joint readings. `proprio` omits images. `state` includes privileged geometry and must be reported separately. A policy sees the task instruction, time and its authorized sensors. Do not send `layout.json`, the seed or the environment object to a policy. In-process Python plugins are trusted code. A replay cannot establish sensor isolation.
 

@@ -100,7 +100,7 @@ def assess(s, space, path, q, motion, verify=False):
     if issues:
         return row
     view = row['views'] = space.visibility(path, poses)
-    wrist = s.cameras[1]
+    wrist = s.active_wrist
     for cam, obj in [('head', 'holes'), ('head', 'source'), (wrist, 'source')]:
         profile = view['start'][cam][obj]
         if profile['fraction'] < 1.0:
@@ -116,12 +116,15 @@ def assess(s, space, path, q, motion, verify=False):
     return row
 
 
-def select(layout, arm, *, diagnostic=False):
+def select(layout, arm, *, diagnostic=False, hand='auto'):
     if not isinstance(layout, Layout) or arm not in ARMS:
         raise ValueError('registered layout and carrier required')
     record = dict(arm=arm, layout=asdict(layout), source='nominal', alternatives=[])
     possible = []
-    for side in ('L', 'R') if arm == 'ac' else ('S',):
+    from robot_views import check_hand
+    check_hand(hand, arm)
+    sides = ('L', 'R') if arm == 'ac' else ('S',)
+    for side in sides if hand == 'auto' else (hand[0].upper(),):
         s = Header(layout, arm, side)
         region = Space(s)
         for face in [0, 180, 90, -90]:

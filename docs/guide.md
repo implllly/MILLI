@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [中文](../README.zh-CN.md) · [Task catalog](tasks.md) · [Third-party notices](../THIRD_PARTY.md)
 
-For the separate six-task **[MILLI Everyday preview](everyday.md)**, install the preview package or a current checkout. Run `bash milli life list` or `.\milli.cmd life list` to see its tasks and mounted cameras. The frozen registry and `run` commands below retain the original industrial protocol.
+For the separate six-task **[MILLI Everyday preview](everyday.md)**, install v1.3.0 or a current checkout. Run `bash milli life list` or `.\milli.cmd life list` to see its tasks and mounted cameras. The industrial registry below uses its own cases and scoring.
 
 ## Installation
 
@@ -46,6 +46,36 @@ The [registry](../runner/data/index.csv) includes exclusions. The basic track ha
 
 Use the full key. A task ID alone does not specify robot, start, workcell track, variant or seed. A feed run begins at the supply fixture. A handoff starts from a specified intermediate state. A recorded reset prefix only establishes that start. The policy owns subsequent commands in registered evaluations. Keep feed and handoff results separate. M3 uses distinct insertion, drive, undo, return and full-cycle objectives. Case 5 uses corrected instruction order by default. `--original` selects its historical instruction.
 
+## AC-One camera and arm selection
+
+A registered key selects a fixture and seed. From v1.3.0 every runnable AC-One RGB case exposes three synchronized, named images. Changing the controlled side can change the starting joint configuration, grip orientation and pixels. It keeps the physical placement and the case ID.
+
+```bash
+bash milli cameras base/01-ac-n08
+bash milli run base/01-ac-n08 runs/left --hand left --agent ac_one:make --plugins examples --observation rgb_proprio --frames 2 --record
+bash milli audit runs/left
+bash milli python link/inspect_record.py runs/left/observations.h5
+```
+
+On Windows replace `bash milli` with `.\milli.cmd`. The [example](../examples/ac_one.py) only holds targets. It selects `obs["images"]["head"]` and `obs["images"]["left_wrist"]` for a two-view input while retaining all three views in the recording. A three-view model also reads `right_wrist`. Keep the camera order, calibration, rate, units, normalization and joint order from training. Never mirror an image or relabel the other arm.
+
+```python
+from milli_sim import environment
+
+with environment("base/01-ac-n08", hand="left", observation="rgb_proprio") as (case, env):
+    port = env.interface()
+    assert port.control_hand == "left" and port.calibration.joints[0] == "left_j1"
+    obs, _ = env.reset()
+    head, wrist = (obs["images"][name] for name in ("head", "left_wrist"))
+```
+
+- Look up `control_hand` (the default) and `available_hands` for each key in the [camera map](../runner/data/camera-map.csv). `--hand auto` selects a feasible approach before the policy starts. Explicit `left` or `right` must succeed on that exact fixture. Incompatible requests stop before evaluation. `both` is one bimanual interface and `single` denotes a single-arm robot.
+- All 20 base cases per connector (RJ45, USB-C and USB-A) support either hand. In the base **test** split the counts are 12, 8 and 12. The two USB-C extensions `usb_c/common/04/ac` and `usb_c/common/05/ac` require right-arm control. M3 retains its physical right-arm chain. Every one of these AC-One visual cases has all three cameras.
+- A single AC-One action block has six joint targets and one opening for `joint`. Dual control has two such blocks, left then right. Read the port limits for other modes. An idle wrist still sees the scene. The camera count never determines the number or order of action blocks.
+- `milli run` defaults to proprioception. Request `rgb` or `rgb_proprio` explicitly. Check `interface.json` and `launch.json` for the actual chain and camera order. Recreate separate-process adapter signatures from new recordings. The signature now includes `control_hand` even for RGB-only input.
+- Use the same requested hand in the score plan and the submitted runs. An incompatible plan fails without dropping rows. For example, `bash milli score plan test runs/rj-left.json --task 1 --arm ac --hand left --observation rgb_proprio`. The registered **test split** differs from the `milli test` command for new random layouts.
+- Keep historical recordings, fixed-action demonstrations and v1.3.0 evaluations separate. The legacy auditor recognizes the previous fixed runner by its fingerprint and restores the recorded action and view contract. A historical right-wrist frame does not specify a new policy's sensor set.
+
 ## Integrating a policy
 
 ```python
@@ -69,6 +99,7 @@ To enumerate valid rows in code, open `with milli_sim.session() as wc` and itera
 
 | Option | Contract |
 |---|---|
+| `--hand` | `auto` by default. AC-One accepts `left` or `right` when the case supports that action chain. |
 | `--observation` | `rgb` or `rgb_proprio` uses the registered cameras. `proprio` omits images. Label `state` runs as privileged. |
 | `--action` | `joint`, `pose_base`, `delta_base` or `delta_tool`. Inspect the actual port dimensions and limits per robot. |
 | `--hz`, `--stride` | Control frequency and control ticks between camera exposures. The last image may be reused between exposures. |
@@ -92,11 +123,11 @@ MILLI_POLICY_CONFIG="$PWD/link/example.json" bash milli run usb_c/common/00/pipe
 bash milli frames runs/link
 ```
 
-For AC-One USB workcells that use the left wrist, you can additionally inspect an alternative jaw finish. Use `bash milli material run base/02-ac-n00 runs/finish --agent hold --frames 1 --observation rgb_proprio --record` followed by `bash milli frames runs/finish`. Its separate version marker keeps it out of standard scores.
+For AC-One USB workcells controlled by the left arm, you can additionally inspect an alternative jaw finish. Use `bash milli material run base/02-ac-n00 runs/finish --hand left --agent hold --frames 1 --observation rgb_proprio --record` followed by `bash milli frames runs/finish`. Its separate version marker keeps it out of standard scores.
 
 ## Recording and scoring
 
-Each run produces a launch description, `episode.npz`, a native report and a result JSON file. `--record` also writes `observations.h5`. Use `bash milli record-info DIR` for an integrity check or `bash milli frames DIR` to export exposed camera frames. The [reader](../runner/capture.py) maps observation indices to the corresponding image sets. The original [two-step PiPER capture](../runner/sample/demo) is a file-format example. Its historical launch fingerprint predates this public packaging.
+Each run produces `interface.json`, a launch description, `episode.npz`, a native report and a result JSON file. `--record` also writes `observations.h5`. Use `bash milli record-info DIR` for an integrity check or `bash milli frames DIR` to export exposed camera frames. The [reader](../runner/capture.py) maps observation indices to the corresponding image sets. The original [two-step PiPER capture](../runner/sample/demo) is a file-format example. Its historical launch fingerprint predates this public packaging.
 
 Use an explicit plan before evaluating a method. A minimal partial submission for task 31 follows. The included hold policy intentionally never lifts the part. Use this example to check the mechanics of scoring, then change the method, label and output paths.
 
@@ -112,6 +143,8 @@ Use one subdirectory per episode. Keep receipts in the corresponding run directo
 The scorecard checks the files and coverage. The native audit re-simulates the trajectory and checks the exact build. A receipt alone is not a cryptographic proof of execution. A positive terminal reward can coexist with `strict=false`. Use the strict verdict and inspect individual required checks. A run with `--frames` is diagnostic and the scorecard rejects it.
 
 ## Verification
+
+Run `bash milli python tools/check_views.py --rgb` to verify both camera and actuator routing on the installed simulator. Add `--all` for a movement check on both sides of every base connector.
 
 ```bash
 bash milli verify --engine

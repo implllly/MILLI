@@ -6,7 +6,7 @@ from PIL import Image,ImageFilter
 import numpy as np
 def soften(rgb,ids,depth,tab,mat,w,name):
     h=3*w//4
-    wrist=name=='right_wrist'
+    wrist=name in ('left_wrist','right_wrist')
     r=(w/400)*(1.8 if wrist else .82)
     x=rgb.astype('f')
     q=np.where(ids==tab,0,np.where(ids==mat,100,255)).astype(np.uint8)

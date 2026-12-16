@@ -22,9 +22,9 @@ def tray(draw):
     )
 
 
-def build(task, draw, settings):
+def build(task, draw, settings, *, hand='auto'):
     if task.station == 5:
-        return header(task, draw, settings)
+        return header(task, draw, settings, hand)
     if task.arm != "ac":
         if task.station == 1:
             from .network import network
@@ -42,7 +42,8 @@ def build(task, draw, settings):
     else:
         in_frame(draw.station, conf.world(conf.source()), conf.origin, conf.R)
     try:
-        choice = select(NAMES[draw.station], draw.seed, proposed)
+        choice = select(NAMES[draw.station], draw.seed, proposed,
+                        side=None if hand == 'auto' else hand[0].upper())
     except Unavailable as exc:
         reasons = exc.record["rejected_layout"]
         raise Infeasible(reasons[0] if reasons else "no_clear_grasp") from exc
@@ -130,7 +131,7 @@ def head_frame(a):
     return cam.xpos.copy() * 1000.0, cam.xmat.copy().reshape(3, 3), f
 
 
-def header(task, draw, settings):
+def header(task, draw, settings, hand):
     from precisionheader import make
     from precisionheader.design import Layout, sample
     from precisionheader.planning import Unavailable
@@ -152,7 +153,7 @@ def header(task, draw, settings):
     except ValueError as exc:
         raise Infeasible("tray_footprint") from exc
     try:
-        env = make(task.arm, draw.seed, p, **settings)
+        env = make(task.arm, draw.seed, p, hand=hand, **settings)
     except Unavailable as exc:
         raise Infeasible("no_clear_grasp") from exc
     c = env.c

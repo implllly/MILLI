@@ -10,7 +10,6 @@ from precisionbench.fixtures import ICSP, instruction
 from precisionbench.ethernet import free
 from throughhole.audit import grade
 from openports.servo import Servo
-from workpose.kinematics import SIDES
 from workpose.design import valid_seed
 from openports.scene import LINKS
 from .design import DIAMETERS, FAULTS, DT, parse
@@ -21,24 +20,28 @@ from .build import Meter
 
 
 @lru_cache(maxsize=12)
-def _cold(layout, arm):
+def _cold(layout, arm, hand='auto'):
     # Only immutable configuration inputs. No MuJoCo data retained between instances.
-    return select(layout, arm).report
+    return select(layout, arm, hand=hand).report
 
 
-def author(layout, arm):
-    return copy.deepcopy(_cold(layout, arm))
+def author(layout, arm, hand='auto'):
+    return copy.deepcopy(_cold(layout, arm, hand))
 
 
 def attached(layout, arm):
-    wrist = SIDES[_cold(layout, arm)['selected']['hand']] + '_wrist' if arm == 'ac' else LINKS[arm]
-    return ('head', wrist)
+    from robot_views import AC_VIEWS
+    return AC_VIEWS if arm == 'ac' else ('head', LINKS[arm])
 
 
 class Bay(Assembly):
     def __init__(self, protocol, *, task, arm, layout, precision='full', variant='nominal'):
         self.protocol = p = protocol.validate()
-        where, self.bound_seed = parse(layout, arm)
+        from robot_views import check_hand
+        pose, _, end = layout.rpartition('~')
+        hand = end if end in ('left', 'right') else 'auto'
+        check_hand(hand, arm)
+        where, self.bound_seed = parse(layout if hand == 'auto' else pose, arm)
         if task != ICSP or variant not in set(DIAMETERS) | set(FAULTS) or precision not in DT:
             raise ValueError('unrecognized ICSP case')
         if p.start != 'feed' or p.command == 'policy_local':
@@ -48,7 +51,7 @@ class Bay(Assembly):
         if p.reward == 'privileged_dense' and p.observation != 'state':
             raise ValueError('dense feedback requires explicit state access')
         if set(p.cameras) - set(attached(where, arm)):
-            raise ValueError('only the fitted head and active wrist are available')
+            raise ValueError('unmounted camera on this carrier')
         self.arm = arm
         self.task = task
         self.precision = precision
@@ -60,9 +63,11 @@ class Bay(Assembly):
         self.cache = {}
         self.last = None
         self.program = []
-        self.authoring = author(where, arm)
+        self.authoring = author(where, arm, hand)
         rec = self.authoring['selected']
         self.a = v = Header(where, arm, rec['hand'], variant, precision)
+        if v.cameras != attached(where, arm):
+            raise ValueError('mounted cameras do not match the registered carrier')
         v.ready = np.array(rec['q0']), rec['open_mm']
         v.reset()
         if v.d.ncon or v.d.time != 0.0:

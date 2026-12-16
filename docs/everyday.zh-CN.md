@@ -12,7 +12,7 @@
 
 ## 先跑一个任务
 
-使用包含 `tools/life.py` 的[当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip)或 [v1.3.0-rc.2 预览包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0-rc.2)。v1.2.0 安装包没有这些命令。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
+使用包含 `tools/life.py` 的[当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip)或 [v1.3.0 发行包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0)。v1.2.0 安装包没有这些命令。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
 
 **Linux 或 macOS**　按[平台指南](platforms.zh-CN.md)准备编译器。
 

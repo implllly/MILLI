@@ -5,12 +5,12 @@ import hashlib
 import sys
 
 PROFILE = 'ac-usb-left-A252b-1'
-RUNNER = 'c90420c9debc531fcb99c520809ad90e366383cc3ec38d2cb8baa291ff18626c'
+RUNNER = 'b123237a7975300319073aa086d3d2fd0d5a244d11fa2f92a63c7d90fbc4201f'
 DATA = 'workbench/precisioncell/data/'
 PINS = {
     'workcell.json': '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57',
     'usbbay/capture.py': '4cfc6e9127c6c2a9f8736b6c2bb094447ea5b699da8e8ff90a203bfce9387cfb',
-    'usbbay/render.py': '782367ac492a6a1df09769efebf497cfc7539b8cdb82eea304bf2a125f154cf2',
+    'usbbay/render.py': 'cb9a7eb368136c0d0726c9046ba948ae18e139d25a95bd2bbdc3799fef2c96d1',
     'workbench/precisioncell/ray_site.py': '0c2eb284af26f83aa732ece14b921bc84956fbca9d964f4c1dda29bdedbbc33b',
     DATA + 'jaw_left.json': 'f021907c3e6ae54f7673f8634cfc215443c18e6d993883299f86a999032a5b9a',
     DATA + 'left_link7_finish.png': 'e09c10e26a764ce777478b870c0b7f18179dc3a6b83838d15019c06d314e9739',
@@ -68,7 +68,7 @@ def main(root):
         if (
             row['arm'] != 'ac'
             or int(row['station']) not in (2, 3)
-            or 'left_wrist' not in row['rgb_sensors'].split(' + ')
+            or (row['control_hand'] if args.hand == 'auto' else args.hand) != 'left'
         ):
             raise ValueError('Requires a registered left-hand AC-One USB case')
         if args.observation not in ('rgb', 'rgb_proprio'):

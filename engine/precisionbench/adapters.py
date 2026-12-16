@@ -25,8 +25,12 @@ class System:
 def describe(env,wrist):
     """Hash the arm, sensor registration, unit conventions and joint order, never the target pose."""
     if hasattr(env,'servos') and len(env.servos)>1:raise ValueError('use bimanual.dual_contract for coordinated arms')
-    if env.protocol.observation!='rgb_proprio':raise ValueError('two-view adapter needs robot state and images')
-    if set(env.protocol.cameras)!={'head',wrist} or wrist=='head':raise ValueError('exactly head and wrist required')
+    from robot_views import AC_VIEWS, wrist_for
+    if env.protocol.observation!='rgb_proprio':raise ValueError('expected state and RGB images')
+    if wrist != wrist_for(env):raise ValueError('wrist does not match the controlled joints')
+    views = env.protocol.cameras
+    if set(views) != {'head',wrist} and not (env.arm=='ac' and views==AC_VIEWS):
+        raise ValueError('expected the mounted camera rig or a legacy active pair')
     if env.protocol.command=='policy_local':raise ValueError('privileged control not supported')
     if hasattr(env,'sensor_contract'):return env.sensor_contract(wrist)
     m=env.a.m;n=env.n
@@ -37,12 +41,12 @@ def describe(env,wrist):
          'camera_order':list(env.protocol.cameras),'width':env.protocol.width,
          'sensors':[dict(link=m.body(int(m.cam_bodyid[i])).name,pos=m.cam_pos[i].tolist(),quat=m.cam_quat[i].tolist(),
                       fovy=float(m.cam_fovy[i]),intrinsic=m.cam_intrinsic[i].tolist(),size=m.cam_sensorsize[i].tolist())
-                      for i in [m.camera(k).id for k in ('head',wrist)]]}
+                      for i in [m.camera(k).id for k in views]]}
     if env.arm=='ac':
         from ethernet.export import CAMERAS
-        if wrist=='left_wrist':
+        if 'left_wrist' in views:
             from ac_compare.front import optics
-            val['intrinsics']=optics()
+            val['intrinsics']={k: v for k, v in optics().items() if k in views}
         else:val['intrinsics']=CAMERAS
     # This represents a fixed mast. Never infer hardware compatibility from a matching joint count.
     digest=hashlib.sha256(json.dumps(val,sort_keys=True).encode()).hexdigest()

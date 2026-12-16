@@ -266,7 +266,8 @@ class Everyday:
         return Interface(self.task.task, self.task.arm, self.task.start, proto.hz,
                          proto.horizon, proto.observation, proto.cameras,
                          proto.command, proto.maximum_chunk,
-                         tuple(box.low.tolist()), tuple(box.high.tolist()), calibration)
+                         tuple(box.low.tolist()), tuple(box.high.tolist()), calibration,
+                         'both' if len(self.arms) == 2 else 'single')
 
     def contact_trace(self):
         """Evaluator-only substep loads. No inferred contact in RGB observations."""

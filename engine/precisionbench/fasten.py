@@ -30,7 +30,8 @@ class M3(gym.Env):
         self.conditional=mode in ('undo','store')or (mode=='drive'and p.start=='handoff')
         if arm!='ac' or variant!='nominal' or p.command=='policy_local':raise ValueError('unsupported M3 configuration')
         if p.reward!='sparse' and p.observation!='state':raise ValueError('privileged reward')
-        if set(p.cameras)-{'head','right_wrist'}:raise ValueError('only head and actuated wrist')
+        from robot_views import AC_VIEWS
+        if set(p.cameras)-set(AC_VIEWS):raise ValueError('unmounted camera')
         if self.conditional:
             if p.start!='handoff' or layout!='fixture' or precision!='full':raise ValueError('use an archived M3 handoff')
         elif layout not in ('fixture','jitter','variable') or precision not in ('full','coarse','fine'):
@@ -66,7 +67,7 @@ class M3(gym.Env):
         if isinstance(self.protocol,LongProtocol):out['timer']='long-1'
         return out
     def sensor_contract(self,wrist='right_wrist'):
-        if wrist!='right_wrist':raise ValueError('active wrist only')
+        if wrist!='right_wrist':raise ValueError('the M3 actuator chain is on the right')
         from usbbay.bimanual import cams,dual
         from .servo import TCP_AXES
         m=self.a.m;p=self.protocol

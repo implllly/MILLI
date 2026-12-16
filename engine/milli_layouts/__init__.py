@@ -27,7 +27,7 @@ class Task:
 
     def open(self, observation="rgb_proprio", command="joint", *, hz=20, horizon=None,
              width=320, samples=4, stride=1, maximum_chunk=12, language="zh", render_threads=2,
-             posture=None, views="mounted"):
+             posture=None, views="mounted", hand="auto"):
         from precisionbench.evaluation import seconds
 
         limit = seconds(self) * hz
@@ -51,7 +51,11 @@ class Task:
             raise ValueError(f"allowed postures for this task: {valid}")
         if views not in ("mounted", "active"):
             raise ValueError("expected mounted or active views")
-        return RandomEnv(self, settings, posture, views)
+        from robot_views import check_hand
+        check_hand(hand, self.arm)
+        if hand != "auto" and (self.station > 5 or (self.station == 4 and hand != "right")):
+            raise ValueError("this task has no matching single-hand action interface")
+        return RandomEnv(self, settings, posture, views, hand)
 
 
 def task(number, arm="ac"):
@@ -69,9 +73,10 @@ def task(number, arm="ac"):
     return Task(int(number), name, row.station, arm, row.start)
 
 
-def _build(t, draw, settings):
+def _build(t, draw, settings, hand='auto'):
     if t.station in (1, 2, 3, 5):
         from .connectors import build
+        return build(t, draw, settings, hand=hand)
     elif t.station == 4:
         from .fasteners import build
     else:
@@ -87,9 +92,9 @@ class RandomEnv:
     selection. On a failed action the evaluator never requests a second draw.
     """
 
-    def __init__(self, t, settings, posture, views):
+    def __init__(self, t, settings, posture, views, hand):
+        self.hand = hand
         self.views = views
-        self._interface = None
         self.posture = posture
         self.task = t
         self.settings = settings
@@ -101,7 +106,6 @@ class RandomEnv:
     def _release(self):
         old, self.native = self.native, None
         self._pending = None
-        self._interface = None
         if old is not None:
             old.close()
 
@@ -120,11 +124,25 @@ class RandomEnv:
         for attempt in range(MAX_PROPOSALS):
             draw = Draw(self.task.station, seed, attempt)
             candidate = None
+            locked = False
             try:
-                candidate, summary = _build(self.task, draw, self.settings)
                 from .starts import initial_observation
-                from .cameras import install
-                self._interface = install(self.task, candidate, self.views == "mounted")
+                from .cameras import configure
+                from robot_views import check_route
+
+                if self.hand != "auto" and self.task.station != 4:
+                    # First bind the same draw as auto, with no image render.
+                    # A policy's hand requirement must never cause a redraw.
+                    probe, _ = _build(self.task, draw, dict(self.settings, observation="proprio"))
+                    try:
+                        initial_observation(self.task, probe, seed, self.posture)
+                        self._validate(probe)
+                    finally:
+                        probe.close()
+                    locked = True
+                candidate, summary = _build(self.task, draw, self.settings, self.hand)
+                check_route(candidate, self.hand)
+                configure(self.task, candidate, self.views)
                 observation, info = initial_observation(self.task, candidate, seed, self.posture)
                 self._validate(candidate)
                 self.manifest = dict(sampler=VERSION, seed=seed, attempt=attempt, rejected=reasons,
@@ -134,6 +152,9 @@ class RandomEnv:
                 self.native = candidate
                 return seed
             except Infeasible as exc:
+                if locked:
+                    raise ValueError(f"{self.hand} hand unavailable for seed {seed}, proposal "
+                                     f"{attempt}. No replacement layout or hand was used.") from exc
                 key = str(exc)
                 reasons[key] = reasons.get(key, 0) + 1
             finally:
@@ -167,6 +188,11 @@ class RandomEnv:
         return self.native
 
     @property
+    def control_hand(self):
+        from robot_views import control_hand
+        return control_hand(self._get())
+
+    @property
     def protocol(self):
         return self._get().protocol
 
@@ -194,7 +220,7 @@ class RandomEnv:
     def interface(self):
         from precisionbench.evaluation import describe
         native = self._get()
-        return self._interface or describe(native, self.task)
+        return describe(native, self.task)
 
     def render(self):
         return self._get().render()

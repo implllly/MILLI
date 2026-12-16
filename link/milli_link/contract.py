@@ -9,7 +9,7 @@ import numpy as np
 from .wire import decode, encode, require
 
 MOUNTS = decode(Path(__file__).with_name('mounts.json').read_bytes())
-PORT_KEYS = set('arm action profile task start hz cameras chunk low high calibration horizon'.split())
+PORT_KEYS = set('arm action profile task start hz cameras chunk low high calibration horizon control_hand'.split())
 MATCH_KEYS = set('task arm start action hz cameras profile dim'.split())
 CAL_KEYS = set('arm command rate joints wrist calibration_sha256 calibration_type units task'.split())
 PROPRIO = set('q dq tcp gripper target_q target_gripper'.split())
@@ -36,10 +36,23 @@ def public(port):
     options = [
         c for task, arm, start, c in MOUNTS if [task, arm, start] == [p['task'], p['arm'], p['start']]
     ]
+    # A deliberately requested legacy active pair is only valid on its own
+    # chain. Mounted runs always use the full registration above.
+    if (p['arm'] == 'ac' and p['control_hand'] in ('left', 'right') and
+            ['head', 'left_wrist', 'right_wrist'] in options):
+        options.append(['head', p['control_hand'] + '_wrist'])
     require(
         options and (cams in options if mode.startswith('rgb') else cams == []),
         'unregistered sensors, task, arm or start',
     )
+    hand = p['control_hand']
+    if p['arm'] == 'ac':
+        require(hand in ('left', 'right', 'both'), 'invalid AC-One control hand')
+        blocks = 2 if hand == 'both' else 1
+        require(lo.size == blocks * (8 if p['action'] == 'pose_base' else 7),
+                'control hand or action width')
+    else:
+        require(hand == 'single', 'unexpected hand selection')
     c = p['calibration']
     if mode == 'rgb_proprio':
         require(isinstance(c, dict) and set(c) == CAL_KEYS, 'calibration fields')
@@ -50,7 +63,13 @@ def public(port):
             and c['rate'] == p['hz'],
             'incompatible calibration',
         )
-        require(c['wrist'] == ('both' if len(cams) == 3 else cams[1]), 'wrist order')
+        wrist = cams[1] if hand == 'single' else ('both' if hand == 'both' else hand + '_wrist')
+        require(c['wrist'] == wrist, 'wrist and action chain differ')
+        if p['arm'] == 'ac':
+            sides = ('left', 'right') if hand == 'both' else (hand,)
+            require(len(c['joints']) == 8 * len(sides) and
+                    all(c['joints'][8*i] == side + '_j1' for i, side in enumerate(sides)),
+                    'AC-One joint registration')
         require(re.fullmatch('[a-f0-9]{64}', c['calibration_sha256']), 'calibration hash')
     else:
         require(c is None, 'unexpected calibration')
@@ -60,6 +79,8 @@ def public(port):
 def signature(p):
     result = {k: p[k] for k in sorted(MATCH_KEYS - {'dim'})}
     result['dim'] = len(p['low'])
+    if p['arm'] == 'ac':
+        result['control_hand'] = p['control_hand']
     if p['calibration'] is not None:
         result['calibration_sha256'] = p['calibration']['calibration_sha256']
     return result
@@ -132,7 +153,8 @@ def packet(p, width, o, skill):
             require(len(o['finger_q']) == 2 * g, 'finger dimensions')
         if mode == 'rgb_proprio':
             require(
-                g == len(p['cameras']) - 1 and n + 2 * g == len(p['calibration']['joints']),
+                g == (2 if p['control_hand'] == 'both' else 1)
+                and n + 2 * g == len(p['calibration']['joints']),
                 'joint registration',
             )
         dim = n + g if p['action'] == 'joint' else g * (8 if p['action'] == 'pose_base' else 7)

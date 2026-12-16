@@ -11,8 +11,10 @@ import numpy as np
 import mujoco as mj
 from .programs import streams
 DATA=Path(__file__).resolve().parent/'data'
-CAMERAS=json.loads((DATA/'cameras.json').read_text())
-BASE_XML=(DATA/'robot.xml').read_text()
+from robot_views import AC_VIEWS, complete_parked_left
+_mounted=json.loads((DATA/'dual.json').read_text())
+CAMERAS={name:_mounted[name] for name in AC_VIEWS}
+BASE_XML=X.tostring(complete_parked_left(X.parse(DATA/'robot.xml').getroot(),DATA),encoding='unicode')
 RGB={'red':'#ce453d','blue':'#1d72c8','gold':'#d49a39','green':'#30a571','teal':'#139da6','fuse':'#ed7d28','ivory':'#f1eee0','ink':'#172b38','navy':'#344a55','foot':'#0f1d24','steel':'#9ea8ae','warm':'#b9a792','wire':'#565f67','mint':'#95cdb9','plate':'#334a52','amber':'#fcb854','black':'#10161c','silver':'#c3cbd2'}
 def rgba(c):
     h=RGB.get(c,c).strip('#')

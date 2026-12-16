@@ -3,7 +3,7 @@ import math
 import numpy as np
 import gymnasium as gym
 import mujoco as mj
-from .scene import Scene
+from .scene import Scene, AC_VIEWS
 from .checks import Judge
 from .control import Servo,PERIOD
 from .programs import TASKS,SPLITS,suite
@@ -11,12 +11,12 @@ from .programs import TASKS,SPLITS,suite
 class PrecisionCell(gym.Env):
     metadata={'render_modes':['rgb_array'],'render_fps':25}
     def __init__(self,task="red_to_square",split="train",index=0,level=1,lang="zh",
-                 cameras=('head','right_wrist'),width=320,dt=.0005,render_mode="rgb_array",optics="realtime",spp=8,threads=1):
+                 cameras=AC_VIEWS,width=320,dt=.0005,render_mode="rgb_array",optics="realtime",spp=8,threads=1):
         if task not in suite(split):raise ValueError(f"{task} is unavailable in {split}")
         if lang not in ('en','zh'):raise ValueError(lang)
         if dt not in (.001,.0005,.00025):raise ValueError(dt)
         if width not in (128,160,224,256,320,448,640):raise ValueError(width)
-        if set(cameras)-{'head','right_wrist'} or len(set(cameras))!=len(cameras):raise ValueError(cameras)
+        if set(cameras)-set(AC_VIEWS) or len(set(cameras))!=len(cameras):raise ValueError(cameras)
         if render_mode not in (None,'rgb_array'):raise ValueError(render_mode)
         self.task=TASKS[task];self.split=split;self.index=index;self.level=level;self.lang=lang
         self.render_mode=render_mode
@@ -50,7 +50,7 @@ class PrecisionCell(gym.Env):
         for c in self.cameras:obs[c]=self.render(c)
         return obs
     def render(self,camera='head'):
-        if camera not in ('head','right_wrist'):raise ValueError(camera)
+        if camera not in AC_VIEWS:raise ValueError(camera)
         if self._renderer is None:
             if self.optics=='realtime':
                 from .vision import Eyes

@@ -1,6 +1,7 @@
 """MILLI. Use workcell as the simulator, separate delivered rewards from the strict verdict."""
 
 import argparse
+from dataclasses import asdict
 import csv
 import hashlib
 import os
@@ -9,10 +10,13 @@ import json
 import time
 from pathlib import Path
 
-VERSION = 'milli-1.0.0'
+CORE_VERSION = 'milli-1.3.0'
+VERSION = CORE_VERSION
+# An old release is accepted only for replay with its original physical chain.
+PREVIOUS = ('milli-1.0.0', 'b5b622779cd35b08df13f613f2e0b2cde77c6ceb29ed827b6847a60c21c92a0d')
 BUILD = '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57'
-OLD = 'f73f4c6b164f62c036486223224ece249ff02927a4943a81b838a9c157a1aa0a'
-NEW = '7aacea650ea3cd11e20f597ffba25ac18fee65c370129754e9d597fa5248e8ba'
+OLD = '9c01256532a79ca7ed4c149753cb1d503a1dbc16e39fbda039eb97f15fb29262'
+NEW = '8f594034ab4b75ba1ec518c41ca57078d3532dd01262bb1bebbd67f9076e9642'
 HERE = Path(__file__).resolve().parent
 
 
@@ -79,7 +83,8 @@ def station(args):
             for optics in dict.fromkeys(r[name] for r in active if r[name]):
                 print(' ', name, '按任务', optics)
         print('  图示', shot['key'] or '独立种子 ' + str(shot['seed']), ' + '.join(shot['frames']))
-    print('MILLI-v1.0.html#' + str(s['id']) + '-' + (args.arm or 'ac'))
+    print('https://milli-project.github.io/?lang=zh#workcells/' + str(s['id']) +
+          '/0/' + (args.arm or 'ac') + '/head')
 
 
 def cameras(args):
@@ -92,6 +97,8 @@ def cameras(args):
                 task=r['task'],
                 arm=r['arm'],
                 sensors_for_rgb=r['rgb_sensors'].split(' + '),
+                control_hand=r['control_hand'],
+                available_hands=r['available_hands'].split(),
                 start=r['start'],
                 split=r['split'],
             ),
@@ -166,7 +173,13 @@ def catalog():
             'camera routing',
         )
         require(bool(c['sensors']) == bool(not r['exclusion']), 'excluded camera')
-        r['rgb_sensors'] = c['sensors']
+        if not r['exclusion'] and r['arm'] == 'ac':
+            require(c['sensors'] == 'head + left_wrist + right_wrist', 'AC-One camera rig')
+        require(bool(c['control_hand']) == bool(not r['exclusion']), 'missing action registration')
+        if c['control_hand']:
+            require(c['control_hand'] in c['available_hands'].split(), 'unknown default hand')
+        r.update(rgb_sensors=c['sensors'], control_hand=c['control_hand'],
+                 available_hands=c['available_hands'])
     return tasks, rows
 
 
@@ -368,7 +381,7 @@ def run(args):
     row = catalog()[1][key]
     wc = init(root, args.original)
     import precisionbench as pb
-    from precisionbench.evaluation import factory, describe, seconds
+    from precisionbench.evaluation import factory, seconds
 
     t = wc.index()[key]
     require(
@@ -409,8 +422,10 @@ def run(args):
         )
         opts['horizon'] = 7665
         opts_note = 'one-frame-slide-7665'
-    method = factory(args.agent)
-    dest.mkdir(parents=True, exist_ok=False)
+    require(args.hand == 'auto' or args.hand in row['available_hands'].split(),
+            f"{key} cannot use {args.hand}. Available control: {row['available_hands']}. "
+            "No hand substitution or episode.")
+    require(not dest.exists(), 'output directory already exists')
     tag = dict(
         runner=VERSION,
         revision='original' if args.original else 'instruction-1',
@@ -423,13 +438,21 @@ def run(args):
         label=args.label,
         capture=bool(args.record),
     )
-    write(dest / 'launch.json', tag)
     st = time.monotonic()
-    e = t.open(**opts)
+    e = t.open(hand=args.hand, **opts)
     stream = None
     try:
-        interface = describe(e, t)
-        candidate = method(interface)
+        interface = e.interface()
+        expected = row['control_hand'] if args.hand == 'auto' else args.hand
+        require(interface.control_hand == expected, 'actuator chain disagrees with registry')
+        sensors = row['rgb_sensors'].split(' + ') if args.observation.startswith('rgb') else []
+        require(list(interface.cameras) == sensors, 'camera rig disagrees with registry')
+        candidate = factory(args.agent)(interface)
+        dest.mkdir(parents=True, exist_ok=False)
+        write(dest / 'interface.json', asdict(interface))
+        tag.update(hand=args.hand, control_hand=interface.control_hand,
+                   interface_sha=sha(dest / 'interface.json'))
+        write(dest / 'launch.json', tag)
         fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
         if args.record:
             from capture import Stream
@@ -478,10 +501,17 @@ def audit(args):
     launch = load(dest / 'launch.json')
     r = load(dest / 'result.json')
     require(launch['revision'] in ('instruction-1', 'original'), 'unrecognized revision')
-    require(
-        launch['runner'] == VERSION and launch['release'] == sha(HERE / 'inventory.json'),
-        'other runner version',
-    )
+    current = (VERSION, sha(HERE / 'inventory.json'))
+    previous = (PREVIOUS[0] + VERSION.removeprefix(CORE_VERSION), PREVIOUS[1])
+    identity = (launch['runner'], launch['release'])
+    require(identity in (current, previous) and launch['build'] == BUILD, 'other runner version')
+    legacy = identity == previous
+    interface = None
+    if not legacy:
+        require(sha(dest / 'interface.json') == launch['interface_sha'], 'interface digest')
+        interface = load(dest / 'interface.json')
+        require(launch['control_hand'] == interface['control_hand'] and
+                r['cameras'] == interface['cameras'], 'action chain or camera registration')
     require(
         r['launch_sha'] == sha(dest / 'launch.json') and all(r[k] == v for k, v in launch.items()),
         'run metadata',
@@ -504,11 +534,15 @@ def audit(args):
         check_file(dest)
     k = launch['case']['key']
     require(names(catalog()[1][k]) == launch['case'], 'submitted case')
-    v = native(wc.index()[k], f)
+    v = native(wc.index()[k], f, hand='auto' if legacy else launch['hand'],
+               legacy=legacy, interface=interface)
     print(
         json.dumps(
             dict(
                 verified=True,
+                legacy=legacy,
+                control_hand=None if legacy else interface['control_hand'],
+                cameras=r['cameras'],
                 strict=v.strict,
                 case=k,
                 budget=launch['budget'],
@@ -570,6 +604,8 @@ def main():
     a.add_argument('key')
     a.add_argument('output', type=Path)
     a.add_argument('--original', action='store_true', help='use the original wording for M3 drive')
+    a.add_argument('--hand', default='auto', choices=('auto', 'left', 'right'),
+                   help='select an AC-One actuator chain at the registered layout. Does not select cameras')
     a.add_argument('--agent', required=True, help='module:factory, hold or route')
     a.add_argument('--plugins', type=Path, help='path for trusted agent modules')
     a.add_argument('--label', default='local')

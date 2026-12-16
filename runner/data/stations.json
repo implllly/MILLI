@@ -8,15 +8,16 @@
   "module": "ethernet",
   "arms": {
    "ac": {
-    "seed": 3770101,
-    "source": "original",
+    "seed": "6452908",
+    "source": "registered",
     "frames": [
      "head",
+     "left_wrist",
      "right_wrist"
     ],
-    "mount": "原项目头部与腕部相机",
+    "mount": "头部、左腕与右腕相机",
     "track": "base",
-    "key": ""
+    "key": "base/01-ac-n08"
    },
    "piper": {
     "seed": 3770101,
@@ -80,13 +81,14 @@
   "module": "usbbay",
   "arms": {
    "ac": {
-    "seed": 0,
-    "source": "stock",
+    "seed": "0",
+    "source": "registered",
     "frames": [
      "head",
-     "left_wrist"
+     "left_wrist",
+     "right_wrist"
     ],
-    "mount": "原项目头部与腕部相机",
+    "mount": "头部、左腕与右腕相机",
     "track": "usb",
     "key": "usb_c/common/00/ac"
    },
@@ -150,13 +152,14 @@
   "module": "usbbay",
   "arms": {
    "ac": {
-    "seed": 0,
-    "source": "stock",
+    "seed": "0",
+    "source": "registered",
     "frames": [
      "head",
-     "left_wrist"
+     "left_wrist",
+     "right_wrist"
     ],
-    "mount": "原项目头部与腕部相机",
+    "mount": "头部、左腕与右腕相机",
     "track": "usb",
     "key": "usb_a/common/00/ac"
    },
@@ -220,15 +223,16 @@
   "module": "fastener",
   "arms": {
    "ac": {
-    "seed": 3770104,
-    "source": "original",
+    "seed": "6453208",
+    "source": "registered",
     "frames": [
      "head",
+     "left_wrist",
      "right_wrist"
     ],
-    "mount": "原项目头部与腕部相机",
+    "mount": "头部、左腕与右腕相机",
     "track": "base",
-    "key": ""
+    "key": "base/04-ac-n08"
    }
   },
   "tasks": [
@@ -317,13 +321,14 @@
   "module": "throughhole",
   "arms": {
    "ac": {
-    "seed": 1,
-    "source": "icsp",
+    "seed": "1",
+    "source": "registered",
     "frames": [
      "head",
-     "left_wrist"
+     "left_wrist",
+     "right_wrist"
     ],
-    "mount": "原项目头部与腕部相机",
+    "mount": "头部、左腕与右腕相机",
     "track": "icsp",
     "key": "icsp/centre/01/ac"
    },

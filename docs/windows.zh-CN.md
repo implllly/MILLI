@@ -6,15 +6,15 @@
 
 | 下载方式 | 需要准备 |
 | --- | --- |
-| [Windows x64 发行包](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip) | 推荐使用 [uv](https://docs.astral.sh/uv/)。包内有源码、资产、28 个已编译的动态库及摘要清单。 |
-| [源码包](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) 或 Git 克隆 | 另需 Visual Studio 2022 的“使用 C++ 的桌面开发”、x64 MSVC 和 Windows SDK。只装对应的 Build Tools 也可以。 |
+| [Windows x64 发行包](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) | 推荐使用 [uv](https://docs.astral.sh/uv/)。包内有源码、资产、28 个已编译的动态库及摘要清单。 |
+| [源码包](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) 或 Git 克隆 | 另需 Visual Studio 2022 的“使用 C++ 的桌面开发”、x64 MSVC 和 Windows SDK。只装对应的 Build Tools 也可以。 |
 
-已在中文版 Windows 11 x64 验证。直接使用 Windows 发行包无需 WSL、Bash、Visual Studio 或 GPU。建议为解释器、依赖、缓存和运行结果留出数 GB 空间。软件发行版为 v1.2.0，沿用 MILLI v1.0 的任务表、指令修订和 `milli-1.0.0` 计分协议。
+已在中文版 Windows 11 x64 验证。直接使用 Windows 发行包无需 WSL、Bash、Visual Studio 或 GPU。建议为解释器、依赖、缓存和运行结果留出数 GB 空间。软件发行版为 v1.3.0，沿用 MILLI v1.0 的任务表、指令修订和 `milli-1.0.0` 计分协议。
 
 ## 第一次安装
 
 1. 如果还没有 uv，在终端运行 `winget install --id astral-sh.uv -e`，然后打开**新终端**，用 `uv --version` 确认安装。也可以使用带 `py` 启动器、pip 和 venv 的 64 位 Python 3.10 与 3.11。前者运行仿真，后者运行机载相机。
-2. 在下载目录执行 `Get-FileHash .\MILLI-v1.2.0-windows-x64.zip -Algorithm SHA256`，与[发行包摘要](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt)对照。GitHub 自动生成的 Source code 压缩包需要本机编译。
+2. 在下载目录执行 `Get-FileHash .\MILLI-v1.3.0-windows-x64.zip -Algorithm SHA256`，与[发行包摘要](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt)对照。GitHub 自动生成的 Source code 压缩包需要本机编译。
 3. 将 Windows 包完整解压到较短、可写的新目录。在能看到 `install.cmd` 的文件夹打开 PowerShell，依次执行下面的命令。
 
 ```powershell
@@ -30,7 +30,7 @@
 
 - **检具提起。** 默认示例从料架提起桥板，共 1,963 步。打开 `runs\first\verdict.json` 查看 `observed_checks` 和 `strict`。本次 Windows 验收的 11 项判据都通过。
 - **网线反例。** 运行 `.\milli.cmd demo runs\rj45 --number 1`。示例中插头留在端口内，终局奖励为 1，推进过程中一侧手指失去有效夹持，`failed` 中会出现 `control`。应以 `strict` 为判决依据。
-- **相机。** 打开 `runs\usb\frames\` 查看从 `observations.h5` 导出的 AC-One 头部与左腕图像。这里用一次保持动作检查相机。每次运行都要用新的输出目录。
+- **相机。** 打开 `runs\usb\frames\` 查看从 `observations.h5` 导出的 AC-One 头部、左腕和右腕图像。这里用一次保持动作检查相机。每次运行都要用新的输出目录。
 
 Windows 默认模式先检查 Linux 历史记录的文件摘要，再从相同初态种子执行记录中的固定动作，保存本机的 `episode.npz`，用原始严格校验程序重新执行并核对每一步。顶层判决来自本机运行。字段 `replay` 记录本机回放校验，`compared_to_archive` 单独比较历史记录与本机的动作、奖励、判据和观测哈希。不同 CPU、编译器或数值库可能带来末位差异，接触过程甚至最终判决也可能发生变化。程序保留实际差异。示例不计入策略成绩。
 

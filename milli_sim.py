@@ -38,7 +38,10 @@ def environment(key=None, *, number=None, arm=None, **settings):
 
     Resolve output paths before entering this context. For random episodes call
     reset() to draw a seed or reset(seed=n) to reproduce it. Read env.manifest
-    on the evaluator side only. The active wrist can change between episodes.
+    on the evaluator side only. Fixed and random AC-One visual observations
+    include head, left_wrist and right_wrist. Use hand="left" or "right" to
+    require a particular single-arm controller. Inspect env.interface().control_hand
+    before inference. The action chain is independent of the image keys.
     Everyday keys such as "life/lens" take arm= and expose all mounted cameras.
     """
     with session() as wc:

@@ -94,7 +94,8 @@ class Mount:
 
     @property
     def cameras(self):
-        return 'head', SIDES[self.side] + '_wrist'
+        from robot_views import AC_VIEWS
+        return AC_VIEWS
 
 
 def parse(layout):
@@ -128,7 +129,7 @@ def check_protocol(layout, arm, task, protocol):
     if arm != 'ac' or TASKS[t.station] != task or protocol.start != 'feed':
         raise ValueError('use AC-One at the matching station, from its feeder')
     if set(protocol.cameras) - set(t.cameras):
-        raise ValueError('check the active wrist for this placement')
+        raise ValueError('unmounted camera for this placement')
     if protocol.command == 'policy_local':
         raise ValueError('no scripted handoff for these layouts')
 

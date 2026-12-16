@@ -5,7 +5,7 @@ from .adapters import System,letterbox
 from .core import snapshot
 import numpy as np
 
-CAMERAS=('head','left_wrist','right_wrist')
+from robot_views import AC_VIEWS as CAMERAS
 ALLOWED=frozenset('images exposure_s time_s q dq tcp gripper target_q target_gripper finger_q instruction subtask'.split())
 
 def dual_contract(env):

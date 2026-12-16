@@ -1,4 +1,4 @@
-"""Only the head on this base and the wrist on the deployed arm."""
+"""Camera calibration and actuator registration for the header fixture."""
 
 from dataclasses import asdict, replace
 from .post import CARRIER
@@ -15,7 +15,7 @@ from precisionbench.fixtures import ICSP
 
 def camera(station, name):
     if name not in station.cameras:
-        raise ValueError('only the two installed camera links are supported')
+        raise ValueError('unknown camera link')
     if not station.dbl:
         ref = built_in(station, name)
         return replace(ref, model=CARRIER) if name == 'head' else ref
@@ -55,8 +55,9 @@ class PairServo(Dual):
 def contract(env, wrist):
     p = env.protocol
     v = env.a
-    if set(p.cameras) != set(v.cameras) or wrist != v.cameras[-1]:
-        raise ValueError('use the installed camera pair')
+    from robot_views import wrist_for
+    if set(p.cameras) - set(v.cameras) or wrist != wrist_for(env):
+        raise ValueError('invalid camera or actuator chain')
     m = v.m
     joints = tuple(m.joint(i).name for i in range(v.a, v.a + v.n + 2))
     physical = slice(v.a, v.a + v.n + 2)

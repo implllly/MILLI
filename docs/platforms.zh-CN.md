@@ -2,7 +2,7 @@
 
 [English](platforms.md) · [Windows x64 指南](windows.zh-CN.md) · [接入策略和计分](guide.md)
 
-Linux 和 macOS 共用一份[源码与工位资产](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip)。下载后在目标机器上解压到新的可写目录，预留数 GB 空间安装依赖并保存记录。也可以直接克隆仓库。校验 ZIP 时，Linux 使用 `sha256sum`，macOS 使用 `shasum -a 256`，与[发行包摘要](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt)对照。
+Linux 和 macOS 共用一份[源码与工位资产](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip)。下载后在目标机器上解压到新的可写目录，预留数 GB 空间安装依赖并保存记录。也可以直接克隆仓库。校验 ZIP 时，Linux 使用 `sha256sum`，macOS 使用 `shasum -a 256`，与[发行包摘要](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt)对照。
 
 ## 1. 选择本机环境
 
@@ -31,7 +31,7 @@ bash milli record-info runs/usb
 首次安装需要联网。安装器会编译 28 个原生库，校验 MuJoCo 3.16.0 的二进制接口，再让夹爪在网线工位保持两步。此时出现 `strict: false` 和 `Physics and capture OK` 符合预期。只运行物理和计分时可用 `bash install.sh --physics-only`，以后重新完整安装即可启用相机。每次运行请指定新的输出目录。
 
 - 打开 `runs/first/verdict.json` 查看双销检具桥板提起的判决。示例执行 1,963 条固定动作，预期通过 11 项检查。运行 `bash milli demo runs/cable --number 1` 可查看网线反例。插头仍留在端口，终局奖励为 1，但推进时失去有效夹持。请查看 `strict` 和 `failed`。
-- `runs/usb/observations.h5` 保存一次保持动作前后同步采集的两组画面。打开 `runs/usb/frames/` 可看到头部和左腕相机原图。这里的保持动作只检查采集。
+- `runs/usb/observations.h5` 保存一次保持动作前后同步采集的两组画面。打开 `runs/usb/frames/` 可看到头部、左腕和右腕的相机原图。这里的保持动作只检查采集。
 - `bash milli check-tasks` 检查 33 项基础任务和 4 个附加用例的重置、单步执行与判决。`bash milli python tools/check_grippers.py` 核对 PiPER、L5 和 Panda 的 USB-C 标定摘要，并检查能否拒绝对指端接触几何的修改。这两项检查都不统计策略成功率。
 
 ## 不同平台的注意事项

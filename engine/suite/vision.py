@@ -18,7 +18,8 @@ def audit(path,k,name,arm,seed):
     kw=dict(steps=2,rate=50,name=name,arm=arm,width=192,samples=3,stride=2,render_threads=1,maximum_chunk=2)
     records=[];previous=None
     for profile in ('rgb','rgb_proprio'):
-        e=site.open(profile,**kw);cam=site.cameras(arm)[1]
+        from robot_views import wrist_for
+        e=site.open(profile,**kw);cam=wrist_for(e)
         t0=time.monotonic()
         try:
             # fixed was issued by the evaluator before creation of the visual worker.

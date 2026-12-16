@@ -11,7 +11,7 @@
   <a href="README.md" lang="en" title="English README">English</a>&ensp;
   <strong><a href="https://milli-project.github.io/?lang=zh#workcells" title="浏览全部 15 个工位">工位</a></strong>&ensp;
   <a href="https://milli-project.github.io/?lang=zh#environments" title="观看仿真视频">视频</a>&ensp;
-  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0" title="下载 MILLI v1.2.0">下载</a>&ensp;
+  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.3.0" title="下载 MILLI v1.3.0">下载</a>&ensp;
   <a href="docs/guide.md" title="开发指南（英文）">指南</a>
 </p>
 
@@ -40,15 +40,15 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 查看磁吸、弹片接合和推盖力矩。2 kHz 受力记录可逐点复算，默认参数尚无实物测力验证。
 
-[预览版源码与资产](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-windows-x64.zip) · [离线预览页](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-everyday.zip)
+[源码与资产](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [离线预览页](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-everyday.zip)
 
 ## 快速开始 · 工业任务
 
-先安装 [uv](https://docs.astral.sh/uv/)，把对应系统的 v1.2.0 压缩包解压到可写目录，在该目录运行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
+先安装 [uv](https://docs.astral.sh/uv/)，把对应系统的 v1.3.0 压缩包解压到可写目录，在该目录运行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
 
 ### Linux 和 macOS
 
-[**下载源码与仿真资产**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) · [Linux 和 macOS 安装指南](docs/platforms.zh-CN.md)
+[**下载源码与仿真资产**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Linux 和 macOS 安装指南](docs/platforms.zh-CN.md)
 
 Linux x86-64 和 ARM64 需安装 GCC 和 G++。Intel 和 Apple 芯片 Mac 需安装 Apple 命令行工具。
 
@@ -59,7 +59,7 @@ bash milli demo runs/first
 
 ### Windows x64
 
-[**下载 Windows 版**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip) · [Windows 安装指南](docs/windows.zh-CN.md)
+[**下载 Windows 版**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [Windows 安装指南](docs/windows.zh-CN.md)
 
 请使用 PowerShell。发行包内含 28 个预编译 DLL，无需 WSL 或编译器。
 
@@ -80,7 +80,7 @@ cd MILLI
 
 两个安装入口都支持 `--physics-only`，之后重新完整安装即可启用 RGB。完整安装的自检让夹爪握住网线插头，保持不动两步。依次看到 `strict: false` 和 `Physics and capture OK` 属于预期结果。
 
-[系统依赖](docs/guide.md#installation) · [复核命令](docs/guide.md#verification) · [SHA-256 校验值](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt)
+[系统依赖](docs/guide.md#installation) · [复核命令](docs/guide.md#verification) · [SHA-256 校验值](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt)
 
 </details>
 
@@ -119,27 +119,23 @@ bash milli python diagnostics/failures/failures.py compare 2 runner
 
 ## 查看机载相机画面
 
-<p align="center">
-  <a href="https://milli-project.github.io/?lang=zh#workcells/2/0/ac/head/base"><img src="docs/media/usb-c-head.png" width="49%" alt="AC-One 头部相机中的 USB-C 供电工位"></a>
-  <a href="https://milli-project.github.io/?lang=zh#workcells/2/0/ac/left_wrist/base"><img src="docs/media/usb-c-left_wrist.png" width="49%" alt="AC-One 左腕相机中的 USB-C 插头"></a>
-</p>
+[![RJ45 同一固定摆位，左臂和右臂操作时的头部、左腕与右腕视角](docs/media/rj45-mounted-zh.webp)](https://milli-project.github.io/?lang=zh#workcells/1/0/ac/left_wrist)
 
-**AC-One · USB-C 供电**　左图来自头部相机，右图来自左腕相机。两张图均为同一时刻的 320 × 240 原始帧。点击图片可在工位图册中查看对应视角。[逐项相机表](runner/data/camera-map.csv)
+**AC-One · RJ45**　固定的是工件摆位和种子。视觉观测同时给出 `head`、`left_wrist`、`right_wrist`。操作臂由 `--hand auto|left|right` 单独选择，策略从 `port.control_hand` 读取实际动作通道。
 
 ```bash
-bash milli tasks
-bash milli station 2
-bash milli render runs/usb-c
-bash milli record-info runs/usb-c
+bash milli cameras base/01-ac-n08
+bash milli render runs/rj45 --key base/01-ac-n08 --hand left
+bash milli record-info runs/rj45
 ```
 
-默认配置为 `base/02-ac-n00`。在 `runs/usb-c/frames/` 查看 PNG 原图，在 `runs/usb-c/observations.h5` 读取同步记录的无损 HDF5 数据。
+在 `runs/rj45/frames/` 查看三路同步画面。[按用例查相机与可选操作臂](runner/data/camera-map.csv) · [接入左臂模型](docs/guide.md#ac-one-camera-and-arm-selection) · [USB-C 三路视角](https://milli-project.github.io/?lang=zh#workcells/2/0/ac/left_wrist/base)
 
 ## 接入自己的策略
 
 **主分支新增随机布局** · [下载当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [布局与控制说明](docs/random-layouts.zh-CN.md)
 
-安装当前源码后，运行 `bash milli test 1 runs/new --agent hold --frames 2 --record`，Windows 用 `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`。省略种子每轮新摆，指定 `--seed 42` 可以复测。31 个任务默认从各自本体的待机位起步，加 `--posture ready` 可在相同摆位下对照预抓取起点。06 和 07 保留 M3 接触交接。固定 `run` 键和 v1.2.0 旧发布包沿用原协议。
+安装当前源码后，运行 `bash milli test 1 runs/new --agent hold --frames 2 --record`，Windows 用 `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`。省略种子每轮新摆，指定 `--seed 42` 可以复测。31 个任务默认从各自本体的待机位起步，加 `--posture ready` 可在相同摆位下对照预抓取起点。06 和 07 保留 M3 接触交接。固定 `run` 按登记的工位起步。旧示范保留录制时的操作臂。
 
 先运行 [Python 环境示例](examples/environment.py)，再参照[示例策略](examples/hold_policy.py)接入自己的模型。接口支持 Gymnasium 风格的单步交互、动作序列、技能分发和[独立模型进程](link)。观测可选机载 RGB、本体感知或两者组合。使用特权状态时请单独报告成绩。
 
@@ -175,4 +171,4 @@ bash milli audit runs/probe
 
 [项目 BibTeX](https://milli-project.github.io/?lang=zh#cite) · [指标手册](https://milli-project.github.io/data/MILLI-report.pdf) · [Windows 桌面进度组件](desktop/widget)
 
-软件 v1.2.0 沿用 MILLI v1.0 的任务表和计分协议。原创代码和示例采用 [MIT 许可](LICENSE)。分发模型和素材时请保留[第三方来源与许可](THIRD_PARTY.md)。
+v1.3.0 保留原任务键和物理判据。请按版本、传感器组合及操作臂设置分别报告结果。原创代码和示例采用 [MIT 许可](LICENSE)。分发模型和素材时请保留[第三方来源与许可](THIRD_PARTY.md)。

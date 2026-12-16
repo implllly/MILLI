@@ -11,7 +11,7 @@ def capture_rays(layout,root,out):
         env.reset(seed=info['seed']);a=env.a
         x=Frame(a,640,1,1)
         try:
-            assert tuple(x.ids)==VIEWS
+            assert set(x.ids)==set(VIEWS)
             for f in ['shape.npz','scene.json']:shutil.copyfile(x.dd/f,dest/f)
             d=x.d;frames=[]
             for j in range(len(q)):
@@ -23,14 +23,14 @@ def capture_rays(layout,root,out):
                 eyes={}
                 for cam in x.ids:
                     v=d.camera(cam);mount=matrix(v.xpos,v.xmat)
-                    check=path/('%d%s.json'%(j,'h'if cam=='head'else'w'))
+                    check=path/('%d%s.json'%(j,{'head':'h','left_wrist':'w','right_wrist':'r'}[cam]))
                     if check.exists():
                         z=read(check)
                         assert z['mount']==mount and z['K']==x.K[cam] and z['trace']==info['trace']
                         assert h(check.with_suffix('.png'))==z['sha256']
                     eyes[cam]=dict(K=x.K[cam],mount=mount,reference=[640,480],photo=str(check)if check.exists()else'')
                 frames.append(dict(idx=j,time=float(t[j]),eyes=eyes,cord=np.array(coords).tolist(),transforms=transforms))
-            save(dest/'poses.json',dict(arm='ac',optics='left_active',trial=layout,version=h(__file__),
+            save(dest/'poses.json',dict(arm='ac',optics='mounted',control_hand='left',trial=layout,version=h(__file__),
                 source=info['trace'],frames=frames))
             print('poses',layout,len(frames),flush=True)
         finally:x.close()

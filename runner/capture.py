@@ -235,6 +235,12 @@ def check_file(folder):
             == json.loads((folder / 'launch.json').read_bytes()),
             'launch',
         )
+        if 'control_hand' in result:
+            interface = json.loads(f['meta/interface'].asstr()[()])
+            check(interface == json.loads((folder / 'interface.json').read_bytes()),
+                  'policy interface changed')
+            check(interface['cameras'] == result['cameras'] and
+                  interface['control_hand'] == result['control_hand'], 'hand or camera registration')
         d = f['data']
         n = len(ep['actions'])
         check(
@@ -290,6 +296,7 @@ def check_file(folder):
             observations=n + 1,
             image_sets=frames,
             cameras=result['cameras'],
+            control_hand=result.get('control_hand'),
             matched_ticks=ticks,
             mode=result['options']['observation'],
             access='file only',

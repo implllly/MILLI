@@ -61,6 +61,9 @@ class Assembly(gym.Env):
     self.witness.interval(self.raw[k:k+nstep])
     self.cursor+=nstep
  def reset(self,*,seed=None,options=None):
+    if self.layout.startswith('fx2~'):
+        from workpose.registered import parse
+        seed,_=parse(self.layout,seed)
     if self.layout.startswith('wp1~'):
         from workpose.design import check_seed
         seed=check_seed(self.layout,seed)

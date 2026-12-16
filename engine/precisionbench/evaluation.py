@@ -42,6 +42,7 @@ class Track:
     maximum_chunk:int=12
     render_threads:int=1
     probe:int=0
+    hand:str='auto'
     def kwargs(self,c):
         config=asdict(self)
         ticks=config.pop('probe')
@@ -63,19 +64,23 @@ class Interface:
     low:tuple
     high:tuple
     calibration:object=None
+    control_hand:str='single'
 
 def describe(e,c):
+    from robot_views import control_hand, wrist_for, check_mounts
     p=e.protocol
+    hand=control_hand(e)
+    check_mounts(e, c.station)
     cal=None
     if p.observation=='rgb_proprio':
-        if BY_NAME[c.task].side=='LR':
+        if hand=='both':
             from .bimanual import dual_contract
             cal=dual_contract(e)
         else:
             from .adapters import describe as contract
-            cal=contract(e,p.cameras[1])
+            cal=contract(e,wrist_for(e))
     return Interface(c.task,c.arm,p.start,p.hz,p.horizon,p.observation,tuple(p.cameras),p.command,p.maximum_chunk,
-       tuple(e.action_space.low.tolist()),tuple(e.action_space.high.tolist()),cal)
+       tuple(e.action_space.low.tolist()),tuple(e.action_space.high.tolist()),cal,hand)
 def stationary(port):
     require(port.profile!='rgb','stationary demo requires proprioception')
     return lambda observation:hold(observation,port.action)

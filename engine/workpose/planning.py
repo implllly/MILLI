@@ -89,8 +89,18 @@ def effort(row):
     return loss
 
 
+def rank(row):
+    return round(row['cost'], 9), -row['motion']['margin_deg'], row['motion']['travel_deg']
+
+
 def select(station, seed=0, placement=None, *, side=None, tail=None, pitch=None):
     """Choose once from all branches at *this* placement. Optional constraints for ablations."""
+    return _select(station, seed, placement, side, tail, pitch)
+
+
+def _select(station, seed, placement, side, tail, pitch, *, registered=None):
+    # The original fixed cases have unrounded floating-point fixture transforms.
+    # Evaluate those directly. Placement is for reporting only in this mode.
     seed = valid_seed(seed)
     if (
         station not in TASKS
@@ -103,7 +113,9 @@ def select(station, seed=0, placement=None, *, side=None, tail=None, pitch=None)
     p = sample(station, seed) if placement is None else placement
     if not isinstance(p, Placement):
         raise TypeError('expected Placement')
-    c = fixture(station, p, seed)
+    c = fixture(station, p, seed) if registered is None else registered
+    if registered is not None and (p.backoff or c.backoff):
+        raise ValueError("fixed fixtures have no additional staging offset")
     path = corridor(c)
     record = dict(
         station=station,
@@ -182,23 +194,20 @@ def select(station, seed=0, placement=None, *, side=None, tail=None, pitch=None)
                         row['layout'] = mount.layout
                         admissible.append((row, mount))
 
-    def rank(item):
-        x = item[0]
-        return round(x['cost'], 9), -x['motion']['margin_deg'], x['motion']['travel_deg']
-
     consider(0.0, path)
     if p.backoff > 0.0:
         # The operator's installation stays put. Move only the open hand away
         # from the viewing ray if it obscures the workpiece at the initial pose.
-        occ = min(admissible, key=rank)[0]['occlusion'] if admissible else None
+        occ = min(admissible, key=lambda item: rank(item[0]))[0]['occlusion'] if admissible else None
         if not occ or occ['head_tip_blocked_of_5'][0] > 1 or occ['head_port_blocked_of_15'][0] > 7:
             for offset in (-32.0, 32.0):
                 consider(offset, corridor(fixture(station, p, seed, offset)))
     if not admissible:
         raise Unavailable(record)
-    winner, mount = min(admissible, key=rank)
+    winner, mount = min(admissible, key=lambda item: rank(item[0]))
     record['view'] = winner['view']
-    record['samples'] = len(corridor(fixture(station, p, seed, mount.entry)).points)
+    if mount.entry:
+        record['samples'] = len(corridor(fixture(station, p, seed, mount.entry)).points)
     record['selected'] = winner
     record['feasible'] = len(admissible)
     return Choice(mount, record)

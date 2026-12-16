@@ -11,7 +11,7 @@
   <a href="README.zh-CN.md" lang="zh-CN" title="简体中文">中文</a>&ensp;
   <strong><a href="https://milli-project.github.io/?lang=en#workcells" title="Explore all 15 workcells">Tasks</a></strong>&ensp;
   <a href="https://milli-project.github.io/?lang=en#environments" title="Watch simulation videos">Demos</a>&ensp;
-  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.2.0" title="Download MILLI v1.2.0">Download</a>&nbsp;&nbsp;&nbsp;<a href="docs/guide.md" title="Developer guide">Docs</a>
+  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.3.0" title="Download MILLI v1.3.0">Download</a>&nbsp;&nbsp;&nbsp;<a href="docs/guide.md" title="Developer guide">Docs</a>
 </p>
 
 **MILLI** tests mounting, insertion, locking, loosening and inspection in simulation. In the [bearing workcell](https://milli-project.github.io/?lang=en#workcells/10/0/ac/head), a 20&nbsp;mm bore fits over a 19.972&nbsp;mm shaft with just **14&nbsp;µm of radial clearance**. The robot must seat the bearing, fit the circlip and pass a pull test.
@@ -39,15 +39,15 @@ The new track adds **six tasks on six robots**, including Dual PiPER and Tianji 
 
 Inspect attraction, spring contact and hinge torque. The 2 kHz log is reproducible. Default parameters await physical measurements.
 
-[Preview source and assets](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-windows-x64.zip) · [Offline viewer](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-everyday.zip)
+[Source and assets](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [Offline viewer](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-everyday.zip)
 
 ## Quick start · Industrial tasks
 
-Install [uv](https://docs.astral.sh/uv/), extract the v1.2.0 ZIP for your platform into a writable folder and run the commands there. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
+Install [uv](https://docs.astral.sh/uv/), extract the v1.3.0 ZIP for your platform into a writable folder and run the commands there. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
 
 ### Linux and macOS
 
-[**Download source and assets**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-source.zip) · [Platform guide](docs/platforms.md)
+[**Download source and assets**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Platform guide](docs/platforms.md)
 
 Linux x86-64 and ARM64 require GCC and G++. Apple Silicon and Intel Macs require Apple Command Line Tools.
 
@@ -58,7 +58,7 @@ bash milli demo runs/first
 
 ### Windows x64
 
-[**Download Windows ZIP**](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-windows-x64.zip) · [Windows guide](docs/windows.md)
+[**Download Windows ZIP**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [Windows guide](docs/windows.md)
 
 Use PowerShell. The package includes 28 prebuilt DLLs and runs without WSL or a compiler.
 
@@ -79,7 +79,7 @@ Run the installer above for your platform. Building a Windows checkout requires 
 
 Both installers accept `--physics-only`. Rerun the full installer to enable RGB. The full install tests capture by holding an RJ45 plug still for two steps. Expect `strict: false` followed by `Physics and capture OK`.
 
-[Package requirements](docs/guide.md#installation) · [Verification commands](docs/guide.md#verification) · [SHA-256 checksums](https://github.com/milli-project/MILLI/releases/download/v1.2.0/MILLI-v1.2.0-SHA256SUMS.txt)
+[Package requirements](docs/guide.md#installation) · [Verification commands](docs/guide.md#verification) · [SHA-256 checksums](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt)
 
 </details>
 
@@ -118,27 +118,23 @@ bash milli python diagnostics/failures/failures.py compare 2 runner
 
 ## Onboard cameras
 
-<p align="center">
-  <a href="https://milli-project.github.io/?lang=en#workcells/2/0/ac/head/base"><img src="docs/media/usb-c-head.png" width="49%" alt="AC-One head camera facing the USB-C workcell"></a>
-  <a href="https://milli-project.github.io/?lang=en#workcells/2/0/ac/left_wrist/base"><img src="docs/media/usb-c-left_wrist.png" width="49%" alt="AC-One left wrist camera looking down at the USB-C plug"></a>
-</p>
+[![One fixed RJ45 fixture. Head, left wrist and right wrist images for left- and right-arm control.](docs/media/rj45-mounted.webp)](https://milli-project.github.io/?lang=en#workcells/1/0/ac/left_wrist)
 
-**AC-One · USB-C** &nbsp; The head camera (left) and left wrist camera (right) capture the same instant at 320 × 240. Select either image to open that view. [Camera map](runner/data/camera-map.csv)
+**AC-One · RJ45**　The case fixes the parts and seed. RGB observations include `head`, `left_wrist` and `right_wrist` together. Choose the actuator chain independently with `--hand auto|left|right`. A policy reads the resolved chain from `port.control_hand`.
 
 ```bash
-bash milli tasks
-bash milli station 2
-bash milli render runs/usb-c
-bash milli record-info runs/usb-c
+bash milli cameras base/01-ac-n08
+bash milli render runs/rj45 --key base/01-ac-n08 --hand left
+bash milli record-info runs/rj45
 ```
 
-The default case is `base/02-ac-n00`. Find the PNGs in `runs/usb-c/frames/` and the synchronized, lossless HDF5 recording in `runs/usb-c/observations.h5`.
+Inspect the synchronized exposures in `runs/rj45/frames/`. [Case-by-case sensor and arm map](runner/data/camera-map.csv) · [Left-arm integration](docs/guide.md#ac-one-camera-and-arm-selection) · [USB-C views](https://milli-project.github.io/?lang=en#workcells/2/0/ac/left_wrist/base)
 
 ## Evaluate your policy
 
 **Fresh layouts on `main`** · [Download current source](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [Layout and control guide](docs/random-layouts.md)
 
-After installing this checkout, try `bash milli test 1 runs/new --agent hold --frames 2 --record` (Windows `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`). Omit the seed to draw a new layout or add `--seed 42` to repeat one. The policy starts at the robot’s home posture for 31 tasks. `--posture ready` selects a pre-grasp comparison. Tasks 06 and 07 preserve their M3 handoffs. The fixed `run` keys and v1.2.0 release archives retain the original protocol.
+After installing this checkout, try `bash milli test 1 runs/new --agent hold --frames 2 --record` (Windows `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`). Omit the seed to draw a new layout or add `--seed 42` to repeat one. The policy starts at the robot’s home posture for 31 tasks. `--posture ready` selects a pre-grasp comparison. Tasks 06 and 07 preserve their M3 handoffs. Fixed `run` keys use their registered starts. Archived demos retain their recorded action chains.
 
 Start with the [Python environment](examples/environment.py) or the [example agent](examples/hold_policy.py). The interface supports Gymnasium-style stepping, action chunks, skill dispatch and a [separate model process](link). Choose onboard RGB, proprioception, both, or a separately reported privileged state.
 
@@ -174,4 +170,4 @@ For [full evaluation](docs/guide.md#recording-and-scoring), record the commit, c
 
 [Project BibTeX](https://milli-project.github.io/?lang=en#cite) · [Metric guide](https://milli-project.github.io/data/MILLI-report.pdf) · [Optional Windows progress widget](desktop/widget)
 
-MILLI v1.2.0 uses the v1.0 task registry and scoring protocol. The original code and examples use the [MIT license](LICENSE). Keep the [third-party notices](THIRD_PARTY.md) when redistributing models and materials.
+MILLI v1.3.0 retains the task keys and physical verdicts. Report versions, sensor profiles and arm settings separately. The original code and examples use the [MIT license](LICENSE). Keep the [third-party notices](THIRD_PARTY.md) when redistributing models and materials.
