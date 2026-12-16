@@ -10,7 +10,8 @@ from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parent
 BUILD = '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57'
-RELEASE = 'd5311dd646dd1da90ea9b4febe36ef3e9e527f7d1b33329661aaa9c789f2c41e'
+RELEASE = '30620c109f709521e6700514692ddc3902dd909e9c2296e753c74258d0c6d6d0'
+PRE_DEMAND_RELEASE = 'd5311dd646dd1da90ea9b4febe36ef3e9e527f7d1b33329661aaa9c789f2c41e'
 PRE_RENDER_THREADS_RELEASE = 'a5370aa2d9cd9f3a9ff55ae7a66f87875d1355e0dddccc0dff06a888073d777a'
 PRE_EXPORT_RELEASE = '23eaaf3bf6fe9c387612058a482d6d129094ce5d8158cd85c19d3ae0be58be76'
 REGISTRY = 'cf2f0cbdad94b57a898476c2ce0f6b87646dcab8663997a40716b15eea2e76d5'
@@ -252,7 +253,7 @@ def save_plan(out, selection, protocol):
 def open_plan(src):
     doc = load(src / 'plan.json' if src.is_dir() else src)
     fresh, rows = plan(doc['selection'], doc['protocol'])
-    if doc.get('release_sha256') in (PRE_EXPORT_RELEASE, PRE_RENDER_THREADS_RELEASE):
+    if doc.get('release_sha256') in (PRE_EXPORT_RELEASE, PRE_RENDER_THREADS_RELEASE, PRE_DEMAND_RELEASE):
         # Preserve old registrations without mixing submissions across runner releases.
         fresh['release_sha256'] = doc['release_sha256']
         del fresh['plan_sha256']

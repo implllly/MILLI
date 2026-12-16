@@ -1,4 +1,4 @@
-"""Capture the actual post-integration states. Never simulate or render in a policy callback."""
+"""Capture actual post-integration states without driving the simulator or renderer."""
 from dataclasses import replace
 import hashlib
 import os
@@ -135,9 +135,14 @@ class PhysicalStream:
         digest = hashlib.sha256(x.astype("<f8", copy=False)).hexdigest()
         # Harness snapshots these same arrays, then limits the keys at delivery.
         # Hash outside the timed policy callback, including a reused exposure.
-        images = obs.get("images", {})
-        self.exposure = {name: hashlib.sha256(np.ascontiguousarray(images[name])).hexdigest()
-                         for name in self.selected}
+        if not self.public.on_demand:
+            images = obs.get("images", {})
+            self.exposure = {name: hashlib.sha256(np.ascontiguousarray(images[name])).hexdigest()
+                             for name in self.selected}
+        else:
+            # Keep the last physics boundary for interrupted calls. Until
+            # the callback returns, its camera reads are not a completed query.
+            self.boundary = {k: v for k, v in obs.items() if k != "images"}
         # O-ring cross sections change with strain. MuJoCo keeps geom_size in
         # mjModel, outside mjSTATE_INTEGRATION. Store sparse, absolute deltas
         # against the original MJB so every tick is independently seekable.
@@ -227,6 +232,9 @@ class PhysicalStream:
         # fabricate a terminal verdict or advertise this as a completed rollout.
         partial = False
         try:
+            if (self.f is not None and self.public.f and self.public.on_demand and
+                    self.count > 1 and self.public.samples == self.count - 1):
+                self.public.push(self.boundary)
             if self.f is not None and self.public.f and self.public.samples == self.count:
                 self.flush()
                 self.public.flush()
@@ -251,5 +259,7 @@ def attach(stream, fn, skills, port, args):
     if not getattr(args, "capture_states", False):
         return stream, fn, skills
     log = PhysicalStream(stream, policy_interface(port, args).cameras, args.video_renderer)
+    if stream.on_demand:
+        return log, fn, skills  # The demand harness records actual key accesses.
     return (log, InputBoundary(fn, log, "policy"),
             {name: InputBoundary(p, log, name) for name, p in (skills or {}).items()})

@@ -26,6 +26,8 @@ def render_threads(value):
 
 
 def add_render_threads(p):
+    p.add_argument("--on-demand", action="store_true",
+                   help="render scheduled industrial RGB on first read and record sparse observations")
     p.add_argument("--render-threads", type=render_threads, default=1, metavar="N",
                    help="CPU threads for policy cameras, 1–64 (default 1, required for fixed scorecards)")
 
@@ -95,6 +97,9 @@ def entry(kind, item, *, prefix="", variant="default", repeat=1):
     if kind != "life":
         # Bundle evidence checks declared.threads against the native render_threads field.
         declared["threads"] = render_threads(item.get("render_threads", 1))
+        require(type(item.get("on_demand", False)) is bool, "on_demand must be a boolean")
+        if item.get("on_demand"):
+            declared["on_demand"] = True
     if kind == "fixed":
         declared["split"] = registry()[item["key"]]["split"]
     require(type(repeat) is int and repeat >= 1, "invalid repeat")
@@ -122,6 +127,10 @@ def initialize(root, plan, cfg):
 def single(args, kind, evaluate):
     """Keep historical probes and demos lightweight. Formal runs always produce video."""
     args = copy(args)
+    if getattr(args, "on_demand", False):
+        require(kind in ("fixed", "random") and args.observation in ("rgb", "rgb_proprio"),
+                "--on-demand requires an industrial RGB observation")
+        args.record = True
     diagnostic = bool(getattr(args, "frames", 0)) or getattr(args, "operation", "") == "demo"
     if args.raw_only or (diagnostic and not (args.videos or args.capture_states)):
         require(args.input_cameras is None, "--input-cameras requires a bundle; use --videos")
@@ -187,6 +196,9 @@ def worker_args(kind, opts, path):
     else:
         raise ValueError("unknown track")
     original = kind == "fixed" and opts.pop("original", False)
+    demand = opts.pop("on_demand", False)
+    require(type(demand) is bool and (not demand or kind != "life"),
+            "on_demand is a boolean for industrial tasks")
     require(type(original) is bool, "original must be a boolean")
     if opts.get("frames") and str(opts.get("observation", "")).startswith("rgb"):
         require(opts.get("stride", 1) <= opts["frames"], "RGB stride exceeds the diagnostic frame count")
@@ -204,6 +216,8 @@ def worker_args(kind, opts, path):
     require(not invalid, f"unknown or incompatible evaluation fields: {sorted(invalid)}")
     require(opts.get("agent"), "agent is required")
     cmd = [sys.executable, *map(str, op), str(path), "--capture-states", "--record"]
+    if demand:
+        cmd.append("--on-demand")
     if original:
         cmd.append("--original")
     for name in sorted(fields & opts.keys()):

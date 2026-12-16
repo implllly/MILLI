@@ -6,6 +6,8 @@ import json
 import h5py
 import numpy as np
 
+from runner.capture import DENSE_FORMAT, ON_DEMAND, SPARSE_FORMAT, sparse_layout, verify_sparse
+
 from . import STATE_FORMAT
 from .capture import integration, poses
 from .common import load, local, require, require_names, sha, task_name
@@ -43,6 +45,10 @@ def native(raw, job, files):
             require(layout["number"] == case["number"] and layout["posture"] == r["posture"],
                     "layout and task disagree")
     declared = job.get("declared", {})
+    mode = r.get("exposure_mode")
+    require(mode in (None, ON_DEMAND) and
+            declared.get("on_demand", False) is (mode == ON_DEMAND),
+            "declared exposure mode mismatch")
     for key, actual in (("agent", r["method"]), ("label", r.get("label")), ("hand", r.get("hand")),
                         ("posture", r.get("posture")), ("views", r.get("views")), ("split", case.get("split")),
                         ("original", r.get("revision") == "original")):
@@ -65,6 +71,12 @@ def native(raw, job, files):
                 r["forces"]["profile_sha"] == files["profile.json"], "force data mismatch")
     tag = load(local(raw, "launch.json"))
     require(all(r[k] == v for k, v in tag.items()), "launch and result disagree")
+    require(mode == tag.get("exposure_mode") == p.get("config", {}).get("exposure_mode"),
+            "inconsistent exposure mode")
+    if mode == ON_DEMAND:
+        rec = r["recording"]
+        require(tag["capture"] is True and rec["file"] == "observations.h5" and
+                files["observations.h5"] == rec["sha256"], "missing or changed sparse recording")
     with np.load(local(raw, "episode.npz"), allow_pickle=False) as archive:
         require(json.loads(str(archive["report"])) == p, "report and archived report disagree")
         require(len(archive["actions"]) == r["steps"] == p["steps"] == len(archive["observations"])-1,
@@ -121,22 +133,29 @@ def frame_ticks(times, fps):
 class Evidence(ExitStack):
     """Open validated HDF5 sidecars without importing a policy or resetting any environment."""
 
+    on_demand = False
+
     def read(self, raw, r, p, events, files, old_views=None):
         rec = r["recording"]
         require(rec["file"] == "observations.h5" and files["observations.h5"] == rec["sha256"],
                 "observations checksum mismatch")
         f = self.enter_context(h5py.File(local(raw, rec["file"]), "r"))
-        require(f.attrs["format"] == "milli-stream-1" and f.attrs["complete"] and
+        self.on_demand = r.get("exposure_mode") == ON_DEMAND
+        expected_format = SPARSE_FORMAT if self.on_demand else DENSE_FORMAT
+        require(f.attrs["format"] == expected_format and f.attrs["complete"] and
                 f["audit"].attrs["episode_sha256"] == r["archive"] and
                 bool(f["audit"].attrs["strict"]) == r["strict"] and
                 json.loads(f["audit/report"][()]) == p and json.loads(f["meta/events"][()]) == events,
                 "observation archive mismatch")
-        require(json.loads(f["meta/launch"][()]) == load(local(raw, "launch.json")), "launch binding mismatch")
+        launch = load(local(raw, "launch.json"))
+        require(json.loads(f["meta/launch"][()]) == launch, "launch binding mismatch")
         with np.load(local(raw, "episode.npz"), allow_pickle=False) as archive:
             require(np.array_equal(archive["actions"], f["data/actions"][:]) and
                     np.array_equal(archive["rewards"], f["data/rewards"][:]) and
                     np.array_equal(archive["observations"].astype("S64"), f["audit/observation_digests"][:]),
                     "sensor stream and trajectory disagree")
+            if self.on_demand:
+                verify_sparse(f, r, launch, p, events, archive["observations"])
         self.data = data = f["data"]
         self.states = None
         self.clock = data["observations/time_s"][:, 0]
@@ -149,6 +168,8 @@ class Evidence(ExitStack):
         self.duration = self.times[-1]
         self.available = require_names(rec["cameras"])
         require(set(self.available) == set(data["images"]) == set(r["cameras"]), "camera list mismatch")
+        if self.on_demand:
+            recorded = [dict(tick=v["tick"], deliveries=v["deliveries"]) for v in events]
         if "states" in rec:
             meta = rec["states"]
             require(meta["file"] == "states.h5" and meta["format"] == STATE_FORMAT and
@@ -162,13 +183,21 @@ class Evidence(ExitStack):
                     np.array_equal(self.clock, s["time_s"][:]), "unbound state trace")
             self.allowed = require_names(json.loads(a["allowed"]))
             calls = json.loads(s["requests"][()])
+            if self.on_demand:
+                require(calls == recorded, "policy delivery history mismatch")
             self.boundary = "policy_api"
+        elif self.on_demand:
+            self.allowed = self.available
+            self.boundary = "policy_api"
+            calls = recorded
         else:
             self.allowed = require_names(old_views or [])
             self.boundary = ("declared_legacy" if old_views is not None else
                              "unknown" if self.available else "no_rgb")
-            calls = [dict(tick=v["tick"], deliveries=[dict(role="declared", cameras=list(self.allowed))])
-                     for v in events]
+            index = data["image_index"][:]
+            calls = [dict(tick=v["tick"], deliveries=[dict(
+                role="declared", cameras=list(self.allowed) if index[v["tick"]] >= 0 else [])])
+                for v in events]
         self.requests(calls)
         self.ended = "terminated" if data["terminated"][-1] else "truncated" if data["truncated"][-1] else None
         require(self.ended, "missing terminal marker")
@@ -179,8 +208,15 @@ class Evidence(ExitStack):
         require(meta["states"] == files["states.h5.partial"] and
                 meta["observations"] == files["observations.h5.partial"], "modified interrupted episode")
         self.states = s = self.enter_context(h5py.File(local(raw, "states.h5.partial"), "r"))
-        self.data = self.enter_context(h5py.File(local(raw, "observations.h5.partial"), "r"))["data"]
+        f = self.enter_context(h5py.File(local(raw, "observations.h5.partial"), "r"))
+        self.data = f["data"]
+        require(f.attrs["format"] in (DENSE_FORMAT, SPARSE_FORMAT) and not f.attrs["complete"],
+                "invalid interrupted stream")
+        self.on_demand = f.attrs["format"] == SPARSE_FORMAT
+        if self.on_demand:
+            sparse_layout(f)
         self.available = require_names(meta["cameras"])
+        require(set(self.available) == set(self.data["images"]), "partial camera mismatch")
         self.allowed = require_names(json.loads(s.attrs["allowed"]))
         self.boundary = "policy_api"
         self.clock = self.data["observations/time_s"][:, 0]
@@ -204,7 +240,8 @@ class Evidence(ExitStack):
                 for k in self.available), "missing RGB exposure")
         last = -1
         seen = {}
-        receipts = self.states is not None and self.states.attrs.get("receipts") == "rgb-sha256/1"
+        receipts = self.on_demand or (
+            self.states is not None and self.states.attrs.get("receipts") == "rgb-sha256/1")
         for q, call in enumerate(calls):
             t = call["tick"]
             require(type(t) is int and last < t < len(self.times)-1 and call["deliveries"], "invalid query tick")
@@ -213,6 +250,8 @@ class Evidence(ExitStack):
             for delivery in call["deliveries"]:
                 names = require_names(delivery["cameras"])
                 require(set(names) <= set(self.allowed), "unapproved camera")
+                if self.on_demand:
+                    require(set(delivery["rgb_sha256"]) == set(names), "camera receipt set mismatch")
                 used.extend(k for k in names if k not in used)
             request = dict(query_id=q, tick=t, time_us=self.times[t], deliveries=call["deliveries"],
                            cameras=used, model_enabled=None)
@@ -220,7 +259,8 @@ class Evidence(ExitStack):
                 frame = int(indices[t])
                 require(0 <= frame < len(ticks), "requested image missing")
                 source = int(ticks[frame])
-                require(0 <= source <= t and indices[source] == frame and exposure[t] == exposure[source]
+                require(0 <= source <= t and (self.on_demand or indices[source] == frame)
+                        and exposure[t] == exposure[source]
                         and (frame+1 == len(ticks) or ticks[frame+1] > t), "bad exposure index")
                 request.update(source_tick=source, frame_ref=frame, exposure_us=micros(exposure[t]-self.clock[0]))
                 for name in used:

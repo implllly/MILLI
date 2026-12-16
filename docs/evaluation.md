@@ -66,6 +66,24 @@ For industrial camera workers, `MILLI_RENDER_AFFINITY=auto` prefers performance 
 
 The benchmark runs 1/2/4/8 threads and reverses order on the second pass. Use `--task 2` for USB-C. Optionally pass a comma-separated ordered list with `--cpus` to assign its first N entries to an N-thread run. Choose one logical CPU per physical core. Each 24-step hold episode captures 21 RGB images. The tool writes `comparison.json` with worker CPUs, per-frame renderer timings, warm and first-group times, episode duration, and image hashes. It compares raw pixels, action and observation digests and verdicts against the first single-thread pass and exits with an error on disagreement. Repeat on each target machine and Blender build.
 
+## On-demand industrial RGB
+
+For industrial `run` and `test` with `rgb` or `rgb_proprio`, opt in with `--on-demand` or use the boolean field `"on_demand": true` in a custom plan. Default runs retain full exposures. Everyday and registered scorecards do not support this mode.
+
+```bash
+bash milli run base/01-ac-n00 runs/lazy --agent demand_probe:make --plugins examples --observation rgb_proprio --frames 24 --hz 20 --width 320 --samples 4 --stride 4 --render-threads 8 --on-demand
+bash milli record-info runs/lazy
+bash milli audit runs/lazy
+```
+
+Keep the same stride, wait actions, chunks and horizon. The first pixel access renders the full group using state saved at the scheduled exposure. At stride 4, ticks 5 and 7 share the image from tick 4. Inspecting keys and reading state or time do not request pixels. Reset captures the first frame. Recordings also retain the terminal observation using the latest scheduled exposure.
+
+Read arrays via `obs["images"][name]` inside the policy or skill callback. Images are a Mapping with read-only arrays. To keep inputs, copy the needed arrays or use `dict(obs["images"])` during that call. Previously unread keys expire on return. Direct `milli_sim.environment(..., observation="rgb_proprio", on_demand=True)` supports delayed access until reset or close. Use the CLI for audited recordings. Check custom depth sensors, wall-clock-sensitive policies and wrappers that serialize all views before adoption. Reading all frames may yield no speedup.
+
+The CLI automatically records `milli-stream-2` with `exposure_mode=on-demand-v1`. Check for -1 in `data/image_index` before indexing RGB. A -1 means no image is attached to that step. `data/image_tick` holds source ticks. `report.json` lists image-bearing observation ticks in `exposure_ticks`. Event deliveries bind each accessed camera to a pixel digest. Audit replays every action, checks every packet, validates camera receipts and recomputes the verdict. Unrequested, unretained pixels are outside the sparse record, so its observation chain may differ from a dense one. Legacy recordings remain auditable.
+
+Run `bash milli python tools/bench_exposure.py runs/pair --frames 24 --stride 4 --threads 8` in a fresh directory for a paired comparison. Add `--task 1 --frames 300 --read-every 20` in place of the frame limit for a longer probe. Also see `tools/test_demand_api.py`, `tools/test_demand_cli.py` and `tools/test_demand_record.py`.
+
 ## What the player shows
 
 - **Inputs** come from the original RGB packets delivered to the policy or a routed skill. Set `--input-cameras head,left_wrist` to restrict delivery. By default the adapter receives all available views. A callable or policy object may define `milli_cameras(tick, available)` returning a sequence of camera IDs for that request. Log the selection here if your network uses a subset. MILLI cannot inspect internal model masks. A proprioception-only policy produces no input MP4. The original `observations.h5` may contain additional mounted sensors.

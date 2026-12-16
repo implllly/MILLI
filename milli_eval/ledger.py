@@ -32,6 +32,8 @@ def scored(row, raw, native):
     stamp = dict(protocol=protocol, budget=r["budget"], method=r["method"], label=r.get("label"),
                  revision=r.get("revision"), release=r.get("release"), render=visual,
                  options=opt, views=r.get("views"))
+    if "exposure_mode" in r:
+        stamp["exposure_mode"] = row["exposure_mode"] = r["exposure_mode"]
     row.update(score_status="scored", strict=r["strict"], case_key=c["key"], task_id=c.get("task", c["key"]),
                layout_sha256=r.get("layout_sha"), placement=layout.get("placement"), protocol=protocol,
                protocol_sha256=fingerprint(stamp), arm=r.get("control_hand"), start=c.get("start", layout.get("start")),
@@ -97,7 +99,8 @@ def summarize(rows, run_id):
     by_variant = {}
     for variant, batch in variants.items():
         protocols = {(r["track"], r["robot"], r.get("method"), r.get("budget"), r.get("observation"),
-                      r.get("visual_profile"), r.get("action"), r.get("control_hz"), r.get("split"))
+                      r.get("visual_profile"), r.get("action"), r.get("control_hz"), r.get("split"),
+                      r.get("exposure_mode"))
                      for r in batch if r["score_status"] == "scored"}
         by_variant[variant] = counts(batch, comparable=len(protocols) <= 1)
     media = dict(expected_global=len(rows), included_global=sum(bool(r.get("global_video")) for r in rows),

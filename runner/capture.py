@@ -12,6 +12,10 @@ from pathlib import Path
 import h5py
 import numpy as np
 
+ON_DEMAND = 'on-demand-v1'
+DENSE_FORMAT = 'milli-stream-1'
+SPARSE_FORMAT = 'milli-stream-2'
+
 
 def check(ok, msg):
     if not ok:
@@ -46,11 +50,13 @@ class Stream:
         self.path = folder / 'observations.h5'
         self.work = folder / 'observations.h5.partial'
         self.launch = launch
+        self.on_demand = launch.get('exposure_mode') == ON_DEMAND
         self.description = encode(asdict(info))
         self.f = None
         self.frames = 0
         self.samples = 0
         self.last_time = None
+        self.last_source = None
         self.columns = None
         self.pending = {}
         self.image_index = []
@@ -59,7 +65,10 @@ class Stream:
     def reset(self, *, seed):
         check(self.f is None, 'record each episode to a fresh directory')
         self.f = h5py.File(self.work, 'x', locking='best-effort')
-        self.f.attrs['format'] = 'milli-stream-1'
+        self.f.attrs['format'] = SPARSE_FORMAT if self.on_demand else DENSE_FORMAT
+        if self.on_demand:
+            # Interrupted episodes do not have a finalized launch/report group.
+            self.f.attrs['stride'] = self.protocol.stride
         self.f.attrs['complete'] = False
         self.data = self.f.create_group('data')
         self.obs = self.data.create_group('observations')
@@ -69,12 +78,16 @@ class Stream:
         )
         self.cam = {}
         observation, info = self.inner.reset(seed=seed)
-        self.push(observation)
+        # A deferred observation is committed by the harness after the policy
+        # has finished reading it, before advancing the live environment.
+        if not self.on_demand:
+            self.push(observation)
         return observation, info
 
     def step(self, action):
         o, r, done, cut, info = self.inner.step(action)
-        self.push(o)
+        if not self.on_demand:
+            self.push(o)
         self.flags.append((done, cut))
         return o, r, done, cut, info
 
@@ -86,8 +99,16 @@ class Stream:
 
     def push(self, o):
         im = o.get('images', {})
-        check(set(im) == set(self.protocol.cameras), 'unregistered camera')
+        if not self.on_demand or 'images' in o:
+            check(set(im) == set(self.protocol.cameras), 'unregistered camera')
         check('time_s' in o and isinstance(o['instruction'], str), 'missing common fields')
+        source = self.samples
+        if self.on_demand:
+            source -= source % self.protocol.stride
+            if source == self.samples:
+                self.stamp = float(o['time_s'][0])
+            check(self.stamp == float(o['exposure_s'][0]), 'wrong logical exposure')
+            check(self.samples or im, 'missing initial exposure')
         keys = sorted(set(o) - {'images'})
         if self.columns is None:
             self.columns = {}
@@ -114,8 +135,12 @@ class Stream:
             self.pending[key].append(v if isinstance(v, str) else v.copy())
         if im:
             exposure = float(o['exposure_s'][0])
-            if exposure != self.last_time:
-                check(self.last_time is None or exposure > self.last_time, 'nonmonotonic exposure')
+            # A first read may lag its stride boundary. A terminal fault can
+            # also share a timestamp with the preceding observation.
+            new = source != self.last_source if self.on_demand else exposure != self.last_time
+            if new:
+                if not self.on_demand:
+                    check(self.last_time is None or exposure > self.last_time, 'nonmonotonic exposure')
                 for key, a in im.items():
                     check(a.ndim == 3 and a.shape[2] == 3 and a.dtype == np.uint8, 'RGB contract')
                     if key not in self.cam:
@@ -133,9 +158,10 @@ class Stream:
                     d.resize(self.frames + 1, axis=0)
                     d[self.frames] = a
                 self.steps.resize(self.frames + 1, axis=0)
-                self.steps[self.frames] = self.samples
+                self.steps[self.frames] = source
                 self.frames += 1
                 self.last_time = exposure
+                self.last_source = source
             self.image_index.append(self.frames - 1)
         else:
             self.image_index.append(-1)
@@ -164,6 +190,10 @@ class Stream:
             for key in ('actions', 'rewards'):
                 self.data.create_dataset(key, data=src[key])
             events = json.loads(str(src['events']))
+            if self.on_demand:
+                check(self.image_index[-1] >= 0, 'missing terminal exposure')
+                check(json.loads(str(src['report']))['exposure_ticks'] ==
+                      [i for i, frame in enumerate(self.image_index) if frame >= 0], 'exposure ticks')
             self.data.create_dataset(
                 'query_tick', data=np.array([e['tick'] for e in events], dtype='<i8')
             )
@@ -201,7 +231,8 @@ class Stream:
 
 def packet(f, i):
     """Read the public observation at tick i. Works without the simulator."""
-    check(bool(f.attrs['complete']) and f.attrs['format'] == 'milli-stream-1', 'incomplete capture')
+    check(bool(f.attrs['complete']) and f.attrs['format'] in (DENSE_FORMAT, SPARSE_FORMAT),
+          'incomplete capture')
     data = f['data']
     check(0 <= i < len(data['image_index']), 'tick outside the episode')
     obs = {
@@ -209,9 +240,116 @@ def packet(f, i):
         for k, v in data['observations'].items()
     }
     j = int(data['image_index'][i])
+    check(-1 <= j < len(data['image_tick']), 'invalid frame reference')
     if j >= 0:
         obs['images'] = {name: a[j] for name, a in data['images'].items()}
     return obs
+
+
+def _array_hash(value):
+    a = np.ascontiguousarray(value)
+    h = hashlib.sha256(str((a.shape, a.dtype.str)).encode())
+    h.update(a)
+    return h.hexdigest()
+
+
+def _fingerprint(raw):
+    """Match precisionbench.core.fingerprint without importing simulator code."""
+    def content(z):
+        if isinstance(z, dict):
+            return {k: content(v) for k, v in z.items()}
+        return _array_hash(z) if isinstance(z, np.ndarray) else z
+
+    return hashlib.sha256(json.dumps(content(raw), sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def sparse_layout(f):
+    """Check even interrupted streams. Source ticks need not be delivery ticks."""
+    data = f['data']
+    stride = f.attrs['stride']
+    check(isinstance(stride, (int, np.integer)) and stride > 0, 'invalid capture stride')
+    check(all(data[k].ndim == 1 and data[k].dtype == np.dtype('<i8')
+              for k in ('image_tick', 'image_index', 'query_tick')), 'invalid index columns')
+    index = data['image_index'][:]
+    count = len(index)
+    obs = data['observations']
+    check(count and index[0] == 0 and np.all(index >= -1) and
+          all(len(v) == count for v in obs.values()), 'incomplete sparse observations')
+    check(obs['time_s'].shape == obs['exposure_s'].shape == (count, 1), 'clock shape')
+    clock = obs['time_s'][:, 0]
+    check(np.isfinite(clock).all() and np.all(np.diff(clock[:-1]) > 0) and
+          (count < 2 or clock[-1] >= clock[-2]), 'simulation clock')
+    sources = np.arange(count) // stride * stride
+    check(np.array_equal(obs['exposure_s'][:, 0], clock[sources]), 'logical exposure clock')
+    present = np.flatnonzero(index >= 0)
+    ticks, frames = np.unique(sources[present], return_inverse=True)
+    check(np.array_equal(data['image_tick'][:], ticks) and
+          np.array_equal(index[present], frames), 'sparse image alignment')
+    check(len(data['images']) and all(
+        v.dtype == np.uint8 and v.ndim == 4 and v.shape[3] == 3 and len(v) == len(ticks)
+        for v in data['images'].values()), 'incomplete RGB exposures')
+    return present.tolist()
+
+
+def verify_sparse(f, result, launch, report, events, digests):
+    """Bind each sparse packet and camera receipt to the native episode."""
+    data = f['data']
+    check(f.attrs['format'] == SPARSE_FORMAT and f.attrs['complete'] and launch.get('capture') is True and
+          launch.get('exposure_mode') == result.get('exposure_mode') ==
+          report['config'].get('exposure_mode') == ON_DEMAND, 'exposure mode mismatch')
+    protocol = report['config']['protocol']
+    check(launch['options']['stride'] == f.attrs['stride'] == protocol['stride'],
+          'capture stride mismatch')
+    present = sparse_layout(f)
+    n = len(digests) - 1
+    rec = result['recording']
+    check(n == report['steps'] == result['steps'] == rec['action_count'] == len(data['actions']) and
+          n + 1 == len(data['image_index']) == rec['observation_count'] and
+          len(data['image_tick']) == rec['image_sets'] and
+          rec['cameras'] == result['cameras'] and rec['file'] == 'observations.h5', 'capture summary')
+    check(report['exposure_ticks'] == present and all(type(t) is int for t in report['exposure_ticks'])
+          and present[-1] == n, 'exposure tick manifest')
+    term, cut = data['terminated'][:], data['truncated'][:]
+    fault = bool(report['metrics'].get('fault'))
+    check(n > 0 and term.shape == cut.shape == (n,) and term.dtype == cut.dtype == np.dtype(bool)
+          and not term[:-1].any() and not cut[:-1].any() and bool(term[-1]) == fault
+          and bool(cut[-1]) != fault and (fault or n == protocol['horizon']), 'episode boundary')
+    check(_array_hash(data['actions'][:]) == report['action_sha256'] == result['action_sha256']
+          and _fingerprint(digests.tolist()) == report['observation_chain'] == result['observation_chain'],
+          'trajectory digest')
+    check(json.loads(f['meta/events'][()]) == events and
+          len(events) == report['queries'] and
+          data['query_tick'][:].tolist() == [e['tick'] for e in events], 'query history')
+    expected = {0, n}
+    cursor = 0
+    for e in events:
+        tick = e['tick']
+        check(type(tick) is int and tick == cursor < n and e['hash'] == digests[tick] and
+              type(e['planned']) is int and 1 <= e['planned'] <= protocol['maximum_chunk'],
+              'invalid policy query')
+        cursor += e['planned']
+        request = e['request']
+        check((request is None and e['policy'] == 'direct') or
+              (request and request['name'] == e['policy'] and request['execute'] == e['planned']),
+              'skill dispatch')
+        roles = ['policy'] + ([request['name']] if request else [])
+        check([d['role'] for d in e['deliveries']] == roles, 'invalid delivery roles')
+        for delivery in e['deliveries']:
+            names = delivery['cameras']
+            receipts = delivery['rgb_sha256']
+            check(isinstance(receipts, dict) and isinstance(names, list) and len(set(names)) == len(names) and
+                  set(names) == set(receipts) <= set(rec['cameras']), 'invalid camera receipt')
+            if names:
+                expected.add(tick)
+    check(cursor >= n and sorted(expected) == present, 'image requests and exposures disagree')
+    requests = {e['tick']: e['deliveries'] for e in events}
+    for i, digest_value in enumerate(digests):
+        raw = packet(f, i)
+        check(_fingerprint(raw) == digest_value, 'sensor readback ' + str(i))
+        for delivery in requests.get(i, ()):
+            for name, receipt in delivery['rgb_sha256'].items():
+                check(hashlib.sha256(raw['images'][name].tobytes()).hexdigest() == receipt,
+                      'RGB receipt mismatch at tick ' + str(i))
 
 
 def check_file(folder):
@@ -230,11 +368,8 @@ def check_file(folder):
         )
         check(f['audit']['report'].asstr()[()] == str(ep['report']), 'report')
         check(bool(f['audit'].attrs['strict']) is result['strict'], 'verdict')
-        check(
-            json.loads(f['meta/launch'].asstr()[()])
-            == json.loads((folder / 'launch.json').read_bytes()),
-            'launch',
-        )
+        launch = json.loads((folder / 'launch.json').read_bytes())
+        check(json.loads(f['meta/launch'].asstr()[()]) == launch, 'launch')
         if 'control_hand' in result:
             interface = json.loads(f['meta/interface'].asstr()[()])
             check(interface == json.loads((folder / 'interface.json').read_bytes()),
@@ -252,16 +387,22 @@ def check_file(folder):
             and np.array_equal(d['rewards'][:], ep['rewards']),
             'motion',
         )
-        check(
-            np.array_equal(f['audit/observation_digests'][:], ep['observations'].astype('S64')),
-            'history',
-        )
+        digests = ep['observations']
+        check(np.array_equal(f['audit/observation_digests'][:], digests.astype('S64')), 'history')
         check(set(result['cameras']) == set(d['images']), 'sensors')
         frames = len(d['image_tick'])
         check(all(len(v) == frames for v in d['images'].values()), 'inconsistent cameras')
         check(len(d['terminated']) == len(d['truncated']) == n, 'episode boundary')
         index = d['image_index'][:]
-        if frames:
+        report = json.loads(str(ep['report']))
+        if (f.attrs['format'] == SPARSE_FORMAT or 'exposure_mode' in launch or
+                'exposure_mode' in result or 'exposure_mode' in report.get('config', {})):
+            check(result['launch_sha'] == digest(folder / 'launch.json') and
+                  all(result[k] == v for k, v in launch.items()), 'launch metadata')
+            check(report == json.loads((folder / 'report.json').read_bytes()), 'archived report')
+            verify_sparse(f, result, launch, report, json.loads(str(ep['events'])), digests)
+            ticks = list(range(n + 1))
+        elif frames:
             times = d['observations']['exposure_s'][:, 0]
             starts = np.flatnonzero(np.r_[True, np.diff(times) > 0])
             check(
@@ -272,22 +413,10 @@ def check_file(folder):
             check(np.array_equal(times, times[starts][index]), 'stale image')
         else:
             check(np.all(index == -1), 'unexpected image')
-        ticks = sorted(set([0, min(1, n), n]))
-        for i in ticks:
-            raw = packet(f, i)
-
-            def content(z):
-                if isinstance(z, dict):
-                    return {k: content(v) for k, v in z.items()}
-                if not isinstance(z, np.ndarray):
-                    return z
-                a = np.ascontiguousarray(z)
-                return hashlib.sha256(str((a.shape, a.dtype.str)).encode() + a.tobytes()).hexdigest()
-
-            h = hashlib.sha256(
-                json.dumps(content(raw), sort_keys=True, allow_nan=False).encode()
-            ).hexdigest()
-            check(h == ep['observations'][i], 'sensor readback ' + str(i))
+        if f.attrs['format'] != SPARSE_FORMAT:
+            ticks = sorted(set([0, min(1, n), n]))
+            for i in ticks:
+                check(_fingerprint(packet(f, i)) == digests[i], 'sensor readback ' + str(i))
         return dict(
             case=result['case']['key'],
             budget=result['budget'],
