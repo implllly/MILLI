@@ -36,7 +36,11 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 新增 **6 项任务，每项均可选 6 种本体**，包括双臂 PiPER 和天机 Marvin Pro。单臂接收头部和腕部两路画面，双臂接收头部、左腕和右腕三路。外部机位只在评测结束后用于回放。[工程示例](docs/media/everyday/evidence.json)使用已知物体位姿，结果与工业任务评分分开。
 
-[预览版源码与资产](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-windows-x64.zip) · [离线预览页](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-everyday.zip)
+**AirPods Pro 归盒** · [对照视频和接触力](https://milli-project.github.io/everyday/?lang=zh#replay/earbuds/tianji/head) · [标定指南](docs/airpods-pro.zh-CN.md)
+
+查看磁吸、弹片接合和推盖力矩。2 kHz 受力记录可逐点复算，默认参数尚无实物测力验证。
+
+[预览版源码与资产](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-windows-x64.zip) · [离线预览页](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-everyday.zip)
 
 ## 快速开始 · 工业任务
 

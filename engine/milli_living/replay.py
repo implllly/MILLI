@@ -23,6 +23,9 @@ def read_trace(filename):
     with np.load(Path(filename), allow_pickle=False) as z:
         data = {k: z[k] for k in ("qpos", "time", "actions", "model_sha", "task", "robot", "seed",
                                "version", "command", "hz")}
+        if "contact_profile" in z:
+            import json
+            data["contact_profile"] = json.loads(str(z["contact_profile"]))
     n = len(data["time"])
     if (n < 2 or data["qpos"].ndim != 2 or len(data["qpos"]) != n or
             len(data["actions"]) != n-1 or not np.all(np.diff(data["time"]) > 0) or
@@ -86,7 +89,8 @@ def play(path, view="review", width=640, samples=12, threads=2):
     case = task(str(trace["task"]), str(trace["robot"]))
     if view != "review" and view not in case.cameras:
         raise ValueError(f"select review or a mounted view from {case.cameras}")
-    env = case.open("proprio", str(trace["command"]), hz=int(trace["hz"]))
+    env = case.open("proprio", str(trace["command"]), hz=int(trace["hz"]),
+                    contact_profile=trace.get("contact_profile"))
     v = None
     try:
         env.prepare(int(trace["seed"]))

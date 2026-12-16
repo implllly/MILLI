@@ -97,7 +97,8 @@ def plain(value):
 
 class Everyday:
     """A fresh physical layout for every reset. Evaluator state never enters a camera packet."""
-    def __init__(self, case, protocol):
+    def __init__(self, case, protocol, contact_profile=None):
+        self.contact_profile = deepcopy(contact_profile)
         self.task = case
         self.protocol = protocol
         self.manifest = None
@@ -112,7 +113,8 @@ class Everyday:
         self._release()
         self.manifest = None
         self._pending = self._done = False
-        self.scene = self.task.scene(seed)
+        self.scene = (self.task.scene(seed) if self.contact_profile is None else
+                      self.task.scene(seed, self.contact_profile))
         m, chains, self.rig = compile_rig(self.task.arm, self.scene)
         if self.rig.keys != self.task.cameras or m.opt.timestep != DT:
             raise RuntimeError("inconsistent platform contract")
@@ -123,7 +125,11 @@ class Everyday:
             self.scene.initial(m, d)
         standby(m, d, self.task.arm, self.arms)
         self.scene.bind(m, d, self.arms)
-        mj.mj_step(m, d, 200)
+        self.physics = getattr(self.scene, "physics", None)
+        if self.physics is not None:
+            self.physics.step(m, d, 200, log=False)
+        else:
+            mj.mj_step(m, d, 200)
         mj.mj_forward(m, d)
         self._validate()
         self.ticks = 0
@@ -134,6 +140,10 @@ class Everyday:
         self.manifest = plain(dict(sampler=VERSION, seed=seed, task=self.task.task,
                                    arm=self.task.arm, posture="home", start=self.task.start,
                                    placement=self.scene.layout, model_sha=physics_id(m)))
+        if self.physics is not None:
+            from .buds_load import checksum
+            self.manifest["model_sha"] = checksum([self.manifest["model_sha"],
+                                                    self.scene.revision, self.physics.cfg])
         self._pending = True
         return seed
 
@@ -222,7 +232,8 @@ class Everyday:
         commands = [a.command(self.d, x, proto.command) for a, x in
                     zip(self.arms, np.split(u, len(self.arms)), strict=True)]
         self._metrics = advance(self.m, self.d, self.arms, commands,
-                                round(1./(proto.hz*DT)), observe=self.scene.measure)
+                                round(1./(proto.hz*DT)), observe=self.scene.measure,
+                                physics=self.physics)
         self._validate()
         self.ticks += 1
         self._states.append(self.d.qpos.copy())
@@ -257,17 +268,36 @@ class Everyday:
                          proto.command, proto.maximum_chunk,
                          tuple(box.low.tolist()), tuple(box.high.tolist()), calibration)
 
+    def contact_trace(self):
+        """Evaluator-only substep loads. No inferred contact in RGB observations."""
+        self._require(reset=True)
+        p = self.physics
+        if p is None or not p.logs:
+            raise ValueError("no contact trace recorded")
+        from .buds_load import checksum
+        values = np.stack(p.logs)
+        if (len(values) != self.ticks*round(1./(self.protocol.hz*DT))
+                or not np.isfinite(values).all()):
+            raise FloatingPointError("incomplete or non-finite contact trace")
+        return dict(samples=values, columns=np.asarray(p.head), hz=np.asarray(round(1./DT)),
+                    model_sha=np.asarray(self.manifest["model_sha"]),
+                    profile_sha=np.asarray(checksum(p.cfg)))
+
     def save_trace(self, path):
         """Write evaluator-side states for the offline player. Never a policy observation."""
         self._require(reset=True)
         if not self.ticks:
             raise ValueError("no action to replay")
+        extra = {}
+        if self.physics is not None:
+            import json
+            extra["contact_profile"] = json.dumps(self.physics.cfg, allow_nan=False, sort_keys=True)
         with Path(path).open("xb") as f:
             np.savez_compressed(f, task=self.task.task, robot=self.task.arm,
                                 model_sha=self.manifest["model_sha"], seed=self.manifest["seed"],
                                 qpos=np.stack(self._states), actions=np.stack(self._actions),
                                 time=np.arange(self.ticks+1)/self.protocol.hz,
-                                version=VERSION, command=self.protocol.command, hz=self.protocol.hz)
+                                version=VERSION, command=self.protocol.command, hz=self.protocol.hz, **extra)
 
     def _release(self):
         if self.renderer is not None:

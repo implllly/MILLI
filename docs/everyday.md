@@ -8,9 +8,11 @@ Did the lock pin extend after the lens turned? Did both earbuds sit straight, ev
 
 The `everyday-1` preview adds six tasks on six robots, for 36 combinations. Its results are kept separate from the [33 industrial tasks](tasks.md). Historical cases keep their original inputs and scores. [Randomized industrial evaluations](random-layouts.md) use all mounted cameras by default.
 
+This preview replaces the earbud task with AirPods Pro 2 (USB-C). Its scores are not directly comparable to the previous drawing. See [bidirectional curves, CSV templates and fitting](airpods-pro.md). Default contact loads are simulated estimates.
+
 ## Run one task
 
-Use a [current checkout](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) with `tools/life.py` or the [v1.3.0-rc.1 preview](https://github.com/milli-project/MILLI/releases/tag/v1.3.0-rc.1). The v1.2.0 archives predate these commands. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
+Use a [current checkout](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) with `tools/life.py` or the [v1.3.0-rc.2 preview](https://github.com/milli-project/MILLI/releases/tag/v1.3.0-rc.2). The v1.2.0 archives predate these commands. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
 
 **Linux and macOS** · See the [platform guide](platforms.md) for compiler requirements.
 
@@ -45,7 +47,7 @@ Each reset samples positions and orientations within task-specific ranges. The h
 | Task | What the evaluator checks | Budget / dwell | `--fault` |
 |---|---|---|---|
 | [lens](../engine/milli_living/photo.py) | Grip and lift, index the three lugs, seat the lens, turn to about 47°, extend the lock pin by over 0.82 mm, release and let it settle | 20 s / 150 ms | `misindex`, `unlocked` |
-| [earbuds](../engine/milli_living/buds.py) | Each earpiece in its own well, radial error under 0.84 mm, four contacts each compressed over 0.49 mm, lid shut and hands clear | 22 s / 150 ms | `swapped`, `open` |
+| [earbuds](../engine/milli_living/buds.py) AirPods Pro | Both wells engaged, radial error < 0.65 mm, each tab over 0.005 N and 0.025 mm, lid shut, hands clear and [pose and load guards](airpods-pro.md) satisfied | 22 s / 150 ms | `swapped`, `open` |
 | [binder](../engine/milli_living/desk.py) | Lift the divider by the clip, thread all six holes with the rings open, close the rings and withdraw with all posts still engaged | 23 s / 160 ms | `skew`, `open` |
 | [stapler](../engine/milli_living/stapler.py) | Load a strip with the cover open, engage the follower, feed to the stop, close to within 1.2° and withdraw | 20 s / 150 ms | `edge`, `open` |
 | [zipper](../engine/milli_living/zipper.py) | Seat the pin before drawing the slider at least 129 mm, engage all 18 moving teeth and retain the pin after release | 23 s / 180 ms | `unseated` |
@@ -120,7 +122,7 @@ The default `review` camera uses the completed trace to find one fixed angle wit
 
 ## Evidence and limits
 
-The [trial log](media/everyday/evidence.json) uses MuJoCo 3.16.0 on Linux x86-64, seed 4. Of 36 reference motions using known poses, 29 completed and seven missed a condition. All six separate AC-One negative controls failed the task. There is one example per pair, insufficient to estimate a policy success rate. The physics check ran without rendering, so `images_checked` is `false` there. The gallery contains 90 independently rendered reset images plus 90 views of the saved states during manipulation. The accompanying JSON files report the camera parameters and image hashes. The second set uses the same robot-mounted optics and rendering path as the first. It was generated after the trials.
+The [trial log](media/everyday/evidence.json) uses MuJoCo 3.16.0 on Linux x86-64, seed 4. Of 36 reference motions using known poses, 30 completed and six missed a condition. All six separate AC-One negative controls failed the task. There is one example per pair, insufficient to estimate a policy success rate. The physics check ran without rendering, so `images_checked` is `false` there. The gallery contains 90 independently rendered reset images plus 90 views of the saved states during manipulation. The accompanying JSON files report the camera parameters and image hashes. The second set uses the same robot-mounted optics and rendering path as the first. It was generated after the trials.
 
 ```bash
 bash milli python tools/check_life.py --include-tianji --examples --output runs-check.json

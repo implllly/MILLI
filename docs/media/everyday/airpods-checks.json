@@ -1,0 +1,146 @@
+{
+  "arm": "ac",
+  "task": "life/earbuds",
+  "unlatched": {
+    "seed": 4,
+    "fault": "open",
+    "planned": true,
+    "steps": 724,
+    "sides": "left+right",
+    "metrics": {
+      "L": {
+        "lifted": true,
+        "engaged": true,
+        "pins_mm": [
+          0.2933091360089917,
+          0.1722804402947588
+        ],
+        "tabs_N": [
+          0.06425991122351832,
+          0.03805269870254496
+        ],
+        "both_pins_touch": true,
+        "xy_mm": 0.3251142903367377,
+        "z_mm": 0.11642303411500876,
+        "yaw_deg": -2.013047344685185,
+        "tilt_deg": 3.417760458285292,
+        "tip_mm": 0.04873251145123155,
+        "pull_N": 0.3999004793347526
+      },
+      "R": {
+        "lifted": true,
+        "engaged": true,
+        "pins_mm": [
+          0.3131162550160809,
+          0.16723175499699827
+        ],
+        "tabs_N": [
+          0.06412071208688015,
+          0.037150534417272736
+        ],
+        "both_pins_touch": true,
+        "xy_mm": 0.11674195339584936,
+        "z_mm": 0.054307743346667436,
+        "yaw_deg": 2.2604326729332147,
+        "tilt_deg": 1.6203255327156465,
+        "tip_mm": 0.04757971232184955,
+        "pull_N": 0.40224048454590916
+      },
+      "success": false,
+      "lid_deg": 115.0021491965635,
+      "lid_closed": false,
+      "released": true,
+      "stable_s": 0.0,
+      "contact_profile": "unmeasured-prior",
+      "load_guard": {
+        "peak": {
+          "grip_N": 5.426910350124879,
+          "case_N": 0.0,
+          "lid_mNm": 0.0,
+          "dock_mm": 0.13433803454320198,
+          "dock_rad": 0.0043936182282461505
+        },
+        "limits": {
+          "grip_N": 56.0,
+          "case_N": 20.0,
+          "lid_mNm": 90.0,
+          "dock_mm": 2.0,
+          "dock_rad": 0.074
+        },
+        "exceeded": [],
+        "valid": true
+      }
+    }
+  },
+  "second_layout": {
+    "seed": 51,
+    "fault": "",
+    "planned": true,
+    "steps": 910,
+    "sides": "left+right",
+    "metrics": {
+      "L": {
+        "lifted": true,
+        "engaged": true,
+        "pins_mm": [
+          0.2799122389462253,
+          0.19918725200203102
+        ],
+        "tabs_N": [
+          0.05771958880581454,
+          0.04312359778682455
+        ],
+        "both_pins_touch": true,
+        "xy_mm": 0.1601460311330408,
+        "z_mm": 0.08483433427918463,
+        "yaw_deg": -0.9873083527424122,
+        "tilt_deg": 2.5445102327463234,
+        "tip_mm": 0.025821302184650032,
+        "pull_N": 0.40080710711853684
+      },
+      "R": {
+        "lifted": true,
+        "engaged": true,
+        "pins_mm": [
+          0.30579492302742256,
+          0.1774293940095026
+        ],
+        "tabs_N": [
+          0.06300232242232992,
+          0.039007615524409706
+        ],
+        "both_pins_touch": true,
+        "xy_mm": 0.07817070335670286,
+        "z_mm": 0.0577903572836469,
+        "yaw_deg": -0.4890105098617722,
+        "tilt_deg": 1.7702701651425403,
+        "tip_mm": -0.0023085554653275867,
+        "pull_N": 0.40152137852241276
+      },
+      "success": true,
+      "lid_deg": -0.00324157334105094,
+      "lid_closed": true,
+      "released": true,
+      "stable_s": 0.1540000000000001,
+      "contact_profile": "unmeasured-prior",
+      "load_guard": {
+        "peak": {
+          "grip_N": 5.166191741267303,
+          "case_N": 0.40773727529736126,
+          "lid_mNm": 4.3385167460900576,
+          "dock_mm": 0.15049818614850438,
+          "dock_rad": 0.004612960331535715
+        },
+        "limits": {
+          "grip_N": 56.0,
+          "case_N": 20.0,
+          "lid_mNm": 90.0,
+          "dock_mm": 2.0,
+          "dock_rad": 0.074
+        },
+        "exceeded": [],
+        "valid": true
+      }
+    }
+  }
+}

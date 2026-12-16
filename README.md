@@ -35,7 +35,11 @@
 
 The new track adds **six tasks on six robots**, including Dual PiPER and Tianji Marvin Pro. Single arms receive head and wrist images. Dual arms receive the head and both wrists. The video camera is available only after evaluation. The [examples](docs/media/everyday/evidence.json) use known poses and stay outside the industrial scorecard.
 
-[Preview source and assets](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-windows-x64.zip) · [Offline viewer](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.1/MILLI-v1.3.0-rc.1-everyday.zip)
+**Docking AirPods Pro** · [Match contact loads to the video](https://milli-project.github.io/everyday/?lang=en#replay/earbuds/tianji/head) · [Calibration guide](docs/airpods-pro.md)
+
+Inspect attraction, spring contact and hinge torque. The 2 kHz log is reproducible. Default parameters await physical measurements.
+
+[Preview source and assets](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-windows-x64.zip) · [Offline viewer](https://github.com/milli-project/MILLI/releases/download/v1.3.0-rc.2/MILLI-v1.3.0-rc.2-everyday.zip)
 
 ## Quick start · Industrial tasks
 

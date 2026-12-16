@@ -47,6 +47,11 @@ def evaluate(args):
         observation=args.observation, command=args.action, hz=args.hz, horizon=args.frames,
         language=args.language, maximum_chunk=args.chunk, width=args.width,
         samples=args.samples, stride=args.stride, render_threads=args.threads)
+    if args.contact_profile is not None:
+        from_context = load(args.contact_profile)
+        if not isinstance(from_context, dict):
+            raise ValueError("a contact profile must be a JSON object")
+        options["contact_profile"] = from_context
     start = time.monotonic()
     with milli_sim.environment(key(args.task), arm=args.arm, **options) as (case, env):
         from precisionbench import Harness
@@ -84,6 +89,13 @@ def evaluate(args):
             require(set(h.current.get("images", ())) == set(port.cameras), "wrong sensors")
             outcome = dict(strict=success, steps=report["steps"], cameras=list(port.cameras),
                            n_action=env.action_space.shape[0], instruction=h.current["instruction"])
+            if env.physics is not None:
+                trace = env.contact_trace()
+                with (dest / "forces.npz").open("xb") as f:
+                    np.savez_compressed(f, **trace)
+                write(dest / "profile.json", env.physics.cfg)
+                outcome["forces"] = dict(sha=sha(dest / "forces.npz"), hz=int(trace["hz"]),
+                                         samples=len(trace["samples"]), profile_sha=sha(dest / "profile.json"))
             if stream is not None:
                 outcome["recording"] = stream.finish(dest, success)
             if example:
@@ -98,7 +110,8 @@ def evaluate(args):
     write(dest / "result.json", value)
     return dict(directory=str(dest), method=args.agent, privileged=tag["privileged"],
                 case=tag["case"], seed=seed, steps=outcome["steps"], cameras=outcome["cameras"],
-                metrics=report["metrics"], recording=outcome.get("recording"))
+                metrics=report["metrics"], recording=outcome.get("recording"),
+                forces=outcome.get("forces"))
 
 
 def audit(args):
@@ -157,6 +170,18 @@ def audit(args):
             require(np.array_equal(trace["qpos"][i], env.d.qpos), f"state at {i}")
             if compare:
                 require(fingerprint(obs) == hashes[i], f"observation at {i}")
+        if env.physics is not None:
+            entry = saved.get("forces", {})
+            require(entry.get("sha") == sha(dest / "forces.npz")
+                    and entry.get("profile_sha") == sha(dest / "profile.json")
+                    and load(dest / "profile.json") == trace.get("contact_profile") == env.physics.cfg,
+                    "force or profile mismatch")
+            expected = env.contact_trace()
+            with np.load(dest / "forces.npz", allow_pickle=False) as data:
+                require(set(data.files) == set(expected)
+                        and all(np.array_equal(data[k], v) for k, v in expected.items())
+                        and entry["hz"] == int(expected["hz"])
+                        and entry["samples"] == len(expected["samples"]), "contact trace mismatch")
         metrics = env.report()
         require(report["metrics"] == metrics and metrics["success"] == saved["strict"], "verdict")
     rec = None
@@ -164,6 +189,7 @@ def audit(args):
         from runner.capture import check_file
         rec = check_file(dest)
     return dict(physics=True, regenerated_observations=compare, steps=n, success=saved["strict"],
+                contact_samples=saved.get("forces", {}).get("samples"),
                 case=case, seed=seed, recording=rec)
 
 
@@ -197,7 +223,12 @@ def stills(args):
     target = args.directory.resolve()
     if target.exists():
         raise FileExistsError(f"choose a fresh output: {target}")
-    with milli_sim.environment(key(args.task), arm=args.arm, observation="rgb",
+    options = {}
+    if args.contact_profile is not None:
+        options["contact_profile"] = load(args.contact_profile)
+        if not isinstance(options["contact_profile"], dict):
+            raise ValueError("a contact profile must be a JSON object")
+    with milli_sim.environment(key(args.task), arm=args.arm, observation="rgb", **options,
                                width=args.width, samples=args.samples,
                                render_threads=args.threads) as (case, env):
         obs, _ = env.reset(seed=args.seed)
@@ -208,6 +239,19 @@ def stills(args):
         write(target/"interface.json", asdict(env.interface()))
         return dict(directory=str(target), case=case.task, robot=case.arm,
                     seed=env.manifest["seed"], cameras=case.cameras)
+
+
+def contact(args):
+    """Sweep the instrumented replica with signed loads in both directions."""
+    with milli_sim.session():
+        from milli_living.buds_bench import run
+        initial = None
+        if args.profile is not None:
+            initial = load(args.profile)
+            if not isinstance(initial, dict):
+                raise ValueError("a contact profile must be a JSON object")
+        return run(args.directory, initial=initial, fit=args.fit, validate=args.validate,
+                   mm_s=args.mm_s, deg_s=args.deg_s)
 
 
 def main(argv=None):
@@ -227,6 +271,7 @@ def main(argv=None):
         a.add_argument("--width", type=int, default=640 if name == "views" else 320)
         a.add_argument("--samples", type=int, default=12 if name == "views" else 4)
         a.add_argument("--threads", type=int, default=2)
+        a.add_argument("--contact-profile", type=Path, help="AirPods Pro 2 force profile JSON for earbuds")
         if name == "views":
             continue
         a.add_argument("--observation", choices=("rgb", "proprio", "rgb_proprio", "state"),
@@ -244,6 +289,14 @@ def main(argv=None):
             a.add_argument("--hz", type=int, default=20)
             a.add_argument("--action", choices=("joint", "pose_base", "delta_base", "delta_tool"),
                            default="joint")
+    a = sub.add_parser("contact", help="Sweep or calibrate the AirPods Pro 2 force model")
+    a.set_defaults(fn=contact)
+    a.add_argument("directory", type=Path)
+    a.add_argument("--profile", type=Path, help="initial contact profile JSON")
+    a.add_argument("--fit", type=Path, help="paired signed sweeps in template.csv format")
+    a.add_argument("--validate", type=Path, help="independent sweep CSV for comparison")
+    a.add_argument("--mm-s", type=float, default=10., help="simulated withdrawal speed (2 to 50 mm/s)")
+    a.add_argument("--deg-s", type=float, default=60., help="simulated opening speed (10 to 180 deg/s)")
     a = sub.add_parser("audit", help="Rebuild the episode from saved actions")
     a.set_defaults(fn=audit)
     a.add_argument("directory", type=Path)

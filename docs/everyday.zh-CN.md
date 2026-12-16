@@ -2,15 +2,17 @@
 
 [English](everyday.md) · [六段仿真回放](https://milli-project.github.io/everyday/?lang=zh) · [看双臂 PiPER 的三路机载图](https://milli-project.github.io/everyday/?lang=zh#cameras/zipper/dual_piper/head) · [逐项查看结果](https://milli-project.github.io/everyday/?lang=zh#records/zipper/panda/head)
 
-镜头已经装上，锁销有没有弹出？耳机接触到了弹簧针，位置有没有偏？拉链看上去合拢了，底端插销还在盒内吗？这六个任务检查动作顺序、机械接触和松手后的状态。
+镜头已经装上，锁销有没有弹出？耳机接触到了弹片，位置有没有偏？拉链看上去合拢了，底端插销还在盒内吗？这六个任务检查动作顺序、机械接触和松手后的状态。
 
 [![仿真回放。上排从左至右为安装镜头、放回耳机、装活页，下排为补订书钉、拉合拉链、装回滤网。](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh)
 
 这是单列的 `everyday-1` 预览轨道。六个新任务均接受六种本体，共 36 个任务与本体组合。原有 [33 项工业任务](tasks.md)、固定档案、评分表和历史相机输入保持原样。工业任务的[随机评测](random-layouts.zh-CN.md)默认启用全部机载相机。
 
+本版将耳机任务更新为第二代 AirPods Pro（USB-C），评分和旧记录不可直接比较。[查看双向力曲线、CSV 模板和拟合方法](airpods-pro.zh-CN.md)。默认力学参数为仿真假设。
+
 ## 先跑一个任务
 
-使用包含 `tools/life.py` 的[当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip)或 [v1.3.0-rc.1 预览包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0-rc.1)。v1.2.0 安装包没有这些命令。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
+使用包含 `tools/life.py` 的[当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip)或 [v1.3.0-rc.2 预览包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0-rc.2)。v1.2.0 安装包没有这些命令。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
 
 **Linux 或 macOS**　按[平台指南](platforms.zh-CN.md)准备编译器。
 
@@ -45,7 +47,7 @@ bash milli life views zipper runs/eyes --arm dual_piper --seed 4
 | 任务 | 需要验证的物理状态 | 时限 / 持续 | 可选 `--fault` |
 |---|---|---|---|
 | [lens](../engine/milli_living/photo.py) 相机镜头 | 双指夹起，三个卡爪正确入座，转至 47° 附近，锁销伸出超过 0.82 mm，撤手后保持静止 | 20 s / 150 ms | `misindex`、`unlocked` |
-| [earbuds](../engine/milli_living/buds.py) 无线耳机 | 左右各自入槽，每只径向偏差小于 0.84 mm，四个触点均接触且各压缩超过 0.49 mm，盒盖合拢并撤手 | 22 s / 150 ms | `swapped`、`open` |
+| [earbuds](../engine/milli_living/buds.py) AirPods Pro | 双耳各自入槽，径向误差 < 0.65 mm，四片弹片各受力 > 0.005 N、位移 > 0.025 mm，合盖撤手并通过[姿态与载荷检查](airpods-pro.zh-CN.md) | 22 s / 150 ms | `swapped`、`open` |
 | [binder](../engine/milli_living/desk.py) 六孔活页 | 夹住长尾夹抬起分隔页，在书环打开时穿过六柱，合环后六孔仍套在柱上，夹爪撤离 | 23 s / 160 ms | `skew`、`open` |
 | [stapler](../engine/milli_living/stapler.py) 订书机 | 整排钉在开盖时进入导槽，推块接触并送至前挡块，压盖偏角小于 1.2°，撤手 | 20 s / 150 ms | `edge`、`open` |
 | [zipper](../engine/milli_living/zipper.py) 分离式拉链 | 先将插销送进底盒，再拉动拉头，行程至少 129 mm，18 颗活动齿全部啮合，松开后插销仍在位 | 23 s / 180 ms | `unseated` |
@@ -120,7 +122,7 @@ bash milli life replay runs/lens runs/wrist.png --view wrist --frame 180
 
 ## 证据与边界
 
-[逐项 JSON](media/everyday/evidence.json) 来自 MuJoCo 3.16.0、Linux x86-64、种子 4。36 个已知位姿参考动作中 29 个完成，其余 7 个保留原判决。AC-One 的 6 个独立反例全部被拒绝。每个组合仅一次，无法据此估计策略成功率。该次物理检查未渲染，`images_checked` 为 `false`。预览页另有 90 张独立渲染的机载首帧和 90 张操作中画面。后一组按记录的物理状态在回合结束后重绘，使用与首帧相同的机载相机和渲染流程。各组 JSON 包含相机参数和文件校验值。
+[逐项 JSON](media/everyday/evidence.json) 来自 MuJoCo 3.16.0、Linux x86-64、种子 4。36 个已知位姿参考动作中 30 个完成，其余 6 个保留原判决。AC-One 的 6 个独立反例全部被拒绝。每个组合仅一次，无法据此估计策略成功率。该次物理检查未渲染，`images_checked` 为 `false`。预览页另有 90 张独立渲染的机载首帧和 90 张操作中画面。后一组按记录的物理状态在回合结束后重绘，使用与首帧相同的机载相机和渲染流程。各组 JSON 包含相机参数和文件校验值。
 
 ```bash
 bash milli python tools/check_life.py --include-tianji --examples --output runs-check.json

@@ -108,43 +108,133 @@ def lens_path(scene, d, arms, hz=50, fault="", turn_bias=0., depth=.00021,
     raise ReachError("no continuous upright lift for this layout")
 
 
-def bud_path(scene, d, arms, hz=50, fault=""):
-    """Seat by keying the stems, then push the lid past its tipping point."""
+def pad_cloud(d, arm, opening=3.):
+    """Surface points of both finger pads in the TCP frame at a given gap."""
+    p, U = arm.pose(d)
+    m = arm.m
+    points = []
+    for b in arm.pads:
+        for g in np.where((m.geom_bodyid == b) & (m.geom_group == 3))[0]:
+            k = m.geom_dataid[g]
+            if k >= 0:
+                v = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k]+m.mesh_vertnum[k]]
+            else:
+                v = np.array([[x,y,z] for x in (-1,1) for y in (-1,1)
+                              for z in (-1,1)])*m.geom_size[g]
+            z = (v@d.geom_xmat[g].reshape(3,3).T+d.geom_xpos[g]-p)@U*1e3
+            points.extend(z)
+    pts = np.array(points)
+    gap = arm.read(d)[-1]*1000.
+    pts[:,1] -= np.sign(pts[:,1])*(gap-opening)*.5
+    return pts
+
+
+# Pinch width and release clearance reflect the different finger shapes.
+# Parameters give a feasible first guess, not joint trajectories or poses.
+# Nominal roll, tilt (degrees), TCP shift, width, release height (mm).
+_GRASPS = {
+    "ac": ((66., 15., -2.62, 15.25, 9.), (88., 15., -2.62, 15.25, 7.8)),
+    "tianji": ((66., 8., 6.13, 14.7, 8.), (88., 15., 6.13, 14.7, 7.8)),
+    "piper": ((88., 15., -3.52, 15.3, 13.2),)*2,
+    "dual_piper": ((88., 15., -3.52, 15.3, 13.2),)*2,
+    "l5": ((88., 15., -3.52, 15.3, 10.8),)*2,
+    "panda": ((88., 15., .2, 14.8, 17.8),)*2,
+}
+
+
+def bud_path(scene, d, arms, hz=50, fault="", *, platform):
+    """Pinch relative to each settled bulb. Release above the two contacts."""
+    from .buds_shape import HEAD, mirror, DECK, HINGE, CASE_H, OPEN
     path = Path(d, arms, hz)
     park = {a.side: a.pose(d) for a in arms}
     for i, k in enumerate("LR"):
         arm = arms[i % len(arms)]
-        side = arm.side
-        start, orient = park[side]
+        start, orient = park[arm.side]
+        sg = 1 if i == 0 else -1
         phi = np.arctan2(orient[1, 0], orient[0, 0])
-        move = lambda *a, **kw: path.move(arm, *a, **kw)
         target = "LR"[1-i] if fault == "swapped" else k
-        take = scene.src[k]*.001+[0., 0., .01498]
-        end = scene.dst[target]*.001+[0., 0., .01532]
-        move(k+"_reach", 1.25, take+[0, 0, .059], yaw(phi+scene.heading[k]), .031)
-        move(k+"_lower", .55, take)
-        move(k+"_grasp", .32, jaw=.0181)
-        move(k+"_lift", .51, take+[0, 0, .056])
-        move(k+"_align", .91, end+[0, 0, .045], yaw(phi+scene.angle))
-        move(k+"_entry", .47, end+[0, 0, .013])
-        move(k+"_seat", .43, end+[0, 0, .0055 if fault == "swapped" else 0.])
-        move(k+"_let_go", .33, jaw=.026)
-        move(k+"_clear", .46, end+[0, 0, .056])
-        move(k+"_back", 1.25, start, orient, .042)
+        bud = d.body("bud_"+k)
+        R = bud.xmat.reshape(3, 3).copy()
+        roll, tilt, offset, pinch, leave = _GRASPS[platform][i]
+
+        def carry(turn):
+            stage = Path(d, arms, hz)
+            stage.q, stage.xyz = list(path.q), list(path.xyz)
+
+            def move(*args, **kw):
+                stage.move(arm, *args, **kw)
+
+            grip_frame = Rotation.from_euler('y', -tilt, degrees=True).as_matrix()@yaw(phi+radians(turn))
+            grip = mirror(HEAD, sg)+offset*grip_frame[:, 2]
+            take = bud.xpos.copy()+R@grip*.001
+            end = (scene.dst[target]+yaw(scene.angle)@grip)*.001
+            U, V = R@grip_frame, yaw(scene.angle)@grip_frame
+            move(k+"_reach", 1.4, take+[0, 0, .059], U, .025)
+            move(k+"_tangent", .27, take+U[:, 2]*.023, jaw=.024)
+            move(k+"_lower", .41, take)
+            move(k+"_grasp", .34, jaw=pinch*.001)
+            move(k+"_lift", .58, take+[0, 0, .056])
+            move(k+"_align", .98, end+[0, 0, .045], V)
+            move(k+"_entry", .49, end+[0, 0, .0215])
+            move(k+"_seat", .55, end+[0, 0, leave*.001])
+            move(k+"_let_go", .29, jaw=.0189)
+            move(k+"_clear", .53, end+[0, 0, .056])
+            move(k+"_back", 1.42, start, orient, .042)
+            return stage
+
+        # Try alternate branches if the wrist cannot follow a continuous
+        # reach, carry and return path for this layout. No physics retries.
+        for turn in (sg*roll, sg*(roll-180.), sg*(roll-9.), sg*(roll+8.), -sg*roll):
+            try:
+                stage = carry(turn)
+            except ReachError:
+                continue
+            path.q, path.xyz = stage.q, stage.xyz
+            path.commands.extend(stage.commands)
+            path.phases.extend(stage.phases)
+            break
+        else:
+            raise ReachError("no continuous grasp and return for "+k)
+
     if fault not in ("open", "swapped"):
         trials = []
-        # Push just inside one edge to avoid colliding with the far wrist.
         for arm in arms:
-            offset = 21. if arm.side == "left" else -21.
+            offset = 1.8 if arm.side == "left" else -1.8
             orient = park[arm.side][1]
             phi = np.arctan2(orient[1, 0], orient[0, 0])
             U = yaw(phi+scene.angle)
             origin = scene.center*.001
             def point(x, z):
                 return origin + yaw(scene.angle) @ (np.array([x, offset, z])*.001)
-            steps = (("lid_reach", 1.45, point(64, 78)), ("lid_lower", .39, point(63, 49)),
-                     ("lid_push", .70, point(6, 52)), ("lid_press", .49, point(-8, 34.6)),
-                     ("lid_clear", .67, point(-13, 85)), ("lid_release", .43, point(-34, 110)))
+            # A fingertip follows a fixed patch on the outside of the cap.
+            # Its height follows the hinge. A straight horizontal push wedges
+            # the case against the mount instead of letting it rotate.
+            cloud = pad_cloud(d, arm)@yaw(phi).T
+            cloud = cloud[cloud[:, 2] < 17.]
+            toe = cloud[(cloud @ [.69, 0., .724]).argmin()]
+            diff = cloud[:, (0, 2)]-toe[[0,2]]
+            radius = 10.79
+            def surface(theta):
+                c, sn = np.cos(theta), np.sin(theta)
+                centre = np.array([HINGE, DECK]) + np.array([[c, sn],[-sn,c]])@[
+                    -HINGE, CASE_H-DECK-radius]
+                beta = theta-radians(36.)
+                n = np.array([np.sin(beta), np.cos(beta)])
+                transverse = diff[:, 0]*n[1]-diff[:, 1]*n[0]
+                along = np.sqrt(np.maximum(0., radius**2-transverse**2))-diff@n
+                r = along[np.abs(transverse) < radius].max()
+                return centre+(r-.030)*n-toe[[0,2]]
+            x0, z0 = surface(OPEN)
+            last = radians(47.)
+            x1, z1 = surface(last)
+            steps = [("lid_reach", 1.32, point(x0+18., 92.)),
+                     ("lid_lower", .49, point(x0+7., z0+2.4)),
+                     ("lid_push", .33, point(x0, z0))]
+            for j in range(1, hz+1):
+                angle = OPEN+(last-OPEN)*blend(j/hz)
+                steps.append(("lid_press", 1./hz, point(*surface(angle))))
+            steps.extend([("lid_clear", .53, point(x1+1., z1+33.)),
+                          ("lid_release", .54, point(-26., 104.))])
             q = arm.read(d)[:-1]
             try:
                 for _, _, p in steps:
@@ -365,7 +455,8 @@ def example(env, fault=""):
     if not env._pending:
         raise RuntimeError("prepare the layout before requesting a reference path")
     label = TASKS[case.task][1]
-    plan = globals()[label](env.scene, env.d, env.arms, hz=50, fault=fault)
+    kw = {"platform": case.arm} if label == "bud_path" else {}
+    plan = globals()[label](env.scene, env.d, env.arms, hz=50, fault=fault, **kw)
     if len(plan.commands) > env.protocol.horizon:
         raise ValueError("horizon too short for this demonstration")
     if not all(env.action_space.contains(x) for x in plan.commands):

@@ -136,7 +136,7 @@ def standby(m, d, platform, arms):
     mj.mj_forward(m, d)
 
 
-def advance(m, d, arms, commands, steps, *, observe=None):
+def advance(m, d, arms, commands, steps, *, observe=None, physics=None):
     """Piecewise linear position targets at 500 Hz, contact integration at 2 kHz."""
     previous = d.ctrl.copy()
     for a, (q, gap) in zip(arms, commands, strict=True):
@@ -145,7 +145,10 @@ def advance(m, d, arms, commands, steps, *, observe=None):
     for start in range(0, steps, 4):
         n = min(4, steps-start)
         d.ctrl[:] = previous+(goal-previous)*((start+n)/steps)
-        mj.mj_step(m, d, n)
+        if physics is None:
+            mj.mj_step(m, d, n)
+        else:
+            physics.step(m, d, n)
         if observe is not None and start+n < steps:
             mj.mj_forward(m, d)
             observe(m, d, n*m.opt.timestep)

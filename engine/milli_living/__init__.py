@@ -42,7 +42,7 @@ class Case:
 
     def open(self, observation="rgb_proprio", command="joint", *, hz=20, horizon=None,
              width=320, samples=4, stride=1, maximum_chunk=12, language="zh",
-             render_threads=2, posture=None, views="mounted"):
+             render_threads=2, posture=None, views="mounted", contact_profile=None):
         from precisionbench.longform import LongProtocol
         from .env import Everyday
         if posture not in (None, "home") or views != "mounted":
@@ -64,7 +64,9 @@ class Case:
             hz=hz, horizon=horizon).validate()
         if visual and (width < 96 or samples > 512 or render_threads > 64):
             raise ValueError("invalid rendering budget")
-        return Everyday(self, protocol)
+        if contact_profile is not None and self.task != "life/earbuds":
+            raise ValueError("contact_profile applies only to life/earbuds")
+        return Everyday(self, protocol, contact_profile=contact_profile)
 
 
 def task(key, arm="ac"):
