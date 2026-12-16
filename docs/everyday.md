@@ -113,6 +113,8 @@ def evaluate(make_policy, seed=None):
 
 ## Replay after evaluation
 
+Full `life test` runs include the [offline player and MP4 files](evaluation.md). Use `life demo ... --videos` to capture the reference controller in the same layout. Raw files live in `records/raw/<variant>/<episode>/`. The manual replay below remains available for earlier recordings.
+
 ```bash
 bash milli life replay runs/lens runs/lens.mp4 --width 640 --samples 12 --fps 10
 bash milli life replay runs/lens runs/wrist.png --view wrist --frame 180

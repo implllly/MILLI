@@ -133,6 +133,8 @@ bash milli record-info runs/rj45
 
 ## 接入自己的策略
 
+**[评测与视频导出](docs/evaluation.zh-CN.md)** · 在当前源码下运行 `bash milli eval --plan examples/eval.json --out runs/check`，打开 `runs/check/report.html` 即可对照全局视角与策略收到的机载画面。直接查看视频可进入 `videos/global/` 和 `videos/inputs/`，逐回合数据见 `episodes.csv`。
+
 **主分支新增随机布局** · [下载当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [布局与控制说明](docs/random-layouts.zh-CN.md)
 
 安装当前源码后，运行 `bash milli test 1 runs/new --agent hold --frames 2 --record`，Windows 用 `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`。省略种子每轮新摆，指定 `--seed 42` 可以复测。31 个任务默认从各自本体的待机位起步，加 `--posture ready` 可在相同摆位下对照预抓取起点。06 和 07 保留 M3 接触交接。固定 `run` 按登记的工位起步。旧示范保留录制时的操作臂。

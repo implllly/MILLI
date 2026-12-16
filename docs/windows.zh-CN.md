@@ -38,6 +38,8 @@ Windows 默认模式先检查 Linux 历史记录的文件摘要，再从相同�
 
 ## 接入控制器或模型
 
+批量评测见[评测与视频导出](evaluation.zh-CN.md)。在当前源码下运行 `.\milli.cmd eval --plan examples\eval.json --out runs\check`，打开 `runs\check\report.html`。
+
 ```powershell
 .\milli.cmd tasks
 .\milli.cmd cases --number 2 --arm piper
@@ -62,7 +64,7 @@ Remove-Item Env:MILLI_POLICY_CONFIG
 
 ```powershell
 .\milli.cmd score plan dev runs\plan --task 31 --arm ac --observation proprio
-.\milli.cmd run base/31-ac-n00 runs\entries\first --agent hold_policy:make --plugins examples --label hold-v1 --record
+.\milli.cmd run base/31-ac-n00 runs\entries\first --agent hold_policy:make --plugins examples --label hold-v1 --raw-only --record
 cmd.exe /d /c ".\milli.cmd audit runs\entries\first > runs\entries\first\audit.json"
 .\milli.cmd score report runs\plan runs\entries runs\scores --require-receipts
 ```

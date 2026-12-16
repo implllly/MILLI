@@ -165,10 +165,10 @@ def case_config(r, p, cfg):
     require(cfg.get('timer') == ('long-1' if r['seconds'] > 15 else None), 'task timer')
 
 
-def run(folder, rows, protocol):
+def run(folder, rows, protocol, release=RELEASE):
     launch = load(folder / 'launch.json')
     require(
-        launch['runner'] == RUNNER and launch['release'] == RELEASE and launch['build'] == BUILD,
+        launch['runner'] == RUNNER and launch['release'] == release and launch['build'] == BUILD,
         'runner or release',
     )
     require(launch['budget'] == 'full-budget', 'diagnostic or reduced budget')
@@ -241,8 +241,15 @@ def run(folder, rows, protocol):
     return dict(key=key, method=method, label=label, archive=digest, receipt=receipt.exists(), **result)
 
 
-def collect(root, rows, protocol, receipts=False):
+def collect(root, rows, protocol, receipts=False, release=RELEASE):
     require(root.is_dir(), 'runs directory missing')
+    if (root / 'records' / 'plan.json').is_file():
+        from milli_eval.bundle import plan_at
+        from milli_eval.common import local
+        jobs = plan_at(root)['cases']
+        require(all(j['track'] == 'fixed' for j in jobs), 'select one fixed-only variant')
+        require(len({j['variant'] for j in jobs}) == 1, 'select records/raw/VARIANT for each method')
+        root = local(root, 'records/raw/' + jobs[0]['variant'])
     expected = {r['key']: r for r in rows}
     results = {}
     method = None
@@ -254,7 +261,10 @@ def collect(root, rows, protocol, receipts=False):
             folder.is_dir() and not folder.is_symlink(), 'use one subdirectory per run: ' + folder.name
         )
         try:
-            v = run(folder, expected, protocol)
+            if (folder / 'records' / 'plan.json').is_file():
+                from milli_eval.route import episode_path
+                folder = episode_path(folder)
+            v = run(folder, expected, protocol, release)
             k = v['key']
             require(k not in results and v['archive'] not in seen, 'duplicate case or archive ' + k)
             require(not receipts or v['receipt'], 'missing audit receipt audit.json')

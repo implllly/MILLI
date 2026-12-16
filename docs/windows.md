@@ -38,6 +38,8 @@ Choose `--mode archive` to require the original byte-level comparisons on any su
 
 ## Work with your own policy
 
+Use the [evaluation guide](evaluation.md) for batch runs. Try `.\milli.cmd eval --plan examples\eval.json --out runs\check` from the current checkout and open `runs\check\report.html`.
+
 ```powershell
 .\milli.cmd tasks
 .\milli.cmd cases --number 2 --arm piper
@@ -62,7 +64,7 @@ Use a new directory. Without `--frames`, the following stationary policy runs th
 
 ```powershell
 .\milli.cmd score plan dev runs\plan --task 31 --arm ac --observation proprio
-.\milli.cmd run base/31-ac-n00 runs\entries\first --agent hold_policy:make --plugins examples --label hold-v1 --record
+.\milli.cmd run base/31-ac-n00 runs\entries\first --agent hold_policy:make --plugins examples --label hold-v1 --raw-only --record
 cmd.exe /d /c ".\milli.cmd audit runs\entries\first > runs\entries\first\audit.json"
 .\milli.cmd score report runs\plan runs\entries runs\scores --require-receipts
 ```

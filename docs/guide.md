@@ -105,7 +105,7 @@ To enumerate valid rows in code, open `with milli_sim.session() as wc` and itera
 | `--hz`, `--stride` | Control frequency and control ticks between camera exposures. The last image may be reused between exposures. |
 | `--chunk` | Upper bound on commands from one policy call. Use finite arrays of shape `(D,)` or `(K,D)`. |
 | `--plugins`, `--agent` | A local trusted module directory and a `module:factory` entry point. Functions receive a read-only observation snapshot. |
-| `--record` | Enables HDF5 recording with observation timestamps, action stream, distinct images, camera indices and audit data. |
+| `--record` | Adds HDF5 to raw diagnostics. Full evaluations automatically include a recording with observation timestamps, action stream, distinct images, camera indices and audit data. |
 
 [hold_policy.py](../examples/hold_policy.py) demonstrates a direct callable and named dispatch with `Invoke`. These hold the previous targets to exercise the interface. Real policies supply every action. The runner validates dimensions, bounds, timing and chunk sizes. Do not run untrusted code. The in-process API and local model worker are not security sandboxes.
 
@@ -127,13 +127,15 @@ For AC-One USB workcells controlled by the left arm, you can additionally inspec
 
 ## Recording and scoring
 
-Each run produces `interface.json`, a launch description, `episode.npz`, a native report and a result JSON file. `--record` also writes `observations.h5`. Use `bash milli record-info DIR` for an integrity check or `bash milli frames DIR` to export exposed camera frames. The [reader](../runner/capture.py) maps observation indices to the corresponding image sets. The original [two-step PiPER capture](../runner/sample/demo) is a file-format example. Its historical launch fingerprint predates this public packaging.
+Full evaluations include [video and an offline player](evaluation.md). Use `bash milli eval --plan examples/eval.json --out runs/check` to try all three tracks. The raw files described below live under `records/raw/<variant>/<episode>/`. The partial submission example explicitly keeps the previous flat layout.
+
+Each run produces `interface.json`, a launch description, `episode.npz`, a native report and a result JSON file. The HDF5 recording is stored as `observations.h5`. Use `bash milli record-info DIR` for an integrity check or `bash milli frames DIR` to export exposed camera frames. The [reader](../runner/capture.py) maps observation indices to the corresponding image sets. The original [two-step PiPER capture](../runner/sample/demo) is a file-format example. Its historical launch fingerprint predates this public packaging.
 
 Use an explicit plan before evaluating a method. A minimal partial submission for task 31 follows. The included hold policy intentionally never lifts the part. Use this example to check the mechanics of scoring, then change the method, label and output paths.
 
 ```bash
 bash milli score plan dev runs/plan --task 31 --arm ac --observation proprio
-bash milli run base/31-ac-n00 runs/entries/first --agent hold_policy:make --plugins examples --label hold-v1 --record
+bash milli run base/31-ac-n00 runs/entries/first --agent hold_policy:make --plugins examples --label hold-v1 --raw-only --record
 bash milli audit runs/entries/first >runs/entries/first/audit.json
 bash milli score report runs/plan runs/entries runs/scores --require-receipts
 ```

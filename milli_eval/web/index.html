@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MILLI · Evaluation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23006C61'/%3E%3Cpath d='M9 29V11l11 11 11-11v18' stroke='white' stroke-width='4' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>__STYLE__</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M7 6v12l8-6zM18 6v12"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M17 6v12l-8-6zM6 6v12"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M14 10l6-6m-6 0h6v6M4 14v6h6m-6 0 6-6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-clear" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+</svg>
+<header>
+<div class="shell bar">
+<a class="brand" href="#review" aria-label="MILLI"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="var(--solid)"/><path d="M8 26V10l10 10 10-10v16" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" fill="none"/><path d="M15 26h6" stroke="#8cf5bf" stroke-width="3"/></svg>MILLI</a>
+<nav><a href="#review" data-t="Replay|同步回放"></a><a href="#episodes"><span data-t="Episodes|回合清单"></span><span id="count"></span></a><a href="#files" data-t="Evidence|导出说明"></a></nav>
+<div class="actions"><button id="lang" class="txt">中文</button>
+<a class="action" href="episodes.csv" download><svg class="ico"><use href="#i-down"/></svg>CSV</a></div>
+</div></header>
+<noscript>Enable JavaScript for synchronized playback or open episodes.csv and the videos folder.</noscript>
+<main class="shell">
+<section id="review" aria-labelledby="review-title">
+<div class="intro">
+  <div><p class="eyebrow" id="identity"></p>
+    <div class="heading"><h1 id="review-title"></h1><span id="verdict"></span></div>
+    <p class="line" id="meta"></p>
+  </div>
+  <div class="pick">
+    <span><label for="choose" data-t="Episode|切换回合"></label><span class="hint" id="position"></span></span>
+    <select id="choose"></select>
+  </div>
+</div>
+<div id="player">
+  <div class="stage" id="stage"></div>
+  <div class="controls">
+    <button id="play" data-label="Play or pause|播放或暂停"><svg class="ico"><use href="#i-play"/></svg></button>
+    <div class="steps">
+      <button id="prev" data-label="Previous policy request|上一次策略请求"><svg class="ico"><use href="#i-prev"/></svg></button>
+      <button id="next" data-label="Next policy request|下一次策略请求"><svg class="ico"><use href="#i-next"/></svg></button>
+    </div>
+    <output id="clock" for="progress">00:00.00</output>
+    <input type="range" id="progress" min="0" max="1" step="0.000001" value="0" data-label="Simulation time|仿真时间">
+    <span class="duration" id="length"></span>
+    <select id="speed" data-label="Speed|播放速度">
+      <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+    <button id="fullscreen" data-label="Fullscreen|全屏回放"><svg class="ico"><use href="#i-swap"/></svg></button>
+  </div>
+  <div id="error" role="alert" hidden></div>
+</div>
+<div class="strip" id="strip"><span class="pulse" id="event"></span>
+  <span id="tip" data-t="Select a view to enlarge it|点小画面放大，点主画面播放或暂停"></span>
+</div>
+<div class="insight">
+  <div class="notes"><h2 data-t="Outcome|回合判定"></h2><p id="outcome"></p>
+    <button class="txt" id="checks" data-t="Inspect checks and layout →|查看判据与布局 →"></button>
+  </div>
+  <div class="notes"><h2 data-t="Camera sources|画面来源"></h2><p id="source"></p>
+    <a href="#files" data-t="How timing works →|查看同步说明 →"></a>
+  </div>
+</div>
+<div class="tracks"><h2 data-t="Video files|单独打开视频"></h2><div id="links"></div></div>
+</section>
+<section id="episodes" hidden aria-labelledby="episodes-title">
+<div class="intro"><div><p class="eyebrow">MILLI &nbsp; / &nbsp; <span data-t="Evaluation ledger|评测记录"></span></p>
+<h1 id="episodes-title"></h1><p id="coverage"></p></div></div>
+<div id="scores" class="summary-grid"></div>
+<details id="groups"><summary data-t="Scores by task and protocol|按任务和协议查看分数"></summary><div id="group-list"></div></details>
+<div class="filters">
+<select id="task" data-label="Task|任务"></select><select id="variant" data-label="Variant|版本"></select>
+<select id="status" data-label="Outcome|判定"></select>
+<input id="search" type="search" maxlength="80" data-label="Task, seed or robot|搜索任务、种子或本体">
+<button id="reset" class="txt" data-t="Clear|重置"></button><span id="found" role="status"></span>
+</div>
+<div class="table-area"><table>
+<thead><tr><th data-t="Task and seed|任务与种子"></th><th data-t="Variant|版本"></th><th data-t="Verdict|判定"></th>
+<th data-t="Video|视频"></th><th data-t="Median inference|推理中位数"></th><th data-t="Episode|回合"></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p id="none" hidden data-t="No matching episodes|没有符合筛选条件的回合"></p></div>
+<p class="fine" data-t="An incomplete group has no final success rate. Each diagnostic and example is identified separately.|缺回合时不计算最终成功率。诊断和示例单独标注。"></p>
+</section>
+<section id="files" hidden aria-labelledby="files-title">
+<div class="intro"><div><p class="eyebrow">MILLI &nbsp; / &nbsp; EVAL 1</p>
+<h1 id="files-title" data-t="Reading this evaluation|如何阅读这次评测"></h1><p id="scope"></p></div></div>
+<div class="filegrid" id="guide"></div>
+<div class="tracks"><h2 data-t="Files|文件"></h2><div class="downloads">
+<a href="summary.json">summary.json</a><a href="episodes.csv" download>episodes.csv</a>
+<a href="records/manifest.json">manifest.json</a><a href="records/plan.json">plan.json</a></div></div>
+</section>
+<footer><span>MILLI &nbsp; / &nbsp; <span id="run"></span></span><a href="#episodes" data-t="All episodes →|查看全部回合 →"></a></footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+<div class="dialog-head"><h2 id="detail-title"></h2><button id="close" data-label="Close|关闭"><svg class="ico"><use href="#i-clear"/></svg></button></div>
+<div id="detail-content"></div></dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>__APP__</script>
+</body></html>

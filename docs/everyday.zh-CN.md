@@ -113,6 +113,8 @@ def evaluate(make_policy, seed=None):
 
 ## 评测后看视频
 
+完整 `life test` 自动生成[离线播放器与视频](evaluation.zh-CN.md)。`life demo ... --videos` 可按同样结构录制参考控制器。原始文件在 `records/raw/<variant>/<episode>/`。旧记录仍可使用下方手动回放命令。
+
 ```bash
 bash milli life replay runs/lens runs/lens.mp4 --width 640 --samples 12 --fps 10
 bash milli life replay runs/lens runs/wrist.png --view wrist --frame 180

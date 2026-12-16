@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "agent": "hold",
+    "frames": 4,
+    "observation": "proprio"
+  },
+  "cases": [
+    {
+      "track": "random",
+      "number": 1,
+      "arm": "ac",
+      "seed": 1000,
+      "observation": "rgb_proprio",
+      "input_cameras": ["head", "left_wrist"],
+      "width": 320,
+      "samples": 2,
+      "stride": 2
+    },
+    {"track": "fixed", "key": "base/02-ac-n00"},
+    {"track": "life", "task": "earbuds", "arm": "ac", "seed": 4}
+  ]
+}

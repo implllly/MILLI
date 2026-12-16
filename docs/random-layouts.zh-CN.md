@@ -6,6 +6,8 @@
 
 ## 先跑两步
 
+完整 `test` 自动导出[全局和输入视频](evaluation.zh-CN.md)。原始文件在 `records/raw/<variant>/<episode>/`。下面的短测加 `--videos` 即可得到同样的结构。
+
 ```bash
 bash milli test 1 runs/new --arm ac --agent hold --frames 2 --record
 bash milli audit runs/new

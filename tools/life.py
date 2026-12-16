@@ -28,6 +28,7 @@ def key(name):
 
 def evaluate(args):
     from runner.capture import Stream
+    from milli_eval.capture import attach, policy_interface
     dest = args.directory.resolve()
     if dest.exists():
         raise FileExistsError(f"choose a new output directory: {dest}")
@@ -69,7 +70,7 @@ def evaluate(args):
             it = iter(plan.commands)
             fn, skills = lambda observation: next(it), None
         else:
-            candidate = factory(args.agent)(port)
+            candidate = factory(args.agent)(policy_interface(port, args))
             fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
         dest.mkdir(parents=True)
         write(dest / "layout.json", env.manifest)
@@ -83,6 +84,7 @@ def evaluate(args):
         write(dest / "interface.json", asdict(port))
         stream = Stream(env, dest, port, tag) if args.record else None
         try:
+            stream, fn, skills = attach(stream, fn, skills, port, args)
             h = Harness(stream if stream is not None else env, fn, skills=skills)
             report = h.run(seed, save=dest / "episode.npz")
             success = bool(report["metrics"]["success"])
@@ -282,6 +284,8 @@ def main(argv=None):
         a.add_argument("--contact-profile", type=Path, help="AirPods Pro 2 force profile JSON for earbuds")
         if name == "views":
             continue
+        from milli_eval.cli import add_media
+        add_media(a)
         a.add_argument("--observation", choices=("rgb", "proprio", "rgb_proprio", "state"),
                        default="proprio" if name == "demo" else "rgb_proprio")
         a.add_argument("--chunk", type=int, default=12)
@@ -320,7 +324,9 @@ def main(argv=None):
     a.add_argument("--threads", type=int, default=2)
     a.add_argument("--fps", type=int, default=10)
     args = p.parse_args(argv)
-    print(json.dumps(args.fn(args), ensure_ascii=False, allow_nan=False, indent=2))
+    from milli_eval.cli import single
+    value = single(args, "life", evaluate) if args.fn is evaluate else args.fn(args)
+    print(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2))
 
 
 if __name__ == "__main__":

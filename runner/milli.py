@@ -13,6 +13,7 @@ from pathlib import Path
 CORE_VERSION = 'milli-1.3.0'
 VERSION = CORE_VERSION
 # An old release is accepted only for replay with its original physical chain.
+PRE_EXPORT = '23eaaf3bf6fe9c387612058a482d6d129094ce5d8158cd85c19d3ae0be58be76'
 PREVIOUS = ('milli-1.0.0', 'b5b622779cd35b08df13f613f2e0b2cde77c6ceb29ed827b6847a60c21c92a0d')
 BUILD = '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57'
 OLD = '9c01256532a79ca7ed4c149753cb1d503a1dbc16e39fbda039eb97f15fb29262'
@@ -447,7 +448,8 @@ def run(args):
         require(interface.control_hand == expected, 'actuator chain disagrees with registry')
         sensors = row['rgb_sensors'].split(' + ') if args.observation.startswith('rgb') else []
         require(list(interface.cameras) == sensors, 'camera rig disagrees with registry')
-        candidate = factory(args.agent)(interface)
+        from milli_eval.capture import attach, policy_interface
+        candidate = factory(args.agent)(policy_interface(interface, args))
         dest.mkdir(parents=True, exist_ok=False)
         write(dest / 'interface.json', asdict(interface))
         tag.update(hand=args.hand, control_hand=interface.control_hand,
@@ -458,6 +460,7 @@ def run(args):
             from capture import Stream
 
             stream = Stream(e, dest, interface, tag)
+            stream, fn, skills = attach(stream, fn, skills, interface, args)
         h = pb.Harness(stream if stream is not None else e, fn, skills=skills)
         report = h.run(t.seed, save=dest / 'episode.npz')
         outcome = result(report, h.rewards[-1])
@@ -487,7 +490,7 @@ def run(args):
         launch_sha=sha(dest / 'launch.json'),
     )
     write(dest / 'result.json', value)
-    print(json.dumps(value, indent=1, ensure_ascii=False))
+    return value
 
 
 def inspect_capture(args):
@@ -504,7 +507,7 @@ def audit(args):
     current = (VERSION, sha(HERE / 'inventory.json'))
     previous = (PREVIOUS[0] + VERSION.removeprefix(CORE_VERSION), PREVIOUS[1])
     identity = (launch['runner'], launch['release'])
-    require(identity in (current, previous) and launch['build'] == BUILD, 'other runner version')
+    require(identity in (current, previous, (VERSION, PRE_EXPORT)) and launch['build'] == BUILD, 'other runner version')
     legacy = identity == previous
     interface = None
     if not legacy:
@@ -624,7 +627,9 @@ def main():
     a.add_argument('--language', default='zh', choices=('zh', 'en'))
     for name, initial in [('hz', 20), ('samples', 4), ('width', 320), ('stride', 1), ('chunk', 12)]:
         a.add_argument('--' + name, type=int, default=initial)
-    a.set_defaults(fn=run)
+    from milli_eval.cli import add_media, single
+    add_media(a)
+    a.set_defaults(fn=lambda args: print(json.dumps(single(args, "fixed", run), indent=1, ensure_ascii=False)))
     c = subs.add_parser('record-info', help='read capture without simulating')
     c.add_argument('directory', type=Path)
     c.set_defaults(fn=inspect_capture)

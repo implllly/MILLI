@@ -13,8 +13,8 @@ def make(port):
     if (port.arm, port.control_hand, port.action, port.profile) != (
             'ac', 'left', 'joint', 'rgb_proprio'):
         raise ValueError('This example requires left-arm AC-One RGB + proprioception')
-    if tuple(port.cameras) != ('head', 'left_wrist', 'right_wrist'):
-        raise ValueError('Expected the complete mounted camera rig')
+    if not {'head', 'left_wrist'}.issubset(port.cameras):
+        raise ValueError('Expected the head and left wrist')
     if len(port.low) != 7 or port.calibration.joints[0] != 'left_j1':
         raise ValueError('Expected six left-arm joints and one gripper command')
 
@@ -29,4 +29,6 @@ def make(port):
         # Diagnostic only. Keep the current targets during the capture.
         return np.concatenate((obs['target_q'], obs['target_gripper']))
 
+    # Formal evaluations log precisely the two views crossing this boundary.
+    act.milli_cameras = lambda tick, available: ('head', 'left_wrist')
     return act

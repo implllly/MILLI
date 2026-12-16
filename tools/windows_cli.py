@@ -40,6 +40,9 @@ def main(args):
     if op in ("--help", "-h"):
         print(r"""MILLI | Native Windows x64
   .\milli.cmd smoke               Check physics, capture and replay
+  .\milli.cmd eval --plan P --out DIR   Run a suite with report and videos
+  .\milli.cmd export --resume DIR       Repair missing media
+  .\milli.cmd verify-export DIR         Verify the bundle
   .\milli.cmd life --help        Everyday workcells, mounted views and replay
   .\milli.cmd cameras KEY         Inspect RGB sensors and available action chains
   .\milli.cmd run KEY DIR --agent POLICY  Fixed layout, optional --hand auto|left|right
@@ -54,6 +57,13 @@ def main(args):
   .\milli.cmd python FILE         Project Python environment
 """, flush=True)
         return run(RUNNER, "--help")
+    if op in {"eval", "export", "verify-export"}:
+        return run("-m", "milli_eval.cli", *args)
+    from milli_eval.route import episode_path
+    if op in {"audit", "record-info", "frames"} and len(args) > 1:
+        args[1] = str(episode_path(args[1]))
+    if op == "life" and len(args) > 2 and args[1] in {"audit", "replay"}:
+        args[2] = str(episode_path(args[2]))
     if op == "life":
         return run(ROOT / "tools/life.py", *args[1:])
     if (op == "audit" and len(args) > 1 and (Path(args[1]) / "trace.npz").is_file()

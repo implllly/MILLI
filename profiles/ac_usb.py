@@ -5,7 +5,7 @@ import hashlib
 import sys
 
 PROFILE = 'ac-usb-left-A252b-1'
-RUNNER = 'b123237a7975300319073aa086d3d2fd0d5a244d11fa2f92a63c7d90fbc4201f'
+RUNNER = '9c16dcb1257fc47a3854edca13c4d9c5a259552f79ad93027f729f944363937e'
 DATA = 'workbench/precisioncell/data/'
 PINS = {
     'workcell.json': '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57',

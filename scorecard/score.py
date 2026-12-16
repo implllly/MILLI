@@ -37,9 +37,9 @@ def plan_cmd(a):
 
 def generate(a):
     data, rows = open_plan(a.plan)
-    first = collect(a.runs, rows, data['protocol'], a.require_receipts)
+    first = collect(a.runs, rows, data['protocol'], a.require_receipts, data['release_sha256'])
     second = (
-        collect(a.compare, rows, data['protocol'], a.require_receipts) if a.compare is not None else None
+        collect(a.compare, rows, data['protocol'], a.require_receipts, data['release_sha256']) if a.compare is not None else None
     )
     card = report(data, rows, first, second)
     if a.require_complete:

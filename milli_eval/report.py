@@ -1,0 +1,31 @@
+"""A portable offline report. Only reviewed fields are embedded in the page."""
+import csv
+from pathlib import Path
+from .common import ROOT, TASKS, dumps
+
+WEB = Path(__file__).with_name("web")
+
+
+def payload_for(rows, summary):
+    public = []
+    for row in rows:
+        media = row["media"]
+        data = {k: v for k, v in row.items() if k not in
+                ("media", "files", "instruction", "protocol_sha256", "layout_id", "observation_chain",
+                 "action_sha256", "label")}
+        data["inputs"] = {k: dict(path=v["path"], offset=v["offset_us"]) for k, v in media["inputs"].items()}
+        data["requests"] = media.get("queries", [])
+        data["terminal"] = (media["global_video"] or {}).get("terminal")
+        data["renderer"] = (media["global_video"] or {}).get("renderer")
+        data["timeline"] = media.get("timeline")
+        public.append(data)
+    with (ROOT/"runner/data/dimensions.csv").open(encoding="utf-8-sig", newline="") as f:
+        titles = {TASKS[int(r["task_number"])]: [r["task"], r["task_zh"]] for r in csv.DictReader(f)}
+    return dict(summary=summary, episodes=public, titles=titles)
+
+
+def html(rows, summary):
+    payload = dumps(payload_for(rows, summary)).replace("<", "\\u003c").replace(">", "\\u003e")
+    template = (WEB/"index.html").read_text(encoding="utf8")
+    return (template.replace("__STYLE__", (WEB/"style.css").read_text(encoding="utf8"))
+            .replace("__APP__", (WEB/"app.js").read_text(encoding="utf8")).replace("__DATA__", payload))

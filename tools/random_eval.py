@@ -18,6 +18,7 @@ def identity(case, layout):
 
 
 def evaluate(args):
+    from milli_eval.capture import attach, policy_interface
     dest = args.directory.resolve()
     if dest.exists():
         raise FileExistsError(f"choose a new output directory: {dest}")
@@ -38,7 +39,7 @@ def evaluate(args):
 
         seed = env.prepare(args.seed)
         interface = env.interface()
-        candidate = factory(args.agent)(interface)
+        candidate = factory(args.agent)(policy_interface(interface, args))
         fn, skills = candidate if isinstance(candidate, tuple) else (candidate, None)
         dest.mkdir(parents=True, exist_ok=False)
         write(dest / "layout.json", env.manifest)
@@ -60,6 +61,7 @@ def evaluate(args):
             if args.record:
                 from capture import Stream
                 stream = Stream(env, dest, interface, tag)
+                stream, fn, skills = attach(stream, fn, skills, interface, args)
             h = Harness(stream if stream is not None else env, fn, skills=skills)
             report = h.run(seed, save=dest / "episode.npz")
             outcome = result(report, h.rewards[-1])
@@ -92,7 +94,7 @@ def audit(args):
             and all(saved[k] == value for k, value in launch.items()), "launch metadata")
     require(launch["revision"] == "instruction-1" and launch["runner"] == milli.VERSION
             and launch["build"] == milli.BUILD
-            and launch["release"] == sha(milli.HERE / "inventory.json"), "release")
+            and launch["release"] in (milli.PRE_EXPORT, sha(milli.HERE / "inventory.json")), "release")
     path = dest / "episode.npz"
     require(saved["archive"] == sha(path), "archive integrity")
     require(launch["layout_sha"] == sha(dest / "layout.json"), "layout integrity")
@@ -169,7 +171,9 @@ def main():
     p.add_argument("--label", default="local")
     for name, default in (("hz", 20), ("width", 320), ("samples", 4), ("stride", 1), ("chunk", 12)):
         p.add_argument("--" + name, type=int, default=default)
-    p.set_defaults(run=evaluate)
+    from milli_eval.cli import add_media, single
+    add_media(p)
+    p.set_defaults(run=lambda args: single(args, "random", evaluate))
     p = sub.add_parser("audit")
     p.add_argument("directory", type=Path)
     p.set_defaults(run=audit)

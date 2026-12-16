@@ -6,6 +6,8 @@ Use a checkout containing `tools/random_eval.py`. The v1.2.0 release archives pr
 
 ## Quick check
 
+A full `test` writes [global and input videos](evaluation.md) automatically. Its raw files live in `records/raw/<variant>/<episode>/`. Add `--videos` to the short checks below to request the same output.
+
 ```bash
 bash milli test 1 runs/new --arm ac --agent hold --frames 2 --record
 bash milli audit runs/new
