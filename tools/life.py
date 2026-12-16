@@ -48,10 +48,10 @@ def evaluate(args):
         language=args.language, maximum_chunk=args.chunk, width=args.width,
         samples=args.samples, stride=args.stride, render_threads=args.threads)
     if args.contact_profile is not None:
-        from_context = load(args.contact_profile)
-        if not isinstance(from_context, dict):
+        params = load(args.contact_profile)
+        if not isinstance(params, dict):
             raise ValueError("a contact profile must be a JSON object")
-        options["contact_profile"] = from_context
+        options["contact_profile"] = params
     start = time.monotonic()
     with milli_sim.environment(key(args.task), arm=args.arm, **options) as (case, env):
         from precisionbench import Harness
@@ -243,14 +243,19 @@ def stills(args):
 
 def contact(args):
     """Sweep the instrumented replica with signed loads in both directions."""
+    # session() enters the engine directory. Bind user paths in the
+    # launching directory, including CSV inputs and resumed profiles.
+    dest = args.directory.resolve()
+    fit = args.fit.resolve(strict=True) if args.fit is not None else None
+    check = args.validate.resolve(strict=True) if args.validate is not None else None
+    initial = None
+    if args.profile is not None:
+        initial = load(args.profile)
+        if not isinstance(initial, dict):
+            raise ValueError("a contact profile must be a JSON object")
     with milli_sim.session():
         from milli_living.buds_bench import run
-        initial = None
-        if args.profile is not None:
-            initial = load(args.profile)
-            if not isinstance(initial, dict):
-                raise ValueError("a contact profile must be a JSON object")
-        return run(args.directory, initial=initial, fit=args.fit, validate=args.validate,
+        return run(dest, initial=initial, fit=fit, validate=check,
                    mm_s=args.mm_s, deg_s=args.deg_s)
 
 

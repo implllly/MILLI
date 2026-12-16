@@ -5,6 +5,8 @@ Run with ./milli python tools/check_contact.py. No robot or measured data.
 import copy
 import csv
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -115,6 +117,15 @@ def instrument(t):
         with invalid.open("w", newline="") as f:
             csv.writer(f).writerows([rows[0], item]+rows[2:])
         reject(lambda: read_csv(invalid))
+    # A fresh process must resolve all four paths against its caller,
+    # including output paths containing spaces. This also exercises the
+    # Windows front end's shared Python option parser.
+    cli = Path(__file__).resolve().with_name("life.py")
+    result = subprocess.run([sys.executable, str(cli), "contact", "relative paths",
+                             "--profile", "identified/profile.json", "--fit", "A.csv",
+                             "--validate", "B.csv"], cwd=t, stdout=subprocess.PIPE, check=True)
+    assert Path(json.loads(result.stdout)["directory"]) == (t/"relative paths").resolve()
+    assert (t/"relative paths/validation.svg").is_file()
     return recovered
 
 
