@@ -7,6 +7,7 @@ import sys
 import time
 
 import milli_sim
+from engine import visual_profile
 from runner import milli
 from runner.milli import load, require, result, sha, write
 
@@ -52,6 +53,7 @@ def evaluate(args):
             budget="diagnostic" if args.frames else "full-budget", options=env.settings,
             method=args.agent, label=args.label, capture=args.record,
         )
+        visual_profile.record(tag)
         write(dest / "launch.json", tag)
         stream = None
         try:
@@ -84,6 +86,7 @@ def audit(args):
     """Rebuild the draw from its seed, then compare *every* step to the archive."""
     dest = args.directory.resolve()
     launch = load(dest / "launch.json")
+    visual_profile.check(launch)
     saved = load(dest / "result.json")
     require(saved["launch_sha"] == sha(dest / "launch.json")
             and all(saved[k] == value for k, value in launch.items()), "launch metadata")

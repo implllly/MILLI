@@ -9,6 +9,7 @@ import time
 import numpy as np
 
 import milli_sim
+from engine import visual_profile
 from runner.milli import load, require, sha, write
 
 
@@ -77,6 +78,7 @@ def evaluate(args):
             layout_sha=sha(dest / "layout.json"), options=options, method=args.agent,
             budget="example" if example else "diagnostic" if args.frames else "full-budget",
             privileged=example or args.observation == "state", fault=args.fault, capture=args.record)
+        visual_profile.record(tag)
         write(dest / "launch.json", tag)
         write(dest / "interface.json", asdict(port))
         stream = Stream(env, dest, port, tag) if args.record else None
@@ -118,6 +120,7 @@ def audit(args):
     """Resimulate every command. Do not import the policy or accept its verdict."""
     dest = args.directory.resolve()
     launch = load(dest / "launch.json")
+    visual_profile.check(launch)
     saved = load(dest / "result.json")
     require(all(saved[k] == value for k, value in launch.items()), "launch mismatch")
     for item, name in (("archive", "episode.npz"), ("launch_sha", "launch.json"),

@@ -1,12 +1,15 @@
 """Native Windows entry point. Launch the same task code as the POSIX CLI."""
 
 from pathlib import Path
+import os
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "runner/milli.py"
+if os.environ.get("MILLI_VISUAL_PROFILE", "legacy") != "legacy":
+    RUNNER = ROOT / "tools/registered_visual.py"
 PY = [sys.executable, "-B"]
 
 

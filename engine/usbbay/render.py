@@ -160,6 +160,11 @@ if 'arm' in cfg:
     replay_model.attach(globals(),hardware)
 s.cycles.max_bounces=10
 s.cycles.transmission_bounces=8
+if os.environ.get('MILLI_VISUAL_PROFILE', 'legacy') != 'legacy':
+    sys.path.insert(0, str(Path.cwd()))
+    from visual_profile import configure
+    from workcell_finish import enhance
+    configure(s, enhance, globals())
 def render(x):
     t=time.perf_counter()
     for n,objects in graph.items():

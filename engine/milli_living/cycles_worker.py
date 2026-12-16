@@ -87,6 +87,11 @@ elif cfg["category"] == "laundry":
 else:
     raise ValueError("unknown workcell")
 build(cfg["layout"])
+if os.environ.get("MILLI_VISUAL_PROFILE", "legacy") != "legacy":
+    sys.path.insert(0, str(DIR.parent))
+    from visual_profile import configure
+    from realism import enhance
+    configure(s, enhance, cfg)
 opt = bpy.data.cameras.new("Calibrated sensor")
 opt.sensor_width = 36.
 opt.sensor_fit = "HORIZONTAL"

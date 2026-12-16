@@ -9,6 +9,10 @@ fi
 unset PYTHONHOME PYTHONOPTIMIZE MILLI_ROOT
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export PATH="$root/.venv/bin:$PATH" PYTHONPATH="$root:$root/runner:$root/link"
+entry="$root/runner/milli.py"
+if [[ ${MILLI_VISUAL_PROFILE:-legacy} != legacy ]]; then
+  entry="$root/tools/registered_visual.py"
+fi
 case "${1:-}" in
   --help|-h|'')
     cat <<'HELP'
@@ -22,6 +26,7 @@ MILLI v1.3.0  Robotic assembly and inspection
   milli audit DIR                   Replay a random or registered episode
   milli demo DIR [--number 1..33]   Replay fixed reference actions
   milli render DIR [--key KEY]      Export onboard views from a new run
+  MILLI_VISUAL_PROFILE=realistic     Optional RGB preset. See docs/visual.zh-CN.md
   milli frames DIR                  Export PNGs from recorded observations
   milli material run ...            Optional AC-One USB finish profile
   milli check-tasks                 Reset, step and read verdicts across tasks
@@ -43,7 +48,7 @@ HELP
     if [[ -f "${2:-}/layout.json" ]]; then
       exec "$py" "$root/tools/random_eval.py" "$@"
     fi
-    exec "$py" "$root/runner/milli.py" "$@" ;;
+    exec "$py" "$entry" "$@" ;;
   smoke)
     folder=$(mktemp -d "${TMPDIR:-/tmp}/milli-smoke.XXXXXXXX")
     echo "Testing two RJ45 hold actions in $folder"
@@ -64,5 +69,5 @@ HELP
     shift
     exec "$py" "$@" ;;
   *)
-    exec "$py" "$root/runner/milli.py" "$@" ;;
+    exec "$py" "$entry" "$@" ;;
 esac
