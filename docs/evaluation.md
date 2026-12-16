@@ -49,6 +49,23 @@ bash milli score report runs/plan runs/dev31 runs/scores --require-complete
 
 For custom suites use `defaults` and `cases` as in [eval.json](../examples/eval.json). Each case overrides its defaults. Select `track` and specify `fixed` with `key`, `random` with `number`, or `life` with `task`. For the latter two, set `arm` and optionally `seed`. Omitted seeds are drawn once before the first episode. Set a distinct `variant` label or positive `repeat` index for repeated cases. The label does not change the renderer. CLI `--agent`, `--plugins` and `--input-cameras` override the plan. An optional top-level `checkpoint` identifier and `checkpoint_sha256` are declarations by the caller.
 
+## CPU rendering for policy cameras
+
+Industrial `run` and `test` accept `--render-threads N` (1–64, default 1). The fixed scorecard still requires one thread. Use multiple threads for diagnostics or custom evaluations. Supply `render_threads` in a fixed or random plan case, in industrial plan defaults, or in `milli_sim.environment(..., render_threads=4)`. Check `options.render_threads` in the launch record. Everyday tasks use `--threads` and review video uses `--video-threads`.
+
+```bash
+bash milli run base/01-ac-n00 runs/cpu4 --agent hold --frames 24 --record --observation rgb_proprio --hz 20 --width 320 --samples 4 --stride 4 --render-threads 4
+bash milli audit runs/cpu4
+bash milli python tools/test_render_cpu.py
+bash milli python tools/bench_render_cpu.py runs/thread-test --task 1 --repeat 2
+```
+
+On Linux ARM64 the camera launcher pins the worker before starting Blender and forwards the job's thread count. Within the inherited CPU set, it checks CPU capacity, maximum frequency and Cortex-X925/A725 identifiers in order. It fills the fastest tier first and rotates by PID within a tier. Unknown topologies use the previous PID rotation. The parent policy and simulator keep their affinity.
+
+For industrial camera workers, `MILLI_RENDER_AFFINITY=auto` prefers performance cores on ARM64. Use `performance` to try this on other Linux machines, `legacy` for PID rotation, or `inherit` for an externally managed CPU mask. `MILLI_RENDER_CPUS` sets the exact mask, e.g. `5-8`, independently of thread count. Check the local CPU topology and allocation first. This override cannot be combined with `inherit`.
+
+The benchmark runs 1/2/4/8 threads and reverses order on the second pass. Use `--task 2` for USB-C. Optionally pass a comma-separated ordered list with `--cpus` to assign its first N entries to an N-thread run. Choose one logical CPU per physical core. Each 24-step hold episode captures 21 RGB images. The tool writes `comparison.json` with worker CPUs, per-frame renderer timings, warm and first-group times, episode duration, and image hashes. It compares raw pixels, action and observation digests and verdicts against the first single-thread pass and exits with an error on disagreement. Repeat on each target machine and Blender build.
+
 ## What the player shows
 
 - **Inputs** come from the original RGB packets delivered to the policy or a routed skill. Set `--input-cameras head,left_wrist` to restrict delivery. By default the adapter receives all available views. A callable or policy object may define `milli_cameras(tick, available)` returning a sequence of camera IDs for that request. Log the selection here if your network uses a subset. MILLI cannot inspect internal model masks. A proprioception-only policy produces no input MP4. The original `observations.h5` may contain additional mounted sensors.

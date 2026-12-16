@@ -4,10 +4,10 @@ from pathlib import Path
 folder=Path(sys.argv[1]);src=Path("workbench/precisioncell").resolve();sys.path.insert(0,str(src))
 data=src/'data';cfg=json.loads((folder/'scene.json').read_text())
 assert not os.getenv('CUDA_VISIBLE_DEVICES')
-if hasattr(os,'sched_getaffinity'):
-    avail=sorted(os.sched_getaffinity(0))
-    start=os.getpid()%len(avail)
-    os.sched_setaffinity(0,{avail[(start+i)%len(avail)]for i in range(cfg['threads'])})
+# Generated port workers also run from the engine directory.
+sys.path.insert(1, str(src.parents[1]))
+from render_cpu import bind_renderer
+bind_renderer(cfg['threads'])
 import bpy as b
 b.ops.wm.read_factory_settings(use_empty=True)
 from ray_material import *

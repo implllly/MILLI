@@ -28,7 +28,7 @@ def analyze(G,x):
         return dict(total=len(row['point']),open=counts.get('open',0),counts=counts,projected=axes)
     return {k:one(row)for k,row in x['landmarks'].items()}
 file=Path('usbbay/render.py')
-assert hashlib.sha256(file.read_bytes()).hexdigest()=='552275f777a402b13671811e2d4882ab7e65d561e332244ff986c61875accbe0'
+assert hashlib.sha256(file.read_bytes()).hexdigest()=='13916271bb6b52da8ed84657cdc89fd8beef6d6ae20e95ca3d5de3da08588c30'
 sys.path.insert(0,str(file.parent.resolve()))
 worker=file.read_text()
 body=worker[:worker.index("    if cfg.get('task')=='terminal' and x.get('terminal_visibility'):")]

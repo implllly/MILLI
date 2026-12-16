@@ -31,7 +31,7 @@ def evaluate(args):
     with milli_sim.environment(
         args.number, arm=args.arm, observation=args.observation, command=args.action,
         hz=args.hz, language=args.language, maximum_chunk=args.chunk, width=args.width,
-        samples=args.samples, stride=args.stride, render_threads=1,
+        samples=args.samples, stride=args.stride, render_threads=getattr(args, "render_threads", 1),
         horizon=args.frames or None, posture=args.posture, views=args.views, hand=args.hand,
     ) as (case, env):
         from precisionbench import Harness
@@ -94,7 +94,8 @@ def audit(args):
             and all(saved[k] == value for k, value in launch.items()), "launch metadata")
     require(launch["revision"] == "instruction-1" and launch["runner"] == milli.VERSION
             and launch["build"] == milli.BUILD
-            and launch["release"] in (milli.PRE_EXPORT, sha(milli.HERE / "inventory.json")), "release")
+            and launch["release"] in (milli.PRE_EXPORT, milli.PRE_RENDER_THREADS,
+                                      sha(milli.HERE / "inventory.json")), "release")
     path = dest / "episode.npz"
     require(saved["archive"] == sha(path), "archive integrity")
     require(launch["layout_sha"] == sha(dest / "layout.json"), "layout integrity")
@@ -171,7 +172,8 @@ def main():
     p.add_argument("--label", default="local")
     for name, default in (("hz", 20), ("width", 320), ("samples", 4), ("stride", 1), ("chunk", 12)):
         p.add_argument("--" + name, type=int, default=default)
-    from milli_eval.cli import add_media, single
+    from milli_eval.cli import add_media, add_render_threads, single
+    add_render_threads(p)
     add_media(p)
     p.set_defaults(run=lambda args: single(args, "random", evaluate))
     p = sub.add_parser("audit")

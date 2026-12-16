@@ -49,14 +49,30 @@ def environment(cfg):
     return env
 
 
-def command(cfg):
+def command(cfg, threads=1):
     return [cfg['exe'], '--background', '--factory-startup', '--disable-autoexec',
-            '-noaudio', '-t', '1', '--python-exit-code', '2']
+            '-noaudio', '-t', str(threads), '--python-exit-code', '2']
 
 
-def worker(cfg, args):
+def worker(cfg, args, threads=1):
     entry = ROOT / 'tools/blender_entry.py'
-    return command(cfg) + ['--python', str(entry), '--', cfg['site'], *args]
+    return command(cfg, threads) + ['--python', str(entry), '--', cfg['site'], *args]
+
+
+def worker_threads(args):
+    """Read the same job as the Cycles script before Blender starts its thread pool."""
+    argv = args[1:] if args[:1] == ['-u'] else args
+    if len(argv) < 2:
+        return 1
+    folder = Path(argv[1])
+    for name in ('scene.json', 'config.json'):
+        path = folder / name
+        if path.is_file():
+            threads = json.loads(path.read_bytes()).get('threads', 1)
+            if type(threads) is not int or not 1 <= threads <= 64:
+                raise ValueError('Camera threads must be an integer in [1, 64]')
+            return threads
+    return 1
 
 
 def unpack_oidn():
@@ -133,5 +149,10 @@ if __name__ == '__main__':
         raise SystemExit('This helper is for Linux ARM64 only.')
     if sys.argv[1:2] == ['--run']:
         cfg = json.loads(CONFIG.read_bytes())
-        os.execve(cfg['exe'], worker(cfg, sys.argv[2:]), environment(cfg))
+        args = sys.argv[2:]
+        threads = worker_threads(args)
+        sys.path.insert(0, str(ROOT / 'engine'))
+        from render_cpu import bind_renderer
+        bind_renderer(threads)
+        os.execve(cfg['exe'], worker(cfg, args, threads), environment(cfg))
     install()

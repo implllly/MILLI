@@ -49,6 +49,31 @@ bash milli score report runs/plan runs/dev31 runs/scores --require-complete
 
 自定义评测可仿照 [eval.json](../examples/eval.json)。`cases` 中的单项设置覆盖 `defaults`。`track` 取 `fixed` 时填 `key`，取 `random` 时填 `number`，取 `life` 时填 `task`。后两者可指定 `arm` 与 `seed`，未指定的种子在第一轮开始前确定。同一工况可用不同的 `variant` 标签或正整数 `repeat` 序号区分。标签本身不会切换渲染器。命令行 `--agent`、`--plugins`、`--input-cameras` 优先。顶层可填写自行声明的 `checkpoint` 标识和 `checkpoint_sha256`。
 
+## 机载相机的 CPU 渲染
+
+工业任务的 `run`、`test` 支持 `--render-threads N`，范围 1～64，默认 1。下例保持原有采样率和曝光时刻，让每台相机使用 4 个 Cycles 线程。固定测试集正式计分仍要求 1 线程。多线程适合性能测试和自定义评测。
+
+```bash
+bash milli run base/01-ac-n00 runs/cpu4 --agent hold --frames 24 --record --observation rgb_proprio --hz 20 --width 320 --samples 4 --stride 4 --render-threads 4
+bash milli audit runs/cpu4
+```
+
+自定义评测计划可在工业任务的 `defaults` 或单条配置填写 `"render_threads": 4`。Python 接口使用 `milli_sim.environment(..., render_threads=4)`。检查 `launch.json` 的 `options.render_threads`。独立接入的策略脚本需要向环境传入此参数。生活任务沿用 `--threads`，全局回看沿用 `--video-threads`。
+
+在 Linux ARM64 上，启动器在启动 Blender 之前先绑定相机进程并将线程数传给 Blender。默认在进程获准使用的 CPU 中依次检查核心容量、最高频率和 Cortex-X925/A725 标识，优先放在性能核上。性能核不足时继续使用其余可用核。无法区分核心时，各核按进程号轮换。不会解除容器或作业限制，也不改变策略进程和物理仿真的亲和性。
+
+- `MILLI_RENDER_AFFINITY=auto` 默认只在 ARM64 优先性能核。工业任务在 x86 上沿用原有轮换方式。`performance` 在其他 Linux 主机也尝试优先高性能核。`legacy` 恢复按进程号轮换。`inherit` 完全沿用上级 CPU 掩码。
+- `MILLI_RENDER_CPUS` 可指定精确的逻辑 CPU 列表，例如 `5-8`。先确认本机拓扑及允许的 CPU。该设置优先于自动选核，不能与 `inherit` 同用。掩码与线程数独立，多进程时宜使用互不重叠的核。
+
+在目标设备上复测，按顺序和逆序各跑一轮。把 `--task 1` 换为 `--task 2` 可测 USB-C。可选 `--cpus` 接受有序且逗号分隔的 CPU 编号，取前 N 个给 N 线程测试，每个物理核建议只选一个编号。
+
+```bash
+bash milli python tools/test_render_cpu.py
+bash milli python tools/bench_render_cpu.py runs/thread-test --task 1 --repeat 2
+```
+
+每轮诊断使用固定布局、保持动作、三路相机、7 组曝光。输出 `comparison.json` 包含实际 CPU、各帧计时、首组与后六组均值、整条用时和逐张 RGB 摘要。程序直接比较 HDF5 中的像素、动作及观测摘要和判定。对照不一致时保留数据并以失败状态退出。跨设备和跨 Blender 版本请各自验证。
+
 ## 视频对应哪一刻
 
 - **输入视频**来自实际送达策略或子技能的 RGB 帧。默认送达全部可用机载视角，可用 `--input-cameras head,left_wrist` 限定。策略对象或函数可定义 `milli_cameras(tick, available)`，逐次返回所需相机名序列。模型内部自行丢弃的画面无法从接口推断，请在这里声明。纯本体感知没有输入视频。`observations.h5` 仍可能保留其他机载传感器的原图。
