@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILLI 毫厘 · 仿真画面对照</title>
+<style>
+:root{color-scheme:dark;--bg:#111214;--panel:#191a1d;--line:#313236;--ink:#f3f2ef;--muted:#a9a9ae;--accent:#ffb574;--rail:clamp(215px,19vw,298px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button,select{transition:background .15s,color .15s}
+button:hover,select:hover{color:white;background:#303136}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+.mono{font:12px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+header,.brand,.toolbar,.details,.foot,.segments,.controls,.field,.hint{display:flex;align-items:center}
+header{height:60px;border-bottom:1px solid var(--line);background:var(--panel);padding-right:28px}
+.brand{width:var(--rail);padding-left:24px;gap:9px;font-weight:600;letter-spacing:.06em}
+.brand svg{color:var(--accent);width:30px;height:27px;stroke-width:3.2;stroke-linecap:butt}
+.brand b{font:900 21px Arial,sans-serif;letter-spacing:.055em}
+.brand i{margin:0 2px;color:#6d6e71;font-weight:400}
+.name{padding-left:28px;border-left:1px solid #414247;letter-spacing:.09em}
+#count{margin-left:auto;color:var(--muted)}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+aside{height:calc(100dvh - 60px);position:sticky;top:0;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#49494d transparent;padding:0 12px 24px}
+h2{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.12em;margin:24px 12px 10px}
+.station{display:flex;width:100%;justify-content:flex-start;text-align:left;padding:10px;gap:13px;color:#d2d2d5;border-radius:7px;margin:3px 0;overflow-wrap:anywhere}
+.station img{width:clamp(56px,5vw,80px);aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.station[aria-pressed=true]{background:#38312c;color:var(--accent);box-shadow:inset 3px 0 var(--accent);font-weight:600}
+.mobile{display:none}
+main{min-width:0;padding:0 clamp(20px,3vw,54px) 22px}
+.wrap{width:min(100%,max(610px,calc((100dvh - 252px)*4/3)),1200px);margin:0 auto}
+.toolbar,.details,.foot{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar{padding:19px 0 15px}
+h1{margin:0;font-size:clamp(20px,1.7vw,27px);letter-spacing:.035em;font-weight:600}
+.segments{border-radius:8px;background:#232428;gap:2px;padding:3px;font-size:13px}
+.segments button{border-radius:5px;min-height:32px;padding:0 14px;color:#c3c4c9;white-space:nowrap}
+.segments button[aria-pressed=true]{background:#424449;color:white;box-shadow:0 1px 3px #0003}
+.segments button[aria-pressed=true] svg{color:var(--accent)}
+figure{margin:0;position:relative;isolation:isolate;background:#060607;overflow:hidden;aspect-ratio:4/3;border-radius:9px;user-select:none}
+#frame,#frame img,video,#split{position:absolute;inset:0;width:100%;height:100%}
+#frame{--x:50%;margin:auto;aspect-ratio:4/3}
+#frame img,video{object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#split{margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:1}
+.divider{position:absolute;pointer-events:none;inset:0 auto 0 var(--x);width:2px;background:#fff;transform:translateX(-50%);box-shadow:0 0 4px #0006}
+.divider span{display:grid;place-items:center;width:39px;height:39px;border-radius:100%;background:white;color:#171719;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 2px 10px #0004}
+.divider svg{width:23px;height:23px}
+#split:hover+.divider span,#split:focus-visible+.divider span,#split:active+.divider span{background:var(--accent)}
+#split:focus-visible+.divider span{outline:3px solid #171719}
+.tag,#expand{position:absolute;background:#111214d9;color:white;border-radius:5px;backdrop-filter:blur(7px)}
+.tag{top:14px;font-size:12px;line-height:28px;padding:0 11px;letter-spacing:.06em;pointer-events:none}
+#left{left:14px}
+#right{right:14px;color:#ffd0a5}
+#expand{bottom:13px;right:13px;z-index:2;width:36px;height:36px}
+#expand:hover{background:#111}
+figure:fullscreen{width:100vw;height:100vh;border-radius:0;background:#080809}
+figure:fullscreen #frame{width:min(100vw,133.33333vh);height:min(75vw,100vh)}
+figure:has(video:not([hidden])){margin-bottom:16px}
+figure:fullscreen #expand .open,figure:not(:fullscreen) #expand .close{display:none}
+.details{margin-top:11px;color:var(--muted);font-size:12px}
+.hint{gap:7px}
+.hint svg{width:16px}
+.controls{gap:12px 24px;flex-wrap:wrap;margin:18px 0 15px}
+.field{gap:10px;color:var(--muted);font-size:13px;min-width:0;max-width:100%}
+.field select,.mobile select{background:#222327;border:1px solid #414247;padding:0 10px;border-radius:6px;min-height:36px;flex:1;min-width:0;color:var(--ink)}
+.field select:hover,.mobile select:hover{border-color:#818185}
+.field label{white-space:nowrap}
+#steps button[aria-pressed=true]{background:#493b2f;color:#ffca9b}
+#note{border-top:1px solid var(--line);padding-top:13px;color:#c4c5ca;line-height:1.8;margin:0;font-size:13px;overflow-wrap:anywhere}
+#error{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);background:#212225;z-index:3}
+@media (max-width:940px){
+  header{height:54px;padding:0 19px;gap:16px}.brand{width:auto;padding:0}.name{padding-left:16px;font-size:13px}
+  .shell{display:block}aside,h1{display:none}
+  .mobile{display:flex;flex:1;min-width:150px}
+  .mobile select{min-height:40px;font-weight:600}
+  main{padding:0 18px 22px}
+}
+@media (max-width:590px){
+  header{padding:0 14px;gap:12px}.name{padding-left:12px;font-size:12px}.brand{font-size:12px;gap:6px}.brand b{font-size:17px}.brand svg{width:25px}
+  main{padding:0 12px 16px}
+  .toolbar{padding:13px 0 10px;gap:10px}
+  .mobile,.segments,.field{width:100%;flex:auto}
+  .segments button{flex:1;padding:0 5px;min-height:36px;gap:5px}
+  .details{gap:6px;font-size:11px}.mono{font-size:11px}.hint{gap:4px}
+  .controls{margin:15px 0;gap:10px}
+  .tag{top:9px;padding:0 8px;line-height:24px;font-size:11px}
+  #left{left:9px}#right{right:9px}#expand{right:9px;bottom:9px}
+  #note{font-size:13px}
+  .field select{min-height:42px}
+}
+@media (max-width:375px){#count{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 21V3m7 18V8m7 13V3m7 18V8m7 13V3"/></svg><b>MILLI</b><i>/</i>毫厘</div>
+  <div class="name">仿真画面对照</div><span id="count" class="mono"></span>
+</header>
+<div class="shell">
+  <aside aria-label="选择工位" id="list"></aside>
+  <main><div class="wrap">
+    <div class="toolbar">
+      <h1 id="title"></h1>
+      <div class="mobile"><select id="station" aria-label="选择工位"></select></div>
+      <div class="segments" id="modes" role="group" aria-label="显示方式">
+        <button data-mode="compare"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5"/></svg>对照</button>
+        <button data-mode="legacy">原版</button>
+        <button data-mode="current" id="current">新版</button>
+        <button data-mode="video" id="play"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg>视频</button>
+      </div>
+    </div>
+    <figure id="stage" aria-label="工位画面">
+      <div id="frame">
+        <img id="after" alt="新版" draggable="false">
+        <img id="before" alt="原版" draggable="false">
+        <input id="split" type="range" min="0" max="100" step="0.1" value="50" aria-label="原版画面占比">
+        <div class="divider" id="line"><span><svg viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
+        <span class="tag" id="left">原版</span><span class="tag" id="right">新版</span>
+        <button id="expand" aria-label="全屏查看" title="全屏查看"><svg viewBox="0 0 24 24"><path class="open" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="close" d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></svg></button>
+      </div>
+      <video id="movie" controls playsinline preload="none" hidden></video>
+      <div id="error" hidden></div>
+    </figure>
+    <div id="photos">
+      <div class="details">
+        <span class="hint" id="hint"><svg viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5M17 7l5 5-5 5"/></svg>拖动分隔线对照</span>
+        <span id="spec" class="mono"></span>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="camera">机位</label><select id="camera"></select></div>
+        <div class="field" id="variants"><label>阶段</label><div id="steps" class="segments" role="group" aria-label="选择阶段"></div></div>
+      </div>
+    </div>
+    <p id="note"></p>
+  </div></main>
+</div>
+<script>
+'use strict';
+const CELLS = __VISUAL_DATA__;
+const $ = id => document.getElementById(id);
+const labels = {light:'仅光照',material:'光照与材质',realistic:'新版'};
+const split = $('split'), movie = $('movie'), stage = $('stage');
+let cell, view, mode = 'compare', variant = 'realistic';
+function updateSplit(){
+  const x = Number(split.value);
+  $('frame').style.setProperty('--x', x+'%');
+  $('left').hidden = mode !== 'compare' || x < 20;
+  $('right').hidden = mode !== 'compare' || x > 80;
+  split.setAttribute('aria-valuetext', Math.round(x)+'%');
+}
+function show(next){
+  mode = next;
+  const video = mode === 'video', compare = mode === 'compare';
+  for(const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+  $('frame').hidden = $('photos').hidden = video;
+  movie.hidden = !video;
+  $('before').hidden = mode === 'current';
+  $('after').hidden = mode === 'legacy';
+  $('line').hidden = split.hidden = !compare;
+  $('hint').style.visibility = compare ? 'visible' : 'hidden';
+  updateSplit();
+  $('error').hidden = true;
+  if(video){
+    if(!movie.hasAttribute('src')) movie.src = cell.video;
+    movie.play().catch(()=>{});
+  }else movie.pause();
+}
+function changeVariant(key){
+  variant = key;
+  $('right').textContent = $('current').textContent = labels[key];
+  $('after').alt = cell.title+' · '+view.label+' · '+labels[key];
+  $('after').src = view[key];
+  for(const b of $('steps').children) b.setAttribute('aria-pressed', b.dataset.key === key);
+}
+function changeCamera(index){
+  view = cell.views[index];
+  $('before').alt = cell.title+' · '+view.label+' · 原版';
+  $('before').src = view.legacy;
+  $('spec').textContent = [view.width && view.width+' × '+Math.round(view.width*.75), view.samples && view.samples+' 采样'].filter(Boolean).join('  /  ');
+  $('steps').replaceChildren();
+  for(const key of Object.keys(labels)){
+    if(!view[key]) continue;
+    const b = document.createElement('button');
+    b.textContent = labels[key];
+    b.dataset.key = key;
+    b.onclick = ()=>{changeVariant(key); show(mode === 'legacy' ? 'current' : mode)};
+    $('steps').append(b);
+  }
+  $('variants').hidden = $('steps').childElementCount < 2;
+  changeVariant(view[variant] ? variant : 'realistic');
+  show(mode === 'video' ? 'compare' : mode);
+}
+function selectCell(index){
+  cell = CELLS[index];
+  movie.pause();
+  movie.removeAttribute('src');
+  movie.load();
+  $('station').value = index;
+  $('title').textContent = cell.title;
+  $('note').textContent = cell.note || '';
+  $('note').hidden = !cell.note;
+  $('play').hidden = !cell.video;
+  $('count').textContent = String(index+1).padStart(2,'0')+' / '+String(CELLS.length).padStart(2,'0');
+  for(const b of document.querySelectorAll('.station')) b.setAttribute('aria-pressed', Number(b.value) === index);
+  $('camera').replaceChildren(...cell.views.map((v,i)=>new Option(v.label,i)));
+  $('camera').disabled = cell.views.length === 1;
+  split.value = 50;
+  changeCamera(0);
+}
+for(const group of new Set(CELLS.map(c=>c.group))){
+  const heading = document.createElement('h2'), options = document.createElement('optgroup');
+  heading.textContent = options.label = group;
+  $('list').append(heading);
+  $('station').append(options);
+  CELLS.forEach((c,i)=>{
+    if(c.group !== group) return;
+    const b = document.createElement('button'), img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.src = c.views[0].realistic;
+    b.className = 'station';
+    b.value = i;
+    b.append(img,c.title);
+    b.onclick = ()=>selectCell(i);
+    $('list').append(b);
+    options.append(new Option(c.title,i));
+  });
+}
+for(const b of $('modes').children) b.onclick = ()=>show(b.dataset.mode);
+$('camera').onchange = e=>changeCamera(Number(e.target.value));
+$('station').onchange = e=>selectCell(Number(e.target.value));
+split.oninput = updateSplit;
+$('expand').hidden = !document.fullscreenEnabled;
+$('expand').onclick = ()=>document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen();
+document.onfullscreenchange = ()=>{
+  const text = document.fullscreenElement ? '退出全屏' : '全屏查看';
+  $('expand').title = text;
+  $('expand').setAttribute('aria-label',text);
+};
+movie.onerror = ()=>{
+  if(mode !== 'video' || !movie.hasAttribute('src')) return;
+  $('error').textContent = '此浏览器无法播放视频，请切换至图片对照。';
+  $('error').hidden = false;
+};
+if(CELLS.length) selectCell(0);
+</script>
+</body>
+</html>

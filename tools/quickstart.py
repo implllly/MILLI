@@ -12,7 +12,9 @@ from milli_sim import RGB_PYTHON, ROOT, session
 
 
 def run_cli(*args):
-    subprocess.run([sys.executable, str(ROOT / "runner/milli.py"), *map(str, args)], check=True)
+    from engine.visual_profile import stamp
+    entry = "tools/registered_visual.py" if stamp() else "runner/milli.py"
+    subprocess.run([sys.executable, str(ROOT / entry), *map(str, args)], check=True)
 
 
 def frames(directory):
