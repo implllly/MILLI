@@ -26,7 +26,7 @@ def same(a, b, what):
     require(canonical(a) == canonical(b), 'inconsistent ' + what)
 
 
-def archive(path):
+def archive(path, *, registered=False):
     import numpy as np
 
     with ZipFile(path) as z:
@@ -66,6 +66,10 @@ def archive(path):
         'observation chain',
     )
     require(isinstance(events, list) and len(events) == report['queries'], 'query count')
+    if registered:
+        require('exposure_mode' not in report['config'] and 'exposure_ticks' not in report
+                and all('deliveries' not in e for e in events),
+                'registered scorecards require full exposures')
     tick = 0
     for e in events:
         q = e['planned']
@@ -172,6 +176,7 @@ def run(folder, rows, protocol, release=RELEASE):
         'runner or release',
     )
     require(launch['budget'] == 'full-budget', 'diagnostic or reduced budget')
+    require('exposure_mode' not in launch, 'registered scorecards require full exposures')
     require(launch['revision'] == protocol['revision'], 'instruction revision')
     require(type(launch['capture']) is bool, 'capture mode')
     method = launch['method']
@@ -196,12 +201,13 @@ def run(folder, rows, protocol, release=RELEASE):
     same(interface['control_hand'], route['control_hand'], 'controlled joints')
     same(interface['cameras'], sensors(protocol, r), 'interface cameras')
     submitted = load(folder / 'result.json')
+    require('exposure_mode' not in submitted, 'registered scorecards require full exposures')
     same(submitted['launch_sha'], checksum(folder / 'launch.json'), 'launch hash')
     same({k: submitted[k] for k in launch}, launch, 'launch copy')
     f = folder / 'episode.npz'
     digest = checksum(f)
     same(submitted['archive'], digest, 'archive hash')
-    rep, last, dimension = archive(f)
+    rep, last, dimension = archive(f, registered=True)
     same(rep, load(folder / 'report.json'), 'native report copy')
     same(rep['seed'], r['seed'], 'seed')
     case_config(r, protocol, rep['config'])

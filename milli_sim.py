@@ -33,7 +33,7 @@ def session(*, legacy_instruction=False):
 
 
 @contextmanager
-def environment(key=None, *, number=None, arm=None, **settings):
+def environment(key=None, *, number=None, arm=None, on_demand=False, **settings):
     """A task number draws a fresh layout on reset. A full key keeps the frozen case.
 
     Resolve output paths before entering this context. For random episodes call
@@ -43,7 +43,14 @@ def environment(key=None, *, number=None, arm=None, **settings):
     require a particular single-arm controller. Inspect env.interface().control_hand
     before inference. The action chain is independent of the image keys.
     Everyday keys such as "life/lens" take arm= and expose all mounted cameras.
+    For industrial RGB, on_demand=True returns a lazy images mapping. Read
+    pixels before reset/close. Use the CLI's --on-demand for audited recordings.
     """
+    if type(on_demand) is not bool:
+        raise TypeError("on_demand must be a boolean")
+    if on_demand and ((isinstance(key, str) and key.startswith("life/")) or
+                      settings.get("observation", "rgb_proprio") not in ("rgb", "rgb_proprio")):
+        raise ValueError("on_demand requires an industrial RGB observation")
     with session() as wc:
         if isinstance(key, str) and key.startswith("life/"):
             if number is not None:
@@ -64,6 +71,9 @@ def environment(key=None, *, number=None, arm=None, **settings):
                 raise RuntimeError('Run install.cmd on Windows or bash install.sh on Linux/macOS for camera support.')
         env = case.open(**settings)
         try:
+            if on_demand:
+                from demand import Episode
+                env = Episode(env)
             yield case, env
         finally:
             env.close()

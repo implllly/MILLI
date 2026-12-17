@@ -5,12 +5,12 @@ import hashlib
 import sys
 
 PROFILE = 'ac-usb-left-A252b-1'
-RUNNER = '9c16dcb1257fc47a3854edca13c4d9c5a259552f79ad93027f729f944363937e'
+RUNNER = 'ec44f67187610315fcc781e924a6b8806ebc5c7665e1bddd6d7fe6736258364d'
 DATA = 'workbench/precisioncell/data/'
 PINS = {
     'workcell.json': '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57',
     'usbbay/capture.py': '4cfc6e9127c6c2a9f8736b6c2bb094447ea5b699da8e8ff90a203bfce9387cfb',
-    'usbbay/render.py': '552275f777a402b13671811e2d4882ab7e65d561e332244ff986c61875accbe0',
+    'usbbay/render.py': '13916271bb6b52da8ed84657cdc89fd8beef6d6ae20e95ca3d5de3da08588c30',
     'workbench/precisioncell/ray_site.py': '0c2eb284af26f83aa732ece14b921bc84956fbca9d964f4c1dda29bdedbbc33b',
     DATA + 'jaw_left.json': 'f021907c3e6ae54f7673f8634cfc215443c18e6d993883299f86a999032a5b9a',
     DATA + 'left_link7_finish.png': 'e09c10e26a764ce777478b870c0b7f18179dc3a6b83838d15019c06d314e9739',

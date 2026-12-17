@@ -8,7 +8,9 @@ import time
 
 folder = Path(sys.argv[1])
 cfg = json.loads((folder/"config.json").read_text(encoding="utf-8"))
-if hasattr(os, "sched_getaffinity"):
+# The ARM launcher has already selected CPUs before exec'ing Blender. Keep its
+# complete mask, including explicit and externally managed affinity settings.
+if not getattr(sys, "_milli_external_oidn", False) and hasattr(os, "sched_getaffinity"):
     allowed = sorted(os.sched_getaffinity(0))
     os.sched_setaffinity(0, set(allowed[:cfg["threads"]]))
 

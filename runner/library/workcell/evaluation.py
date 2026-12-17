@@ -36,6 +36,8 @@ def contract(spec):
     if p['observation'] in ('rgb_proprio', 'rgb'):
         kept += ('width', 'samples', 'stride')
     comparison = {k: p[k] for k in kept}
+    if 'exposure_mode' in spec:
+        comparison['exposure_mode'] = spec['exposure_mode']
     if 'routing' in spec:
         comparison['hand'] = spec['routing']['hand']
     return json.dumps(comparison, sort_keys=True, separators=(',', ':'))
@@ -89,6 +91,9 @@ def audit(trial, path, *, hand=None, legacy=False, interface=None):
         hand = config.get('routing', {}).get('hand', 'auto')
     env = trial.open(p['observation'], p['command'], hand=hand, legacy=legacy, **kwargs)
     try:
+        if 'exposure_mode' in config:
+            from demand import replay_episode
+            env = replay_episode(env, data, path)
         if interface is not None:
             from dataclasses import asdict
             check(json.loads(json.dumps(asdict(env.interface()))) == interface, 'policy interface')

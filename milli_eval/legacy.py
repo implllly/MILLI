@@ -38,6 +38,9 @@ def _source_job(folder, case, label, cameras):
         c = r["case"]
         kind = "life" if c["key"].startswith("life/") else "random" if "layout_sha" in r else "fixed"
         opts = dict(key=c["key"], number=c.get("number"), seed=r.get("seed"), arm=c["arm"], task=c["key"])
+        if kind != "life":
+            opts.update(on_demand=r.get("exposure_mode") == "on-demand-v1",
+                        render_threads=r.get("options", {}).get("render_threads", 1))
         if case:
             if "placement" in case:
                 require(load(local(folder, "layout.json")) == case, "legacy layout differs from plan")
