@@ -27,11 +27,15 @@
 
 [All 33 tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
 
-## Everyday · Preview
+## Unified MILLI evaluation
+
+[One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. Results include strict success and independent mounting, insertion, locking, loosening and inspection rates.
+
+## Everyday
 
 [24 optional household tasks](docs/everyday-extension.md) cover power connectors, refill changes, keyed locks, plant care and more. Run `milli life expansion` to list IDs, instructions and robots.
 
-[**Watch the six tasks**](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head) · [Onboard cameras](https://milli-project.github.io/everyday/?lang=en#cameras/lens/dual_piper/left_wrist/operation) · [Trial log](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head) · [Run the preview](docs/everyday.md)
+[**Watch the six tasks**](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head) · [Onboard cameras](https://milli-project.github.io/everyday/?lang=en#cameras/lens/dual_piper/left_wrist/operation) · [Trial log](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head) · [Run Everyday](docs/everyday.md)
 
 [![MILLI Everyday. Mount a lens, return earbuds, thread a six-hole divider, reload a stapler, zip a denim jacket and fit a lint filter. Fixed replay cameras.](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
 

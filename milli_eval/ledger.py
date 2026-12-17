@@ -3,7 +3,7 @@ from collections import defaultdict
 import csv
 import io
 
-from . import SCHEMA
+from . import SCHEMA, dimensions
 from .common import dumps, fingerprint, load
 
 COLUMNS = (
@@ -17,7 +17,15 @@ COLUMNS = (
 
 def initial(job):
     declared = job.get("declared", {})
-    return dict(**job, split=declared.get("split"), method=declared.get("agent"),
+    extra = {}
+    if "dimensions_version" in job:
+        if job["dimensions_version"] != dimensions.VERSION:
+            raise ValueError("unknown capability version")
+        spec = dimensions.catalog()[job["task"]]
+        if (job["track"] == "life") != (spec["domain"] == "everyday"):
+            raise ValueError("task domain mismatch")
+        extra = dict(domain=spec["domain"], dimensions=dict.fromkeys(spec["criteria"]))
+    return dict(**job, **extra, split=declared.get("split"), method=declared.get("agent"),
                 score_status="pending", strict=None, video_status="missing",
                 media=dict(inputs={}, global_video=None, missing=["not_started"]))
 
@@ -48,6 +56,12 @@ def scored(row, raw, native):
                wall_s=r.get("elapsed"), policy_ms_median=p.get("policy_ms_median"),
                policy_ms_p95=p.get("policy_ms_p95"), action_sha256=p["action_sha256"],
                observation_chain=p["observation_chain"], end_reason="unknown")
+    if "dimensions" in row:
+        row["dimensions"] = dimensions.assess(row["task"], p["metrics"])
+        row["input_protocol"] = {k: opt[k] for k in ("width", "stride", "samples", "language") if k in opt}
+        row["input_protocol"].update(chunk=opt.get("maximum_chunk", 12), hand=r.get("hand", "auto"),
+                                     views=r.get("views", "mounted"),
+                                     on_demand=bool(r.get("exposure_mode")))
     fixed_layout = p["config"].get("options", {}).get("layout")
     row["layout_id"] = row["layout_sha256"] or fingerprint(
         [row["robot"], fixed_layout] if fixed_layout is not None else [row["protocol"], row["case_key"]])
@@ -56,6 +70,8 @@ def scored(row, raw, native):
 
 
 def finish(row):
+    if "dimensions" in row and row["score_status"] != "scored":
+        row["dimensions"] = dict.fromkeys(row["dimensions"])
     media = row["media"]
     video = media["global_video"]
     if media.get("boundary"):
@@ -110,7 +126,10 @@ def summarize(rows, run_id):
                  unknown_inputs=sum(r.get("input_count") is None for r in rows),
                  included_inputs=sum(len(r["media"]["inputs"]) for r in rows))
     scored_count = sum(r["score_status"] == "scored" for r in rows)
-    return dict(schema_version=SCHEMA, run_id=run_id, planned=len(rows), scored_rollouts=scored_count,
+    extra = {}
+    if any("dimensions" in r for r in rows):
+        extra["milli"] = dimensions.summarize(rows)
+    return dict(**extra, schema_version=SCHEMA, run_id=run_id, planned=len(rows), scored_rollouts=scored_count,
                 unique_layouts=len({r["layout_id"] for r in rows if r.get("layout_id")}),
                 evaluation_complete=scored_count == len(rows),
                 video_complete=all(r["video_status"] == "complete" for r in rows),
@@ -135,7 +154,14 @@ def table(rows, run_id):
     buf = io.StringIO(newline="")
     buf.write("\ufeff")
     writer = csv.writer(buf)
-    writer.writerow(COLUMNS)
+    axes = dimensions.AXES if any("dimensions" in r for r in rows) else ()
+    writer.writerow(COLUMNS + (["domain", *axes] if axes else []))
     for row in rows:
-        writer.writerow([_cell(run_id if k == "run_id" else row.get(k)) for k in COLUMNS])
+        values = [_cell(run_id if k == "run_id" else row.get(k)) for k in COLUMNS]
+        if axes:
+            values.append(row["domain"])
+            flags = row["dimensions"]
+            values.extend("N/A" if k not in flags else "unknown" if flags[k] is None
+                          else _cell(flags[k]) for k in axes)
+        writer.writerow(values)
     return buf.getvalue()

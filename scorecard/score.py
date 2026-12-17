@@ -5,6 +5,12 @@ import json
 from pathlib import Path
 import sys
 from zipfile import BadZipFile
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from milli_eval.dimensions import ROBOTS, listing
+from scorecard import unified
 from schedule import (
     SUITES,
     ARMS,
@@ -31,11 +37,27 @@ from summary import report
 def plan_cmd(a):
     filters = {f: getattr(a, f) for f in ['suite', 'task', 'arm', 'profile', 'capability']}
     options = {k: getattr(a, k, v) for k, v in DEFAULTS.items()}
+    if a.suite == "unified":
+        return unified.save_plan(a, options)
+    require(not any(v is not None for v in (a.seed, a.episodes, a.domain)),
+            "--seed, --episodes and --domain apply to the unified suite")
+    require(a.arm is None or a.arm in ARMS, "unsupported industrial robot")
+    if a.task:
+        require(len(a.task) == 1, "use one task for registered plans")
+        filters["task"] = int(a.task[0])
     item = save_plan(a.output, filters, options)
     return {k: item[k] for k in ('coverage', 'protocol', 'plan_sha256')}
 
 
+def verify_plan(a):
+    if unified.matches(a.plan):
+        return unified.describe(unified.open_plan(a.plan))
+    return {k: v for k, v in open_plan(a.plan)[0].items() if k != "keys"}
+
+
 def generate(a):
+    if unified.matches(a.plan):
+        return unified.report(a)
     data, rows = open_plan(a.plan)
     first = collect(a.runs, rows, data['protocol'], a.require_receipts, data['release_sha256'])
     second = (
@@ -88,17 +110,22 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     cmds = p.add_subparsers(required=True)
     menu = cmds.add_parser('catalog', help='show eligibility counts')
+    menu.add_argument('--unified', action='store_true', help='list all 63 tasks and their capability checks')
     menu.set_defaults(
-        fn=lambda a: dict(
+        fn=lambda a: listing() if a.unified else dict(
+            unified={k: v for k, v in listing().items() if k != "entries"},
             eligible=stats([v for v in registry().values() if not v['exclusion']]),
             excluded=sum(bool(v['exclusion']) for v in registry().values()),
         )
     )
     c = cmds.add_parser('plan', help='write a predeclared plan and its ordered case list')
-    c.add_argument('suite', choices=SUITES)
+    c.add_argument('suite', choices=['unified', *SUITES])
     c.add_argument('output', type=Path)
-    c.add_argument('--task', type=int, metavar='NUMBER')
-    c.add_argument('--arm', choices=ARMS)
+    c.add_argument('--task', action='append', metavar='ID', help='industrial number or unified task slug (repeatable)')
+    c.add_argument('--arm', choices=ROBOTS)
+    c.add_argument('--domain', choices=('industrial', 'everyday'), help='filter unified tasks')
+    c.add_argument('--episodes', type=int, help='seeds per unified task (default 1)')
+    c.add_argument('--seed', type=int, help='first unified seed (default 0)')
     c.add_argument('--hand', choices=('auto', 'left', 'right'))
     c.add_argument('--capability', choices=TAGS)
     c.add_argument('--profile')
@@ -113,7 +140,7 @@ def main():
     c.set_defaults(fn=plan_cmd, **DEFAULTS)
     v = cmds.add_parser('verify', help='reconstruct a plan from the release registry')
     v.add_argument('plan', type=Path)
-    v.set_defaults(fn=lambda a: {k: v for k, v in open_plan(a.plan)[0].items() if k != 'keys'})
+    v.set_defaults(fn=verify_plan)
     i = cmds.add_parser('inspect', help='examine a single archived episode, no method credit')
     i.add_argument('episode', type=Path)
     i.set_defaults(fn=lambda a: inspect(a.episode))

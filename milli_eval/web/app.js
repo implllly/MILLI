@@ -85,7 +85,54 @@ const robot = v => [v.robot === "ac" ? "AC-One" : v.robot,
   ({left:tr("Left","左臂"),right:tr("Right","右臂")})[v.arm] || v.arm].filter(Boolean).join(" ");
 const pad = n => String(n).padStart(2,"0");
 const clock = t => pad(Math.floor(t/60)) + ":" + pad(Math.floor(t)%60) + "." + pad(Math.floor(t*100+1e-6)%100);
-const rate = g => g.strict_rate == null ? "—" : (g.strict_rate*100).toFixed(1)+"%";
+const percent = value => value == null ? "—" : (value*100).toFixed(1)+"%";
+const rate = g => percent(g.strict_rate);
+const dimensions = {mounting:"Mounting|安装", insertion:"Insertion|插接", locking:"Locking|锁紧",
+  loosening:"Loosening|松脱", inspection:"Inspection|检验"};
+const domain = v => ({industrial:tr("Industrial","工业"), everyday:tr("Everyday","生活")})[v.domain];
+const na = () => tr("N/A","不适用");
+function skills(v) {
+  const list = node("dl",null,"skills");
+  for (const [key,name] of Object.entries(dimensions)) {
+    const value = v.dimensions[key], item = node("div");
+    const status = value === undefined ? na() : value === null ? tr("No evidence","缺证据") :
+      value ? tr("Passed","通过") : tr("Failed","未通过");
+    item.append(node("dt",label(name)),node("dd",status,value == null ? "hint" : value ? "good" : "fail"));
+    list.append(item);
+  }
+  return list;
+}
+function skillScores() {
+  const groups = report.milli?.groups;
+  $("milli").hidden = !groups?.length;
+  if (!groups?.length) return;
+  word("milli-version",report.milli.version);
+  const cols = ["Variant · Robot / Protocol|版本 · 本体 / 协议","Scored / Planned|已评分 / 计划","Overall|综合",
+    ...Object.values(dimensions)];
+  $("milli-cols").replaceChildren(...cols.map(name => node("th",label(name))));
+  const tasks = n => n+tr(n === 1 ? " task" : " tasks"," 项任务");
+  $("milli-rows").replaceChildren();
+  for (const g of groups) {
+    const line = node("tr"), group = node("th",[g.variant,robot(g)].filter(Boolean).join(" · "));
+    group.scope = "row";
+    group.append(node("small", [g.method,g.protocol].filter(Boolean).join(" · ")));
+    if (g.unresolved_protocol)
+      group.append(node("small",tr("Unknown protocol for missing runs","缺失回合协议不明"),"missing"));
+    const coverage = node("td",g.scored+" / "+g.planned);
+    coverage.append(node("small",tasks(g.task_count)));
+    line.append(group,coverage);
+    for (const metric of [g.overall,...Object.keys(dimensions).map(k => g.dimensions[k])]) {
+      const cell = node("td");
+      if (!metric?.eligible) cell.append(node("span",na(),"hint"));
+      else {
+        cell.append(node("b",percent(metric.rate)),node("small",tasks(metric.eligible)));
+        if (metric.missing) cell.append(node("small",tr(metric.missing+" missing","缺 "+metric.missing+" 回合"),"missing"));
+      }
+      line.append(cell);
+    }
+    $("milli-rows").append(line);
+  }
+}
 
 function currentRequest() {
   const q = row.requests;
@@ -209,9 +256,11 @@ function choose(v) {
   word("review-title", title(row.task));
   word("verdict",outcome(row));
   $("verdict").className = badge(row);
-  const meta = [row.seed != null ? tr("Seed ","种子 ")+row.seed : row.case_key,
+  const meta = [domain(row),row.seed != null ? tr("Seed ","种子 ")+row.seed : row.case_key,
                 posture(row.posture), profile(row.budget), observation(row.observation)].filter(Boolean);
   $("meta").replaceChildren(...meta.map(v => node("span",v)));
+  $("episode-skills").hidden = !row.dimensions;
+  if (row.dimensions) $("skill-results").replaceChildren(skills(row));
   $("stage").replaceChildren();
   $("links").replaceChildren();
   $("error").hidden = true;
@@ -244,7 +293,7 @@ function detail(v) {
   word("detail-title", title(v.task));
   const entries = [
     [tr("Episode","回合"),v.episode_id], [tr("Protocol","协议"),v.protocol],
-    [tr("Case","工位"),v.case_key], [tr("Robot","本体"),robot(v)],
+    [tr("Domain","领域"),domain(v)], [tr("Case","工位"),v.case_key], [tr("Robot","本体"),robot(v)],
     [tr("Seed","种子"),v.seed], [tr("Method","方法"),v.method],
     [tr("Budget","预算"),profile(v.budget)], [tr("Action","控制"),v.action],
     [tr("Control frequency","控制频率"),v.control_hz && v.control_hz+" Hz"],
@@ -263,6 +312,7 @@ function detail(v) {
   }
   const body = $("detail-content");
   body.replaceChildren(dl);
+  if (v.dimensions) body.prepend(skills(v));
   for (const [k,value] of [[tr("Checks","判据"),v.checks],[tr("Placement","布局"),v.placement]]) {
     if (value && Object.keys(value).length) body.append(node("h2",k),node("pre",JSON.stringify(value,null,2)));
   }
@@ -324,12 +374,22 @@ function scores() {
     m.unknown_inputs ? tr("Unknown inputs ","输入未知 ")+m.unknown_inputs : ""].filter(Boolean).join("  ·  ");
   word("coverage",facts);
   word("scope",facts);
+  skillScores();
   $("scores").replaceChildren();
   for (const [id,g] of Object.entries(report.by_variant)) {
     const box = node("div",null,"stat"), pair = node("div",null,"pair");
-    const mixed = g.strict_rate == null && !g.missing;
-    pair.append(node("strong",rate(g)),node("span",mixed ? tr("See protocol groups","分组查看") :
-      g.passed+" / "+g.planned+tr(" passed"," 通过")));
+    const groups = report.milli?.groups.filter(item => item.variant === id) || [];
+    const single = groups.length === 1 && groups[0].planned === g.planned ? groups[0] : null;
+    const mixed = groups.length > 1 || (g.strict_rate == null && !g.missing);
+    if (single) {
+      const diagnostic = single.protocol.includes("diagnostic");
+      const kind = diagnostic ? tr("Diagnostic only","仅作诊断") : tr("Strict success","严格成功");
+      pair.append(node("strong",percent(single.overall.rate)),
+        node("span",kind+tr(" · task average"," · 任务等权平均")));
+    } else {
+      pair.append(node("strong",mixed ? "—" : rate(g)),node("span",mixed ? tr("See protocol groups","分组查看") :
+        g.passed+" / "+g.planned+tr(" passed"," 通过")));
+    }
     box.append(node("h2",id),pair,node("small",[
       g.failed+tr(" failed"," 未通过"),g.missing+tr(" unscored"," 未评分"),g.timeouts+tr(" confirmed timeouts"," 已确认超时"),
       g.faults+tr(" faults"," 故障")

@@ -2,7 +2,7 @@
 
 [English](everyday-extension.md) · [原版六项任务](everyday.zh-CN.md)
 
-`life expansion` 列出 24 项可选任务。`life list` 保留原版 6 项。两组都支持 `ac`、`dual_piper`、`tianji`、`piper`、`l5` 和 `panda`，不计入工业评测的 33 项任务。运行时给任务名加上 `life/` 前缀。命令行可以省略前缀。
+`life expansion` 列出 24 项可选任务。`life list` 保留原版 6 项。两组都支持 `ac`、`dual_piper`、`tianji`、`piper`、`l5` 和 `panda`。两组均纳入[统一五维评测](evaluation.zh-CN.md#63-项任务的统一五维评测)。运行时给任务名加上 `life/` 前缀。命令行可以省略前缀。
 
 在仓库根目录运行以下命令可检查相机和接口。Windows 使用 `.\milli.cmd` 替换 `bash milli`。请使用新的输出目录。`hold` 仅保持初始姿态，用于检查环境，正常结果为任务未完成。
 

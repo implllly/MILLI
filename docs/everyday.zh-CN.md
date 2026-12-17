@@ -6,7 +6,7 @@
 
 [![仿真回放。上排从左至右为安装镜头、放回耳机、装活页，下排为补订书钉、拉合拉链、装回滤网。](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head)
 
-这是单列的 `everyday-1` 预览轨道。六个新任务均接受六种本体，共 36 个任务与本体组合。原有 [33 项工业任务](tasks.md)、固定档案、评分表和历史相机输入保持原样。工业任务的[随机评测](random-layouts.zh-CN.md)默认启用全部机载相机。
+[统一五维评测](evaluation.zh-CN.md#63-项任务的统一五维评测)纳入全部 30 项生活任务。原有 `everyday-1` 接口保留。六个新任务均接受六种本体，共 36 个任务与本体组合。原有 [33 项工业任务](tasks.md)、固定档案、评分表和历史相机输入保持原样。工业任务的[随机评测](random-layouts.zh-CN.md)默认启用全部机载相机。
 
 本版将耳机任务更新为第二代 AirPods Pro（USB-C），评分和旧记录不可直接比较。[查看双向力曲线、CSV 模板和拟合方法](airpods-pro.zh-CN.md)。默认力学参数为仿真假设。
 

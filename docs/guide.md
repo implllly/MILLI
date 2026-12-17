@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [中文](../README.zh-CN.md) · [Task catalog](tasks.md) · [Third-party notices](../THIRD_PARTY.md)
 
-For the separate six-task **[MILLI Everyday preview](everyday.md)**, install v1.3.0 or a current checkout. Run `bash milli life list` or `.\milli.cmd life list` to see its tasks and mounted cameras. The industrial registry below uses its own cases and scoring.
+Use the current checkout for [unified evaluation](evaluation.md#unified-five-capability-evaluation) across all 63 tasks. The original [MILLI Everyday](everyday.md) commands remain available. Run `bash milli life list` or `.\milli.cmd life list` to see its tasks and mounted cameras. The industrial registry below uses its own cases and scoring.
 
 ## Installation
 
