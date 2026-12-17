@@ -69,7 +69,9 @@ class Unified(unittest.TestCase):
         plan, _ = unified.build(selection(tasks=["life/lens", "02"]), DEFAULTS)
         self.assertEqual(plan["coverage"]["by_domain"], {"industrial": 1, "everyday": 1})
         plan, _ = unified.build(selection(capability="inspection"), DEFAULTS)
-        self.assertEqual(plan["coverage"]["tasks"], 10)
+        self.assertNotIn(1, [c.get("number") for c in plan["cases"]])
+        old, _ = unified.build(selection(capability="inspection"), DEFAULTS, version=d.VERSION)
+        self.assertEqual(old["coverage"]["tasks"], 10)
         for opts in [dict(tasks=["life/rj45"]), dict(arm="panda", tasks=["6"]),
                      dict(episodes=0), dict(seed=2**32-1, episodes=2), dict(domain="unknown")]:
             with self.assertRaises(ValueError):

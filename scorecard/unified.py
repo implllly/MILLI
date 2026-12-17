@@ -3,14 +3,16 @@ from collections import Counter
 from hashlib import sha256
 
 from milli_eval.common import TASKS, fingerprint, require, sha
-from milli_eval.dimensions import AXES, ROBOTS, VERSION, catalog
+from milli_eval import dimensions as legacy, protocol_v2
+from milli_eval.dimensions import AXES, ROBOTS, catalog
 from scorecard.schedule import ACTIONS, DEFAULTS, MODES, canonical, csv_bytes, load, table, write
 
-FORMAT = "milli.unified/1"
+FORMAT = "milli.unified/2"
+FORMATS = {legacy.VERSION: "milli.unified/1", protocol_v2.VERSION: FORMAT}
 
 
 def matches(path):
-    return load(path/"plan.json" if path.is_dir() else path).get("format") == FORMAT
+    return load(path/"plan.json" if path.is_dir() else path).get("format") in FORMATS.values()
 
 
 def _task(key):
@@ -23,7 +25,17 @@ def _task(key):
     return name
 
 
-def build(selection, protocol, visual_profile=None):
+def _rule_rows(rows):
+    for name in dict.fromkeys(row["task"] for row in rows):
+        task = protocol_v2.catalog()[name]
+        for spec in task["rules"]:
+            yield dict(task=name, task_zh=task["zh"], domain=task["domain"],
+                       **{**spec, "requires": ",".join(spec["requires"])})
+
+
+def build(selection, protocol, visual_profile=None, *, version=protocol_v2.VERSION):
+    require(version in FORMATS, "unsupported scoring version")
+    index = protocol_v2.catalog() if version == protocol_v2.VERSION else catalog()
     robot, start, count = (selection[k] for k in ("arm", "seed", "episodes"))
     domain, capability = selection["domain"], selection["capability"]
     require(robot in ROBOTS and domain in (None, "industrial", "everyday") and
@@ -33,7 +45,7 @@ def build(selection, protocol, visual_profile=None):
     require(isinstance(selection["tasks"], list) and all(isinstance(k, str) for k in selection["tasks"]),
             "expected a list of task IDs")
     requested = {_task(k) for k in selection["tasks"]}
-    tasks = [t for name, t in catalog().items() if (not requested or name in requested)
+    tasks = [t for name, t in index.items() if (not requested or name in requested)
              and (not domain or domain == t["domain"]) and robot in t["robots"]
              and (not capability or capability in t["criteria"])]
     require(tasks and (not requested or len(tasks) == len(requested)),
@@ -68,9 +80,12 @@ def build(selection, protocol, visual_profile=None):
     defaults.update(action=p["command"], chunk=p["maximum_chunk"])
     coverage = dict(tasks=len(tasks), episodes=len(rows), by_domain=dict(Counter(t["domain"] for t in tasks)),
                     by_dimension={a: sum(a in t["criteria"] for t in tasks) for a in AXES})
-    plan = dict(format=FORMAT, version=VERSION, selection=selection, protocol=protocol,
+    plan = dict(format=FORMATS[version], version=version, selection=selection, protocol=protocol,
                 coverage=coverage, defaults=defaults, cases=cases, budget="full-budget",
-                catalog_sha256=fingerprint(catalog()), cases_sha256=sha256(csv_bytes(rows)).hexdigest())
+                catalog_sha256=fingerprint(index), cases_sha256=sha256(csv_bytes(rows)).hexdigest())
+    if version == protocol_v2.VERSION:
+        plan["rules_sha256"] = protocol_v2.digest()
+        plan["rules_csv_sha256"] = sha256(csv_bytes(list(_rule_rows(rows)))).hexdigest()
     if p["observation"].startswith("rgb"):
         if visual_profile is None:
             from engine.visual_profile import stamp
@@ -94,6 +109,7 @@ def save_plan(args, protocol):
     args.output.mkdir(parents=True, exist_ok=False)
     write(args.output/"plan.json", plan)
     table(args.output/"cases.csv", rows)
+    table(args.output/"rules.csv", list(_rule_rows(rows)))
     return describe(plan)
 
 
@@ -101,9 +117,11 @@ def open_plan(path):
     root = path if path.is_dir() else path.parent
     plan = load(root/"plan.json" if path.is_dir() else path)
     require(0 < plan["selection"]["episodes"] <= len(plan["cases"]), "invalid episode count")
-    rebuilt, _ = build(plan["selection"], plan["protocol"], plan.get("visual_profile"))
+    rebuilt, _ = build(plan["selection"], plan["protocol"], plan.get("visual_profile"), version=plan["version"])
     require(canonical(plan) == canonical(rebuilt) and sha(root/"cases.csv") == plan["cases_sha256"],
             "unified plan, rules or case table changed")
+    if "rules_csv_sha256" in plan:
+        require(sha(root/"rules.csv") == plan["rules_csv_sha256"], "changed physical rule table")
     return rebuilt
 
 
@@ -123,7 +141,9 @@ def _read_bundle(root, plan, complete):
         if cameras is not None:
             opts["input_cameras"] = cameras
         expected = entry(opts.pop("track"), opts)
-        expected.update(dimensions_version=VERSION, unified_plan_sha256=plan["plan_sha256"])
+        expected.update(dimensions_version=plan["version"], unified_plan_sha256=plan["plan_sha256"])
+        if "rules_sha256" in plan:
+            expected["rules_sha256"] = plan["rules_sha256"]
         if "visual_profile" in plan:
             expected["declared"]["visual_profile"] = plan["visual_profile"]
         require(canonical(job) == canonical(expected), "episode differs from unified plan: "+job["episode_id"])
@@ -136,6 +156,7 @@ def _read_bundle(root, plan, complete):
     require(len(groups) == 1 and groups[0]["planned"] == len(jobs), "mixed or excluded runs")
     group = groups[0]
     require(not complete or (summary["evaluation_complete"] and summary["full_budget"] and
+            group.get("evidence_complete", True) and group["overall"]["missing"] == 0 and
             all(d["missing"] == 0 for d in group["dimensions"].values())), "incomplete unified submission")
     return dict(run_id=summary["run_id"], manifest_sha256=summary["manifest_sha256"],
                 layouts={k: v["layout_sha256"] for k, v in scored.items()},
@@ -164,9 +185,14 @@ def report(args):
     scores = []
     for name, group in methods.items():
         for scope, target in [("overall", group), *group["by_domain"].items(), *group["by_task"].items()]:
-            for dimension, result in {"strict": target["overall"], **target["dimensions"]}.items():
-                scores.append(dict(method=name, scope=scope, dimension=dimension, **result))
+            metrics = {"strict": target["overall"], **target["dimensions"], **target.get("gates", {})}
+            for dimension, result in metrics.items():
+                extra = {"milli_score": target["milli_score"],
+                         "native_strict_rate": target["native_overall"]["rate"],
+                         "changed_strict": target["changed_strict"]} if "milli_score" in target else {}
+                scores.append(dict(method=name, scope=scope, dimension=dimension, **result, **extra))
     table(args.output/"scores.csv", scores)
     return dict(plan_sha256=plan["plan_sha256"], methods={
-        k: {field: m[field] for field in ("method", "planned", "scored", "overall", "dimensions")}
+        k: {field: m[field] for field in ("method", "planned", "scored", "overall", "dimensions",
+                                         "milli_score", "changed_strict", "evidence_complete") if field in m}
         for k, m in methods.items()})

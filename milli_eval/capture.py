@@ -8,7 +8,7 @@ import h5py
 import numpy as np
 
 from . import STATE_FORMAT
-from .common import dumps, require, require_names, save, sha
+from .common import TASKS, dumps, require, require_names, save, sha, task_name
 
 
 def policy_interface(port, args):
@@ -31,6 +31,49 @@ def _plant(env):
             require(env.s.d is plant.d, "ambiguous live simulator data")
         return plant.m, plant.d
     return env.m, env.d
+
+
+# Supplemental observations live in the private, hash-bound state archive.
+# Do not alter native reports: native replay compares every recorded field.
+METER_TASKS = (TASKS[1], *TASKS[23:30])
+
+
+def terminal_meter(env, task):
+    """Read the native witness once after termination. Never step or command the plant."""
+    env = getattr(env, "native", None) or env
+    env = getattr(env, "unwrapped", env)
+    if task == "rj45":
+        # Same clock, approach and 100 ms window as precisionbench/ethernet.py
+        # and ethernet/cert.py. In particular, the very last pose is insufficient.
+        s = env.s
+        if env.fault or not s.meter.parts:
+            return {}
+        raw = s.meter.signal()
+        after = env.clock0
+        if env.protocol.start == "feed":
+            entry = np.flatnonzero(raw[:, 1] > -23.)
+            after = raw[entry[0], 0] if len(entry) else raw[-1, 0]
+        terminal = raw[-round(.1 / s.m.opt.timestep):]
+        moving = raw[raw[:, 0] >= after - 1e-5]
+        if not len(moving):
+            return {}
+        return dict(solver_limit=int(s.m.opt.iterations),
+                    solver_warning=bool(s.d.warning.number.any()),
+                    seating=dict(min_depth_mm=float(terminal[:, 1].min()),
+                                 max_depth_mm=float(terminal[:, 1].max()),
+                                 tab_abs_deg=float(abs(terminal[:, 4]).max()),
+                                 tab_min_deg=float(moving[:, 4].min())))
+    raw = env.raw[:env.cursor]
+    if not len(raw):
+        return {}
+    limit = env.a.m.opt.iterations
+    if task in TASKS[23:26] and raw.shape[1] == 128:
+        return dict(solver_ok=bool(raw[:, 111].max() < limit))
+    if task in TASKS[26:30] and raw.shape[1] == 160:
+        late = raw[-round(.15 / env.c.dt):]
+        return dict(solver_ok=bool(raw[:, 22].max() < limit),
+                    overlap_ok=bool(raw[:, 16].max() < .000045 and late[:, 16].max() < .000008))
+    return {}
 
 
 def model_bytes(m):
@@ -208,6 +251,11 @@ class PhysicalStream:
             require(np.array_equal(self.ds["time_s"][:], obs["data/observations/time_s"][:, 0]),
                     "state/observation clock mismatch")
         self.f["requests"] = dumps(self.calls)
+        task = task_name(self.public.launch["case"])
+        if task in METER_TASKS:
+            extra = terminal_meter(self.public.inner, task)
+            if extra:
+                self.f.attrs["meter_v2"] = dumps(dict(task=task, detail=extra))
         from .optics import freeze
         try:
             freeze(self.f, self.public.inner, self.model, self.renderer)

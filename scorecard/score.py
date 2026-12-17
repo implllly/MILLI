@@ -9,7 +9,8 @@ from zipfile import BadZipFile
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from milli_eval.dimensions import ROBOTS, listing
+from milli_eval.dimensions import ROBOTS
+from milli_eval.protocol_v2 import listing
 from scorecard import unified
 from schedule import (
     SUITES,
@@ -164,6 +165,11 @@ def main():
         help='fail instead of reporting bounds on missing cases',
     )
     s.set_defaults(fn=generate)
+    from scorecard.rescore import compare
+    rescore = cmds.add_parser("rescore", help="compare native/v1 and v2 from a bundle or raw archive")
+    rescore.add_argument("source", type=Path)
+    rescore.add_argument("output", type=Path)
+    rescore.set_defaults(fn=lambda a: compare(a.source, a.output))
     a = p.parse_args()
     try:
         print(json.dumps(a.fn(a), indent=2, allow_nan=False, ensure_ascii=False))

@@ -29,7 +29,7 @@
 
 ## Unified MILLI evaluation
 
-[One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. Results include strict success and independent mounting, insertion, locking, loosening and inspection rates.
+[One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. MILLI Evaluation Protocol v2 derives strict success from the applicable physical checks. It reports five task-balanced capability rates and a score out of 100 when all five are covered with complete evidence and full budgets.
 
 ## Everyday
 

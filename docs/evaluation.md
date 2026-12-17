@@ -4,15 +4,15 @@
 
 ## Unified five-capability evaluation
 
-`milli-63-v1` covers 33 industrial and 30 Everyday tasks in one catalog, plan, and scorecard. The domain is a reporting field. AC-One covers all 63 tasks. PiPER, L5 and Panda each cover 34. Dual PiPER and Tianji each cover 30. The 225 supported task–robot pairs retain their native start states, time limits, and strict verdicts.
+`milli-63-v2` covers 33 industrial and 30 Everyday tasks in one catalog, plan, and scorecard. The domain is a reporting field. AC-One covers all 63 tasks. PiPER, L5 and Panda each cover 34. Dual PiPER and Tianji each cover 30. The 225 supported task–robot pairs retain their native start states and budgets. Protocol v2 derives strict success from the physical criteria. The original verdict remains available for comparison.
 
 | Capability | Industrial tasks | Everyday tasks | Total |
 |---|---:|---:|---:|
 | Mounting | 23 | 8 | 31 |
 | Insertion | 19 | 24 | 43 |
-| Locking | 16 | 9 | 25 |
+| Locking | 19 | 9 | 28 |
 | Loosening | 4 | 9 | 13 |
-| Inspection | 8 | 2 | 10 |
+| Inspection | 7 | 2 | 9 |
 
 Use the installed checkout. On Windows replace `bash milli` with `.\milli.cmd`. This example runs a stationary policy to exercise the evaluation interface.
 
@@ -29,9 +29,12 @@ For a vision policy create a fresh plan with `--observation rgb_proprio` and use
 
 - The default selects AC-One and one seed per task. For ten trials per task use `--episodes 10 --seed 100`, giving seeds 100–109 and 630 planned episodes on AC-One. Seeds are replay keys within a task and robot. Industrial tasks 06 and 07 use their required handoff starts. Other tasks start at home.
 - Repeat `--task` to combine tasks such as `--task 2 --task life/lens`. Select a subset using `--capability locking` or `--domain everyday`. Unsupported explicit task–robot pairs fail validation. Compare methods using the same plan, camera selection and distinct output folders with `score report ... --compare SECOND_RUN`.
-- `plan.json` and `cases.csv` bind the ordered cases, protocol and criteria. The [industrial rules](../milli_eval/industrial_dimensions.py) combine the registered [checks](../runner/data/metrics.csv) per capability. The [Everyday rules](../milli_eval/life_dimensions.py) use physical measurements and milestones. For a lens, alignment, insertion and latch engagement are assessed separately. Everyday inspection requires a functional check such as a key returning after a press or an ear tip holding during a lift.
-- Each `episodes.csv` row includes the original `strict` verdict and five fields. Values are `true`, `false`, `N/A` (unrelated) or `unknown` (missing evidence). Strict success can additionally require withdrawal, continuous contact, stability or clearance. All checks can be inspected in the catalog. Some capabilities share checks.
-- `summary.json` exposes `milli.groups`. Each method, variant, robot and protocol group averages episodes within a task, then weights applicable tasks equally. Overall uses native strict verdicts. Each capability has its own denominator. Missing evidence suppresses the affected rate and yields lower and upper bounds. Fault fixtures and demonstrations are excluded. Diagnostic groups are labeled separately. The scorecard writes `report.json` and `scores.csv` by task, domain and overall. `--require-complete` requires every planned verdict and applicable dimension. Check video integrity with `verify-export` and replay physics with `audit`.
+- `plan.json` binds the executable rules and two tables. `cases.csv` lists applicable skills per episode. `rules.csv` gives each task's evidence fields, thresholds, units, time windows and prerequisites. Keep all three files together.
+- In `episodes.csv`, `strict` is the v2 verdict and `native_strict` is the native result. Open an episode in `report.html` to inspect individual conditions. Raw reports, rewards and policy observations retain their original semantics.
+- Each task declares applicable capabilities, quality conditions, external verification and validity checks. A valid strict pass requires every applicable condition. A robot pulling a part or operating a probe demonstrates inspection. The simulator's RJ45 pull is external verification. The RJ45 insertion depth and latch angles are scored separately.
+- `PASS` and `FAIL` are measured outcomes. `NOT_REACHED` counts as an end-to-end failure. `reached_rate` reports the conditional rate among measured stages. `N/A` is excluded. `UNKNOWN` and `INVALID` retain their planned weight, suppress affected rates and produce bounds. Invalid physics is never a policy failure.
+- In `summary.json`, `milli.groups` reports `overall.rate` as the task-macro strict rate. Each capability averages the success rates of applicable tasks equally. For complete full-budget groups with all five capabilities, `milli_score` is 100 times the mean of the five rates. Report task coverage when comparing subsets. Diagnostics, defective fixtures and examples cannot supply a full score. `score report ... --require-complete` checks scoring coverage. Use `verify-export` for media and evidence integrity and `audit` for native physics replay.
+- Run `bash milli score rescore runs/old runs/compare-v2` to compare native, v1 and v2 results in a new folder. This reads original measurements without replay or policy execution. The [protocol reference in Chinese](protocol-v2.zh-CN.md) details the criteria and migration.
 - The original 934 registered industrial configurations remain reproducible using the existing fixed suites. Existing bundles can still be verified. Import raw archives into a fresh directory to derive the new fields. The evaluation path has no dependency on the demonstration collection.
 
 ## Running a policy and exporting video

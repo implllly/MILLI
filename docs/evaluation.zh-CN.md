@@ -31,15 +31,15 @@ runs/check/
 
 ## 63 项任务的统一五维评测
 
-`milli-63-v1` 在同一份计划和成绩单中纳入 33 项工业任务与 30 项生活任务。两者是场景分类。原有任务 ID、物理规则、仿真时限和严格判定保持不变。AC-One 能运行全部 63 项。PiPER、L5 和 Panda 各覆盖 34 项，双臂 PiPER 与天机各覆盖 30 项。共 225 种任务与本体组合。
+`milli-63-v2` 在同一份计划和成绩单中纳入 33 项工业任务与 30 项生活任务。两者是场景分类。保留原有任务 ID、仿真时限与原生判定作为对照。v2 从逐项测量独立计算严格成功。AC-One 能运行全部 63 项。PiPER、L5 和 Panda 各覆盖 34 项，双臂 PiPER 与天机各覆盖 30 项。共 225 种任务与本体组合。
 
 | 能力 | 适用工业任务 | 适用生活任务 | 合计 |
 |---|---:|---:|---:|
 | M · 安装 mounting | 23 | 8 | 31 |
 | I · 插接 insertion | 19 | 24 | 43 |
-| L · 锁紧 locking | 16 | 9 | 25 |
+| L · 锁紧 locking | 19 | 9 | 28 |
 | L · 松脱 loosening | 4 | 9 | 13 |
-| I · 检验 inspection | 8 | 2 | 10 |
+| I · 检验 inspection | 7 | 2 | 9 |
 
 在当前源码安装后用以下命令检查任务、生成计划和复核判据。首次检查可使用 `--observation proprio` 和 MuJoCo 回放。Windows 将 `bash milli` 替换为 `.\milli.cmd`。
 
@@ -55,9 +55,10 @@ bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
 保持姿态策略只供接口检查。评测视觉策略时用新目录重建计划，使用 `--observation rgb_proprio`，换成实际策略与插件目录。RGB 计划校验 `MILLI_VISUAL_PROFILE` 和光照种子设置。控制、图像和动作块参数可在 `score plan` 声明。正式统一计划采用完整时限，拒绝 `--frames` 截短记录。默认只选 AC-One，每个任务一个种子，数量是示例配置。比如 `--episodes 10 --seed 100` 将每个任务固定为 100–109 共 10 个种子，AC-One 全集共 630 回合。不同任务或本体上的相同种子不代表同一几何布局。工业 06、07 沿用原生交接起点，其余从待机位起步。
 
 - 用 `--task 2 --task life/lens` 选择混合子集。可按 `--capability locking` 或 `--domain everyday` 筛选。显式指定不支持的任务与本体组合会报错。使用相同计划和相机输入复测其他策略，再用 `score report ... --compare 第二个评测目录` 对比。保持不同方法使用的输出目录相互独立。
-- `plan.json` 和 `cases.csv` 绑定任务、种子、协议及判据摘要。工业维度沿用 [标签](../runner/data/dimensions.csv) 与 [检查项](../runner/data/metrics.csv)。[工业映射](../milli_eval/industrial_dimensions.py) 在有证据的前提下要求同维度检查全部通过。[生活映射](../milli_eval/life_dimensions.py) 读取各任务已有物理量与事件。相机镜头分别检查入座姿态、插入事件及锁销状态。检验要求有功能验证证据，生活任务中对应按键回弹和耳套提起保持。活页夹闭合但缺少角速度及稳定计时证据时，锁紧显示未知。
-- `episodes.csv` 为每个回合保留 `strict`，另列五维结果。`true` / `false` 表示分项通过或失败，`N/A` 表示该任务不涉及此项，`unknown` 表示缺少必要证据。比如 RJ45 持续夹持失效会使插接失败，锁紧与检验仍可通过。严格成功还可能要求撤手、无干涉、稳定保持等额外条件。
-- `summary.json` 中的 `milli.groups` 和离线报告按协议、本体和方法分组。每组先计算各任务的回合通过率，再对适用任务等权平均。综合分使用原生严格判定。各维度各自计算，不能加总为综合分。缺失回合保留在计划分母，受影响的比例留空并给出上下界。不适用项不进分母。缺陷件和示例另计，诊断结果单列。统一成绩单的 `report.json` 与 `scores.csv` 包含总体、场景和逐任务结果。`--require-complete` 要求所有计划判决和适用分项均有证据。`verify-export` 另查视频完整性，`audit` 用于回合物理复算。
+- `plan.json` 绑定判据实现与规则表摘要，`cases.csv` 列出每个回合的适用能力。`rules.csv` 每个任务只列一次判据，含归属、证据字段、阈值、单位、测量时段和前置条件。验收时核对三份文件。
+- `episodes.csv` 中的 `strict` 为 v2 判定，`native_strict` 为原生结果。`strict_status`、五维和质量条件使用六种状态。查看 `report.html` 回合详情可展开各项依据。原始 `report.json`、奖励和策略输入保留原生语义。
+- 详见 [MILLI Evaluation Protocol v2](protocol-v2.zh-CN.md)。`summary.json` 的 `milli.groups` 按方法、本体和协议分组，`overall.rate` 是任务等权严格成功率，`milli_score` 是五维等权百分制分数。缺陷件、示例和短测不进入正式成绩。用 `score report ... --require-complete` 检查评分完整性，用 `verify-export` 核验视频和证据，用 `audit` 做物理复算。
+- 运行 `bash milli score rescore runs/old runs/compare-v2` 在新目录生成 `comparison.csv` 和 `comparison.json`，逐回合对照原生判定、v1 和 v2。此命令仅复算已有证据。
 - 旧版工业固定测试集仍可按原命令复现。它的 934 个注册配置与统一种子计划分开标识。既有评测包可直接校验。导入旧原始记录时请输出到新目录，不要修改旧记录。统一评测不会读取或写入示教采集库。
 
 ## 运行策略

@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const {summary: report, episodes, titles} = JSON.parse($("data").textContent);
+const {summary: report, episodes, titles, rules} = JSON.parse($("data").textContent);
 const nav = [...document.querySelectorAll("nav a")];
 const panes = [];
 let zh = navigator.language.toLowerCase().startsWith("zh");
@@ -61,11 +61,16 @@ function camera(id) {
 }
 const profile = id => ({"diagnostic":tr("Diagnostic","诊断"), example:tr("Example","示例"),
   "full-budget":tr("Full budget","完整预算")})[id] || id || "—";
+const stateName = s => ({
+  PASS:tr("Passed","通过"), FAIL:tr("Failed","未通过"), NOT_REACHED:tr("Not reached","未到达"),
+  UNKNOWN:tr("Unknown","缺证据"), INVALID:tr("Invalid","无效"), "N/A":tr("N/A","不适用")
+})[s] || s;
 function outcome(v) {
   if (v.score_status !== "scored") {
     return ({pending:tr("Pending","未执行"), error:tr("Run error","运行异常"),
       invalid:tr("Invalid evidence","记录异常"), interrupted:tr("Interrupted","中断")})[v.score_status] || "—";
   }
+  if (v.v2 && v.strict == null) return stateName(v.v2.strict);
   if (v.split === "fault") return v.strict ? tr("Invalid accepted","缺陷件装入") : tr("Invalid rejected","缺陷件未装入");
   return v.strict ? tr("Passed","通过") : tr("Failed","未通过");
 }
@@ -95,7 +100,7 @@ function skills(v) {
   const list = node("dl",null,"skills");
   for (const [key,name] of Object.entries(dimensions)) {
     const value = v.dimensions[key], item = node("div");
-    const status = value === undefined ? na() : value === null ? tr("No evidence","缺证据") :
+    const status = v.v2 ? stateName(v.v2.groups[key]) : value === undefined ? na() : value === null ? tr("No evidence","缺证据") :
       value ? tr("Passed","通过") : tr("Failed","未通过");
     item.append(node("dt",label(name)),node("dd",status,value == null ? "hint" : value ? "good" : "fail"));
     list.append(item);
@@ -109,6 +114,10 @@ function skillScores() {
   word("milli-version",report.milli.version);
   const cols = ["Variant · Robot / Protocol|版本 · 本体 / 协议","Scored / Planned|已评分 / 计划","Overall|综合",
     ...Object.values(dimensions)];
+  if (rules) {
+    cols[2] = "Strict SR|严格成功率";
+    cols.push("MILLI / 100|MILLI 综合分");
+  }
   $("milli-cols").replaceChildren(...cols.map(name => node("th",label(name))));
   const tasks = n => n+tr(n === 1 ? " task" : " tasks"," 项任务");
   $("milli-rows").replaceChildren();
@@ -126,8 +135,18 @@ function skillScores() {
       if (!metric?.eligible) cell.append(node("span",na(),"hint"));
       else {
         cell.append(node("b",percent(metric.rate)),node("small",tasks(metric.eligible)));
-        if (metric.missing) cell.append(node("small",tr(metric.missing+" missing","缺 "+metric.missing+" 回合"),"missing"));
+        if (metric.not_reached) cell.append(node("small",metric.not_reached+tr(" not reached"," 未到达")));
+        if (metric.invalid) cell.append(node("small",metric.invalid+tr(" invalid"," 无效")));
+        const missing = metric.unknown ?? metric.missing;
+        if (missing) cell.append(node("small",tr(missing+" unknown","缺证据 "+missing+" 回合"),"missing"));
+        if (metric.not_reached && metric.reached) cell.append(node("small",
+          tr("Once reached ","到达后 ")+percent(metric.reached_rate)));
       }
+      line.append(cell);
+    }
+    if (rules) {
+      const cell = node("td");
+      cell.append(node("b",decimal(g.milli_score)),node("small",tr("Native SR ","原生成功率 ")+percent(g.native_overall.rate)));
       line.append(cell);
     }
     $("milli-rows").append(line);
@@ -313,7 +332,26 @@ function detail(v) {
   const body = $("detail-content");
   body.replaceChildren(dl);
   if (v.dimensions) body.prepend(skills(v));
-  for (const [k,value] of [[tr("Checks","判据"),v.checks],[tr("Placement","布局"),v.placement]]) {
+  if (v.v2) {
+    const gates = {quality:"Quality|操作质量", verification:"External verification|外部验收",
+      validity:"Validity|仿真有效性"};
+    dl.append(node("dt",tr("Native pass","原生通过")),node("dd",yes(v.native_strict)));
+    for (const [key,title] of Object.entries(gates)) {
+      dl.append(node("dt",label(title)),node("dd",stateName(v.v2.groups[key])));
+    }
+    body.append(node("h2",tr("Physical criteria","物理判据")));
+    for (const spec of rules[v.task]) {
+      const status = v.v2.checks[spec.key], item = node("details",null,"criterion");
+      const head = node("summary");
+      head.append(node("span",label(dimensions[spec.group] || gates[spec.group])+" · "+spec.key+" "),
+        node("b",stateName(status),status === "PASS" ? "good" : status === "FAIL" ? "fail" : "hint"));
+      item.append(head,node("p",spec.requirement+" · "+spec.unit+" · "+spec.window),
+        node("code",spec.source));
+      if (spec.requires.length) item.append(node("p",tr("Requires ","前置条件 ")+spec.requires.join(", ")));
+      body.append(item);
+    }
+  }
+  for (const [k,value] of [[tr("Native checks","原生判据"),v.native_checks || v.checks],[tr("Placement","布局"),v.placement]]) {
     if (value && Object.keys(value).length) body.append(node("h2",k),node("pre",JSON.stringify(value,null,2)));
   }
   const links = node("div",null,"downloads");
@@ -420,6 +458,8 @@ function guide() {
      tr("Use the arrows to step through requests. A reused exposure can appear more than once. Videos stop at the episode boundary. The timeline holds exact timestamps for each source.",
         "左右方向键逐次查看请求。重复使用的原图可能出现多次，视频在回合边界结束。精确时间见逐帧索引。")],
     [tr("Scores and missing evidence","评分与缺项"),
+     rules ? tr("Strict success requires all applicable capabilities and acceptance checks. Missing evidence, invalid physics and diagnostic runs cannot produce a complete MILLI score.",
+       "严格成功要求所有适用能力和验收条件通过。缺少证据、物理无效或仅做诊断时，不发布完整 MILLI 分数。") :
      tr("Verdicts come from the native scorer. Missing media never changes a verdict. Diagnostic runs and privileged examples are separate from full-budget tests. Imported views may be declared rather than measured.",
         "原生评分器决定判定，缺失视频不改变分数。诊断、特权示例与完整预算评测分开统计。旧记录的视角可能由导入者声明。")]
   ];
@@ -443,6 +483,12 @@ function setup() {
   document.documentElement.lang = zh ? "zh-CN" : "en";
   word("lang",zh ? "EN" : "中文");
   for (const el of document.querySelectorAll("[data-t]")) el.textContent = label(el.dataset.t);
+  if (rules) {
+    word("verdict-note",tr("Strict success requires all applicable skills and gates. Open details for evidence.",
+      "严格成功要求适用能力与验收条件全部通过。详情中可查测量来源、阈值和时段。"));
+    word("scores-note",tr("Rates weight tasks equally. Unreached stages count as failures. A complete, full-budget run covering all five skills receives an equally weighted score out of 100.",
+      "各项通过率按适用任务等权平均。未到达按端到端失败计。五维都有证据且完整执行预算时，按五维等权计算百分制综合分。"));
+  }
   for (const el of document.querySelectorAll("[data-label]")) {
     el.title = label(el.dataset.label);
     el.setAttribute("aria-label",el.title);

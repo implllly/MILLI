@@ -24,7 +24,11 @@ def payload_for(rows, summary):
     if "milli" in summary:
         from .dimensions import catalog
         titles.update({key: [t["en"], t["zh"]] for key, t in catalog().items()})
-    return dict(summary=summary, episodes=public, titles=titles)
+    payload = dict(summary=summary, episodes=public, titles=titles)
+    if rows and "v2" in rows[0]:
+        from .protocol_v2 import catalog
+        payload["rules"] = {t: catalog()[t]["rules"] for t in sorted({r["task"] for r in rows})}
+    return payload
 
 
 def html(rows, summary):

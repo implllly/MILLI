@@ -112,10 +112,13 @@ def entry(kind, item, *, prefix="", variant="default", repeat=1):
 
 def initialize(root, plan, cfg):
     require(plan, "empty evaluation plan")
-    from .dimensions import VERSION, catalog
+    from . import dimensions, protocol_v2
     for job in plan:
-        require(job["task"] in catalog(), "unknown task: "+job["task"])
-        job["dimensions_version"] = VERSION
+        require(job["task"] in dimensions.catalog(), "unknown task: "+job["task"])
+        version = job.setdefault("dimensions_version", protocol_v2.VERSION)
+        require(version in (protocol_v2.VERSION, dimensions.VERSION), "unknown capability version")
+        if version == protocol_v2.VERSION:
+            job["rules_sha256"] = protocol_v2.digest()
     ids = [e["episode_id"].casefold() for e in plan]
     require(len(set(ids)) == len(ids), "duplicate case, set a distinct repeat or variant")
     require(not root.exists(), f"output exists: {root}")
@@ -167,6 +170,12 @@ def single(args, kind, evaluate):
     summary = publish(root, environment=review_environment)
     result["directory"] = str(root)
     result["bundle"] = links(root, summary)
+    # The archive retains its native verdict. The user-facing result follows
+    # the same v2 verdict as the bundle, including unknown or invalid outcomes.
+    episode = load(root/"records/manifest.json")["episodes"][job["episode_id"]]
+    if "v2" in episode:
+        result.update(strict=episode["strict"], native_strict=episode.get("native_strict"),
+                      dimensions_version=episode["dimensions_version"], v2=episode["v2"])
     if not summary["evaluation_complete"]:
         raise RuntimeError(f"Evaluation evidence is incomplete. See {root/'report.html'}")
     if not summary["video_complete"]:
@@ -241,7 +250,7 @@ def worker_args(kind, opts, path):
 
 def read_plan(path):
     doc = load(path/"plan.json" if path.is_dir() else path)
-    if doc.get("format") == "milli.unified/1":
+    if doc.get("format") in ("milli.unified/1", "milli.unified/2"):
         from scorecard.unified import open_plan
         plan = open_plan(path)
         if "visual_profile" in plan:
@@ -292,6 +301,7 @@ def batch(args):
         job = entry(kind, case, prefix=label, variant=variant, repeat=rep)
         if "plan_sha256" in doc:
             job["unified_plan_sha256"] = doc["plan_sha256"]
+            job["dimensions_version"] = doc["version"]
             if "visual_profile" in doc:
                 job["declared"]["visual_profile"] = doc["visual_profile"]
         if doc.get("checkpoint"):

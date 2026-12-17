@@ -30,7 +30,7 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 ## MILLI 统一五维评测
 
-[统一评测说明](docs/evaluation.zh-CN.md#63-项任务的统一五维评测) · 33 项工业任务与 30 项生活任务共用一份计划。运行 `bash milli score catalog --unified` 查看 63 项任务、支持的本体和分项判据。用 `bash milli score plan unified runs/plan63 --arm ac` 生成复现计划。成绩单分别报告综合严格成功率与安装、插接、锁紧、松脱、检验五项能力。
+[统一评测说明](docs/evaluation.zh-CN.md#63-项任务的统一五维评测) · 33 项工业任务与 30 项生活任务共用一份计划。运行 `bash milli score catalog --unified` 查看 63 项任务、支持的本体和分项判据。用 `bash milli score plan unified runs/plan63 --arm ac` 生成复现计划。[MILLI Evaluation Protocol v2](docs/protocol-v2.zh-CN.md) 用逐项物理判据评定严格成功，报告安装、插接、锁紧、松脱和主动检验五项能力。完整预算且五维证据齐全时另给百分制综合分。
 
 ## MILLI Everyday · 生活精细操作
 
