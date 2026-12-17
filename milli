@@ -47,6 +47,8 @@ MILLI v1.3.0  Robotic assembly and inspection
   milli frames DIR                  Export PNGs from recorded observations
   milli material run ...            Optional AC-One USB finish profile
   milli check-tasks                 Reset, step and read verdicts across tasks
+  milli score catalog --unified     List all 63 tasks and their five capability checks
+  milli score plan unified DIR      Freeze a cross-domain evaluation plan
   milli score --help                Offline registry, plans and scoring
   milli python FILE                 Use the installed project environment
 

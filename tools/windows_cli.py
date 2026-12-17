@@ -53,6 +53,8 @@ def main(args):
   .\milli.cmd frames DIR          Export images recorded in observations.h5
   .\milli.cmd check-tasks         Check reset, step and verdict across all tasks
   .\milli.cmd material run ...    Optional AC-One USB finish
+  .\milli.cmd score catalog --unified   Inspect all 63 tasks and capabilities
+  .\milli.cmd score plan unified DIR    Freeze a cross-domain evaluation plan
   .\milli.cmd score --help        Plans and scoring
   .\milli.cmd python FILE         Project Python environment
 """, flush=True)

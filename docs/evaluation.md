@@ -2,6 +2,40 @@
 
 [简体中文](evaluation.zh-CN.md) · [Policy API](guide.md#integrating-a-policy) · [Example plan](../examples/eval.json)
 
+## Unified five-capability evaluation
+
+`milli-63-v1` covers 33 industrial and 30 Everyday tasks in one catalog, plan, and scorecard. The domain is a reporting field. AC-One covers all 63 tasks. PiPER, L5 and Panda each cover 34. Dual PiPER and Tianji each cover 30. The 225 supported task–robot pairs retain their native start states, time limits, and strict verdicts.
+
+| Capability | Industrial tasks | Everyday tasks | Total |
+|---|---:|---:|---:|
+| Mounting | 23 | 8 | 31 |
+| Insertion | 19 | 24 | 43 |
+| Locking | 16 | 9 | 25 |
+| Loosening | 4 | 9 | 13 |
+| Inspection | 8 | 2 | 10 |
+
+Use the installed checkout. On Windows replace `bash milli` with `.\milli.cmd`. This example runs a stationary policy to exercise the evaluation interface.
+
+```bash
+bash milli score catalog --unified
+bash milli score plan unified runs/plan63 --arm ac --episodes 1 --seed 0 --observation proprio
+bash milli score verify runs/plan63
+bash milli eval --plan runs/plan63 --out runs/eval63 --agent hold_policy:make --plugins examples --video-renderer mujoco
+bash milli verify-export runs/eval63
+bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
+```
+
+For a vision policy create a fresh plan with `--observation rgb_proprio` and use your policy factory and plugins directory. RGB plans bind the visual profile and lighting seed. Declare control, action and camera settings at plan creation. Use the full horizon. Short diagnostic captures cannot enter this scorecard.
+
+- The default selects AC-One and one seed per task. For ten trials per task use `--episodes 10 --seed 100`, giving seeds 100–109 and 630 planned episodes on AC-One. Seeds are replay keys within a task and robot. Industrial tasks 06 and 07 use their required handoff starts. Other tasks start at home.
+- Repeat `--task` to combine tasks such as `--task 2 --task life/lens`. Select a subset using `--capability locking` or `--domain everyday`. Unsupported explicit task–robot pairs fail validation. Compare methods using the same plan, camera selection and distinct output folders with `score report ... --compare SECOND_RUN`.
+- `plan.json` and `cases.csv` bind the ordered cases, protocol and criteria. The [industrial rules](../milli_eval/industrial_dimensions.py) combine the registered [checks](../runner/data/metrics.csv) per capability. The [Everyday rules](../milli_eval/life_dimensions.py) use physical measurements and milestones. For a lens, alignment, insertion and latch engagement are assessed separately. Everyday inspection requires a functional check such as a key returning after a press or an ear tip holding during a lift.
+- Each `episodes.csv` row includes the original `strict` verdict and five fields. Values are `true`, `false`, `N/A` (unrelated) or `unknown` (missing evidence). Strict success can additionally require withdrawal, continuous contact, stability or clearance. All checks can be inspected in the catalog. Some capabilities share checks.
+- `summary.json` exposes `milli.groups`. Each method, variant, robot and protocol group averages episodes within a task, then weights applicable tasks equally. Overall uses native strict verdicts. Each capability has its own denominator. Missing evidence suppresses the affected rate and yields lower and upper bounds. Fault fixtures and demonstrations are excluded. Diagnostic groups are labeled separately. The scorecard writes `report.json` and `scores.csv` by task, domain and overall. `--require-complete` requires every planned verdict and applicable dimension. Check video integrity with `verify-export` and replay physics with `audit`.
+- The original 934 registered industrial configurations remain reproducible using the existing fixed suites. Existing bundles can still be verified. Import raw archives into a fresh directory to derive the new fields. The evaluation path has no dependency on the demonstration collection.
+
+## Running a policy and exporting video
+
 Use the current source checkout. Run `bash install.sh` again to install the video dependency (PyAV). On Windows use `.\install.cmd` and replace `bash milli` with `.\milli.cmd` below. Start each run in a new directory.
 
 ```bash

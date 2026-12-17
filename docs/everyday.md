@@ -6,7 +6,7 @@ Did the lock pin extend after the lens turned? Did both earbuds sit straight, ev
 
 [![Six simulated assemblies. Clockwise from top left, camera lens, earbuds, six-ring binder, lint filter, zipper and stapler.](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
 
-The `everyday-1` preview adds six tasks on six robots, for 36 combinations. Its results are kept separate from the [33 industrial tasks](tasks.md). Historical cases keep their original inputs and scores. [Randomized industrial evaluations](random-layouts.md) use all mounted cameras by default.
+The [unified evaluation](evaluation.md#unified-five-capability-evaluation) covers all 30 Everyday tasks alongside the [33 industrial tasks](tasks.md). The original `everyday-1` interface covers six tasks on six robots, for 36 combinations. Historical cases keep their original inputs and scores. [Randomized industrial evaluations](random-layouts.md) use all mounted cameras by default.
 
 This preview replaces the earbud task with AirPods Pro 2 (USB-C). Its scores are not directly comparable to the previous drawing. See [bidirectional curves, CSV templates and fitting](airpods-pro.md). Default contact loads are simulated estimates.
 

@@ -18,6 +18,7 @@ def plan_at(root):
     require(128 <= cfg["width"] <= 3840 and cfg["width"] % 16 == 0 and 1 <= cfg["fps"] <= 60 and
             1 <= cfg["samples"] <= 512 and 1 <= cfg["threads"] <= 16 and
             cfg["renderer"] in ("auto", "cycles", "mujoco"), "invalid video plan")
+    require(len({j.get("dimensions_version") for j in plan["cases"]}) == 1, "mixed capability versions")
     ids, folders = set(), set()
     for job in plan["cases"]:
         task, stem = job["episode_id"].split("/")

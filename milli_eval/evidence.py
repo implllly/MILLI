@@ -45,6 +45,11 @@ def native(raw, job, files):
             require(layout["number"] == case["number"] and layout["posture"] == r["posture"],
                     "layout and task disagree")
     declared = job.get("declared", {})
+    if "unified_plan_sha256" in job:
+        require(r["budget"] == "full-budget", "unified plan requires full budget")
+    if "visual_profile" in declared:
+        require(r.get("visual_profile", "legacy") == declared["visual_profile"],
+                "visual profile differs from frozen plan")
     mode = r.get("exposure_mode")
     require(mode in (None, ON_DEMAND) and
             declared.get("on_demand", False) is (mode == ON_DEMAND),

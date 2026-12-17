@@ -112,6 +112,10 @@ def entry(kind, item, *, prefix="", variant="default", repeat=1):
 
 def initialize(root, plan, cfg):
     require(plan, "empty evaluation plan")
+    from .dimensions import VERSION, catalog
+    for job in plan:
+        require(job["task"] in catalog(), "unknown task: "+job["task"])
+        job["dimensions_version"] = VERSION
     ids = [e["episode_id"].casefold() for e in plan]
     require(len(set(ids)) == len(ids), "duplicate case, set a distinct repeat or variant")
     require(not root.exists(), f"output exists: {root}")
@@ -171,7 +175,13 @@ def single(args, kind, evaluate):
 
 
 def links(root, summary):
-    return dict(report=str(root/"report.html"), summary=str(root/"summary.json"),
+    extra = {}
+    if "milli" in summary:
+        milli = summary["milli"]
+        groups = [{k: v for k, v in g.items() if k not in ("by_task", "by_domain")}
+                  for g in milli["groups"]]
+        extra["milli"] = dict(milli, groups=groups)
+    return dict(**extra, report=str(root/"report.html"), summary=str(root/"summary.json"),
                 episodes=str(root/"episodes.csv"), video_complete=summary["video_complete"],
                 evaluation_complete=summary["evaluation_complete"], media=summary["media"],
                 groups=summary["groups"],
@@ -231,6 +241,13 @@ def worker_args(kind, opts, path):
 
 def read_plan(path):
     doc = load(path/"plan.json" if path.is_dir() else path)
+    if doc.get("format") == "milli.unified/1":
+        from scorecard.unified import open_plan
+        plan = open_plan(path)
+        if "visual_profile" in plan:
+            from engine.visual_profile import stamp
+            require((stamp() or "legacy") == plan["visual_profile"], "visual settings differ from plan")
+        return plan
     if str(doc.get("format", "")).startswith("milli-scorecard-"):
         from scorecard.schedule import open_plan, RELEASE
         source, rows = open_plan(path)
@@ -273,6 +290,10 @@ def batch(args):
         if hands != "auto":
             label += token(hands)+"-"
         job = entry(kind, case, prefix=label, variant=variant, repeat=rep)
+        if "plan_sha256" in doc:
+            job["unified_plan_sha256"] = doc["plan_sha256"]
+            if "visual_profile" in doc:
+                job["declared"]["visual_profile"] = doc["visual_profile"]
         if doc.get("checkpoint"):
             job["checkpoint"] = token(doc["checkpoint"])
         if doc.get("checkpoint_sha256"):

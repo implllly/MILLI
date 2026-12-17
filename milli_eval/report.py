@@ -21,6 +21,9 @@ def payload_for(rows, summary):
         public.append(data)
     with (ROOT/"runner/data/dimensions.csv").open(encoding="utf-8-sig", newline="") as f:
         titles = {TASKS[int(r["task_number"])]: [r["task"], r["task_zh"]] for r in csv.DictReader(f)}
+    if "milli" in summary:
+        from .dimensions import catalog
+        titles.update({key: [t["en"], t["zh"]] for key, t in catalog().items()})
     return dict(summary=summary, episodes=public, titles=titles)
 
 
