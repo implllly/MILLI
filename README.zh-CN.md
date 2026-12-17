@@ -30,11 +30,13 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 ## MILLI Everyday · 生活精细操作预览
 
-[**观看六项任务**](https://milli-project.github.io/everyday/?lang=zh) · [切换机载视角](https://milli-project.github.io/everyday/?lang=zh#cameras/lens/dual_piper/left_wrist/operation) · [逐项结果](https://milli-project.github.io/everyday/?lang=zh#records/zipper/panda/head) · [接入评测](docs/everyday.zh-CN.md)
+[24 项可选扩展场景](docs/everyday-extension.zh-CN.md)覆盖接电、换芯、开锁、绿萝养护等操作。运行 `milli life expansion` 查看任务名、指令和本体。
 
-[![六个仿真回放近景。装镜头、放回耳机、装六孔活页、补订书钉、拉合拉链、装回绒毛滤网。](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh)
+[**观看六项任务**](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head) · [切换机载视角](https://milli-project.github.io/everyday/?lang=zh#cameras/lens/dual_piper/left_wrist/operation) · [逐项结果](https://milli-project.github.io/everyday/?lang=zh#records/zipper/panda/head) · [接入评测](docs/everyday.zh-CN.md)
 
-新增 **6 项任务，每项均可选 6 种本体**，包括双臂 PiPER 和天机 Marvin Pro。单臂接收头部和腕部两路画面，双臂接收头部、左腕和右腕三路。外部机位只在评测结束后用于回放。[工程示例](docs/media/everyday/evidence.json)使用已知物体位姿，结果与工业任务评分分开。
+[![六个仿真回放近景。装镜头、放回耳机、装六孔活页、补订书钉、拉合拉链、装回绒毛滤网。](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head)
+
+原版包含 **6 项任务，每项均可选 6 种本体**，包括双臂 PiPER 和天机 Marvin Pro。单臂接收头部和腕部两路画面，双臂接收头部、左腕和右腕三路。外部机位只在评测结束后用于回放。[工程示例](docs/media/everyday/evidence.json)使用已知物体位姿，结果与工业任务评分分开。
 
 **AirPods Pro 归盒** · [对照视频和接触力](https://milli-project.github.io/everyday/?lang=zh#replay/earbuds/tianji/head) · [标定指南](docs/airpods-pro.zh-CN.md)
 

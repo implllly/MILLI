@@ -1,0 +1,60 @@
+{
+  "american_walnut_veneer": {
+    "source": "https://polyhaven.com/a/american_walnut_veneer",
+    "license": "CC0-1.0",
+    "author": "Jenelle van Heerden",
+    "millimetres": [
+      1000,
+      1000
+    ],
+    "files": {
+      "american_walnut_veneer_diff_4k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/american_walnut_veneer/american_walnut_veneer_diff_4k.jpg",
+        "md5": "3dce479a6f40bb7d724144d91212dfb6",
+        "size": 9496346,
+        "sha256": "18ea850d76dd392bf72316575781d29358aa2254f105f8771ed693a80f503a00"
+      },
+      "american_walnut_veneer_nor_gl_2k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/american_walnut_veneer/american_walnut_veneer_nor_gl_2k.jpg",
+        "md5": "a123f7e5b035243d77d453cd402fe78c",
+        "size": 1959270,
+        "sha256": "1a78784fc40a10f72582cd91dadce3ba2dbe9ab08f8622c909d1c0647162a130"
+      },
+      "american_walnut_veneer_rough_2k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/american_walnut_veneer/american_walnut_veneer_rough_2k.jpg",
+        "md5": "e9319bd840c79e64a043e299f2550ece",
+        "size": 2865130,
+        "sha256": "9a4df282cf8ea10e005c2c28abc77ee5287793738c1e1db619b600c9e9caa4f8"
+      }
+    }
+  },
+  "oak_veneer_05": {
+    "source": "https://polyhaven.com/a/oak_veneer_05",
+    "license": "CC0-1.0",
+    "author": "Jenelle van Heerden",
+    "millimetres": [
+      1000,
+      1000
+    ],
+    "files": {
+      "oak_veneer_05_diff_4k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/oak_veneer_05/oak_veneer_05_diff_4k.jpg",
+        "md5": "4866d3cb150fb6219c6d3cc33152e0ea",
+        "size": 7413660,
+        "sha256": "d41dae06c67b23a9c6737f1e58e52a7110e579f8f87cef014f32a925e09ee31b"
+      },
+      "oak_veneer_05_nor_gl_2k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_05/oak_veneer_05_nor_gl_2k.jpg",
+        "md5": "7e62eac13042e1eb3b7091c7189a3e18",
+        "size": 1540861,
+        "sha256": "2ddcc2419ed7891a2ea3f9f4e125da85dcaec5001c7b1c51bb7e6e3938fcaca2"
+      },
+      "oak_veneer_05_rough_2k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_05/oak_veneer_05_rough_2k.jpg",
+        "md5": "0e095373d1aeae58b74a3ebb2358b5bb",
+        "size": 2831228,
+        "sha256": "13197b443fb98967a522bf227a335c309a852bac85acf8045bd1302560278c18"
+      }
+    }
+  }
+}

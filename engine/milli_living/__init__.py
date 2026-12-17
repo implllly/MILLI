@@ -1,4 +1,4 @@
-"""MILLI Everyday. Six additional workcells, independent of the frozen 33 tasks."""
+"""Everyday workcells and optional household tasks, separate from the frozen 33."""
 
 from dataclasses import dataclass
 from .photo import Photo
@@ -9,6 +9,10 @@ from .zipper import Wardrobe
 from .laundry import Laundry
 from .roster import PLATFORMS
 from .optics import DUAL, SINGLE
+from .domestic import SCENES, resolve
+from .products import PRODUCTS
+
+EXPANSION = tuple(PRODUCTS) + tuple(SCENES)
 
 VERSION = "everyday-1"
 DUAL_ARMS = ("ac", "dual_piper", "tianji")
@@ -30,6 +34,10 @@ class Case:
 
     @property
     def scene(self):
+        if self.task in PRODUCTS:
+            return PRODUCTS[self.task]
+        if self.task in SCENES:
+            return resolve(self.task)
         return TASKS[self.task][0]
 
     @property
@@ -38,6 +46,8 @@ class Case:
 
     @property
     def faults(self):
+        if self.task in EXPANSION:
+            return ()
         return TASKS[self.task][2]
 
     def open(self, observation="rgb_proprio", command="joint", *, hz=20, horizon=None,
@@ -70,8 +80,8 @@ class Case:
 
 
 def task(key, arm="ac"):
-    if key not in TASKS:
-        raise KeyError(f"expected a workcell in {tuple(TASKS)}")
+    if key not in TASKS and key not in EXPANSION:
+        raise KeyError(f"expected a workcell in {tuple(TASKS)+EXPANSION}")
     if arm not in PLATFORMS:
         raise ValueError(f"expected a platform in {PLATFORMS}")
     return Case(key, arm)

@@ -70,16 +70,21 @@ def freeze(f, inner, model, requested):
         _store(f, variant, spec, path, parked)
         return
     if requested != "cycles":
-        return
+        # Expansion tasks have independent collision and visual geometry.
+        # Prefer their full drawing when RGB support is installed, even if
+        # a proprioceptive policy never asked for an image.
+        if not hasattr(getattr(env, "scene", None), "object_links"):
+            return
+        from engine.runtime_paths import RGB_PYTHON
+        if not RGB_PYTHON.is_file():
+            return
     # For non-visual policies, build supported review assets from the same live
     # drawing. Do not turn on any policy sensor to get these assets.
     with tempfile.TemporaryDirectory(prefix="milli-scene-") as folder:
         path = Path(folder)
         if hasattr(env, "scene") and hasattr(env.scene, "category"):
-            from milli_living.render import descriptor
-            s, robot = env.scene, env.task.arm
-            cfg = dict(platform=robot, category=s.category, layout=s.layout, seed=int(s.seed),
-                       geometry=descriptor(model, path, robot))
+            from milli_living.render import description
+            cfg = description(model, path, env.task.arm, env.scene)
             _store(f, "life", cfg, path)
         elif hasattr(env, "a") and hasattr(env, "c"):
             from ethernet.export import extract, segments

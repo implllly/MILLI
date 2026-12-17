@@ -56,6 +56,22 @@ def descriptor(model, path, platform):
     return items
 
 
+def description(model, path, platform, scene):
+    """One asset graph for online RGB and post-evaluation Cycles playback."""
+    cfg = dict(geometry=descriptor(model, path, platform), platform=platform,
+               category=scene.category, layout=scene.layout, seed=int(scene.seed))
+    if hasattr(scene, "kit"):
+        for surface in scene.kit.surfaces:
+            if surface.body not in scene.object_links:
+                raise ValueError("Missing rigid body for " + surface.body)
+        cfg.update(product=scene.kit.draw(path/"shape.npz"), layout={})
+    elif hasattr(scene, "object_links"):
+        from .domestic import geometry
+        from .env import plain
+        cfg["layout"] = {"objects": plain(geometry(model, scene))}
+    return cfg
+
+
 class Renderer:
     def __init__(self, model, platform, scene, width, samples, threads, *, film=False):
         if not RGB_PYTHON.is_file():
@@ -75,10 +91,9 @@ class Renderer:
         self.order = 0
         self.temp = tempfile.TemporaryDirectory(prefix="milli_life_")
         self.path = Path(self.temp.name).resolve()
-        robot = descriptor(model, self.path, platform)
-        cfg = dict(geometry=robot, platform=platform, category=scene.category,
-                   layout=scene.layout, width=width, samples=samples, threads=threads,
-                   film=self.film, seed=int(scene.seed), device=device, duty=duty)
+        cfg = description(model, self.path, platform, scene)
+        cfg.update(width=width, samples=samples, threads=threads,
+                   film=self.film, device=device, duty=duty)
         (self.path/"config.json").write_text(json.dumps(cfg), encoding="utf-8")
         worker = Path(__file__).resolve().with_name("cycles_worker.py")
         process_env = dict(os.environ, PYTHONNOUSERSITE="1", OMP_NUM_THREADS="1",
@@ -136,14 +151,19 @@ class Renderer:
                 try:
                     self.proc.stdin.write("quit\n")
                     self.proc.stdin.flush()
-                except BrokenPipeError:
+                except OSError:
+                    # Windows may report EINVAL for the last write after a
+                    # worker failure. Do not mask the worker's traceback.
                     pass
                 try:
                     self.proc.wait(timeout=30)
                 except subprocess.TimeoutExpired:
                     self.proc.kill()
                     self.proc.wait()
-            self.proc.stdin.close()
+            try:
+                self.proc.stdin.close()
+            except OSError:
+                pass
             self.proc.stdout.close()
         finally:
             self.temp.cleanup()

@@ -236,6 +236,13 @@ def base(platform):
 def compile_rig(platform, scene=None):
     root, files, chains, mounts = base(platform)
     if scene is not None:
-        scene.assemble(root)
+        from .domestic import SCENES, assemble
+        from .products import Product
+        # A renderer category need not match the Python module name.
+        kind = (type(scene).__module__.rsplit(".", 1)[-1], type(scene).__name__)
+        if isinstance(scene, Product) or kind in SCENES.values():
+            assemble(scene, root)
+        else:
+            scene.assemble(root)
     model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"), files)
     return model, chains, Onboard(model, platform, mounts)

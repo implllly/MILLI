@@ -1,10 +1,10 @@
 # MILLI Everyday · 日常精细操作
 
-[English](everyday.md) · [六段仿真回放](https://milli-project.github.io/everyday/?lang=zh) · [看双臂 PiPER 的三路机载图](https://milli-project.github.io/everyday/?lang=zh#cameras/zipper/dual_piper/head) · [逐项查看结果](https://milli-project.github.io/everyday/?lang=zh#records/zipper/panda/head)
+[English](everyday.md) · [六段仿真回放](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head) · [看双臂 PiPER 的三路机载图](https://milli-project.github.io/everyday/?lang=zh#cameras/zipper/dual_piper/head) · [逐项查看结果](https://milli-project.github.io/everyday/?lang=zh#records/zipper/panda/head) · [24 项扩展任务](everyday-extension.zh-CN.md)
 
 镜头已经装上，锁销有没有弹出？耳机接触到了弹片，位置有没有偏？拉链看上去合拢了，底端插销还在盒内吗？这六个任务检查动作顺序、机械接触和松手后的状态。
 
-[![仿真回放。上排从左至右为安装镜头、放回耳机、装活页，下排为补订书钉、拉合拉链、装回滤网。](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh)
+[![仿真回放。上排从左至右为安装镜头、放回耳机、装活页，下排为补订书钉、拉合拉链、装回滤网。](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head)
 
 这是单列的 `everyday-1` 预览轨道。六个新任务均接受六种本体，共 36 个任务与本体组合。原有 [33 项工业任务](tasks.md)、固定档案、评分表和历史相机输入保持原样。工业任务的[随机评测](random-layouts.zh-CN.md)默认启用全部机载相机。
 

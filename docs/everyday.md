@@ -1,10 +1,10 @@
 # MILLI Everyday
 
-[简体中文](everyday.zh-CN.md) · [Watch six replays](https://milli-project.github.io/everyday/?lang=en) · [Inspect the cameras on Dual PiPER](https://milli-project.github.io/everyday/?lang=en#cameras/zipper/dual_piper/head) · [Read each verdict](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head)
+[简体中文](everyday.zh-CN.md) · [Watch six replays](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head) · [Inspect the cameras on Dual PiPER](https://milli-project.github.io/everyday/?lang=en#cameras/zipper/dual_piper/head) · [Read each verdict](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head) · [24 optional tasks](everyday-extension.md)
 
 Did the lock pin extend after the lens turned? Did both earbuds sit straight, even if the charging contacts moved? Are the bottom pin and the teeth still engaged after the gripper lets go of the zipper? These tasks test how a mechanism moves, the order of contact and what stays in place after release.
 
-[![Six simulated assemblies. Clockwise from top left, camera lens, earbuds, six-ring binder, lint filter, zipper and stapler.](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en)
+[![Six simulated assemblies. Clockwise from top left, camera lens, earbuds, six-ring binder, lint filter, zipper and stapler.](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
 
 The `everyday-1` preview adds six tasks on six robots, for 36 combinations. Its results are kept separate from the [33 industrial tasks](tasks.md). Historical cases keep their original inputs and scores. [Randomized industrial evaluations](random-layouts.md) use all mounted cameras by default.
 

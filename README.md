@@ -29,11 +29,13 @@
 
 ## Everyday · Preview
 
-[**Watch the six tasks**](https://milli-project.github.io/everyday/?lang=en) · [Onboard cameras](https://milli-project.github.io/everyday/?lang=en#cameras/lens/dual_piper/left_wrist/operation) · [Trial log](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head) · [Run the preview](docs/everyday.md)
+[24 optional household tasks](docs/everyday-extension.md) cover power connectors, refill changes, keyed locks, plant care and more. Run `milli life expansion` to list IDs, instructions and robots.
 
-[![MILLI Everyday. Mount a lens, return earbuds, thread a six-hole divider, reload a stapler, zip a denim jacket and fit a lint filter. Fixed replay cameras.](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en)
+[**Watch the six tasks**](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head) · [Onboard cameras](https://milli-project.github.io/everyday/?lang=en#cameras/lens/dual_piper/left_wrist/operation) · [Trial log](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head) · [Run the preview](docs/everyday.md)
 
-The new track adds **six tasks on six robots**, including Dual PiPER and Tianji Marvin Pro. Single arms receive head and wrist images. Dual arms receive the head and both wrists. The video camera is available only after evaluation. The [examples](docs/media/everyday/evidence.json) use known poses and stay outside the industrial scorecard.
+[![MILLI Everyday. Mount a lens, return earbuds, thread a six-hole divider, reload a stapler, zip a denim jacket and fit a lint filter. Fixed replay cameras.](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
+
+The original track includes **six tasks on six robots**, including Dual PiPER and Tianji Marvin Pro. Single arms receive head and wrist images. Dual arms receive the head and both wrists. The video camera is available only after evaluation. The [examples](docs/media/everyday/evidence.json) use known poses and stay outside the industrial scorecard.
 
 **Docking AirPods Pro** · [Match contact loads to the video](https://milli-project.github.io/everyday/?lang=en#replay/earbuds/tianji/head) · [Calibration guide](docs/airpods-pro.md)
 
