@@ -95,7 +95,7 @@ def _protocol(row):
     return label, fingerprint([options, row.get("checkpoint_sha256"), row.get("checkpoint")])
 
 
-def summarize(rows):
+def summarize(rows, *, scoring=_scores, version=VERSION):
     groups = defaultdict(list)
     ignored = Counter()
     undeclared = []
@@ -132,13 +132,19 @@ def summarize(rows):
             tasks[r["task"]].append(r)
             domains[r["domain"]].append(r)
         out.append(dict(variant=variant, robot=robot, method=method, protocol=protocol,
-                        config_sha256=config, **_scores(batch),
-                        by_task={t: _scores(v) for t, v in tasks.items()},
-                        by_domain={d: _scores(v) for d, v in domains.items()}))
+                        config_sha256=config, **scoring(batch),
+                        by_task={t: scoring(v) for t, v in tasks.items()},
+                        by_domain={d: scoring(v) for d, v in domains.items()}))
         if (variant, robot) in uncertain:
             group = out[-1]
             group["unresolved_protocol"] = True
             for subset in [group, *group["by_task"].values(), *group["by_domain"].values()]:
-                for metric in [subset["overall"], *subset["dimensions"].values()]:
+                metrics = [subset["overall"], *subset["dimensions"].values()]
+                if "milli_score" in subset:
+                    subset.update(milli_score=None, evidence_complete=False)
+                    metrics.extend([subset["native_overall"], *subset["gates"].values()])
+                for metric in metrics:
                     metric.update(rate=None, lower=None, upper=None)
-    return dict(version=VERSION, aggregation="task_macro", excluded=dict(ignored), groups=out)
+                    if "reached_rate" in metric:
+                        metric["reached_rate"] = None
+    return dict(version=version, aggregation="task_macro", excluded=dict(ignored), groups=out)

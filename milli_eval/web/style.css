@@ -104,6 +104,9 @@ footer{justify-content:space-between;color:var(--sub);font-size:13px;padding:24p
 .skills dt{font-weight:600;font-size:13px}
 .skills dd{margin:0;padding:3px 8px;font-size:13px}
 .skills .hint{padding-left:0}
+.criterion{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.criterion summary{cursor:pointer;font-size:14px}
+.criterion p,.criterion code{font-size:13px}
 #detail .skills{border-bottom:1px solid var(--line);padding-bottom:12px}
 @media(min-width:621px){
   #episode-skills .skills{grid-template-columns:repeat(5,1fr);gap:10px}

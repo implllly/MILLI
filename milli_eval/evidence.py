@@ -9,8 +9,8 @@ import numpy as np
 from runner.capture import DENSE_FORMAT, ON_DEMAND, SPARSE_FORMAT, sparse_layout, verify_sparse
 
 from . import STATE_FORMAT
-from .capture import integration, poses
-from .common import load, local, require, require_names, sha, task_name
+from .capture import METER_TASKS, integration, poses
+from .common import TASKS, load, local, require, require_names, sha, task_name
 from .video import micros, rgb_hash, SECOND
 
 
@@ -25,6 +25,45 @@ def evidence_files(raw):
         require(not path.is_symlink() and path.is_file(), "unsupported evidence path")
         files[path.name] = sha(path)
     return files
+
+
+def v2_metrics(raw, files, task, metrics):
+    """Add only registered, hash-bound terminal readings to a private scoring copy."""
+    if task not in METER_TASKS or "states.h5" not in files:
+        return metrics
+    result = load(local(raw, "result.json"))
+    rec = result.get("recording", {})
+    meta = rec.get("states", {})
+    if not meta:
+        return metrics
+    require(meta["file"] == "states.h5" and meta["format"] == STATE_FORMAT and
+            files["states.h5"] == meta["sha256"], "meter state checksum mismatch")
+    with h5py.File(local(raw, "states.h5"), "r") as stream:
+        a = stream.attrs
+        if "meter_v2" not in a:
+            return metrics
+        require(task_name(result["case"]) == task and a["format"] == STATE_FORMAT and a["complete"] and
+                a["episode_sha256"] == result["archive"] == files["episode.npz"] and
+                a["observation_sha256"] == rec["sha256"] == files["observations.h5"] and
+                a["model_sha256"] == meta["model_sha256"] and a["count"] == meta["count"],
+                "unbound supplementary meter")
+        data = json.loads(a["meter_v2"])
+    detail = metrics.get("detail", {})
+    extra = data["detail"]
+    require(data["task"] == task and isinstance(extra, dict) and not detail.keys() & extra.keys(),
+            "wrong or conflicting supplementary meter")
+    if task == "rj45":
+        fields = {"min_depth_mm", "max_depth_mm", "tab_abs_deg", "tab_min_deg"}
+        require(set(extra) == {"seating", "solver_limit", "solver_warning"} and
+                type(extra["solver_limit"]) is int and extra["solver_limit"] > 0 and
+                type(extra["solver_warning"]) is bool and set(extra["seating"]) == fields and
+                all(type(x) in (int, float) and np.isfinite(x) for x in extra["seating"].values()),
+                "invalid RJ45 meter")
+    else:
+        fields = {"solver_ok", "overlap_ok"} if task in TASKS[26:30] else {"solver_ok"}
+        require(set(extra) == fields and all(type(x) is bool for x in extra.values()),
+                "invalid solver meter")
+    return {**metrics, "detail": {**detail, **extra}}
 
 
 def native(raw, job, files):
