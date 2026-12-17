@@ -96,6 +96,16 @@ def stationary(case, seed, pictures):
         assert set(obs).isdisjoint({"qpos", "qvel", "body_xyz", "body_xyzw", "layout", "metrics"})
         assert e.m.ncam == len(case.cameras)
         assert tuple(e.rig.keys) == case.cameras and "review" not in e.rig.keys
+        if hasattr(e.scene, "object_roots"):
+            # Each prop has a free root, and only arm joints have actuators.
+            import mujoco as mj
+            assert e.scene.object_roots
+            for root in e.scene.object_roots:
+                link = e.m.body(root)
+                assert link.parentid[0] == 0 and link.jntnum[0] == 1
+                assert e.m.jnt_type[link.jntadr[0]] == mj.mjtJoint.mjJNT_FREE
+            assert e.m.nu == sum(len(a.chain.joints) for a in e.arms)
+            assert not np.any(e.d.xfrc_applied) and not np.any(e.d.qfrc_applied)
         uv = cameras(e)
         if see:
             from PIL import Image
@@ -107,7 +117,8 @@ def stationary(case, seed, pictures):
                 Image.fromarray(img).save(pictures/f"{case.arm}_{case.task[5:]}_{name}.png")
             rejected(lambda: e.rig.validate({**obs["images"], "review": None}, 320))
             from milli_living.replay import review_pose
-            rejected(lambda: e.renderer.frame(e.d, review_pose(*e.scene.review())))
+            pose = ((.5, -.5, .6), (.3, 0., .1), 50.) if hasattr(e.scene, "object_links") else e.scene.review()
+            rejected(lambda: e.renderer.frame(e.d, review_pose(*pose)))
         next_obs, r, done, cut, _ = e.step(hold(obs))
         assert not (r or done or cut)
         if see:
@@ -150,6 +161,8 @@ def execute(case, seed, fault):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--arm", action="append", help="One platform. Repeat to select more.")
+    p.add_argument("--include-expansion", action="store_true",
+                   help="Also check the opt-in tasks (reference examples remain limited to the six)")
     p.add_argument("--include-tianji", action="store_true", help="Include the optional vendor model")
     p.add_argument("--seed", type=int, default=4)
     p.add_argument("--examples", action="store_true", help="Execute one reference and AC-One negatives")
@@ -165,14 +178,15 @@ def main():
     rows = []
     with milli_sim.session():
         import mujoco
-        from milli_living import PLATFORMS, TASKS, VERSION, task
+        from milli_living import EXPANSION, PLATFORMS, TASKS, VERSION, task
         arms = args.arm or [a for a in PLATFORMS if args.include_tianji or a != "tianji"]
         for robot in arms:
             controls(task("life/lens", robot), args.seed)
-            for name in TASKS:
+            names = tuple(TASKS) + (EXPANSION if args.include_expansion else ())
+            for name in names:
                 case = task(name, robot)
                 item = stationary(case, args.seed, pictures)
-                if args.examples:
+                if args.examples and name in TASKS:
                     item["reference"] = execute(case, args.seed, "")
                     if robot == "ac":
                         item["negative"] = execute(case, args.seed, case.faults[0])

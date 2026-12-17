@@ -83,8 +83,12 @@ def candidates(scene):
 
 
 def tripod(env, states):
+    if hasattr(env.scene, "object_links"):
+        from .domestic import review_candidates
+        choices = list(review_candidates(env))
+    else:
+        choices = list(candidates(env.scene))
     m, d = env.m, mj.MjData(env.m)
-    choices = list(candidates(env.scene))
     if not choices:
         raise ValueError("no suitable review camera")
     b = np.array([0, 0, 1, 0, 0, 0], np.uint8)

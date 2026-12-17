@@ -1,0 +1,53 @@
+# Everyday extension
+
+[原始图纸、重建尺寸和中文说明](everyday-extension.zh-CN.md) · [Original six tasks and policy interface](everyday.md)
+
+The extension exposes 24 additional tasks on `ac`, `dual_piper`, `tianji`, `piper`, `l5` and `panda`. The original six Everyday tasks and the 33 industrial tasks retain their own catalogs. Use `life expansion` for the new IDs and both instruction languages. `life list` and `life demo` retain the original six.
+
+## Run a check
+
+Use the installed MILLI environment and a fresh output directory per command. On Windows replace `bash milli` with `.\milli.cmd`.
+
+```sh
+bash milli life expansion
+bash milli life views yellow-leaf runs/plant --arm ac --seed 4
+bash milli life test mac-usb runs/usb --arm piper --seed 17 --hz 50 --observation proprio --agent hold --frames 2 --raw-only
+bash milli life audit runs/usb
+bash milli python tools/check_life.py --include-expansion --arm piper --seed 0
+```
+
+The stationary `hold` agent checks the pipeline and should fail the task. For an evaluation supply your [agent](everyday.md#evaluate-a-policy) and remove the two-frame limit. The programmatic API takes the full ID.
+
+```python
+import milli_sim
+
+with milli_sim.environment("life/keycap", arm="piper", observation="proprio",
+                           command="joint", language="en", hz=50) as (case, env):
+    observation, info = env.reset(seed=1)
+    print(observation["instruction"])
+```
+
+## Task families
+
+| IDs after `life/` | Main check |
+| --- | --- |
+| `mac-mag`, `mac-usb`, `p52`, `x230` | Grip and lift the loose plug. Align and seat the connector, then leave it unsupported. |
+| `jotter`, `jotter-change` | Seat a refill in an already open barrel. The exchange also requires withdrawing and setting aside the spent refill. |
+| `cabinet`, `cabinet-stocked`, `chest`, `chest-stocked` | Lift and seat the key. Turn the cylinder at least 80° and open the door or lid at least 40°. Stocked variants add free contents. |
+| `pods` | Engage both ear-tip tabs. Lift the earbud without touching the attached tip. |
+| `laptop-usbc`, `laptop-power` | Plug in the two MNT Reform revisions with their respective connectors. |
+| `keycap`, `remote`, `ear-tip` | Fit a keycap and check rebound, install two AA cells, or attach a tip to an OpenEarable enclosure. |
+| `refill`, `change-refill` | Insert or exchange the straight refill in a second barrel design. |
+| `door-key`, `lockbox` | Operate the twin-bolt door or the flexible catch on a hinged lockbox. |
+| `shirt-button`, `zip-bag`, `bottle` | Button a shirt, close a 17-section seal, or engage and tighten a threaded cap. |
+| `yellow-leaf` | Detach the yellow pothos leaf without pulling off healthy leaves or tipping the planter. |
+
+## Interpretation
+
+Every manipulated assembly has a free root. The planter stands on a balcony floor, and the twin-bolt cupboard stands in an entryway. Cables settle under gravity. The tall tabletop cabinet sampler excludes starting positions within the shared wrist envelope. Internal hinges, springs, latches and plant joints stay inside each object. Background furniture is decorative.
+
+Physics runs at 2 kHz. In the first four rows above, the evaluator samples the state at control boundaries. Use 50 Hz for comparable timing. After release the plugs and refills must remain seated for 0.24 s. The ear tip must remain attached for the same duration while lifted. The simulated MagSafe port has no magnetic attraction. Electrical and charging behavior are outside the task.
+
+Mounted RGB and `life views` require the renderer. Cycles uses the visual meshes. The MuJoCo fallback for product tasks displays contact solids. For full visual output after a nonvisual run, use `--video-renderer cycles` with the rendering environment installed. Evaluate with `proprio`, `rgb` or `rgb_proprio` for nonprivileged observations. The `state` mode includes ground truth.
+
+The [source ledger](everyday-extension.zh-CN.md) distinguishes open drawings, public product dimensions and estimated features. Branded reconstructions are approximations. Contact stiffness, forces and tolerances require physical calibration. See [asset credits](../THIRD_PARTY.md) for licenses and modifications.

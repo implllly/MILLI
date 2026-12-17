@@ -448,6 +448,8 @@ def example(env, fault=""):
     """Construct an evaluator-side joint example for a prepared layout."""
     from . import TASKS
     case = env.task
+    if case.task not in TASKS:
+        raise ValueError("Reference demonstrations exist only for the original six. Use life test with an agent.")
     if env.protocol.command != "joint" or env.protocol.hz != 50:
         raise ValueError("reference examples use 50 Hz joint commands")
     if fault and fault not in case.faults:

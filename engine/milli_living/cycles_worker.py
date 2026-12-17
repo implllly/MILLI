@@ -72,9 +72,22 @@ s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.view_settings.exposure = -.3
 palette()
-interior(cfg)
+if cfg["category"] == "yellow_leaf":
+    from balcony_art import build as balcony
+    balcony(cfg)
+    s.view_settings.exposure = -.11
+elif "objects" in cfg["layout"] or "product" in cfg:
+    from rooms_art import build as room
+    room(cfg)
+else:
+    interior(cfg)
 attach_robot(cfg, folder)
-if cfg["category"] == "photo":
+if "product" in cfg:
+    from product_art import build as product
+    product(cfg, folder)
+elif "objects" in cfg["layout"]:
+    from domestic_art import build
+elif cfg["category"] == "photo":
     from photo_art import build
 elif cfg["category"] == "buds":
     from buds_art import build
@@ -88,7 +101,8 @@ elif cfg["category"] == "laundry":
     from laundry_art import build
 else:
     raise ValueError("unknown workcell")
-build(cfg["layout"])
+if "product" not in cfg:
+    build(cfg["layout"])
 if os.environ.get("MILLI_VISUAL_PROFILE", "legacy") != "legacy":
     sys.path.insert(0, str(DIR.parent))
     from visual_profile import configure
@@ -103,6 +117,18 @@ s.camera = cam
 
 
 def render(req):
+    if cfg["category"] in ("laptop_power", "laptop_usbc"):
+        from power_art import update
+        update(req["poses"])
+    if cfg["category"] == "remote":
+        from remote_art import update
+        update(req["poses"])
+    if cfg["category"] == "zip_bag":
+        from zip_art import update
+        update(req["poses"])
+    if cfg["category"] == "shirt":
+        from shirt_art import update
+        update(req["poses"])
     if cfg["category"] == "wardrobe":
         from wardrobe_art import update
         update(req["poses"])

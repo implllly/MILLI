@@ -37,3 +37,13 @@ The source ZIP does not bundle a Python runtime, CAD application or binary rende
 
 The cable jacket uses the unmodified [DejaVu Sans Mono](https://dejavu-fonts.github.io/) typeface.
 The [Bitstream Vera permission notice](engine/fonts/LICENSE-DejaVu.txt) is included with the font.
+
+## Everyday household extension
+
+The [drawing and measurement ledger](docs/everyday-extension.zh-CN.md) links each task to its sources, dimensions and estimated features. The repository license does not replace third-party licenses.
+
+* [MNT Reform enclosure and panel adaptations](engine/milli_living/power_assets/SOURCE.md) and the [DrLex box, key and latch adaptations](engine/milli_living/lock_assets/SOURCE.md) carry [CC BY-SA 4.0](docs/licenses/cc-by-sa-4.0.txt). The box record also identifies its precursors and the upstream 3.0 notice.
+* [OpenEarable housing](engine/milli_living/ear_assets/SOURCE.md) includes the [MIT notice](engine/milli_living/ear_assets/LICENSE.txt). The [bottle finish](engine/milli_living/bottle_assets/README.md) follows the BOSL2 drawing with its [BSD notice](engine/milli_living/bottle_assets/LICENSE).
+* Innerscene's PET shell and [remote keypad geometry](engine/milli_living/remote_assets/SOURCE.md) are CC0. The [planter](engine/milli_living/leaf_assets/POT.md) includes its source notice. The [pothos](engine/milli_living/leaf_assets/SOURCE.md) uses published measurements and procedural leaves.
+* [American Walnut Veneer and Oak Veneer 05](engine/milli_living/furniture_assets/sources.json) by Jenelle van Heerden and [Flower Road](https://polyhaven.com/a/flower_road) are from Poly Haven under [CC0](https://polyhaven.com/license). The material manifest records the scan dimensions, file URLs and hashes.
+* Additional dimension and adaptation records accompany the [keycap](engine/milli_living/keycap_assets/sources.md), [refill](engine/milli_living/refill_assets/SOURCE.md), [cupboard](engine/milli_living/cabinet_assets/SOURCE.md), [shirt](engine/milli_living/shirt_assets/SOURCE.md) and [bag seal](engine/milli_living/zip_assets/SOURCE.md).

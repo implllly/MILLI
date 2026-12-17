@@ -123,13 +123,13 @@ class Everyday:
         d = self.d
         if hasattr(self.scene, "initial"):
             self.scene.initial(m, d)
-        standby(m, d, self.task.arm, self.arms)
+        standby(m, d, self.task.arm, self.arms, balcony=self.scene.category == "yellow_leaf")
         self.scene.bind(m, d, self.arms)
         self.physics = getattr(self.scene, "physics", None)
         if self.physics is not None:
             self.physics.step(m, d, 200, log=False)
         else:
-            mj.mj_step(m, d, 200)
+            mj.mj_step(m, d, round(getattr(self.scene, "settle_seconds", 0.1)/DT))
         mj.mj_forward(m, d)
         self._validate()
         self.ticks = 0
@@ -231,9 +231,12 @@ class Everyday:
         proto = self.protocol
         commands = [a.command(self.d, x, proto.command) for a, x in
                     zip(self.arms, np.split(u, len(self.arms)), strict=True)]
+        sampled = getattr(self.scene, "control_sampled", False)
         self._metrics = advance(self.m, self.d, self.arms, commands,
-                                round(1./(proto.hz*DT)), observe=self.scene.measure,
-                                physics=self.physics)
+                                round(1./(proto.hz*DT)), observe=None if sampled else self.scene.measure,
+                                physics=self.physics, on_contact=getattr(self.scene, "on_contact", None))
+        if sampled:
+            self._metrics = self.scene.measure(self.m, self.d, 1./proto.hz)
         self._validate()
         self.ticks += 1
         self._states.append(self.d.qpos.copy())

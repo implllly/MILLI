@@ -250,6 +250,10 @@ def enhance(cfg, stage):
     """Apply the selected cumulative stage after building the asset graph."""
     if stage not in ("light", "material", "realistic"):
         raise ValueError(f"unknown Everyday look {stage!r}")
+    if "product" in cfg or "objects" in cfg.get("layout", {}):
+        # Expansion rooms build their own HDR lighting and calibrated UV maps.
+        # The common exposure, seed variation and render budget still apply.
+        return
     category = cfg["category"]
     _room(category)
     if stage != "light":

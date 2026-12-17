@@ -22,6 +22,16 @@ def catalog(_):
                                    seconds=s.seconds, faults=f) for k, (s, _, f) in TASKS.items()})
 
 
+def expansion(_):
+    with milli_sim.session():
+        from milli_living import EXPANSION, PLATFORMS, task
+        scenes = {k: task(k).scene for k in EXPANSION}
+        return dict(version="everyday-extension-1",
+                    robots={k: task("life/lens", k).cameras for k in PLATFORMS},
+                    tasks={k: dict(zh=s.instruction[0], en=s.instruction[1], seconds=s.seconds)
+                           for k, s in scenes.items()})
+
+
 def key(name):
     return name if name.startswith("life/") else "life/"+name
 
@@ -267,6 +277,7 @@ def contact(args):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="milli life", description="MILLI Everyday")
     sub = p.add_subparsers(dest="operation", required=True)
+    sub.add_parser("expansion", help="List the opt-in household tasks").set_defaults(fn=expansion)
     sub.add_parser("list", help="List the six workcells and mounted cameras").set_defaults(fn=catalog)
     for name, help_text in (
             ("demo", "Replay a privileged engineering example in the physics engine"),
@@ -274,7 +285,8 @@ def main(argv=None):
             ("views", "Save only the reset observation from the mounted cameras")):
         a = sub.add_parser(name, help=help_text)
         a.set_defaults(fn=stills if name == "views" else evaluate)
-        a.add_argument("task", help="lens, earbuds, binder, stapler, zipper or lint-filter")
+        a.add_argument("task", help="see life list" if name == "demo" else
+                       "task ID from life list or life expansion (life/ prefix optional)")
         a.add_argument("directory", type=Path)
         a.add_argument("--arm", default="ac", help="ac, piper, dual_piper, l5, panda or tianji")
         a.add_argument("--seed", type=int, default=4 if name == "demo" else None)

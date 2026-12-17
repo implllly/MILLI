@@ -128,15 +128,27 @@ STANDBY = {
 }
 
 
-def standby(m, d, platform, arms):
+# Raise the arms clear of the 3-D canopy before gravity settling. This is a
+# constant shoulder offset across every balcony layout, independent of targets.
+BALCONY_LIFT = {"ac": .68, "piper": .86, "dual_piper": .86, "l5": .68,
+                "panda": .58, "tianji": .42}
+
+
+def standby(m, d, platform, arms, *, balcony=False):
     for arm, q in zip(arms, STANDBY[platform], strict=True):
+        if balcony:
+            q = np.array(q)
+            if platform == "tianji":
+                q[0] -= np.sign(q[0])*BALCONY_LIFT[platform]
+            else:
+                q[1] -= BALCONY_LIFT[platform]
         if np.any(q < arm.low) or np.any(q > arm.high):
             raise RuntimeError("invalid standby")
         arm.target(d, q, .054, reset=True)
     mj.mj_forward(m, d)
 
 
-def advance(m, d, arms, commands, steps, *, observe=None, physics=None):
+def advance(m, d, arms, commands, steps, *, observe=None, physics=None, on_contact=None):
     """Piecewise linear position targets at 500 Hz, contact integration at 2 kHz."""
     previous = d.ctrl.copy()
     for a, (q, gap) in zip(arms, commands, strict=True):
@@ -145,7 +157,17 @@ def advance(m, d, arms, commands, steps, *, observe=None, physics=None):
     for start in range(0, steps, 4):
         n = min(4, steps-start)
         d.ctrl[:] = previous+(goal-previous)*((start+n)/steps)
-        if physics is None:
+        if on_contact is not None:
+            # Thin compliant features can snap past one another between two
+            # 500 Hz command samples. Inspect the actual contacts of each
+            # integration step, without resampling any control targets.
+            for _ in range(n):
+                if physics is None:
+                    mj.mj_step(m, d)
+                else:
+                    physics.step(m, d, 1)
+                on_contact(m,d)
+        elif physics is None:
             mj.mj_step(m, d, n)
         else:
             physics.step(m, d, n)
