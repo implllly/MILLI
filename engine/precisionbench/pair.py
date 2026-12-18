@@ -7,7 +7,7 @@ import mujoco as mj
 import numpy as np
 from engine.milli_robots.motion import ReachError
 from gymnasium import spaces
-from engine.milli_robots.signals import bounds, vector_obs
+from engine.milli_robots.signals import bounds, plain, vector_obs
 from .servo import Servo, paired_plan, active_arms, public
 from .ethernet import free
 from .core import snapshot,hash_array
@@ -140,4 +140,4 @@ class Coordinated(gym.Env):
         return out
     def report(self):
         if not self.ended or self.last is None:raise RuntimeError('score is sealed until episode ends')
-        return copy.deepcopy(self.last)
+        return plain(self.last)

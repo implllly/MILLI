@@ -1,7 +1,10 @@
 """Exercise public policy settings independently of rendering and long rollouts."""
 from dataclasses import asdict
 from pathlib import Path
+import json
 import unittest
+
+import numpy as np
 
 import milli_sim
 from engine.milli_robots.protocol import COMMANDS, CONTROL_HZ, INTERFACE_VERSION, OBSERVATIONS
@@ -11,6 +14,21 @@ from scorecard.schedule import DEFAULTS
 
 
 class RobotProtocol(unittest.TestCase):
+    def test_report_snapshot(self):
+        from engine.milli_robots.signals import plain
+
+        values = np.array([1.25, 2.5])
+        source = {"detail": {"solver": values[0], "checks": {"numeric": np.bool_(True)},
+                             "loads": (np.int64(2), values)}}
+        report = plain(source)
+        detail = report["detail"]
+        self.assertIs(type(detail["solver"]), float)
+        self.assertIs(detail["checks"]["numeric"], True)
+        self.assertIs(type(detail["loads"][0]), int)
+        self.assertEqual(report, json.loads(json.dumps(report, allow_nan=False)))
+        detail["loads"][1][0] = 0.
+        self.assertEqual(values[0], 1.25)
+
     def test_shared_parameters(self):
         with milli_sim.session():
             from milli_layouts import task

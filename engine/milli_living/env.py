@@ -7,6 +7,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 from engine.milli_robots import motion, signals
+from engine.milli_robots.signals import plain
 
 from milli_layouts.sampling import check_seed, fresh_seed
 from . import VERSION
@@ -30,18 +31,6 @@ def physics_id(m):
     for k in ("timestep", "integrator", "cone", "solver", "iterations", "gravity"):
         h.update(np.asarray(getattr(m.opt, k)).tobytes())
     return h.hexdigest()
-
-
-def plain(value):
-    if isinstance(value, dict):
-        return {k: plain(v) for k, v in value.items()}
-    if isinstance(value, (tuple, list)):
-        return [plain(v) for v in value]
-    if isinstance(value, np.ndarray):
-        return value.tolist()
-    if isinstance(value, np.generic):
-        return value.item()
-    return value
 
 
 class Everyday:

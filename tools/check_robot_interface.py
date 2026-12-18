@@ -4,6 +4,7 @@ Run python -m tools.check_robot_interface --all to cover every registered pair.
 """
 import argparse
 import gc
+import json
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -79,7 +80,9 @@ def probe(name, robot, mode, seed, references):
             report = env.report()
             assert reward == -1 and terminated and not truncated
             assert report["fault"] == "unreachable_pose" and not report["strict"]
-            assert not assess(name, report)["unknown"]
+            result = assess(name, report)
+            assert not result["unknown"], result["unknown"]
+            assert result == assess(name, json.loads(json.dumps(report, allow_nan=False)))
             for key in before:
                 np.testing.assert_array_equal(after[key], before[key])
         else:

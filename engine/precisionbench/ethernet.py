@@ -15,6 +15,7 @@ from scipy.spatial.transform import Rotation as Rot
 from ethernet.roll import setup,Cell,Run,ARMS,rot,mm
 from ethernet.cert import Scope,branch,audit
 from ethernet.trial import observe,hand
+from engine.milli_robots.signals import plain
 from .core import ProtocolSpec,snapshot,hash_array
 
 TASK='industrial.rj45.port5/v1'
@@ -219,7 +220,4 @@ class RJ45(gym.Env):
         return out
     def report(self):
         if not self.ended or self.last is None:raise RuntimeError('score is sealed until the episode ends')
-        return snapshot_nested(self.last)
-def snapshot_nested(x):
-    import copy
-    return copy.deepcopy(x)
+        return plain(self.last)

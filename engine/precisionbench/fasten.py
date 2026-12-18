@@ -2,12 +2,13 @@
 from dataclasses import asdict
 from types import SimpleNamespace
 from functools import partial
-import copy,hashlib,json
+import hashlib,json
 import numpy as np
 from engine.milli_robots.motion import ReachError
 import mujoco as mj
 import gymnasium as gym
 from gymnasium import spaces
+from engine.milli_robots.signals import plain
 from .core import hash_array,snapshot
 from .servo import Servo
 from .ethernet import free
@@ -191,6 +192,6 @@ class M3(gym.Env):
         return out
     def report(self):
         if not self.ended or self.last is None:raise RuntimeError('outcome sealed until episode end')
-        return copy.deepcopy(self.last)
+        return plain(self.last)
 def register_fasteners(register):
     for name,task in TASK.items():register(task,partial(M3,mode=name))

@@ -11,6 +11,7 @@ import mujoco as mj
 import numpy as np
 from engine.milli_robots.motion import ReachError
 
+from engine.milli_robots.signals import plain
 from .core import hash_array,snapshot
 from .ethernet import aspose,free
 from .servo import Servo
@@ -146,7 +147,7 @@ class Assembly(gym.Env):
     return out
  def report(self):
     if not self.ended or self.last is None:raise RuntimeError('score is sealed until the episode ends')
-    return copy.deepcopy(self.last)
+    return plain(self.last)
 def _assembly(protocol,*,task,arm='ac',**kwargs):
     if task==ICSP and kwargs.get('layout','').startswith('thp1~'):
         from precisionheader.bay import Bay

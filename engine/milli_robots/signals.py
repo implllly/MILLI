@@ -11,6 +11,19 @@ from scipy.spatial.transform import Rotation
 from .protocol import INTERFACE_VERSION as VERSION
 
 
+def plain(value):
+    """Detach report data and expose the same scalar types in memory and over JSON."""
+    if isinstance(value, dict):
+        return {k: plain(v) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [plain(v) for v in value]
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    return value
+
+
 def bounds(arms, mode):
     pairs = []
     for a in arms:
