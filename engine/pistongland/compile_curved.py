@@ -9,7 +9,7 @@ def get(name,expected):
     return data.decode()
 def generated():
     src=get('material','7397d2bb9b3c1ec4ca2cf4d1a33102d38900e9059328e876df5e8a0b22752ff2')
-    header=get('measure','92920a9683824f1e9287b1bc40e9b5e178c64eb04f1fb5e48b7765a167309b57')
+    header=get('measure','5efcce32aa4941d8155b27eb4759ebcb7325b6cc73e8797d465f6955c38ed72d')
     def swap(a,b):
         nonlocal src
         assert src.count(a)==1,a

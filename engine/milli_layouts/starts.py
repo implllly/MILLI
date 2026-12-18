@@ -7,29 +7,21 @@ from .sampling import Infeasible
 
 def standby(t, env, d):
     """Arm joints do not depend on the layout. Respect each mounted tool."""
-    a = env.a
-    m = a.m
-    if t.arm == "ac":
-        from usbbay.bimanual import solve
+    from engine.milli_robots.motion import Arm, standby as park
+    from engine.milli_robots.rig import chains_for
+    from precisionbench.servo import active_arms
 
-        for off in range(0, m.nu, 8):
-            side = {"left_j1": "L", "right_j1": "R"}[m.joint(off).name]
-            xyz = [276, 221 if side == "L" else -221, 190]
-            q = solve(xyz, side, 0.0, 26.0)
-            d.qpos[off:off+6] = d.ctrl[off:off+6] = q[:6]
-            # The pin magazine can be grasped along either axis. Do not
-            # encode that choice in the opening of the waiting gripper.
-            if t.station in (1, 2, 3, 4, 5, 8):
-                mm = 10.3 if t.station == 5 else 26.
-                d.qpos[off+6:off+8] = d.ctrl[off+6:off+8] = mm * .0005
-    else:
-        r = a.r
-        gap = 12.02 if t.station == 5 else 26.
-        d.qpos[:r.n+2] = r.joints(r.home, gap)
-        r.command(d, r.home, gap)
+    m = env.a.m
+    active = {arm.side: arm for arm in active_arms(env)}
+    arms = [active.get(c.side) or Arm(m, c) for c in chains_for(m, t.arm)]
+    # The header has narrow tooling. Paired fixtures retain the grip
+    # selected by their mechanical stops, including asymmetric tools.
+    gap = .026 if t.station in (1, 2, 3, 4, 8) else None
+    if t.station == 5:
+        gap = .0103 if t.arm == "ac" else .01202
+    park(m, d, t.arm, arms, gap=gap)
     if np.any(d.ctrl < m.actuator_ctrlrange[:, 0]) or np.any(d.ctrl > m.actuator_ctrlrange[:, 1]):
         raise ArithmeticError("rest posture exceeds drive limits")
-    mj.mj_forward(m, d)
     if d.ncon:
         raise Infeasible("home_contact")
 
@@ -71,7 +63,7 @@ def initial_observation(t, env, seed, posture):
     if posture == "handoff":
         return env.reset(seed=seed)
 
-    # v1.2 backends end reset with one _observe() call. Bind the pre-exposure
+    # The stations end reset with one _observe() call. Bind the pre-exposure
     # hook to this private instance for that call only. Do not modify the class
     # or let the renderer see the geometric preflight pose.
     observe = env._observe

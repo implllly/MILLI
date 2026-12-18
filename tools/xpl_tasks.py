@@ -4,6 +4,7 @@ from copy import copy
 from functools import lru_cache
 
 from engine.milli_robots import resolve
+from engine.milli_robots.protocol import CONTROL_HZ
 from milli_eval import protocol_v2
 from milli_eval.common import TASKS, require
 
@@ -170,9 +171,7 @@ def suite(args, manifest=None):
     seeds = _seeds(args, manifest, tasks)
     hz = getattr(args, "hz", None)
     hz = hz if hz is not None else (manifest or {}).get("frequency", 20)
-    require(hz in (5, 10, 20, 25, 40, 50, 100, 200, 500)
-            and (hz <= 50 or all(t["task"] != "rj45" for t in tasks))
-            and (hz <= 200 or all(t["track"] == "life" for t in tasks)), "unsupported control rate")
+    require(type(hz) is int and hz in CONTROL_HZ, "unsupported control rate")
     frames = getattr(args, "frames", None)
     budget = min(int(t["seconds"] * hz) for t in tasks)
     require(frames is None or 1 <= frames <= budget, "invalid diagnostic duration for selected tasks")
@@ -189,11 +188,11 @@ def suite(args, manifest=None):
         options["frames"] = frames
     cases = []
     for spec in tasks:
-        entry = dict(track=spec["track"], arm=spec["compatible_robots"][0])
+        entry = dict(track=spec["track"], arm=spec["compatible_robots"][0], render_threads=args.threads)
         if entry["track"] == "life":
-            entry.update(task=spec["task"], threads=args.threads)
+            entry.update(task=spec["task"])
         else:
-            entry.update(number=spec["native_id"], render_threads=args.threads, hand=getattr(args, "hand", "auto"))
+            entry.update(number=spec["native_id"], hand=getattr(args, "hand", "auto"))
         if len(tasks) == 1:
             options.update(entry)
             entry = {}

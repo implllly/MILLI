@@ -10,10 +10,10 @@ from usbbay.qualify import grade
 from workpose.design import TASKS, Placement, valid_seed, fixed
 from .scene import Single, config, ARMS, USBS
 from .reach import choose
-from .sensors import built_in, contract
+from .sensors import built_in
 from .optical import Optics
 from .audit import Meter
-from .servo import Servo
+from precisionbench.servo import Servo
 
 PREFIX = 'opc1~'
 
@@ -49,10 +49,10 @@ class Port(Assembly):
             from toolspace.contact import Detailed
             from toolspace.proposal import select
             factory, planner = Detailed, select
-        if variant != 'nominal' or p.start != 'feed' or p.command == 'policy_local':
+        if variant != 'nominal' or p.start != 'feed':
             raise ValueError('real feed start, nominal hardware, public commands required')
-        if p.hz > 200 or p.horizon / p.hz > 15.0:
-            raise ValueError('maximum control rate 200 Hz and horizon 15 s')
+        if p.horizon / p.hz > 15.0:
+            raise ValueError('maximum horizon 15 s')
         if p.reward == 'privileged_dense' and p.observation != 'state':
             raise ValueError('privileged state required for dense reward')
         self.arm = arm
@@ -94,7 +94,7 @@ class Port(Assembly):
                 target_q=free(v.n),
                 target_gripper=free(1),
             )
-        if p.observation == 'rgb_proprio':
+        if p.observation != 'rgb':
             obs['finger_q'] = free(2)
         if p.observation == 'state':
             obs.update(plug=free(7), socket=free(7))
@@ -112,13 +112,6 @@ class Port(Assembly):
         if seed is not None and valid_seed(seed) != self.bound_seed:
             raise ValueError('use openports.make for a new placement')
         return super().reset(seed=self.bound_seed, options=options)
-
-    def sensor_contract(self, wrist):
-        value = contract(self, wrist)
-        if self.layout.startswith('opm1~'):
-            from toolspace.contact import contract_with_mesh
-            return contract_with_mesh(self, value)
-        return value
 
     def _capture(self):
         p = self.protocol

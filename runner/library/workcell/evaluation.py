@@ -40,6 +40,7 @@ def contract(spec):
         comparison['exposure_mode'] = spec['exposure_mode']
     if 'routing' in spec:
         comparison['hand'] = spec['routing']['hand']
+        comparison['views'] = spec['routing']['views']
     return json.dumps(comparison, sort_keys=True, separators=(',', ':'))
 
 
@@ -64,7 +65,7 @@ def read(path):
     return data, sequence, obs, rewards
 
 
-def audit(trial, path, *, hand=None, legacy=False, interface=None):
+def audit(trial, path, *, hand=None, interface=None):
     """Strict same-build native replay. No metric is imported on trust."""
     check(index().get(trial.key) == trial and trial.usable, 'trial')
     path = Path(path)
@@ -88,8 +89,8 @@ def audit(trial, path, *, hand=None, legacy=False, interface=None):
         )
     }
     if hand is None:
-        hand = config.get('routing', {}).get('hand', 'auto')
-    env = trial.open(p['observation'], p['command'], hand=hand, legacy=legacy, **kwargs)
+        hand = config['routing']['hand']
+    env = trial.open(p['observation'], p['command'], hand=hand, views=config['routing']['views'], **kwargs)
     try:
         if 'exposure_mode' in config:
             from demand import replay_episode
@@ -119,7 +120,7 @@ def audit(trial, path, *, hand=None, legacy=False, interface=None):
             contract(config),
             bool(fresh['strict']),
             len(actions),
-            len(actions) / p['hz'],
+            float(o['time_s'][0]),
             str(fresh.get('fault') or ''),
             hashlib.sha256(path.read_bytes()).hexdigest(),
         )

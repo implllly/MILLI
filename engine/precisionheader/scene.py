@@ -1,6 +1,6 @@
 """Unconstrained header, a board with six open polygonal barrels and a separately turned tray."""
 
-from types import SimpleNamespace
+from engine.milli_robots.rig import onboard_for
 import numpy as np
 import mujoco as mj
 from scipy.spatial.transform import Rotation
@@ -11,7 +11,7 @@ from usbbay.station import robot as dual, solve
 from throughhole.model import target, feed, part, BOARD, ALL, REACH, mountings, vector
 from workpose.kinematics import SIDES
 from robot_views import AC_VIEWS
-from openports.scene import carrier, drive, flange, LINKS
+from openports.scene import carrier, flange, LINKS
 from .design import ARMS, setup
 from .post import orient
 from .tool import AC_FRAME, MASK, mount_open, TOOL
@@ -88,7 +88,7 @@ class Header:
             orient(doc, arm)
             self.profile = p = mount_open(doc, arm, c)
             self.a = 0
-            self.active = slice(0, spec.n + 1)
+            self.active = slice(0, spec.n + 2)
             self.qd = slice(0, spec.n)
             self.qjaw = slice(spec.n, spec.n + 2)
             self.n = spec.n
@@ -103,12 +103,12 @@ class Header:
         wrist = doc.find(".//body[@name='%s']" % self.wrist)
         node(wrist, 'site', name=self.tip, pos=self.local_point, size='.0001', rgba='0 0 0 0')
         self.m = m = compile_root(pieces(doc, c, arm))
+        self.onboard = onboard_for(m, arm)
         self.d = mj.MjData(m)
         if not self.dbl:
             self.r = r = Robot(arm, m, spec, home)
             r.local = self.local_point.copy()
-            drive(m, arm, r, SimpleNamespace(padtau=0.001, padimp=0.95, friction=0.42, damping=1.0))
-            assert m.nu == self.n + 1 and m.neq == 1 and m.eq_type[0] == mj.mjtEq.mjEQ_JOINT
+            assert m.nu == self.n + 2 and m.neq == 1 and m.eq_type[0] == mj.mjtEq.mjEQ_JOINT
             assert set([int(m.eq_obj1id[0]), int(m.eq_obj2id[0])]) == {self.n, self.n + 1}
             assert np.array_equal(m.actuator_trnid[: self.n, 0], np.arange(self.n))
         else:

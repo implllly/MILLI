@@ -6,9 +6,9 @@ to the task. The arm links are unmodified visual meshes. Consequently this
 workcell is for local unobstructed motions, not obstacle avoidance.
 """
 
-from model_paths import model_path
+from engine.milli_robots.models.ac.adapter import mounted
+from engine.milli_robots.rig import drive_gains
 from math import acos, atan2, cos, hypot, pi, sin, sqrt
-import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -25,10 +25,7 @@ ARM_NAMES = tuple(f"right_j{i}" for i in range(1, 7))
 FINGER_NAMES = ("right_finger1", "right_finger2")
 CONTROL_NAMES = ARM_NAMES + FINGER_NAMES
 PAD_NAMES = ("right_pad1", "right_pad2")
-# Adapted for the light precision grasp. Gains are simulation parameters,
-# not measurements of the factory controller or instructions for hardware.
-KP = (1100., 1400., 950., 340., 200., 110., 1600., 1600.)
-KV = (24., 29., 19., 5.5, 4., 2.4, 16., 16.)
+KP, KV = zip(*drive_gains(6))
 
 
 def vertical_ik(xyz):
@@ -54,80 +51,27 @@ def _add(parent, tag, **attrs):
     return ET.SubElement(parent, tag, {k: encode(v) for k, v in attrs.items()})
 
 
-def _section(root, tag):
-    node = root.find(tag)
-    return _add(root, tag) if node is None else node
-
-
-def add_arm(root, *, visual=False, assets=None):
-    """Attach the AC-One to a MuJoCo XML root. Table top z=0. Return root.
-
-    Use visual=False for training to skip mesh compilation. Dynamics are
-    identical in both modes. "assets" is the directory containing acone.urdf.
-    """
-    directory = Path(assets or os.environ.get("ACONE_ASSETS", ASSETS)).resolve()
-    urdf = ET.parse(directory / "acone.urdf")
-    sdk = ET.parse(directory / "X5-2025-sdk.urdf")
-    if root.find("compiler") is None:
-        _add(root, "compiler", angle="radian")
-    if root.find("compiler").get("angle", "degree") != "radian":
-        raise ValueError("Set compiler angle='radian' for the AC-One model")
-    world, asset, act = (_section(root, k) for k in ("worldbody", "asset", "actuator"))
-
-    def attach(body, name, color=".105 .12 .14 1"):
-        if visual:
-            _add(asset, "mesh", name=name, file=model_path(directory / "meshes" / (name + ".STL")))
-            _add(body, "geom", type="mesh", mesh=name, rgba=color,
-                 contype=0, conaffinity=0, group=2, mass=0)
-
-    base = _add(world, "body", name="base_link", pos=(0, 0, BASE_Z))
-    attach(base, "base_white", ".78 .76 .72 1")
-    attach(base, "base_black")
-    bodies = {"base_link": base}
-    parked = (*vertical_ik((.285, -.25, .13)), .018, .018)
-    for j in urdf.findall("joint"):
-        name = j.find("child").get("link")
-        parent = bodies[j.find("parent").get("link")]
-        left = name.startswith("left_")
-        i = int(name.split("link")[1]) % 10 - 1
-        slide = i >= 6
-        xyz = np.fromstring(j.find("origin").get("xyz"), sep=" ")
-        axis = np.fromstring(j.find("axis").get("xyz"), sep=" ")
-        if np.any(np.fromstring(j.find("origin").get("rpy"), sep=" ")):
-            raise ValueError("This IK requires the AC-One zero-RPY joint origins")
-        quat = np.array([1., 0., 0., 0.])
-        if left:
-            if slide:
-                xyz += parked[i] * axis
+def add_arm(root, *, visual=False, fingers="stl"):
+    """Mount the canonical AC-One in the precision fixture with its left arm parked."""
+    if fingers not in ("pad", "stl"):
+        raise ValueError(fingers)
+    rig = mounted("right")
+    world, asset = rig.find("worldbody"), rig.find("asset")
+    root.find("compiler").set("meshdir", rig.find("compiler").get("meshdir"))
+    for body in world.iter("body"):
+        name = body.get("name")
+        for g in body.findall("geom"):
+            if g.get("group") == "2" and visual:
+                continue
+            # The metrology fixture only collides with the two fingers.
+            if (fingers == "stl" and g.get("group") == "3"
+                    and name in ("right_link17", "right_link18")):
+                g.attrib.update(contype="2", conaffinity="1")
             else:
-                quat = (cos(parked[i] / 2), *(sin(parked[i] / 2) * axis))
-        body = _add(parent, "body", name=name, pos=xyz, quat=quat, gravcomp=int(not left))
-        bodies[name] = body
-        attach(body, name, ".82 .83 .82 1" if i == 2 else ".105 .12 .14 1")
-        if left:
-            continue
-        inertia = urdf.find(f"link[@name='{name}']/inertial")
-        tensor = inertia.find("inertia")
-        _add(body, "inertial", pos=inertia.find("origin").get("xyz"),
-             mass=inertia.find("mass").get("value"),
-             fullinertia=[tensor.get(k) for k in ("ixx", "iyy", "izz", "ixy", "ixz", "iyz")])
-        limits = j.find("limit")
-        lo, hi, force = [float(limits.get(k)) for k in ("lower", "upper", "effort")]
-        if not slide:
-            sdk_lim = sdk.find(f"joint[@name='joint{i+1}']/limit")
-            lo = max(lo, float(sdk_lim.get("lower")))
-            hi = min(hi, float(sdk_lim.get("upper")))
-        ctrl = CONTROL_NAMES[i]
-        _add(body, "joint", name=ctrl, type="slide" if slide else "hinge",
-             axis=axis, limited="true", range=(lo, hi), damping=2 if slide else .3,
-             armature=.002 if slide else .012)
-        _add(act, "position", name=ctrl, joint=ctrl, kp=KP[i], kv=KV[i],
-             ctrllimited="true", ctrlrange=(lo, hi), forcelimited="true",
-             forcerange=(-force, force))
-        if i == 5:
-            _add(body, "site", name="right_tcp", pos=(TCP_X, TCP_Y, 0),
-                 size=.0003, rgba="0 0 0 0")
-        if slide:
+                body.remove(g)
+        if fingers == "pad" and name in ("right_link17", "right_link18"):
+            i = 6 if name == "right_link17" else 7
+            xyz = np.fromstring(body.get("pos"), sep=" ")
             # Replace the sloped final 4 mm of each URDF fingertip with a
             # flat contact patch. Its inner plane sits at +/- slide w.r.t.
             # the TCP. No equality constraints, suction, or object coupling.
@@ -143,6 +87,11 @@ def add_arm(root, *, visual=False, assets=None):
                  pos=(TCP_X - xyz[0] - .0095, y_inner + sign * .002, -xyz[2]),
                  size=(.0075, .0015, .0065), rgba="0 0 0 0" if visual else ".24 .26 .27 1",
                  group=3, friction="1 .001 .00005", condim=4, contype=1, conaffinity=1)
+    used = {g.get("mesh") for g in world.iter("geom")}
+    for mesh in list(asset):
+        if mesh.get("name") not in used:
+            asset.remove(mesh)
+    root.extend((world, asset, rig.find("actuator")))
     return root
 
 
@@ -152,7 +101,7 @@ class Arm:
     def __init__(self, model):
         self.model = model
         self.site = model.site("right_tcp").id
-        self.aids = np.array([model.actuator(n).id for n in CONTROL_NAMES])
+        self.aids = np.array([model.actuator("target/" + n).id for n in CONTROL_NAMES])
         jids = np.array([model.joint(n).id for n in CONTROL_NAMES])
         self.qidx, self.vidx = model.jnt_qposadr[jids], model.jnt_dofadr[jids]
         self.lo, self.hi = model.actuator_ctrlrange[self.aids].T

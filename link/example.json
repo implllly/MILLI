@@ -1,18 +1,25 @@
 {
   "script": "example.py",
   "match": {
-    "task": "electronics.power.type_c/v2",
+    "action": "joint",
     "arm": "piper",
+    "cameras": [
+      "head",
+      "wrist"
+    ],
+    "control_hand": "single",
+    "hz": 50,
     "profile": "rgb_proprio",
     "start": "feed",
-    "action": "joint",
+    "task": "electronics.power.type_c/v2",
+    "version": "milli.robot/1",
     "dim": 7,
-    "hz": 50,
-    "cameras": ["head", "robotwin_wrist"],
-    "calibration_sha256": "8913edd045fec6d449b036160a1b4186b1477d0d58bd6627c1688bee17840de8"
+    "calibration_sha256": "b98de3d22f694df1333c1e4b574ce192ebd079d09fbec3062e70e100ecf5afcd"
   },
   "width": 320,
   "startup_s": 90,
   "timeout_s": 15,
-  "settings": {"dispatch": false}
+  "settings": {
+    "dispatch": false
+  }
 }

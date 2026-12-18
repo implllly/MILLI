@@ -77,7 +77,7 @@ void measure(const mjModel*m,const mjData*d,const int32_t*id,const int32_t*tags,
         if(f>u[20+j]){u[20+j]=f;u[28+j]=u[3];}
         if(excess>u[36+j])u[36+j]=excess;
         r[62]=std::max(r[62],v/(j<3?5.5:(j<6?20.:.053)));
-        r[63]=std::max(r[63],f/(j<3?27.:(j<6?7.:300.)));
+        r[63]=std::max(r[63],f/m->actuator_forcerange[2*j+1]);
     }
     u[3]+=1.;
 }

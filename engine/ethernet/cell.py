@@ -44,12 +44,6 @@ class Setup:
     def offset(self):return np.array([self.dx-G,0,self.dz])
     def tcp(self,point):return point+self.H@self.offset()
     def start(self):return self.origin()+G*self.U
-    def mast(self):
-        # Configurable base-linked simulation mast fitted on the arm support.
-        view={'l5':[77.,-144.,164.],'piper':[99.,-163.,172.],'panda':[15.,-129.,160.]}
-        nominal=Setup(k=self.k)
-        # Extrinsics must stay fixed to the base when the fixture moves.
-        return view[self.k],(nominal.origin()+nominal.target())*.5+Z*10,35.5
 def guard_robot(k,doc,spec):
     if k!='ac':
         for i,g in enumerate(doc.findall('.//worldbody//geom')):
@@ -96,16 +90,12 @@ def surroundings(a,c):
     a.box(a.w,'table',(-600,-750,-25),(1050,750,0),FIX,MASK,.45)
 
 class Cell:
- def __init__(self,setup=Setup(),spec=DEFAULT,*,optics='reference'):
+ def __init__(self,setup=Setup(),spec=DEFAULT):
     c=self.c=setup;k=c.k
     if getattr(c,'side','R')=='L':
         from ac_compare.front import left_root
         doc,r,home=left_root(c)
-    else:doc,r,home=make_root(k,c.step_us*1e-6,head=c.mast() if k!='ac'else None)
-    if optics!='reference':
-        from .panda_sensor import MOUNT,attach
-        if k!='panda'or optics!=MOUNT:raise ValueError('unknown sensor assembly')
-        attach(doc,r.wrist)
+    else:doc,r,home=make_root(k,c.step_us*1e-6)
     guard_robot(k,doc,r)
     a=self.a=Structure(c.step_us,spec,doc,stiff=max(62.e-6,2.48e-6*c.step_us))
     surroundings(a,c)
@@ -115,13 +105,11 @@ class Cell:
         from .cord import tether
         tether(a,c,p)
     m=self.m=compile_root(doc)
-    if optics!='reference':
-        from .panda_sensor import verify
-        verify(m)
+    self.onboard=onboard_for(m,k)
     assert np.all(m.cam_bodyid>0)
     self.r=arm=Robot(k,m,r,home).orient(c.beta,c.flip)
     arm.att=c.H@rot(-c.beta)@rot(yaw=180*int(c.flip))@arm.fixed
-    n=arm.n;assert m.nu==n+(2 if k=='ac' else 1)
+    n=arm.n;assert m.nu==n+2
     assert (m.jnt_qposadr[m.joint('contact0').id]==n+2)
     self.j=m.jnt_qposadr[m.joint('plug_free').id]
     self.il=self.j+7
@@ -132,39 +120,6 @@ class Cell:
     mask=np.isin(m.geom_contype,[JACK,PLUG,TAB,BLADE,SPRING])
     m.geom_solimp[mask,:3]=[.999,.99989,.000011]
     self.names=[m.geom(i).name for i in range(m.ngeom)]
-    if k!='ac':
-        kp=np.array([1350,1700,1250,360,235,160] if n==6 else [4500,4500,3500,3500,2000,2000,2000])
-        kv=np.array([28,32,23,5.5,4.,2.5] if n==6 else [92,105,76,62,36,34,31])
-        m.dof_frictionloss[:n]=0.
-        m.actuator_gainprm[:n,0]=kp
-        m.actuator_biasprm[:n,1]=-kp
-        m.actuator_biasprm[:n,2]=-kv
-        scale=.04/255 if k=='panda'else 1.
-        m.actuator_gainprm[-1,0]=3200.*scale
-        m.actuator_biasprm[-1,1]=-3200.
-        m.actuator_biasprm[-1,2]=-32.
-        m.eq_solref[:,0]=max(.00028,2.2*m.opt.timestep)
-        m.eq_solimp[:,:3]=[.999,.9999,.000015]
-        m.geom_friction[arm.pads,0]=1.05
-    m.actuator_gainprm[:n,0]*=c.strength
-    m.actuator_biasprm[:n,1]*=c.strength
-    m.actuator_biasprm[:n,2]*=np.sqrt(c.strength)
-    m.actuator_gainprm[n:,0]*=c.finger
-    m.actuator_biasprm[n:,1]*=c.finger
-    m.actuator_biasprm[n:,2]*=np.sqrt(c.finger)
-    m.geom_solref[arm.pads,0]=max(.00045,2.6*m.opt.timestep)
-    m.geom_solimp[arm.pads,:3]=[.998,.9995,.000030]
-    if c.pad:
-        tau,imp=[None,(.00182,.975),(.003,.934),(.00125,.96),(.00152,.99),(.00148,.979),(.00210,.981),(.00134,.965)][c.pad]
-        m.geom_solref[arm.pads,0]=tau
-        m.geom_solimp[arm.pads,:3]=[imp,.997,.00011]
-        if c.pad>=5:
-            # The elastomer contact is the softer material, independent of the microwire and spring solver.
-            m.geom_priority[arm.pads]=1
-            m.geom_solref[arm.pads,1]=1.5 if c.pad in (5,6) else 1.
-            m.geom_solimp[arm.pads,:3]=[imp,.996,.0001]
-    m.geom_condim[arm.pads]=4
-    m.geom_friction[arm.pads,1]=.0013
     self.d=mj.MjData(m)
  def pose(self):
     d=self.d;H=self.c.H

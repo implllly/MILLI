@@ -1,4 +1,4 @@
-"""Lazy RGB for one already-reset industrial episode.
+"""Lazy RGB for one already-reset episode.
 
 Only the evaluator sees the intermediate native observations. Their image slots
 keep the native Gym schema valid. Use the loader from observe() for policy,
@@ -13,7 +13,7 @@ from types import SimpleNamespace
 _GROUPS = {
     "precisionbench.assembly", "precisionbench.pair", "precisionbench.ffc",
     "precisionbench.fasten", "precisionbench.clearance",
-    "openports.bay", "precisionheader.bay",
+    "openports.bay", "precisionheader.bay", "milli_living.env",
 }
 
 
@@ -44,7 +44,7 @@ class DeferredRGB:
         module = getattr(getattr(native, method, None), "__module__", "")
         allowed = {"precisionbench.ethernet"} if method == "_rgb" else _GROUPS
         if module not in allowed or not native.protocol.has_rgb:
-            raise ValueError("deferred RGB requires a supported industrial RGB sensor")
+            raise ValueError("deferred RGB requires a registered RGB sensor")
         if native.idx != 0 or not native.cache:
             raise RuntimeError("attach deferred RGB immediately after reset")
         if method in vars(native) or "render" in vars(native):
@@ -62,7 +62,9 @@ class DeferredRGB:
     def _schedule(self, name=None):
         """Called by the native stride gate, before the usual timestamp update."""
         native = self._native
-        if native.idx != self._frame.tick:
+        if native.idx != self._frame.tick and hasattr(native, "freeze_exposure"):
+            self._frame = _Exposure(native.idx, render=native.freeze_exposure())
+        elif native.idx != self._frame.tick:
             camera = copy(self._camera)
             if self._method == "_rgb":
                 # Frame.capture uses only qpos and its own private MjData.
@@ -102,7 +104,8 @@ class DeferredRGB:
         """Return (source tick, native exposure timestamp, cached RGB loader)."""
         if self._method is None or tick != self._last_tick + 1 or tick != self._native.idx:
             raise RuntimeError("observe each tick once, starting with reset")
-        if self._frame.tick != tick - tick % self._native.protocol.stride:
+        logical = tick - int(self._native.fault == "unreachable_pose")
+        if self._frame.tick != logical - logical % self._native.protocol.stride:
             raise RuntimeError("native exposure schedule changed")
         self._last_tick = tick
         return self._frame.tick, obs["exposure_s"].copy(), self._frame.load

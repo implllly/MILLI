@@ -1,7 +1,10 @@
 """Existing AC-One calibration and source Menagerie L5, PiPER and Panda models.
 Positions in mm for assembly, m for simulation. Rotations map local to world.
 """
-from model_paths import model_path
+from dataclasses import replace
+from types import SimpleNamespace
+from engine.milli_robots.rig import base as robot_base, onboard_for
+from engine.milli_robots.models.ac.adapter import mounted
 import sys
 from pathlib import Path
 import numpy as np
@@ -9,8 +12,7 @@ from scipy.spatial.transform import Rotation as R
 from scipy.optimize import least_squares
 import mujoco as mj
 from .mechanics import *
-from bench.robots import Rig,REGISTRY,Kinematics
-from bench.mounted import MountedRig
+from bench.robots import REGISTRY,Kinematics
 ROOT=Path('workbench/precisioncell/data').resolve()
 ARMS=['ac','l5','piper','panda']
 A=np.deg2rad(-50)
@@ -19,38 +21,32 @@ U,V,Z=H.T
 P=np.array([335.,77.,54.]);C=np.array([398.,-5.,68.])
 S=np.array([0.,0.,16.25])
 def rot(y=0,yaw=0,roll=0):return R.from_euler('xyz',[roll,y,yaw],degrees=True).as_matrix()
-def make_root(k,dt,base=None,head=None):
+def make_root(k,dt,base=None,side="right"):
+    """Mount the shared robot at the workstation. Only the collision masks are local."""
     if k=='ac':
-        from robot_views import complete_parked_left
-        root=complete_parked_left(xml.parse(ROOT/'robot.xml').getroot(), ROOT)
-        root.find('compiler').set('meshdir',model_path(ROOT))
-        spec=type('Arm',(),dict(wrist='right_link16',fingers=['right_link17','right_link18'],tcp=(.15297,.001786,0.),n=6,sign=1,bias=0.,rotation=[[0,0,-1],[0,-1,0],[-1,0,0]]))
-        for g in root.findall('.//worldbody//geom'):
-            if g.get('group')=='3':
-                g.attrib.update(contype=str(FINGER),conaffinity=str(JACK|PLUG|BLADE|TAB|CORD|FIX|NEAR))
-        for b in root.findall('.//worldbody//body'):
-            name=b.get('name')
-            if name.startswith('right_link')and name not in spec.fingers or name.startswith('left_link'):
-                node(b,'geom',name='guard_'+name,type='mesh',mesh=name,mass=0,contype=FINGER,conaffinity=FIX|NEAR|CORD|JACK|PLUG|BLADE|TAB,group=3,rgba='0 0 0 0')
+        root=mounted(side)
+        spec=SimpleNamespace(wrist=side+("_link6" if side=="left" else "_link16"),
+                             fingers=("left_link7","left_link8") if side=="left" else ("right_link17","right_link18"),
+                             tcp=(.15297,.001786,0.),n=6,sign=1,bias=0.,
+                             rotation=[[0,0,-1],[0,-1,0],[-1,0,0]])
+        mask=JACK|PLUG|BLADE|TAB|CORD|FIX|NEAR
+        for b in root.find("worldbody").iter("body"):
+            idle=not b.get("name","").startswith(side+"_")
+            for g in b.findall("geom[@group='3']"):
+                g.attrib.update(contype=str(FINGER|1024 if idle else FINGER),
+                                conaffinity=str(mask|FINGER if idle else mask))
         home=np.array([.65,2.,1.48,-1.,0.,-1.6])
     else:
-        arm=(Rig if k=='l5'else MountedRig)(k)
-        root=arm.root(dt)
-        spec=arm.spec; home=arm.home
-        if k=='panda':
-            from dataclasses import replace
-            # Calibrate against the inner raised pad corners which are in contact with the broad moulding.
-            spec=replace(spec,bias=0.)
-        b=root.find('./worldbody/body')
-        if base is None:base=[-103.,-50.,0.] if k=='panda'else [5.,-60.,5.] if k=='l5' else [32.,-72.,45.]
-        b.set('pos',fmt(mm(base)))
-        if head is not None:
-            eye,target=head[:2]
-            forward=np.asarray(target)-np.asarray(eye);forward=forward/np.linalg.norm(forward)
-            right=np.cross(forward,[0.,0.,1.]);right/=np.linalg.norm(right)
-            up=np.cross(right,forward)
-            node(b,'camera',name='head',pos=mm(np.array(eye)-base),xyaxes=np.r_[right,up],fovy=head[2],mode='fixed')
-    return root,spec,np.array(home)
+        root,_,(chain,),_=robot_base(k)
+        # Fixture planners measure clearance at the physical pad faces.
+        # Panda uses the raised corners, whose offset from the slides is zero.
+        spec=replace(REGISTRY[k],bias=0.) if k=='panda' else REGISTRY[k]
+        home=np.array(chain.home)
+        if base is None:
+            base={'panda':(-103,-50,0),'l5':(5,-60,5),'piper':(32,-72,45)}[k]
+        root.find('./worldbody/body').set('pos',fmt(mm(base)))
+    root.find("option").set("timestep",str(dt))
+    return root,spec,home
 
 class Robot(Kinematics):
     def __init__(self,k,m,spec,home):
@@ -82,9 +78,7 @@ class Robot(Kinematics):
     def joints(self,q,gap):
         t=self.grip(gap);return np.r_[q,t,t*self.spec.sign]
     def command(self,d,q,gap):
-        t=self.grip(gap)
-        d.ctrl[:self.n]=q
-        d.ctrl[self.n:]=t*(255/.04 if self.k=='panda'else 1.)
+        d.ctrl[:self.n+2]=self.joints(q,gap)
     def xyz(self,d):return (d.xpos[self.wrist]+d.xmat[self.wrist].reshape(3,3)@self.local)*1000.
     def gap(self,d):return (d.qpos[self.n]+self.spec.sign*d.qpos[self.n+1]+self.spec.bias)*1.e3
 def compile_root(root):return mj.MjModel.from_xml_string(xml.tostring(root,encoding='unicode'))

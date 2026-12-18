@@ -8,6 +8,7 @@ import time
 
 import milli_sim
 from engine.milli_robots import available
+from engine.milli_robots.protocol import COMMANDS, INTERFACE_VERSION, OBSERVATIONS
 from engine import visual_profile
 from runner import milli
 from runner.milli import load, require, result, sha, write
@@ -46,7 +47,7 @@ def evaluate(args):
         write(dest / "layout.json", env.manifest)
         write(dest / "interface.json", asdict(interface))
         tag = dict(
-            runner=milli.VERSION, revision="instruction-1", build=milli.BUILD,
+            runner=milli.VERSION, revision=interface.version, build=milli.BUILD,
             release=sha(milli.HERE / "inventory.json"), case=identity(case, env.manifest),
             track=env.manifest["sampler"], seed=seed, posture=env.posture,
             layout_sha=sha(dest / "layout.json"), views=args.views,
@@ -100,10 +101,9 @@ def audit(args):
     saved = load(dest / "result.json")
     require(saved["launch_sha"] == sha(dest / "launch.json")
             and all(saved[k] == value for k, value in launch.items()), "launch metadata")
-    require(launch["revision"] == "instruction-1" and launch["runner"] == milli.VERSION
+    require(launch["revision"] == INTERFACE_VERSION and launch["runner"] == milli.VERSION
             and launch["build"] == milli.BUILD
-            and launch["release"] in (milli.PRE_REGISTRY, milli.PRE_EXPORT, milli.PRE_RENDER_THREADS, milli.PRE_DEMAND,
-                                      milli.DEMAND_PREVIEW, sha(milli.HERE / "inventory.json")), "release")
+            and launch["release"] == sha(milli.HERE / "inventory.json"), "release")
     path = dest / "episode.npz"
     require(saved["archive"] == sha(path), "archive integrity")
     require(launch["layout_sha"] == sha(dest / "layout.json"), "layout integrity")
@@ -174,11 +174,9 @@ def main():
     p.add_argument("--posture", choices=("home", "ready", "handoff"),
                    help="default home, except M3 tasks 6 and 7 which require handoff")
     p.add_argument("--views", default="mounted", choices=("mounted", "active"),
-                   help="all mounted cameras, or the original task subset for old recordings")
-    p.add_argument("--observation", default="rgb_proprio",
-                   choices=("rgb", "rgb_proprio", "proprio", "state"))
-    p.add_argument("--action", default="joint",
-                   choices=("joint", "pose_base", "delta_base", "delta_tool"))
+                   help="all mounted cameras, or only the head and active wrists")
+    p.add_argument("--observation", default="rgb_proprio", choices=OBSERVATIONS)
+    p.add_argument("--action", default="joint", choices=COMMANDS)
     p.add_argument("--record", action="store_true", help="also save observations.h5")
     p.add_argument("--frames", type=int, default=0, help="short diagnostics only, in action steps")
     p.add_argument("--language", default="zh", choices=("zh", "en"))

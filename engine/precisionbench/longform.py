@@ -1,17 +1,9 @@
-"""Long mechanical cycles. Preserve the older core replay byte-for-byte for archived experiments."""
-from dataclasses import replace
+"""Replay long mechanical cycles with the shared robot protocol."""
 import json
 import numpy as np
+from engine.milli_robots.protocol import LongProtocol
 from . import core
-class LongProtocol(core.ProtocolSpec):
-    """Opt-in duration of at most 240 s. All original observation/action rules still apply."""
-    def validate(self):
-        if not all(type(a)is int for a in (self.horizon,self.hz,self.stride)):raise ValueError('integer clocks')
-        if not (1<=self.horizon<=self.hz*240):raise ValueError('duration')
-        if self.has_rgb and not (1<=self.stride<=self.horizon):raise ValueError('stride')
-        n=min(self.horizon,max(1000,self.hz*15))
-        core.ProtocolSpec.validate(replace(self,horizon=n,stride=min(n,self.stride)))
-        return self
+
 
 def replay(path,render=True):
     with np.load(path,allow_pickle=False)as z:

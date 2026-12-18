@@ -1,11 +1,12 @@
-"""Seeded cross-domain plans. Keep the v1.3 industrial registry byte-for-byte intact."""
+"""Seeded cross-domain plans for the shared robot interface."""
 from collections import Counter
 from hashlib import sha256
 
+from engine.milli_robots import resolve, robot_digest
 from milli_eval.common import TASKS, fingerprint, require, sha
 from milli_eval import dimensions as legacy, protocol_v2
-from milli_eval.dimensions import AXES, ROBOTS, catalog
-from scorecard.schedule import ACTIONS, DEFAULTS, MODES, canonical, csv_bytes, load, table, write
+from milli_eval.dimensions import AXES, catalog
+from scorecard.schedule import ACTIONS, DEFAULTS, FREQ, MODES, canonical, csv_bytes, load, table, write
 
 FORMAT = "milli.unified/2"
 FORMATS = {legacy.VERSION: "milli.unified/1", protocol_v2.VERSION: FORMAT}
@@ -38,7 +39,8 @@ def build(selection, protocol, visual_profile=None, *, version=protocol_v2.VERSI
     index = protocol_v2.catalog() if version == protocol_v2.VERSION else catalog()
     robot, start, count = (selection[k] for k in ("arm", "seed", "episodes"))
     domain, capability = selection["domain"], selection["capability"]
-    require(robot in ROBOTS and domain in (None, "industrial", "everyday") and
+    resolve(robot)
+    require(domain in (None, "industrial", "everyday") and
             capability in (*AXES, None), "bad task filter")
     require(type(start) is int and type(count) is int and 0 <= start < start+count <= 2**32,
             "expected positive episode count and uint32 seeds")
@@ -55,11 +57,9 @@ def build(selection, protocol, visual_profile=None, *, version=protocol_v2.VERSI
     p = protocol
     require(p["command"] in ACTIONS and p["observation"] in MODES and p["language"] in ("en","zh")
             and p["hand"] == "auto" and p["revision"] == DEFAULTS["revision"]
-            and p["render_threads"] == 1, "use the default hand, current instructions and standard sensors")
-    require(p["hz"] in (5, 10, 20, 25, 40, 50, 100, 200, 500)
-            and (p["hz"] <= 50 or all(t["task"] != "rj45" for t in tasks))
-            and (p["hz"] <= 200 or all(t["domain"] == "everyday" for t in tasks)),
-            "unsupported frequency for selected tasks")
+            and p["views"] in ("mounted", "active") and p["render_threads"] == 1,
+            "use automatic hand selection, the current robot revision and standard sensors")
+    require(p["hz"] in FREQ, "unsupported frequency for selected tasks")
     require(1 <= p["maximum_chunk"] <= 64 and 1 <= p["stride"] <= 15*p["hz"]
             and 96 <= p["width"] <= 2048 and p["width"] % 16 == 0
             and 1 <= p["samples"] <= 512, "invalid action or camera settings")
@@ -70,19 +70,20 @@ def build(selection, protocol, visual_profile=None, *, version=protocol_v2.VERSI
             case = dict(track="random", number=key, render_threads=1,
                         posture="handoff" if key in (6, 7) else "home")
         else:
-            case = dict(track="life", task=key, threads=1)
+            case = dict(track="life", task=key, render_threads=1)
         for seed in range(start, start+count):
             cases.append(dict(**case, seed=seed, arm=robot))
             rows.append(dict(task=t["task"], domain=t["domain"], arm=robot, seed=seed,
                              start=case.get("posture", "home"), task_zh=t["zh"], task_en=t["en"],
                              **{axis: t["criteria"].get(axis, "") for axis in AXES}))
-    defaults = {k:p[k] for k in ("hz", "language", "observation", "width", "stride", "samples")}
+    defaults = {k:p[k] for k in ("hz", "language", "observation", "width", "stride", "samples", "views")}
     defaults.update(action=p["command"], chunk=p["maximum_chunk"])
     coverage = dict(tasks=len(tasks), episodes=len(rows), by_domain=dict(Counter(t["domain"] for t in tasks)),
                     by_dimension={a: sum(a in t["criteria"] for t in tasks) for a in AXES})
     plan = dict(format=FORMATS[version], version=version, selection=selection, protocol=protocol,
                 coverage=coverage, defaults=defaults, cases=cases, budget="full-budget",
-                catalog_sha256=fingerprint(index), cases_sha256=sha256(csv_bytes(rows)).hexdigest())
+                catalog_sha256=fingerprint(index), robot_sha256=robot_digest(robot),
+                cases_sha256=sha256(csv_bytes(rows)).hexdigest())
     if version == protocol_v2.VERSION:
         plan["rules_sha256"] = protocol_v2.digest()
         plan["rules_csv_sha256"] = sha256(csv_bytes(list(_rule_rows(rows)))).hexdigest()
@@ -97,7 +98,7 @@ def build(selection, protocol, visual_profile=None, *, version=protocol_v2.VERSI
 
 
 def describe(plan):
-    return {k: plan[k] for k in ("version", "coverage", "selection", "protocol", "plan_sha256")}
+    return {k: plan[k] for k in ("version", "coverage", "selection", "protocol", "robot_sha256", "plan_sha256")}
 
 
 def save_plan(args, protocol):
@@ -118,12 +119,8 @@ def open_plan(path):
     plan = load(root/"plan.json" if path.is_dir() else path)
     require(0 < plan["selection"]["episodes"] <= len(plan["cases"]), "invalid episode count")
     rebuilt, _ = build(plan["selection"], plan["protocol"], plan.get("visual_profile"), version=plan["version"])
-    if plan["version"] == protocol_v2.VERSION and plan.get("rules_sha256") != rebuilt["rules_sha256"]:
-        from milli_eval.registry_compat import accepts_rules
-        require(accepts_rules(plan.get("rules_sha256")), "changed evaluation rules")
-        rebuilt["rules_sha256"] = plan["rules_sha256"]
-        del rebuilt["plan_sha256"]
-        rebuilt["plan_sha256"] = fingerprint(rebuilt)
+    require(plan.get("robot_sha256") == rebuilt["robot_sha256"], "changed robot model or controls")
+    require(plan.get("rules_sha256") == rebuilt.get("rules_sha256"), "changed evaluation rules")
     require(canonical(plan) == canonical(rebuilt) and sha(root/"cases.csv") == plan["cases_sha256"],
             "unified plan, rules or case table changed")
     if "rules_csv_sha256" in plan:

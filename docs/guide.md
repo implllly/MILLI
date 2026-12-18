@@ -27,7 +27,7 @@ bash milli --help
 
 ### Reference replay
 
-`demo --mode archive` requires an exact match with the supplied Linux recording. In `--mode native`, verify the reference NPZ, execute commands in a fresh native environment and audit the resulting trace against a second local run. Check `compared_to_archive` for platform differences. Only the native report determines the verdict in that mode. The default is archive on Linux x86-64 and native on Linux ARM64, macOS and Windows. User-submitted trajectories always use the original strict audit.
+The demo verifies the input file, executes the reference actions on the current model and audits the new trace locally. The recorded verdict can differ after a change in the robot, clock or action frame. Use the new run for its current verdict. Use the example command to inspect the historical result.
 
 ## Cases, starts and cameras
 
@@ -44,7 +44,7 @@ bash milli example 1 --failure
 
 The [registry](../runner/data/index.csv) includes exclusions. The basic track has 688 cases grouped into [388 starts](../runner/data/MILLI-starts-388.csv). Several objectives can start from the same physical setup. The expansion adds 196 cases on 49 common four-robot layouts, 30 robot-specific ICSP cases, 12 tolerance changes and 8 faults. There are 14 further rows with a visibility or IK exclusion. Do not include exclusions in the denominator. The seeds are public.
 
-Use the full key. A task ID alone does not specify robot, start, workcell track, variant or seed. A feed run begins at the supply fixture. A handoff starts from a specified intermediate state. A recorded reset prefix only establishes that start. The policy owns subsequent commands in registered evaluations. Keep feed and handoff results separate. M3 uses distinct insertion, drive, undo, return and full-cycle objectives. Case 5 uses corrected instruction order by default. `--original` selects its historical instruction.
+Use the full key. A task ID alone does not specify robot, start, workcell track, variant or seed. A feed run begins at the supply fixture. A handoff starts from a specified intermediate state. A recorded reset prefix only establishes that start. The policy owns subsequent commands in registered evaluations. Keep feed and handoff results separate. M3 uses distinct insertion, drive, undo, return and full-cycle objectives. Case 5 uses the corrected M3 feed instruction.
 
 ## AC-One camera and arm selection
 
@@ -161,4 +161,4 @@ bash milli demo runs/two-pins --number 33
 
 The first command checks the runner manifest and matches all registry rows with the engine. The bounded task check opens all 33 base objectives plus four cross-track cases. It requests one stationary step per case and checks that the native verdict is Boolean. This checks integration, without estimating success rates.
 
-For a slower replay use `bash milli demo runs/power --number 2`. Its 4,088 commands replay at an 800 Hz control clock with many smaller physics steps. A simulation second may take substantially longer than a wall-clock second. The M3 full cycle has 209,820 commands. Prefer the short demo for setup. Use `bash milli example 2 --json` to inspect the archived result without running physics.
+Recordings 2 and 3 use a retired 800 Hz clock. Inspect them with the example command. The M3 full cycle has 209,820 commands. Prefer the short demo for setup. Use `bash milli example 2 --json` to inspect the archived result without running physics.

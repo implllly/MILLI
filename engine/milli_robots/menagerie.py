@@ -9,25 +9,28 @@ from .rig import Chain, DT, add, fmt, quat, yaw
 
 def build(robot):
     files, chains, mounts = {}, [], {}
-    from ethernet.arms import make_root
+    from bench.mounted import MountedRig
+    from bench.robots import Rig
     two = robot.dual
     source = robot.options["source"]
     pos = robot.options["base_mm"]
     eye = (30, 0, 456) if two else (86, 54, 435)
-    head = (eye, (353, 0, 33), 53)
-    root, spec, q = make_root(source, DT, base=pos, head=head)
+    model = (Rig if source == "l5" else MountedRig)(source)
+    root, spec = model.root(DT), model.spec
+    forward = np.subtract((353, 0, 33), eye).astype(float)
+    forward /= np.linalg.norm(forward)
+    right = np.cross(forward, [0., 0., 1.])
+    right /= np.linalg.norm(right)
     world = root.find("worldbody")
     origin = world.find("body")
     if two:
         world.remove(origin)
-        origin.remove(origin.find("camera[@name='head']"))
         mast = add(world, "body", name="bridge", pos=(.030, 0, 0))
-        forward = np.subtract(head[1], eye).astype(float)
-        forward /= np.linalg.norm(forward)
-        right = np.cross(forward, [0., 0., 1.])
-        right /= np.linalg.norm(right)
-        add(mast, "camera", name="head", pos=(0, 0, .456), fovy=head[2],
-            xyaxes=np.r_[right, np.cross(right, forward)])
+    else:
+        mast = origin
+        mast.set("pos", fmt(np.asarray(pos)*.001))
+    add(mast, "camera", name="head", pos=(0, 0, .456) if two else np.subtract(eye, pos)*.001,
+        fovy=53, mode="fixed", xyaxes=np.r_[right, np.cross(right, forward)])
     mounts["head"] = ("bridge" if two else origin.get("name"), "MILLI base mast")
     for side in (("left", "right") if two else ("right",)):
         k = side[0].upper()+"/" if two else ""
@@ -67,5 +70,5 @@ def build(robot):
         pads = tuple(k+f for f in spec.fingers)
         names = tuple(j.get("name") for j in arm.iter("joint"))
         chains.append(Chain(side, wrist, pads, names, spec.sign,
-                            robot.options["gap"], tuple(q)))
+                            robot.options["gap"], tuple(model.home)))
     return root, files, chains, mounts

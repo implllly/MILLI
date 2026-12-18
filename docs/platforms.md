@@ -44,6 +44,6 @@ With your own Blender use `MILLI_BLENDER=/path/to/blender bash install.sh`. It n
 
 If the binary download is unavailable or you run `MILLI_MUJOCO_SOURCE=1 bash install.sh`, the installer verifies the [MuJoCo macOS SDK](https://github.com/google-deepmind/mujoco/releases/tag/3.16.0) and [Python source](https://pypi.org/project/mujoco/3.16.0/#files), mounts the SDK read-only, builds with Apple Clang and detaches the disk image before installing. Apple Silicon uses the upstream arm64 wheel.
 
-**Replay.** Linux x86-64 defaults to `--mode archive`, comparing with the supplied Linux trace. On ARM64 Linux, macOS and Windows, `--mode native` is the default. It verifies the reference file, executes its commands, saves the local trace, and replays that trace with the same strict checks. `compared_to_archive` exposes differences in actions, observations, rewards and verdicts. Floating-point results can vary across architectures. Keep `audit` on the recording host. Reference actions are excluded from policy scores.
+The demo applies archived commands to the current model and audits the resulting local trace. Historical results are for reference. Examples 2 and 3 used the retired 800 Hz clock. Inspect those recordings with `milli example 2 --json`.
 
 If you move the checkout or switch architectures, extract a fresh copy and reinstall. Keep the previous run directory for comparison. For a model worker, see the [example configuration](../link/example.json) and [policy instructions](guide.md).

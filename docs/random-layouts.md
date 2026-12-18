@@ -2,7 +2,7 @@
 
 [中文](random-layouts.zh-CN.md) · [Task numbers](tasks.md) · [Frozen case guide](guide.md) · [Runnable example](../examples/random_layouts.py)
 
-Use a checkout containing `tools/random_eval.py`. The v1.2.0 release archives predate this interface. Install from this checkout with `bash install.sh` or `.\install.cmd`. Use a new directory for every run.
+Install from the current checkout with `bash install.sh` or `.\install.cmd`. Use a new directory for every run. Registered Industrial, random Industrial and Everyday all use `milli.robot/1`.
 
 ## Quick check
 
@@ -42,7 +42,7 @@ bash milli test 1 runs/ready --seed 42 --posture ready --agent hold --frames 1 -
 from milli_sim import environment
 
 def evaluate(policy, seed=None):
-    with environment(1, arm="ac", observation="rgb_proprio",
+    with environment(task_id="rj45", robot="ac", observation="rgb_proprio",
                      command="joint", hz=20) as (task, env):
         obs, _ = env.reset(seed=seed)
         while True:
@@ -56,9 +56,9 @@ Call `reset()` again for a new draw. To replay a layout call `reset(seed=n)`. Re
 
 ## Controls and observations
 
-Both registered `run` and random `test` RGB profiles expose `head`, `left_wrist` and `right_wrist` on AC-One. PiPER, L5 and Panda use two cameras. The random runner defaults to `--views mounted`. Explicit `--views active` restricts a single-chain task to its active wrist and head. A two-chain task keeps all three. Report reduced-view runs separately.
+Registered `run` and random `test` default to `--views mounted`. AC-One exposes `head`, `left_wrist` and `right_wrist`. PiPER, L5 and Panda expose `head` and `wrist`. All images use a 4∶3 aspect ratio. Explicit `--views active` limits AC-One to the head and active wrist for single-arm tasks. A two-arm task keeps all three. Report reduced-view runs separately.
 
-Use `--hand left` or `--hand right` for a side-specific AC-One policy. This binds the same draw as automatic selection first. If no approach exists for that side, record the seed and proposal reported by the error. Do not redraw a replacement. Read the actuator chain from `env.interface().control_hand` or `interface.json` independently of the image keys.
+Use `--hand left` or `--hand right` for a side-specific AC-One policy. This binds the same draw as automatic selection first. If no approach exists for that side, record the seed and proposal reported by the error. Do not redraw a replacement. Use `env.interface().mounted_sides` for installed arms and `active_sides` for the action and observation order. `control_hand` records the selected route. Call `env.forward(q, side)` with the joint angles for one active chain to obtain the TCP position and rotation matrix in its fixed base frame.
 
 The default is `rgb_proprio` with 320-pixel image width, 20 Hz commands and one image set per control tick. `rgb` excludes joint readings. `proprio` omits images. `state` includes privileged geometry and must be reported separately. A policy sees the task instruction, time and its authorized sensors. Do not send `layout.json`, the seed or the environment object to a policy. In-process Python plugins are trusted code. A replay cannot establish sensor isolation.
 
@@ -69,7 +69,7 @@ The default is `rgb_proprio` with 320-pixel image width, 20 Hz commands and one 
 | `delta_base` | Base-frame translation in metres and rotation vector in radians, then opening |
 | `delta_tool` | Tool-frame translation in metres and rotation vector in radians, then opening |
 
-Deltas are relative to the previous commanded pose. Each AC-One block has 7, 8, 7 or 7 values respectively. Dual-arm policies concatenate the left block then the right. Panda has seven arm joints and receives eight values in `joint` mode. Inspect `env.action_space` for limits. The servo interpolates position targets and solves inverse kinematics for Cartesian commands. There is no public torque mode or automatic insertion, release or retreat. RJ45 accepts at most 50 Hz. A policy can return a chunk of up to 12 commands by default via the harness. Direct `step` accepts one command.
+Deltas are relative to the previous commanded pose. Each AC-One block has 7, 8, 7 or 7 values respectively. Dual-arm policies concatenate the left block then the right. Panda has seven arm joints and receives eight values in `joint` mode. Inspect `env.action_space` for limits. The servo interpolates position targets and solves inverse kinematics for Cartesian commands. There is no public torque mode or automatic insertion, release or retreat. Supported command frequencies are 5, 10, 20, 25, 40, 50, 100, 200, 400, 500 and 1000 Hz. A policy can return a chunk of up to 12 commands by default via the harness. Direct `step` accepts one command.
 
 ## What changes
 

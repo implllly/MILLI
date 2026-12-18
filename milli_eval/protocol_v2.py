@@ -77,7 +77,10 @@ def assess(task, metrics, *, missing=None):
     # A policy stop may prevent the native grader from running at all. If a
     # report exists, preserve its actual measurements and any missing fields.
     skipped = ()
-    if v1.catalog()[task]["domain"] == "industrial":
+    if metrics.get("fault") == "unreachable_pose" and metrics.get("ticks") == 0:
+        # The first command failed before any physics or task measurements.
+        skipped = set(contract) - {"runtime_valid", "motion_safe"}
+    elif v1.catalog()[task]["domain"] == "industrial":
         if "fault" not in metrics:
             metrics = dict(metrics, fault=None)
         if (_motion_ok(metrics) is False and "detail" not in metrics and

@@ -52,7 +52,7 @@ class Arms:
             except ValueError:
                 q=solve([268.,-198. if arm else 198.,122.],'R' if arm else'L',angle,u[3])[:6]
         else:q=prev[:6]
-        q=s.solve(pt*.001-s.base,c.orient(arm),q)
+        q=s.solve_fixture(pt*.001-s.base,c.orient(arm),q)
         if (q<s.low).any()or(q>s.high).any():raise ValueError('limits')
         return pack(q,u[3]*.001)
     def route(self,c,arm,targets):

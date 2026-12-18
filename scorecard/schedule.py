@@ -1,4 +1,4 @@
-"""MILLI v1.3 fixed manifests. This module has no simulator dependency."""
+"""Fixed MILLI evaluation manifests. This module has no simulator dependency."""
 
 from collections import Counter
 import csv
@@ -8,28 +8,28 @@ import json
 from pathlib import Path
 from functools import lru_cache
 
+from engine.milli_robots import robot_digest
+from engine.milli_robots.protocol import (
+    COMMANDS as ACTIONS, CONTROL_HZ as FREQ, OBSERVATIONS as MODES, INTERFACE_VERSION,
+)
+from runner import milli
+
 ROOT = Path(__file__).resolve().parent
-BUILD = '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57'
-RELEASE = '4860175d8b539bbc6fab8a052a29da4cdbbaacb59ce465517d1a0b08be339afa'
-PRE_REGISTRY_RELEASE = '30620c109f709521e6700514692ddc3902dd909e9c2296e753c74258d0c6d6d0'
-PRE_DEMAND_RELEASE = 'd5311dd646dd1da90ea9b4febe36ef3e9e527f7d1b33329661aaa9c789f2c41e'
-PRE_RENDER_THREADS_RELEASE = 'a5370aa2d9cd9f3a9ff55ae7a66f87875d1355e0dddccc0dff06a888073d777a'
-PRE_EXPORT_RELEASE = '23eaaf3bf6fe9c387612058a482d6d129094ce5d8158cd85c19d3ae0be58be76'
-REGISTRY = 'cf2f0cbdad94b57a898476c2ce0f6b87646dcab8663997a40716b15eea2e76d5'
-VERSION = 'milli-scorecard-1.3'
-RUNNER = 'milli-1.3.0'
+BUILD = milli.BUILD
+RELEASE = milli.sha(milli.HERE / 'inventory.json')
+REGISTRY = '81373feb180d19017fb673d4d1136b2a96c87a9dbe638d1ac66f980b68189a99'
+VERSION = 'milli-scorecard-2.0'
+RUNNER = milli.CORE_VERSION
 SUITES = 'dev val test stress matched specific tolerance fault base all'.split()
 ARMS = ['ac', 'piper', 'l5', 'panda']
 TAGS = 'mounting insertion locking loosening inspection'.split()
-FREQ = (5, 10, 20, 25, 40, 50, 100, 200, 400, 500, 800, 1000)
-MODES = ['rgb', 'rgb_proprio', 'proprio', 'state']
-ACTIONS = ['joint', 'pose_base', 'delta_base', 'delta_tool']
 CASE_FIELDS = 'key task number base_group workcell_zh task_zh arm split profile variant start'.split()
 GROUP = 'track number task arm split start profile variant'.split()
 DEFAULTS = dict(
     observation='rgb_proprio',
     command='joint',
     hand='auto',
+    views='mounted',
     hz=20,
     language='zh',
     maximum_chunk=12,
@@ -37,7 +37,7 @@ DEFAULTS = dict(
     samples=4,
     stride=1,
     render_threads=1,
-    revision='instruction-1',
+    revision=INTERFACE_VERSION,
 )
 
 
@@ -168,11 +168,12 @@ def validate_protocol(p, rows):
     for k, d in DEFAULTS.items():
         require(type(p[k]) is type(d), 'invalid type ' + k)
     require(
-        p['revision'] in ('instruction-1', 'original') and p['language'] in ('en', 'zh'),
+        p['revision'] == DEFAULTS['revision'] and p['language'] in ('en', 'zh'),
         'revision or language',
     )
     require(p['observation'] in MODES and p['command'] in ACTIONS, 'action or observation')
     require(p['hand'] in ('auto', 'left', 'right'), 'hand')
+    require(p['views'] in ('mounted', 'active'), 'views')
     if p['hand'] != 'auto':
         missing = [r['key'] for r in rows if p['hand'] not in r['available_hands'].split()]
         require(not missing, f"requested {p['hand']} hand unavailable on {missing}. "
@@ -180,35 +181,33 @@ def validate_protocol(p, rows):
     require(p['hz'] in FREQ and 1 <= p['maximum_chunk'] <= 64, 'clock or chunk')
     require(
         p['width'] % 16 == 0
-        and 64 <= p['width'] <= 2048
-        and p['samples'] >= 1
+        and 96 <= p['width'] <= 2048
+        and 1 <= p['samples'] <= 512
         and p['render_threads'] == 1,
         'render settings',
     )
     require(1 <= p['stride'] <= min(r['seconds'] * p['hz'] for r in rows), 'image stride')
-    require(p['hz'] <= 50 or not any(r['number'] == 1 for r in rows), 'RJ45 supports at most 50 Hz')
-
-    require(
-        p['hz'] <= 200
-        or not any(r['track'] == 'icsp' or (r['track'] == 'usb' and r['arm'] != 'ac') for r in rows),
-        'extension controller limited to 200 Hz',
-    )
 
 
 def run_options(p, r):
-    return {**{k: v for k, v in p.items() if k not in ('revision', 'hand')}, 'horizon': r['seconds'] * p['hz']}
+    return {**{k: v for k, v in p.items() if k not in ('revision', 'hand', 'views')}, 'horizon': r['seconds'] * p['hz']}
 
 
 def routing(p, r):
     selected = r['control_hand'] if p['hand'] == 'auto' else p['hand']
-    return dict(hand=p['hand'], control_hand=selected)
+    return dict(hand=p['hand'], control_hand=selected, views=p['views'])
 
 
 def sensors(p, r):
-    return r['cameras'].split(' + ') if p['observation'].startswith('rgb') else []
+    if not p['observation'].startswith('rgb'):
+        return []
+    hand = routing(p, r)['control_hand']
+    if p['views'] == 'active' and hand in ('left', 'right'):
+        return ['head', hand + '_wrist']
+    return r['cameras'].split(' + ')
 
 
-def plan(selection, protocol):
+def plan(selection, protocol, visual_profile=None):
     rows = select(**selection)
     validate_protocol(protocol, rows)
     data = dict(
@@ -216,12 +215,19 @@ def plan(selection, protocol):
         runner=RUNNER,
         release_sha256=RELEASE,
         registry_sha256=REGISTRY,
+        robot_sha256={key: robot_digest(key) for key in sorted({r['arm'] for r in rows})},
         selection=selection,
         protocol=protocol,
         budget='full-budget',
         coverage=stats(rows),
         keys=[r['key'] for r in rows],
     )
+    if protocol['observation'].startswith('rgb'):
+        if visual_profile is None:
+            from engine.visual_profile import stamp
+            visual_profile = stamp() or 'legacy'
+        require(isinstance(visual_profile, str) and visual_profile, 'invalid visual profile')
+        data['visual_profile'] = visual_profile
     data['cases_sha256'] = sha(csv_bytes(external_rows(rows, protocol)))
     data['plan_sha256'] = sha(canonical(data).encode())
     return data, rows
@@ -253,12 +259,7 @@ def save_plan(out, selection, protocol):
 
 def open_plan(src):
     doc = load(src / 'plan.json' if src.is_dir() else src)
-    fresh, rows = plan(doc['selection'], doc['protocol'])
-    if doc.get('release_sha256') in (PRE_REGISTRY_RELEASE, PRE_EXPORT_RELEASE, PRE_RENDER_THREADS_RELEASE, PRE_DEMAND_RELEASE):
-        # Preserve old registrations without mixing submissions across runner releases.
-        fresh['release_sha256'] = doc['release_sha256']
-        del fresh['plan_sha256']
-        fresh['plan_sha256'] = sha(canonical(fresh).encode())
+    fresh, rows = plan(doc['selection'], doc['protocol'], doc.get('visual_profile'))
     require(canonical(doc) == canonical(fresh), 'plan changed or incomplete')
     folder = src if src.is_dir() else src.parent
     require(checksum(folder / 'cases.csv') == fresh['cases_sha256'], 'cases.csv differs from plan')

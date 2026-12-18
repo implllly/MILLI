@@ -220,6 +220,37 @@ class Installed(unittest.TestCase):
         self.assertEqual(row["duration_s"], 0)
         self.assertEqual(row["media"]["global_video"]["frames"], 1)
 
+    def test_everyday_zero_duration(self):
+        (self.tmp/"far.py").write_text(
+            "def make(port):\n"
+            "    def far(obs):\n"
+            "        if port.cameras: assert obs['images']['head'].shape == (72,96,3)\n"
+            "        return [1.2,1.1,1.3,0.,0.,0.,1.,.02]*(len(port.low)//8)\n"
+            "    return far\n",
+            encoding="utf8")
+        sensors = (["--observation", "rgb_proprio", "--width", 96, "--samples", 1, "--on-demand"]
+                   if RGB else ["--observation", "proprio"])
+        run("life", "test", "earbuds", self.root, "--arm", "ac", "--seed", 0,
+            "--agent", "far:make", "--plugins", self.tmp, "--action", "pose_base",
+            "--render-threads", 1, "--video-renderer", "mujoco", "--video-width", 320, *sensors)
+        run("verify-export", self.root)
+        raw = local(self.root, plan_at(self.root)["cases"][0]["raw"])
+        run("life", "audit", raw)
+        if RGB:
+            run("life", "audit", raw, "--with-images")
+            with h5py.File(raw/"observations.h5") as f:
+                self.assertEqual(f["data/image_tick"][:].tolist(), [0])
+                self.assertEqual(f["data/image_index"][:].tolist(), [0, 0])
+        row = next(iter(load(self.root/"records/manifest.json")["episodes"].values()))
+        self.assertEqual((row["fault"], row["duration_s"], row["arm"]), ("unreachable_pose", 0, "both"))
+        self.assertEqual(row["media"]["global_video"]["frames"], 1)
+        self.assertEqual(load(raw/"result.json")["forces"]["samples"], 0)
+        with np.load(raw/"trace.npz", allow_pickle=False) as trace:
+            np.testing.assert_array_equal(trace["time"], [0., 0.])
+            np.testing.assert_array_equal(trace["qpos"][0], trace["qpos"][1])
+        e = next(iter(load(self.root/"evaluation.json")["episodes"].values()))
+        self.assertEqual((e["strict"], e["episode_score"], e["score_reason"]), ("FAIL", 0., "motion_stop"))
+
 
 if __name__ == "__main__":
     unittest.main(argv=[v for v in sys.argv if v not in ("--integration", "--rgb")], verbosity=2)

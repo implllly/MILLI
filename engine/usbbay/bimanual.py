@@ -1,9 +1,10 @@
 """Alternating AC-One hands, same USB-C cell, fixed two on-wrist calibrations and original head."""
-from model_paths import model_path
+from engine.milli_robots.rig import compile_model
 from .inspect_cell import *
 from sight235 import DATA,project
 from scipy.spatial.transform import Rotation
-dual=mj.MjModel.from_xml_path(model_path(DATA/'dual.xml'));state=mj.MjData(dual)
+dual,_,_=compile_model('ac')
+state=mj.MjData(dual)
 cams=json.loads((DATA/'dual.json').read_text())
 assert dual.nq==16 and [dual.joint(i).name for i in (0,8)]==['left_j1','right_j1']
 def solve(p,side,theta,gap):

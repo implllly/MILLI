@@ -93,7 +93,7 @@ def approach(cell):
 
 
 class SingleNetwork(RJ45):
-    """Reuse v1.2 observations, servo, integrator, sensors and strict verdict."""
+    """Start the common controller at a feasible cable pickup."""
     def __init__(self, task, settings, cell, ready):
         super().__init__(task.protocol(settings), arm=task.arm)
         self.a, self.c, self.ready = cell, cell.c, ready
@@ -109,7 +109,7 @@ class SingleNetwork(RJ45):
         xyz, wrist = self._world(s.q)
         self._align_log(xyz, wrist, 26.0)
         s.observe("reset")
-        self.base = s.m.body_pos[1].copy()
+        self._bind_robot()
         self.clock0, self.ended, self.last = s.d.time, False, None
         self.fault, self.idx, self.cache = "", 0, {}
         self.journal, self.exposures = [], 0

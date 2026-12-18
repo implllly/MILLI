@@ -16,7 +16,7 @@ from ethernet.export import extract, matrix
 from openports.build import replace_once
 from openports.optical import Optics as Reader, program
 from openports.scene import flange
-from .senses import camera
+from openports.sensors import built_in as camera
 
 
 def board_assets(folder, diameter):

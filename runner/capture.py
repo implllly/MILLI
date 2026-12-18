@@ -57,6 +57,7 @@ class Stream:
         self.samples = 0
         self.last_time = None
         self.last_source = None
+        self.last_clock = None
         self.columns = None
         self.pending = {}
         self.image_index = []
@@ -104,6 +105,10 @@ class Stream:
         check('time_s' in o and isinstance(o['instruction'], str), 'missing common fields')
         source = self.samples
         if self.on_demand:
+            clock = float(o['time_s'][0])
+            # A rejected pose ends the attempt at the previous physical tick.
+            source -= int(clock == self.last_clock)
+            self.last_clock = clock
             source -= source % self.protocol.stride
             if source == self.samples:
                 self.stamp = float(o['time_s'][0])
@@ -279,7 +284,10 @@ def sparse_layout(f):
     clock = obs['time_s'][:, 0]
     check(np.isfinite(clock).all() and np.all(np.diff(clock[:-1]) > 0) and
           (count < 2 or clock[-1] >= clock[-2]), 'simulation clock')
-    sources = np.arange(count) // stride * stride
+    ticks = np.arange(count)
+    if count > 1 and clock[-1] == clock[-2]:
+        ticks[-1] = ticks[-2]
+    sources = ticks // stride * stride
     check(np.array_equal(obs['exposure_s'][:, 0], clock[sources]), 'logical exposure clock')
     present = np.flatnonzero(index >= 0)
     ticks, frames = np.unique(sources[present], return_inverse=True)
@@ -311,9 +319,10 @@ def verify_sparse(f, result, launch, report, events, digests):
           and present[-1] == n, 'exposure tick manifest')
     term, cut = data['terminated'][:], data['truncated'][:]
     fault = bool(report['metrics'].get('fault'))
+    ended = fault or bool(report['metrics'].get('success'))
     check(n > 0 and term.shape == cut.shape == (n,) and term.dtype == cut.dtype == np.dtype(bool)
-          and not term[:-1].any() and not cut[:-1].any() and bool(term[-1]) == fault
-          and bool(cut[-1]) != fault and (fault or n == protocol['horizon']), 'episode boundary')
+          and not term[:-1].any() and not cut[:-1].any() and bool(term[-1]) == ended
+          and bool(cut[-1]) != ended and (ended or n == protocol['horizon']), 'episode boundary')
     check(_array_hash(data['actions'][:]) == report['action_sha256'] == result['action_sha256']
           and _fingerprint(digests.tolist()) == report['observation_chain'] == result['observation_chain'],
           'trajectory digest')

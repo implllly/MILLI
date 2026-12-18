@@ -46,11 +46,11 @@ runs/check/
 
 例如 RJ45 的 `pins` 属于 `insertion`，要求 8 路触点各大于 0.01 N 且错接不超过 0.01 N。若进入触点检测且 `actual["detail.pin_min"]` 为 0，最小接触力未达标。若尚未达到检测深度，查看 `blocked_by` 中的 `audit_depth`。
 
-`measurements` 保留补充的原始字段。仿真提前停止时，部分字段可能仍是初始化值。请以各判据的 `status` 和 `actual` 为准。原始记录仅提供事件结果时保留布尔值，未记录的数值不作推算。`actual: null` 表示没有可列出的实测字段。生活任务正常运行时可能省略故障字段，此时显示 `fault_recorded: false`。
+`measurements` 保留补充的原始字段。仿真提前停止时，部分字段可能仍是初始化值。请以各判据的 `status` 和 `actual` 为准。原始记录仅提供事件结果时保留布尔值，未记录的数值不作推算。`actual: null` 表示没有可列出的实测字段。生活任务将运行时故障与示例中刻意引入的错误分开记录。
 
 遇到 `NOT_REACHED` 时，即使存在部分读数也不能当成该阶段已执行。`N/A` 表示不适用，`UNKNOWN` 表示证据不足，`INVALID` 表示无效。短测分数标为诊断。相同设置仅图像采样间隔不同时，`summary.scorecard.mixed_preview` 另列非正式汇总，分组成绩保持独立。选择成绩单中的柱条可查看判据、实测值和同步回放。
 
-已有的 v2 目录可在原评测环境中用 `bash milli export --resume runs/check --only report` 重建报告。该操作会更新报告文件并复核视频，无需重跑策略。建议在副本上操作。用 `bash milli verify-export runs/check` 核对原始记录和明细。历史 v1 计划保留原格式。
+在当前版本生成的评测目录中，用 `bash milli export --resume runs/check --only report` 重建报告。该操作会更新报告文件并复核视频，无需重跑策略。建议在副本上操作。用 `bash milli verify-export runs/check` 核对原始记录和明细。
 
 ## 63 项任务的统一五维评测
 
@@ -75,18 +75,18 @@ bash milli verify-export runs/eval63
 bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
 ```
 
-保持姿态策略只供接口检查。评测视觉策略时用新目录重建计划，使用 `--observation rgb_proprio`，换成实际策略与插件目录。RGB 计划校验 `MILLI_VISUAL_PROFILE` 和光照种子设置。控制、图像和动作块参数可在 `score plan` 声明。正式统一计划采用完整时限，拒绝 `--frames` 截短记录。默认只选 AC-One，每个任务一个种子，数量是示例配置。比如 `--episodes 10 --seed 100` 将每个任务固定为 100–109 共 10 个种子，AC-One 全集共 630 回合。不同任务或本体上的相同种子不代表同一几何布局。工业 06、07 沿用原生交接起点，其余从待机位起步。
+保持姿态策略只供接口检查。评测视觉策略时用新目录重建计划，使用 `--observation rgb_proprio`，换成实际策略与插件目录。RGB 计划校验 `MILLI_VISUAL_PROFILE` 和光照种子设置。控制、图像和动作块参数可在 `score plan` 声明。默认 `--views mounted` 提供全部机载相机。`--views active` 对 AC-One 单臂操作仅提供头部和活动腕部视角。单臂本体提供 `head` 和 `wrist`，所有策略图像均为 4∶3。正式统一计划采用完整时限，拒绝 `--frames` 截短记录。默认只选 AC-One，每个任务一个种子，数量是示例配置。比如 `--episodes 10 --seed 100` 将每个任务固定为 100–109 共 10 个种子，AC-One 全集共 630 回合。不同任务或本体上的相同种子不代表同一几何布局。计划的 `robot_sha256` 绑定注册配置、共享模型和控制代码以及本体资产。工业 06、07 沿用原生交接起点，其余从待机位起步。
 
 - 用 `--task 2 --task life/lens` 选择混合子集。可按 `--capability locking` 或 `--domain everyday` 筛选。显式指定不支持的任务与本体组合会报错。使用相同计划和相机输入复测其他策略，再用 `score report ... --compare 第二个评测目录` 对比。保持不同方法使用的输出目录相互独立。
 - `plan.json` 绑定判据实现与规则表摘要，`cases.csv` 列出每个回合的适用能力。`rules.csv` 每个任务只列一次判据，含归属、证据字段、阈值、单位、测量时段和前置条件。验收时核对三份文件。
 - `episodes.csv` 中的 `strict` 为 v2 判定，`native_strict` 为原生结果。`strict_status`、五维和质量条件使用六种状态。查看 `report.html` 回合详情可展开各项依据。原始 `report.json`、奖励和策略输入保留原生语义。
 - 详见 [MILLI Evaluation Protocol v2](protocol-v2.zh-CN.md)。`summary.json` 的 `milli.groups` 按方法、本体和协议分组，`overall.rate` 是任务等权严格成功率，`milli_score` 是五维等权百分制分数。缺陷件、示例和短测不进入正式成绩。用 `score report ... --require-complete` 检查评分完整性，用 `verify-export` 核验视频和证据，用 `audit` 做物理复算。
-- 运行 `bash milli score rescore runs/old runs/compare-v2` 在新目录生成 `comparison.csv` 和 `comparison.json`，逐回合对照原生判定、v1 和 v2。此命令仅复算已有证据。
-- 旧版工业固定测试集仍可按原命令复现。它的 934 个注册配置与统一种子计划分开标识。既有评测包可直接校验。导入旧原始记录时请输出到新目录，不要修改旧记录。统一评测不会读取或写入示教采集库。
+- 运行 `bash milli score rescore runs/eval63 runs/compare-v2` 在新目录生成 `comparison.csv` 和 `comparison.json`，对同一批测量值分别应用原生判据、v1 和 v2 评分规则。此命令仅复算已有证据。
+- 固定 Industrial 的 934 个可运行配置、随机 Industrial 和 Everyday 共用机器人实现，固定测试集单独计分。请用 `milli-2.0.0` 重新生成计划和记录。校验会检查运行器、`milli.robot/1` 接口、本体摘要和评分规则。旧数据应在生成该数据的代码版本中核验。
 
 ## 运行策略
 
-完整的 `run`、`test` 和 `life test` 自动导出上述结构。单次 `--frames` 短测及 `life demo` 默认保留原来的轻量输出，加 `--videos` 开启视频。单次运行可用 `--raw-only --record` 生成旧版平铺目录及 HDF5。批量 `eval` 总是导出视频。
+完整的 `run`、`test` 和 `life test` 自动导出上述结构。单次 `--frames` 短测及 `life demo` 默认保留原来的轻量输出，加 `--videos` 开启视频。单次运行可用 `--raw-only --record` 生成含 HDF5 的平铺目录。批量 `eval` 总是导出视频。
 
 ```bash
 bash milli run base/01-ac-n08 runs/left --hand left --agent ac_one:make --plugins examples --observation rgb_proprio --frames 2 --videos
@@ -106,14 +106,14 @@ bash milli score report runs/plan runs/dev31 runs/scores --require-complete
 
 ## 机载相机的 CPU 渲染
 
-工业任务的 `run`、`test` 支持 `--render-threads N`，范围 1～64，默认 1。下例保持原有采样率和曝光时刻，让每台相机使用 4 个 Cycles 线程。固定测试集正式计分仍要求 1 线程。多线程适合性能测试和自定义评测。
+固定工业 `run`、随机工业 `test` 和生活任务 `life test` 都支持 `--render-threads N`，范围 1～64，默认 1。下例保持采样率和曝光时刻，让每台相机使用 4 个 Cycles 线程。固定和统一计分计划均要求单线程渲染策略图像。多线程适合性能测试和自定义评测。
 
 ```bash
 bash milli run base/01-ac-n00 runs/cpu4 --agent hold --frames 24 --record --observation rgb_proprio --hz 20 --width 320 --samples 4 --stride 4 --render-threads 4
 bash milli audit runs/cpu4
 ```
 
-自定义评测计划可在工业任务的 `defaults` 或单条配置填写 `"render_threads": 4`。Python 接口使用 `milli_sim.environment(..., render_threads=4)`。检查 `launch.json` 的 `options.render_threads`。独立接入的策略脚本需要向环境传入此参数。生活任务沿用 `--threads`，全局回看沿用 `--video-threads`。
+自定义计划可在 `defaults` 或单条配置中填写 `"render_threads": 4`。Python 接口使用 `milli_sim.environment(..., render_threads=4)`。检查 `launch.json` 的 `options.render_threads`。独立接入的策略脚本需要向环境传入此参数。回看视频的线程数用 `--video-threads` 单独设置。
 
 在 Linux ARM64 上，启动器在启动 Blender 之前先绑定相机进程并将线程数传给 Blender。默认在进程获准使用的 CPU 中依次检查核心容量、最高频率和 Cortex-X925/A725 标识，优先放在性能核上。性能核不足时继续使用其余可用核。无法区分核心时，各核按进程号轮换。不会解除容器或作业限制，也不改变策略进程和物理仿真的亲和性。
 
@@ -131,7 +131,7 @@ bash milli python tools/bench_render_cpu.py runs/thread-test --task 1 --repeat 2
 
 ## 按需生成工业相机图像
 
-工业任务的 `run` 和 `test` 在 `rgb` 或 `rgb_proprio` 模式下可加 `--on-demand`。自定义计划使用布尔字段 `"on_demand": true`。默认仍生成全部计划曝光。生活任务和固定计分卡不支持按需模式。
+Industrial 和 Everyday 的策略评测在 `rgb` 或 `rgb_proprio` 模式下可加 `--on-demand`。自定义计划使用布尔字段 `"on_demand": true`。默认仍生成全部计划曝光。固定计分卡仍使用完整曝光。
 
 ```bash
 bash milli run base/01-ac-n00 runs/lazy --agent demand_probe:make --plugins examples --observation rgb_proprio --frames 24 --hz 20 --width 320 --samples 4 --stride 4 --render-threads 8 --on-demand
@@ -143,7 +143,7 @@ bash milli audit runs/lazy
 
 策略使用 `obs["images"][name]` 读取只读数组。图像容器实现 Mapping。需要普通字典或跨回调保存图像时，在当前回调内使用 `dict(obs["images"])` 或复制需要的数组。未取过的键在回调结束后不能再读取。原始 Python 环境可用 `milli_sim.environment(..., observation="rgb_proprio", on_demand=True)`，已保留的观察在本次 reset 周期内可延后取图。直接调用环境不会写审计文件。依赖墙钟时间的策略、先把所有输入序列化的中间件、额外深度通道和其他自定义传感器应先单独验证。每次查询都读图时可能没有加速。
 
-CLI 自动录制 `milli-stream-2`。启动配置标明 `exposure_mode=on-demand-v1`。HDF5 中 `observations/exposure_s` 按原时钟推进，`data/image_tick` 指向源时刻，`data/image_index` 为 -1 表示本步未附图，读取方应先检查索引。`report.json` 的 `exposure_ticks` 列出有图的观察步。事件的 `deliveries` 记录各次实际读取的相机名和 RGB 摘要。审计重放全部动作并检查每步观测、相机回执和判定。未请求且未保留的曝光没有像素证据，因此稀疏归档和旧版完整归档的观测链摘要可以不同。完整目录用 `milli audit` 复核，旧版 `milli-stream-1` 仍可回放。
+CLI 自动录制 `milli-stream-2`。启动配置标明 `exposure_mode=on-demand-v1`。HDF5 中 `observations/exposure_s` 按原时钟推进，`data/image_tick` 指向源时刻，`data/image_index` 为 -1 表示本步未附图，读取方应先检查索引。`report.json` 的 `exposure_ticks` 列出有图的观察步。事件的 `deliveries` 记录各次实际读取的相机名和 RGB 摘要。审计重放全部动作并检查每步观测、相机回执和判定。未请求且未保留的曝光没有像素证据，因此稀疏归档和完整归档的观测链摘要可以不同。完整目录用 `milli audit` 复核。
 
 以下命令对比同一策略和固定种子的两次运行。使用新的输出目录。第一个测试覆盖延迟和重复读取，第二个测试每 20 步读取一次。两者均使用真实渲染。
 
@@ -167,10 +167,10 @@ bash milli python tools/test_demand_record.py runs/long/01-demand
 bash milli verify-export runs/check
 bash milli export --resume runs/check --only missing-media
 bash milli export --resume runs/check --only report
-bash milli export --source native=runs/old --out runs/imported --input-cameras head,left_wrist
+bash milli export --source native=runs/raw --out runs/imported --input-cameras head,left_wrist
 bash milli verify-export runs/imported --allow-incomplete
 ```
 
 `verify-export` 检查原始证据、解码后的视频、时间轴和索引。另用 `audit` 进行单回合物理复算。修复沿用原始配置和已核验记录，不调用策略、不补造分数。更换配置需另起评测。任务失败也能产生完整记录。批量导出不完整时返回退出码 2。对应组缺少判决时，严格成功率为空，覆盖情况及上下界见 `summary.json`。
 
-可重复传入 `--source 名称=目录` 对比多组旧评测。导入会复制记录，保留源目录。仅在确知旧策略使用的相机时声明输入。只有动作轨迹的旧数据无法生成可校验的全景。缺少状态或图像时会标明缺项。`--allow-incomplete` 接受已声明的缺项，仍校验现有证据。
+可重复传入 `--source 名称=目录` 对比本次构建下的多组原始评测。导入会复制记录，保留源目录。仅在确知策略使用的相机时声明输入。只有动作轨迹的数据无法生成可校验的全景。缺少状态或图像时会标明缺项。`--allow-incomplete` 接受已声明的缺项，仍校验现有证据。

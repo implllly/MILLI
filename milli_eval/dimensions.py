@@ -88,7 +88,7 @@ def _protocol(row):
     options = {k: settings.get(k, default) for k, default in (
         ("width", 320), ("stride", 1), ("samples", 4), ("language", "zh"), ("chunk", 12),
         ("hand", "auto"), ("views", "mounted"), ("on_demand", False), ("frames", 0),
-        ("input_cameras", None), ("original", False))}
+        ("input_cameras", None))}
     return label, fingerprint([options, row.get("checkpoint_sha256"), row.get("checkpoint")])
 
 

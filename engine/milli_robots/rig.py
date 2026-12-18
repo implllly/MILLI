@@ -1,5 +1,6 @@
 """Engine-native arms with one observation contract and independent drives."""
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -44,6 +45,7 @@ class Chain:
     gap_max: float
     home: tuple
     reverse: bool = False
+    coupled: bool = True
 
     @property
     def n(self):
@@ -91,11 +93,19 @@ def configure(root, robot):
     return add(root, "actuator")
 
 
+def drive_gains(dof):
+    """Proportional and damping gains in joint coordinates, including both slides."""
+    axes = [(2300, 63)]*3 + [(1150, 21)]*3 if dof == 6 else [(3400, 105)]*4 + [(1400, 29)]*3
+    return (*axes, (5000, 26), (5000, 26))
+
+
 def attach(root, chains, robot):
     actuator = configure(root, robot)
     equal = add(root, "equality")
     for chain in chains:
+        gains = drive_gains(chain.n)
         for i, key in enumerate(chain.joints):
+            kp, kv = gains[i]
             j = root.find(f".//worldbody//joint[@name='{key}']")
             if j is None:
                 raise ValueError(f"{robot.key}: unknown joint {key}")
@@ -105,17 +115,16 @@ def attach(root, chains, robot):
                 j.set("frictionloss", "0")
                 j.set("damping", ".4")
                 power = robot.effort[i]
-                kp, kv = ((2300, 63) if i < 3 else (1150, 21)) if chain.n == 6 else (
-                    (3400, 105) if i < 4 else (1400, 29))
             else:
-                power, kp, kv = 28, 5000, 26
+                power = 28
                 j.set("damping", "2")
                 j.set("armature", ".005")
                 j.set("frictionloss", "0")
             add(actuator, "position", name="target/"+key, joint=key, kp=kp, kv=kv,
-                forcerange=(-power, power), forcelimited="true")
-        add(equal, "joint", joint1=chain.joints[-2], joint2=chain.joints[-1],
-            polycoef=(0, chain.sign, 0, 0, 0), solref=".0015 1", solimp=".98 .999 .0001")
+                inheritrange=1, ctrllimited="true", forcerange=(-power, power), forcelimited="true")
+        if chain.coupled:
+            add(equal, "joint", joint1=chain.joints[-2], joint2=chain.joints[-1],
+                polycoef=(0, chain.sign, 0, 0, 0), solref=".0015 1", solimp=".98 .999 .0001")
         for name in chain.pads:
             b = root.find(f".//body[@name='{name}']")
             if b is None:
@@ -154,6 +163,33 @@ def base(platform):
             raise ValueError(f"{platform}: invalid {chain.side} chain")
     attach(root, chains, robot)
     return root, files, chains, mounts
+
+
+@lru_cache(maxsize=None)
+def _schema(platform):
+    _, _, chains, mounts = base(platform)
+    return tuple(chains), mounts
+
+
+def onboard_for(model, platform):
+    """Resolve the camera inventory of a rig after compiling a mounted station."""
+    from .optics import Onboard
+    return Onboard(model, platform, _schema(platform)[1])
+
+
+def chains_for(model, platform):
+    """Resolve installed chains by name, including a single active side of a dual rig."""
+    installed = []
+    for chain in _schema(platform)[0]:
+        joint_ids = [mj.mj_name2id(model, mj.mjtObj.mjOBJ_JOINT, name) for name in chain.joints]
+        if max(joint_ids) < 0:
+            continue  # a parked arm is a fixed part of the station
+        if min(joint_ids) < 0:
+            raise ValueError(f"{platform}: incomplete {chain.side} chain")
+        installed.append(chain)
+    if not installed:
+        raise ValueError(f"{platform}: no robot joints in this model")
+    return tuple(installed)
 
 
 def compile_model(platform, populate=None):

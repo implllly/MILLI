@@ -5,20 +5,10 @@ from itertools import product
 from .rj_reference import *
 from precisionbench.ethernet import CAM
 from ethernet.roll import Cell,Run
-from ethernet.export import CAMERAS
-from bench.mounted import calibration
 import mujoco as mj
-from scipy.spatial.transform import Rotation
 BODIES=dict(S01='ac',S02='l5',S03='piper',S04='panda')
 def intrinsic(a,cam):
-    c=a.c;m=a.m;i=m.camera(cam).id
-    if c.k=='ac':return np.array(CAMERAS[cam]['K']),np.array([640.,480.])
-    if c.k=='l5'and cam=='wrist_cam':
-        w,h=m.cam_resolution[i]
-        f=m.cam_intrinsic[i,:2]/m.cam_sensorsize[i]*m.cam_resolution[i]
-        return np.r_[f,.5*w-.5,.5*h-.5],np.array([w,h])
-    f=240./np.tan(np.deg2rad(m.cam_fovy[i]*.5))
-    return np.array([f,f,319.5,239.5]),np.array([640.,480.])
+    return np.array(a.onboard.cameras[cam].K640),np.array([640.,480.])
 def points(a):
     obj=a.d.body('plug')
     def samples(lo,hi,x,y,z):
@@ -43,15 +33,10 @@ def coverage(a,name,p):
         out+=list(map(float,[inframe[s].mean(),*np.mean(uv[s],0),np.min(margin[s])]))
     return out
 def cameras(a):
-    arm=a.c.k;m=a.m
-    for cam in CAM[arm]:
-        c=m.camera(cam);bid=int(c.bodyid.item())
-        assert bid>0
-        if cam=='robotwin_wrist':
-            u,info=calibration(arm)
-            assert m.body(bid).name==info['link'] and float(c.fovy[0])==info['fovy']
-            np.testing.assert_allclose(u[:3,3],c.pos,atol=1.e-8)
-            np.testing.assert_allclose(u[:3,:3],Rotation.from_quat(np.roll(c.quat,-1)).as_matrix(),atol=1.e-8)
+    assert a.onboard.keys==CAM[a.c.k]
+    for name,lens in a.onboard.cameras.items():
+        cam=a.m.camera(name)
+        assert a.m.body(cam.bodyid.item()).name==lens.parent
 def trajectory(tag):
     a=Cell(nominal(BODIES[tag],'full','fixture',0));cameras(a)
     path=ROOT/'rj'/tag;g=read(path/'plan.json')

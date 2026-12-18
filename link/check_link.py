@@ -1,10 +1,8 @@
-"""Offline transport checks using the shipped HDF5 and the original MILLI Harness."""
+"""Offline transport checks with the current robot contract and synthetic RGB."""
 
 import argparse
 from contextlib import contextmanager
-import csv
 import dataclasses
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,28 +11,25 @@ import struct
 import sys
 import tempfile
 
-import h5py
 import numpy as np
 import gymnasium
 from milli_link import contract, wire
 
 HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('grus', type=Path, help='MILLI-Grus directory with sample and capture.py')
-parser.add_argument('--workcell', type=Path, default=os.environ.get('MILLI_ROOT'))
+parser.add_argument('grus', type=Path, nargs='?', default=HERE.parent/'runner')
+parser.add_argument('--workcell', type=Path, default=HERE.parent/'engine')
 parser.add_argument('--python', default=sys.executable, help='absolute model-side Python with NumPy')
 args = parser.parse_args()
-grus = args.grus.resolve()
-if not args.workcell:
-    parser.error('pass --workcell or set MILLI_ROOT')
 root = args.workcell.resolve()
-sys.path[:0] = [str(root), str(grus)]
+sys.path[:0] = [str(root.parent), str(root), str(args.grus.resolve())]
 os.chdir(root)
-from capture import packet  # noqa: E402
 from precisionbench import Harness, ProtocolSpec  # noqa: E402
 from precisionbench.core import fingerprint  # noqa: E402
-from precisionbench.evaluation import Interface, factory  # noqa: E402
-from precisionbench.adapters import System  # noqa: E402
+from precisionbench.evaluation import factory  # noqa: E402
+from engine.milli_robots.rig import compile_model  # noqa: E402
+from engine.milli_robots.motion import Arm  # noqa: E402
+from engine.milli_robots import signals  # noqa: E402
 
 
 def check(test, message):
@@ -42,39 +37,33 @@ def check(test, message):
         raise ValueError(message)
 
 
-def rows(filename):
-    with (grus / 'data' / filename).open(encoding='utf-8-sig') as f:
-        return list(csv.DictReader(f))
+def registered(key, task, hand, width=320):
+    m, chains, rig = compile_model(key)
+    arms = tuple(Arm(m, c) for c in chains if hand == "both" or c.side == hand)
+    proto = ProtocolSpec(command="joint", cameras=rig.keys, hz=50, stride=2, width=width).validate()
+    return signals.interface(task, key, proto, signals.bounds(arms, "joint"), arms, rig)
 
 
-mounts = {r['key']: r for r in rows('camera-map.csv')}
-configs = [r for r in rows('index.csv') if r['usable'] == 'True']
-sigs = sorted({(r['task'], r['arm'], r['start'], mounts[r['key']]['sensors']) for r in configs})
-check([[a, b, c, d.split(' + ')] for a, b, c, d in sigs] == contract.MOUNTS, 'camera manifest')
-demo = grus / 'sample/demo/observations.h5'
-with h5py.File(demo, 'r') as f:
-    proto = json.loads(f['meta/interface'].asstr()[()])
-    meta = json.loads(f['meta/launch'].asstr()[()])
-    proto['calibration'] = System(**proto['calibration'])
-    port = Interface(**proto)
-    digest = list(f['audit/observation_digests'].asstr()[:])
-    samples = [packet(f, i) for i in range(len(digest))]
-    actions = f['data/actions'][:]
-    indices = f['data/image_index'][:].tolist()
-    flags = list(zip(f['data/terminated'][:], f['data/truncated'][:]))
-check([fingerprint(o) for o in samples] == digest and indices == [0, 0, 1], 'archive digests')
+port = registered("piper", "electronics.power.type_c/v2", "right")
+samples = []
+for i in range(3):
+    o = {k: np.zeros(n) for k, n in dict(q=6, target_q=6, dq=6, gripper=1, target_gripper=1,
+                                        tcp=7, finger_q=2).items()}
+    q = .5*(np.asarray(port.low)+np.asarray(port.high))
+    o.update(instruction="Hold", images={k: np.full((240, 320, 3), j+i//2, np.uint8)
+                                        for j, k in enumerate(port.cameras)},
+             exposure_s=np.array([i//2*.04]), time_s=np.array([i*.02]), target_q=q[:-1],
+             target_gripper=q[-1:])
+    samples.append(o)
+digest = [fingerprint(o) for o in samples]
+actions = np.stack([q, q])
+flags = [(False, False), (False, True)]
 expected = json.loads((HERE / 'example.json').read_bytes())
 create = factory('milli_link:make')
 log = dict(
-    mode='saved packets only, no simulator or model weights',
+    mode="current robot contract and synthetic RGB",
     host_python=sys.version.split()[0],
     host_numpy=np.__version__,
-    source_runner=meta['runner'],
-    source_key=meta['case']['key'],
-    source_sha256=hashlib.sha256(demo.read_bytes()).hexdigest(),
-    registered_usable=len(configs),
-    mount_signatures=len(sigs),
-    image_index=indices,
     denied=[],
     probes=[],
 )
@@ -212,6 +201,8 @@ reject(
     ),
 )
 reject('RGB width', lambda: contract.packet(base, 640, raw, None))
+reject('uncalibrated width', lambda: contract.match(base, dict(expected, width=640)))
+reject('unsupported control rate', lambda: contract.public(dataclasses.replace(port, hz=800)))
 reject(
     'future exposure', lambda: contract.packet(base, 320, dict(raw, exposure_s=np.array([1.0])), None)
 )
@@ -227,7 +218,7 @@ with a, b:
 log['synthetic_profile_checks'] = []
 for mode in ('rgb', 'proprio', 'state'):
     v = mode == 'rgb'
-    mock = dataclasses.replace(port, profile=mode, calibration=None, cameras=port.cameras if v else [])
+    mock = dataclasses.replace(port, profile=mode, cameras=port.cameras if v else [])
     q = contract.public(mock)
     cfg = dict(match=contract.signature(q))
     fields = {'instruction', 'time_s'}
@@ -255,19 +246,7 @@ for mode in ('rgb', 'proprio', 'state'):
 # Deliberately synthetic fixtures, with distinct colors to catch left/right swaps.
 task = 'electronics.ffc.flip_lock/v2'
 mounts = ['head', 'left_wrist', 'right_wrist']
-cal = dataclasses.replace(
-    port.calibration,
-    arm='ac',
-    task=task,
-    wrist='both',
-    joints=[side + '_j' + str(i + 1) for side in ('left', 'right') for i in range(8)],
-    calibration_type='synthetic',
-    calibration_sha256='a' * 64,
-)
-dual = dataclasses.replace(
-    port, arm='ac', task=task, calibration=cal, cameras=mounts, low=[-1] * 14, high=[1] * 14,
-    control_hand='both',
-)
+dual = registered("ac", task, "both", width=96)
 mock_public = contract.public(dual)
 dual_obs = {
     k: np.arange(n, dtype=np.float64) * 0.01
@@ -285,13 +264,13 @@ dual_obs = {
 }
 dual_obs.update(
     instruction='Synthetic packet',
-    images={k: np.full((48, 64, 3), i * 80, np.uint8) for i, k in enumerate(mounts)},
+    images={k: np.full((72, 96, 3), i * 80, np.uint8) for i, k in enumerate(mounts)},
 )
 reject(
     'single-arm grip in dual packet',
-    lambda: contract.packet(mock_public, 64, dict(dual_obs, gripper=raw['gripper']), None),
+    lambda: contract.packet(mock_public, 96, dict(dual_obs, gripper=raw['gripper']), None),
 )
-with policy('digest', dual, dict(match=contract.signature(mock_public), width=64)) as (p, skills):
+with policy('digest', dual, dict(match=contract.signature(mock_public), width=96)) as (p, skills):
     p.reset()
     req = p.act(dual_obs)
     check(req.instruction == '1/' + fingerprint(dual_obs), 'dual packet changed')
@@ -305,18 +284,15 @@ with policy('digest', dual, dict(match=contract.signature(mock_public), width=64
 # selected arm must fail even when RGB-only observation keys are identical.
 for hand, other, offset in [('left', 'right', 0), ('right', 'left', 8)]:
     name = 'industrial.rj45.port5/v1'
-    half = dataclasses.replace(cal, task=name, wrist=hand + '_wrist',
-                               joints=cal.joints[offset:offset + 8])
-    one = dataclasses.replace(dual, task=name, control_hand=hand, calibration=half,
-                              low=[-1] * 7, high=[1] * 7)
+    one = registered("ac", name, hand, width=96)
     pp = contract.public(one)
     pair = dataclasses.replace(one, cameras=['head', hand + '_wrist'])
     check(contract.public(pair)['control_hand'] == hand, 'active pair')
-    reject('other wrist in legacy pair ' + hand,
-           lambda: contract.public(dataclasses.replace(pair, cameras=['head', other + '_wrist'])))
+    reject("wrong chain " + hand,
+           lambda: contract.public(dataclasses.replace(pair, active_sides=(other,))))
     packed = dict(raw, images=dual_obs['images'])
-    contract.packet(pp, 64, packed, None)
-    with policy('digest', one, dict(match=contract.signature(pp), width=64)) as (p, skills):
+    contract.packet(pp, 96, packed, None)
+    with policy('digest', one, dict(match=contract.signature(pp), width=96)) as (p, skills):
         p.reset()
         req = p.act(packed)
         check(req.instruction == '1/' + fingerprint(packed), 'single-hand RGB packet changed')
@@ -326,9 +302,9 @@ for hand, other, offset in [('left', 'right', 0), ('right', 'left', 8)]:
            lambda: contract.public(dataclasses.replace(one, control_hand=other)))
     for mode in ('rgb', 'rgb_proprio', 'proprio'):
         active = one if mode == 'rgb_proprio' else dataclasses.replace(
-            one, profile=mode, calibration=None, cameras=mounts if mode == 'rgb' else [])
+            one, profile=mode, cameras=mounts if mode == 'rgb' else [])
         pp = contract.public(active)
-        cfg = dict(match=dict(contract.signature(pp), control_hand=other), width=64)
+        cfg = dict(match=dict(contract.signature(pp), control_hand=other), width=96)
         reject('wrong hand for ' + hand + ' ' + mode, lambda: contract.match(pp, cfg),
                ValueError, 'model mismatch: control_hand')
 

@@ -2,13 +2,6 @@
 from . import *
 from pathlib import Path
 import numpy as np,sys
-def demo(name,arm,precision='short'):
-    p=ProtocolSpec(observation='state',cameras=(),command='policy_local',start='handoff',horizon=38)
-    path=Path('experiments/rj45')/(name+'.npz')
-    with Harness(make(TASK,p,arm=arm,precision=precision),CEM())as e:
-        info=e.run(dict(l5=305000,ac=305003,panda=305002,piper=305001)[arm],save=path)
-        print('CEM',info['metrics'],flush=True)
-    print('replay',replay(path),flush=True)
 def neutral(name,arm,obs,command,cam=(),precision='short',start='feed',layout='fixture',hz=20):
     p=ProtocolSpec(observation=obs,cameras=tuple(cam),command=command,start=start,horizon=4,hz=hz,width=192,samples=3,stride=2)
     log=[]
@@ -39,10 +32,9 @@ def neutral(name,arm,obs,command,cam=(),precision='short',start='feed',layout='f
     print(replay(path,render=not p.has_rgb),flush=True)
 if __name__=='__main__':
     tag=sys.argv[1]
-    if 'head' in sys.argv:neutral(tag,'l5','rgb','delta_base',('head','wrist_cam'),'full')
-    elif 'ac' in sys.argv:demo(tag,'ac','full')
-    elif 'full' in sys.argv:demo(tag,'l5','full')
+    if 'head' in sys.argv:neutral(tag,'l5','rgb','delta_base',('head','wrist'),'full')
+    elif 'ac' in sys.argv:neutral(tag,'ac','proprio','joint',precision='full')
+    elif 'full' in sys.argv:neutral(tag,'l5','proprio','joint',precision='full')
     else:
         for i,(k,a) in enumerate(zip(['l5','ac','panda','piper'],['delta_tool','delta_base','pose_base','joint'])):
             neutral(tag+str(i),k,'proprio',a,layout='jitter')
-        demo(tag,'l5')

@@ -20,7 +20,7 @@ except ImportError as exc:
 def _camera(name, hand):
     # A one-chain AC-One can still see both wrists. Only its active wrist
     # occupies the generic single-arm slot. Never relabel a missing sensor.
-    if name in ("wrist", "hand_camera", "wrist_cam", "robotwin_wrist", hand + "_wrist"):
+    if name == "wrist" or (hand in ("left", "right") and name == hand + "_wrist"):
         return "cam_wrist"
     if name in ("head", "left_wrist", "right_wrist"):
         return "cam_" + name

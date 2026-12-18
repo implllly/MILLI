@@ -123,7 +123,7 @@ class Pair:
     def control(self,u,previous=None):
         c=self.c;pt,Q=c.tcp(u)
         q=solve(pt,'L',math.radians(c.yaw-180.*c.reverse),u[4])[:6]if previous is None else previous[:6]
-        L=self.ik.solve(pt*.001-self.ik.base,Q,q)
+        L=self.ik.solve_fixture(pt*.001-self.ik.base,Q,q)
         R=solve(c.other(u),'R',math.radians(c.bearing+180.),22.)
         ctrl=np.r_[pack(L,u[4]*.001),R]
         if np.any(ctrl<self.m.actuator_ctrlrange[:,0])or np.any(ctrl>self.m.actuator_ctrlrange[:,1]):raise ValueError(('out of bounds',u.round(4),ctrl.round(5)))

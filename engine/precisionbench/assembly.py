@@ -1,4 +1,4 @@
-"""Common Gymnasium backend for the dual AC-One feeder tasks.
+"""Common Gymnasium environment for feeder tasks.
 The scorer receives the raw integrator transitions. The policy never receives a pose correction.
 """
 from __future__ import annotations
@@ -9,6 +9,7 @@ import gymnasium as gym
 from gymnasium import spaces
 import mujoco as mj
 import numpy as np
+from engine.milli_robots.motion import ReachError
 
 from .core import hash_array,snapshot
 from .ethernet import aspose,free
@@ -20,7 +21,6 @@ class Assembly(gym.Env):
  def __init__(self,protocol,*,task,arm='ac',precision='full',layout='fixture',variant='nominal'):
     self.protocol=p=protocol.validate()
     if arm!='ac':raise ValueError('This fixture is validated with AC-One only.')
-    if p.command=='policy_local':raise ValueError('no private port coordinate commands')
     if p.horizon/p.hz>15.:raise ValueError('episode longer than 15 s')
     if set(p.cameras)-{'head','left_wrist','right_wrist'}:raise ValueError('unmounted camera')
     if p.reward=='privileged_dense'and p.observation!='state':raise ValueError('dense reward requires privileged state')
@@ -37,7 +37,7 @@ class Assembly(gym.Env):
         obs['exposure_s']=free(1)
     if p.observation!='rgb':
         obs.update(q=free(6),dq=free(6),tcp=free(7),gripper=free(1),target_q=free(6),target_gripper=free(1))
-    if p.observation=='rgb_proprio':obs['finger_q']=free(2)
+    if p.observation!='rgb':obs['finger_q']=free(2)
     if p.observation=='state':obs.update(plug=free(7),socket=free(7))
     self.observation_space=spaces.Dict(obs)
  def _config(self,seed):return generate(self.task,self.precision,self.layout,self.variant,seed)
@@ -50,8 +50,8 @@ class Assembly(gym.Env):
     self.render_clone=copy.copy(self.a);self.render_clone.d=mj.MjData(self.a.m)
     self.program=[]
  def sensor_contract(self,wrist):
-    tool='narrow-13mm'if self.task==ICSP else 'stock'
-    return self.servo.contract(wrist,self.task,tool)
+     from .adapters import system
+     return system(self, wrist)
  def specification(self):
     return dict(task=self.task,protocol=asdict(self.protocol),options=dict(arm=self.arm,precision=self.precision,layout=self.layout,variant=self.variant))
  def _advance(self,m,d,nstep):
@@ -102,11 +102,10 @@ class Assembly(gym.Env):
     p=self.protocol;x=self.a;d=x.d
     o={'instruction':self.text,'time_s':np.array([d.time-self.clock0])}
     if p.has_rgb:
-        if not self.cache or self.idx%p.stride==0:
+        if not self.cache or (self.idx%p.stride == 0 and self.fault != 'unreachable_pose'):
             self.cache=self._capture();self.stamp=o['time_s'].copy()
         o.update(images=self.cache,exposure_s=self.stamp)
     if p.observation!='rgb':o.update(self.servo.sense(d))
-    if p.observation=='rgb_proprio':o['finger_q']=d.qpos[self.servo.jaw]
     if p.observation=='state':
         q=d.qpos[x.j:x.j+7];base=self.servo.base;c=self.c
         target=c.at if self.task==ICSP else c.origin
@@ -117,7 +116,7 @@ class Assembly(gym.Env):
     if self.ended:raise RuntimeError('reset is required')
     u=np.array(action,dtype=float,copy=True);s=self.a;p=self.protocol
     try:cmds=self.servo.plan(s.d.ctrl,u)
-    except ArithmeticError:self.fault='unreachable_pose';cmds=[]
+    except ReachError:self.fault='unreachable_pose';cmds=[]
     for q,n in cmds:
         s.d.ctrl[s.active]=q
         self._advance(s.m,s.d,n)

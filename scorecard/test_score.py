@@ -5,9 +5,16 @@ They exercise file handling and arithmetic, never claim a robot succeeded.
 from collections import Counter
 from pathlib import Path
 import json
+import os
 from tempfile import TemporaryDirectory
+import sys
 import unittest
+from unittest.mock import patch
 import numpy as np
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from engine.milli_robots import robot_digest
 from schedule import (
     CASE_FIELDS,
     BUILD,
@@ -49,7 +56,8 @@ class Files(unittest.TestCase):
         folder.mkdir()
         r = self.rows[i]
         p = self.p
-        interface = dict(control_hand=routing(p, r)['control_hand'], cameras=sensors(p, r),
+        interface = dict(version=p['revision'], arm=r['arm'], calibration={'robot_sha256': robot_digest(r['arm'])},
+                         control_hand=routing(p, r)['control_hand'], cameras=sensors(p, r),
                          low=[-1.0]*7, high=[1.0]*7)
         write(folder / 'interface.json', interface)
         launch = dict(
@@ -156,11 +164,42 @@ class Files(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cases.csv'):
             open_plan(out)
 
+    def test_registered_visual_settings(self):
+        from milli_eval.cli import read_plan, worker_args
+
+        out = self.temp / 'visual'
+        with patch.dict(os.environ, MILLI_VISUAL_PROFILE='realistic', MILLI_VISUAL_SEED='42'):
+            plan = save_plan(out, dict(suite='dev', task=2, arm='ac'), dict(self.p, views='active'))
+            self.assertEqual(plan['robot_sha256'], {'ac': robot_digest('ac')})
+            self.assertEqual(plan['release_sha256'], RELEASE)
+            doc = read_plan(out)
+            options = dict(doc['defaults'], key=doc['cases'][0]['key'], agent='test:make')
+            command = worker_args('fixed', options, Path('out'))
+            self.assertIn('--views=active', command)
+            os.environ['MILLI_VISUAL_SEED'] = '43'
+            with self.assertRaisesRegex(ValueError, 'visual settings'):
+                read_plan(out)
+
+    def test_robot_mismatch(self):
+        folder, _ = self.one()
+        interface = folder/'interface.json'
+        launch = folder/'launch.json'
+        data = json.loads(interface.read_bytes())
+        data['calibration']['robot_sha256'] = '0'*64
+        interface.write_text(canonical(data), encoding='utf-8')
+        metadata = json.loads(launch.read_bytes())
+        metadata['interface_sha'] = checksum(interface)
+        launch.write_text(canonical(metadata), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'robot model'):
+            collect(self.root, self.rows, self.p)
+
     def test_contract(self):
-        with self.assertRaisesRegex(ValueError, 'RJ45'):
-            plan(dict(suite='test', task=1), dict(self.p, hz=100))
-        with self.assertRaisesRegex(ValueError, '200 Hz'):
-            plan(dict(suite='matched', task=9), dict(self.p, hz=400))
+        plan(dict(suite='test', task=1), dict(self.p, hz=100))
+        with self.assertRaisesRegex(ValueError, 'clock'):
+            plan(dict(suite='test', task=1), dict(self.p, hz=800))
+        with self.assertRaisesRegex(ValueError, 'revision'):
+            plan(dict(suite='matched', task=9), dict(self.p, revision='original'))
+        self.assertEqual(sensors(self.p, select('matched', 9, 'piper')[0]), ['head', 'wrist'])
         with self.assertRaisesRegex(ValueError, 'empty'):
             select('matched', 4)
         with self.assertRaisesRegex(ValueError, 'empty'):
@@ -171,6 +210,8 @@ class Files(unittest.TestCase):
             data, rows = plan(dict(suite='test', task=1, arm='ac'), dict(self.p, hand=hand))
             self.assertEqual(len(rows), 12)
             self.assertEqual(data['protocol']['hand'], hand)
+            active = dict(data['protocol'], views='active')
+            self.assertEqual(sensors(active, rows[0]), ['head', hand+'_wrist'])
         with self.assertRaisesRegex(ValueError, 'unavailable'):
             plan(dict(suite='matched', task=2, arm='ac'), dict(self.p, hand='left'))
 
@@ -245,7 +286,6 @@ class Files(unittest.TestCase):
         folder, v = self.one()
         e = dict(
             verified=True,
-            legacy=False,
             control_hand=v['control_hand'],
             cameras=v['cameras'],
             case=v['case']['key'],

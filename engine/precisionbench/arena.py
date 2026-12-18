@@ -4,8 +4,8 @@ An out-of-tolerance part is not automatically solvable; stress rows are reported
 """
 from dataclasses import dataclass
 from .catalog import BY_NAME,check
-from .core import make,ProtocolSpec
-from .longform import LongProtocol
+from .core import make
+from engine.milli_robots.protocol import protocol
 VERSION='pb-15-20261215.1'
 SEED=6452800
 OFF='hydraulics.seal.offset/v1'
@@ -34,26 +34,23 @@ class Case:
         opt=dict(arm=self.arm,layout=self.layout,precision='full')
         if self.station!=1:opt['variant']=self.variant
         return opt
-    def open(self,observation='rgb_proprio',command='joint',*,hz=20,horizon=200,
+    def open(self,observation='rgb_proprio',command='joint',*,hz=20,horizon=None,
              width=320,samples=4,stride=1,maximum_chunk=12,language='zh',render_threads=1,
-             hand='auto',legacy=False):
-        cls=LongProtocol if horizon>15*hz and self.station==4 else ProtocolSpec
-        cameras=BY_NAME[self.task].cameras(self.arm)if observation in ('rgb','rgb_proprio')else ()
-        p=cls(observation=observation,command=command,cameras=cameras,start=self.start,language=language,
-             hz=hz,horizon=horizon,width=width,samples=samples,stride=stride,maximum_chunk=maximum_chunk,
-             render_threads=render_threads)
+             hand='auto'):
+        from .evaluation import seconds
+        p=protocol(self.start,BY_NAME[self.task].cameras(self.arm),seconds(self),hand=hand,
+                   observation=observation,command=command,language=language,hz=hz,horizon=horizon,
+                   width=width,samples=samples,stride=stride,maximum_chunk=maximum_chunk,
+                   render_threads=render_threads)
         from robot_views import check_hand, check_route
         check_hand(hand, self.arm)
         opts=self.options()
-        if self.arm=='ac' and self.station in (1,2,3) and not legacy:
+        if self.arm=='ac' and self.station in (1,2,3):
             from workpose.registered import encode
             opts['layout']=encode(self.seed,hand)
         env=make(self.task,p,**opts)
         try:
             check_route(env,hand)
-            if legacy:
-                from milli_layouts.cameras import configure
-                configure(self,env,'active')
             return env
         except Exception:
             env.close()

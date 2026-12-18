@@ -6,7 +6,7 @@ Did the lock pin extend after the lens turned? Did both earbuds sit straight, ev
 
 [![Six simulated assemblies. Clockwise from top left, camera lens, earbuds, six-ring binder, lint filter, zipper and stapler.](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
 
-The [unified evaluation](evaluation.md#unified-five-capability-evaluation) covers all 30 Everyday tasks alongside the [33 industrial tasks](tasks.md). The original `everyday-1` interface covers six tasks on six robots, for 36 combinations. Historical cases keep their original inputs and scores. [Randomized industrial evaluations](random-layouts.md) use all mounted cameras by default.
+All 30 Everyday tasks use the same robot interface and [evaluation](evaluation.md#unified-five-capability-evaluation) as the [33 industrial tasks](tasks.md). The six Everyday embodiments support 180 task and robot combinations.
 
 This preview replaces the earbud task with AirPods Pro 2 (USB-C). Its scores are not directly comparable to the previous drawing. See [bidirectional curves, CSV templates and fitting](airpods-pro.md). Default contact loads are simulated estimates.
 
@@ -108,7 +108,7 @@ def evaluate(make_policy, seed=None):
 - Omit `--seed` for a fresh draw with `test` or `views`. Use `reset(seed=n)` to repeat a draw on the same version, task and robot. The engineering `demo` defaults to seed 4. Use one worker process per environment. Resolve file paths before entering the context.
 - `rgb` gives the instruction, clock, exposure time and mounted views. `rgb_proprio` adds robot state and targets. `proprio` omits images. `state` adds privileged geometry. Keep the seed, layout, verdict and `trace.npz` on the evaluator side.
 - The default is 20 Hz and 320 × 240 RGB at every tick. `--stride N` reuses the last image set between exposures. Read `exposure_s` for its timestamp. Control rates are 5, 10, 20, 25, 40, 50, 100, 200 and 500 Hz. Integration runs at 2 kHz and joint targets ramp at 500 Hz, all in simulation time.
-- Each arm block ends in an **absolute gripper opening in metres**. `joint` takes joint angles in radians. `pose_base` takes world XYZ in metres and a unit XYZW quaternion. `delta_base` and `delta_tool` take displacement in metres and a rotation vector in radians relative to the previous target, expressed in world or tool axes respectively. World axes are X forward, Y left and Z up. Check `port.low` and `port.high`. An invalid or unreachable command raises an error before either arm advances.
+- Each arm block ends in an absolute gripper opening in metres. Joint angles are in radians. Absolute TCP poses use the fixed base of the corresponding chain and unit xyzw quaternions. Deltas use base or tool axes relative to the preceding target. Malformed and out-of-bounds commands raise ValueError. A valid unreachable pose ends the attempt with unreachable_pose before either arm advances.
 - Success gives reward 1 and ends the episode. All other rewards are zero. The budget truncates the episode. `episode.npz` holds actions and observation digests. Add `--record` for `observations.h5`. The `audit` command repeats the physics. Add `--with-images` to regenerate and compare image digests. The player uses the saved generalized positions in `trace.npz`.
 
 ## Replay after evaluation

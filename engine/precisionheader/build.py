@@ -35,7 +35,8 @@ def generated():
  if(m->njnt<1 || m->jnt_type[m->njnt-1]!=mjJNT_FREE ||
     m->jnt_qposadr[m->njnt-1]!=j0 || j0!=m->njnt-1)return -1;
  if(m->nu==16){if(j0!=16 || m->neq)return -1;}
- else if((m->nu!=7 && m->nu!=8) || j0!=m->nu+1 || m->neq!=1 ||
+ else if((m->nu!=8 && m->nu!=9) || j0!=m->nu || m->neq!=1 ||
+         m->eq_obj1id[0]!=j0-2 || m->eq_obj2id[0]!=j0-1 ||
          m->eq_type[0]!=mjEQ_JOINT)return -1;""",
     )
     code = replace_once(code, 'd->qpos[16+j]', 'd->qpos[j0+j]')

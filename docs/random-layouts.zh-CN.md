@@ -2,7 +2,7 @@
 
 [English](random-layouts.md) · [任务编号](tasks.md) · [固定案例](guide.md) · [可运行的对照示例](../examples/random_layouts.py)
 
-请使用包含 `tools/random_eval.py` 的源码。v1.2.0 的旧发布包没有这个命令。在源码目录运行 `bash install.sh` 或 `.\install.cmd` 完成安装。每次评测使用新目录。
+请在当前源码目录运行 `bash install.sh` 或 `.\install.cmd` 完成安装。每次评测使用新目录。工业固定、工业随机和生活任务均使用 [`milli.robot/1` 接口](robot-interface.zh-CN.md)。
 
 ## 先跑两步
 
@@ -42,7 +42,7 @@ bash milli test 1 runs/ready --seed 42 --posture ready --agent hold --frames 1 -
 from milli_sim import environment
 
 def evaluate(policy, seed=None):
-    with environment(1, arm="ac", observation="rgb_proprio",
+    with environment(task_id="rj45", robot="ac", observation="rgb_proprio",
                      command="joint", hz=20) as (task, env):
         obs, _ = env.reset(seed=seed)
         while True:
@@ -56,9 +56,9 @@ def evaluate(policy, seed=None):
 
 ## 策略控制什么
 
-固定 `run` 和随机 `test` 的 AC-One 视觉观测都包含 `head`、`left_wrist`、`right_wrist`。PiPER、L5 和 Panda 各两路。随机入口默认 `--views mounted`。若显式指定 `--views active`，单臂操作只保留头部和当前操作臂的腕部，双臂操作仍有三路。请将此类对照单独报告。
+固定 `run` 和随机 `test` 默认使用 `--views mounted`。AC-One 的视觉观测包含 `head`、`left_wrist`、`right_wrist`，PiPER、L5 和 Panda 均提供 `head` 和 `wrist`。所有图像均为 4∶3。显式指定 `--views active` 时，AC-One 的单臂操作只保留头部和活动腕部视角，双臂操作仍有三路。请将此类对照单独报告。
 
-对需要特定操作臂的 AC-One 模型，使用 `--hand left` 或 `--hand right`。系统先按默认规则确定同一个摆位，再检查该手能否使用。没有可行接近姿态时，程序会报告种子和候选编号并停止该回合。请保留这类记录，勿替补种子。动作链见 `env.interface().control_hand` 及 `interface.json`，切换视角不改变动作链。
+对需要特定操作臂的 AC-One 模型，使用 `--hand left` 或 `--hand right`。系统先按默认规则确定同一个摆位，再检查该手能否使用。没有可行接近姿态时，程序会报告种子和候选编号并停止该回合。请保留这类记录，勿替补种子。`env.interface().mounted_sides` 列出已安装的臂，`active_sides` 给出动作和观测顺序，`control_hand` 标明本轮的控制方式。向 `env.forward(q, side)` 传入单条活动臂的关节角和侧别，得到该臂固定基座系中的 TCP 位置与旋转矩阵。
 
 默认 `rgb_proprio` 含机载头部与腕部画面、本体感知、任务指令和时间。默认图宽 320 像素，动作频率 20 Hz，每个控制步更新画面。`rgb` 不给关节读数，`proprio` 不给图片，`state` 包含特权几何量，需单独报告。请勿将 `layout.json`、种子或环境对象发给策略。进程内插件只适合可信代码，复放不能证明输入隔离。
 
@@ -69,7 +69,7 @@ def evaluate(policy, seed=None):
 | `delta_base` | 基座系平移增量（米）和旋转向量（弧度），随后是开口 |
 | `delta_tool` | 工具系平移增量（米）和旋转向量（弧度），随后是开口 |
 
-增量相对于上一条指令的目标位姿。按表中顺序，AC-One 单臂为 7、8、7、7 维。双臂先左后右，拼成 14、16、14、14 维。Panda 有七个臂关节，`joint` 为 8 维。以 `env.action_space` 为准。底层使用位置伺服与目标插值，笛卡尔模式包含逆运动学求解。没有开放力矩接口，也没有自动下压、松爪或撤离阶段。RJ45 最高支持 50 Hz。`step` 每次接收一条动作，评测器默认允许策略一次返回最多 12 条。
+增量相对于上一条指令的目标位姿。按表中顺序，AC-One 单臂为 7、8、7、7 维。双臂先左后右，拼成 14、16、14、14 维。Panda 有七个臂关节，`joint` 为 8 维。以 `env.action_space` 为准。底层使用位置伺服与目标插值，笛卡尔模式包含逆运动学求解。没有开放力矩接口，也没有自动下压、松爪或撤离阶段。支持的控制频率为 5、10、20、25、40、50、100、200、400、500 和 1000 Hz。`step` 每次接收一条动作，评测器默认允许策略一次返回最多 12 条。
 
 ## 每轮会变什么
 

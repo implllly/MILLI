@@ -7,8 +7,8 @@ from math import pi, radians
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from .motion import ReachError
 from engine.milli_robots import resolve
+from engine.milli_robots.motion import ReachError
 from .roster import yaw
 
 

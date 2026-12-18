@@ -34,11 +34,7 @@ folder=Path(sys.argv[1]);""",
 from openports.surface import attach as physical_arm
 physical_arm(globals())""",
     )
-    return replace_once(
-        s,
-        "optics.clip_start=6. if x['camera']=='head' else (5. if x['camera']=='wrist_cam'else 1.)",
-        "optics.clip_start=10. if x['camera']=='hand_camera' else (6. if x['camera']=='head' else (5. if x['camera']=='wrist_cam'else 1.))",
-    )
+    return s
 
 
 class Optics:

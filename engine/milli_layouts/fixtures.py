@@ -11,6 +11,7 @@ import numpy as np
 from precisionbench import TASKS
 from precisionbench.description import sized
 
+from engine.milli_robots.motion import ReachError
 from .sampling import Infeasible, check_head, pose, vec
 
 
@@ -173,7 +174,7 @@ def build(task, draw, settings):
 
         def assemble(self, c):
             if task.number == 20:
-                # The frozen offset backend forces encoders for its one
+                # The fixed offset case forces encoders for its one
                 # original feeder. Here the feeder itself has a new location.
                 from precisionbench.curved import Transfer
                 return Transfer.assemble(self, c)
@@ -194,6 +195,8 @@ def build(task, draw, settings):
     except (ArithmeticError, ValueError) as exc:
         if env is not None:
             env.close()
+        if isinstance(exc, ReachError):
+            raise Infeasible("tool_reach") from exc
         reason = exc.args[0] if exc.args else ""
         if isinstance(reason, tuple):
             reason = reason[0]
