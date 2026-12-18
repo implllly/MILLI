@@ -27,8 +27,8 @@ bash milli xpl export --policy_name ACT --task_name m3-insert --ckpt_name insert
 
 | 来源 | 10 Hz 第 i 帧实测状态 | 对应目标，N 为原始命令数 | 末端参考系 |
 | --- | --- | --- | --- |
-| Everyday | `state[3*i]` 与 `native_state[5*i]` 一致 | `native_action[min(5*i+4, N-1)]` | 世界坐标系，以 `Arm.at` 核验原始 TCP |
-| M3 | `qpos_1khz[100*i]` 前六个关节和第七、第八个滑块位移之和 | `actions_joint_1khz[min(100*i+99, N-1)]` | `base_link`，由 `Servo.forward` 处理工具偏移与 TCP 坐标轴 |
+| Everyday | `state[3*i]` 与 `native_state[5*i]` 一致 | `native_action[min(5*i+4, N-1)]` | 各臂固定基座系，用 `env.forward(q, side)` 核验 TCP |
+| M3 | `qpos_1khz[100*i]` 前六个关节和第七、第八个滑块位移之和 | `actions_joint_1khz[min(100*i+99, N-1)]` | 固定基座系，用 `env.forward(q, side)` 核验 TCP |
 
 在每个 100 毫秒窗口起点采样实测状态，取窗口内最后一条绝对控制目标。对末端动作，单独计算该目标的正运动学。若末尾只有终态而无后续命令，则跳过该帧。转换是对原始控制目标的降采样，重新执行时可能产生不同的运动和任务结果。
 

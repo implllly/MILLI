@@ -113,6 +113,16 @@ class Points(unittest.TestCase):
         self.assertEqual(card["groups"][0]["milli_score"], 0.)
         self.assertEqual(data["lens/seed-0"]["score_reason"], "motion_stop")
 
+    def test_unreachable_first_command(self):
+        for task in protocol_v2.catalog():
+            with self.subTest(task=task):
+                card, data = sample([entry(task, dict(fault="unreachable_pose", ticks=0))])
+                e = next(iter(data.values()))
+                self.assertEqual((e["strict"], e["score_reason"], e["episode_score"]),
+                                 ("FAIL", "motion_stop", 0.))
+                self.assertEqual(e["unknown"], [])
+                self.assertEqual(card["groups"][0]["milli_score"], 0.)
+
     def test_exclusions_and_isolated_groups(self):
         excluded, m = entry("lens", LENS)
         excluded["split"] = "fault"

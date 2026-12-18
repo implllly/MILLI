@@ -6,13 +6,11 @@ from pathlib import Path
 
 import mujoco as mj
 import numpy as np
-from engine.milli_robots import signals
-from engine.milli_robots.signals import bounds, vector_obs
+from engine.milli_robots import motion, signals
+from engine.milli_robots.signals import plain
 
 from milli_layouts.sampling import check_seed, fresh_seed
-from precisionbench.evaluation import Interface
 from . import VERSION
-from .motion import Arm, advance, standby
 from .roster import compile_rig, DT
 
 
@@ -23,7 +21,9 @@ def physics_id(m):
               "jnt_type jnt_axis jnt_pos jnt_range jnt_stiffness qpos0 qpos_spring dof_damping "
               "dof_frictionloss dof_armature geom_contype geom_conaffinity geom_type geom_size "
               "geom_pos geom_quat geom_friction geom_solref geom_solimp geom_dataid mesh_vert "
-              "mesh_face actuator_gainprm actuator_biasprm actuator_ctrlrange tendon_stiffness "
+              "mesh_face actuator_trnid actuator_gear actuator_gainprm actuator_biasprm "
+              "actuator_ctrllimited actuator_ctrlrange actuator_forcelimited actuator_forcerange "
+              "jnt_actfrclimited jnt_actfrcrange tendon_stiffness "
               "wrap_prm site_pos site_quat cam_pos cam_quat cam_fovy").split():
         a = np.ascontiguousarray(getattr(m, k))
         h.update(str((k, a.shape, a.dtype.str)).encode("ascii"))
@@ -31,18 +31,6 @@ def physics_id(m):
     for k in ("timestep", "integrator", "cone", "solver", "iterations", "gravity"):
         h.update(np.asarray(getattr(m.opt, k)).tobytes())
     return h.hexdigest()
-
-
-def plain(value):
-    if isinstance(value, dict):
-        return {k: plain(v) for k, v in value.items()}
-    if isinstance(value, (tuple, list)):
-        return [plain(v) for v in value]
-    if isinstance(value, np.ndarray):
-        return value.tolist()
-    if isinstance(value, np.generic):
-        return value.item()
-    return value
 
 
 class Everyday:
@@ -69,11 +57,11 @@ class Everyday:
         if self.rig.keys != self.task.cameras or m.opt.timestep != DT:
             raise RuntimeError("inconsistent platform contract")
         self.m, self.d = m, mj.MjData(m)
-        self.arms = tuple(Arm(m, t) for t in chains)
+        self.arms = tuple(motion.Arm(m, t) for t in chains)
         d = self.d
         if hasattr(self.scene, "initial"):
             self.scene.initial(m, d)
-        standby(m, d, self.task.arm, self.arms, balcony=self.scene.category == "yellow_leaf")
+        motion.standby(m, d, self.task.arm, self.arms, balcony=self.scene.category == "yellow_leaf")
         self.scene.bind(m, d, self.arms)
         self.physics = getattr(self.scene, "physics", None)
         if self.physics is not None:
@@ -83,10 +71,11 @@ class Everyday:
         mj.mj_forward(m, d)
         self._validate()
         self.ticks = 0
+        self.fault = ""
         self._metrics = self.scene.measure(m, d, 0.)
         self._states, self._actions = [d.qpos.copy()], []
-        self._bounds = bounds(self.arms, self.protocol.command)
-        self._exposure, self._frames = None, {}
+        self._bounds = signals.bounds(self.arms, self.protocol.command)
+        self._exposure, self.cache = None, {}
         self.manifest = plain(dict(sampler=VERSION, seed=seed, task=self.task.task,
                                    arm=self.task.arm, posture="home", start=self.task.start,
                                    placement=self.scene.layout, model_sha=physics_id(m)))
@@ -116,6 +105,10 @@ class Everyday:
         return self._bounds
 
     @property
+    def control_hand(self):
+        return self.interface().control_hand
+
+    @property
     def observation_space(self):
         self._require()
         proto = self.protocol
@@ -126,12 +119,28 @@ class Everyday:
         obs = {"instruction": self.scene.instruction[int(proto.language == "en")],
                "time_s": np.array([self.ticks/proto.hz])}
         if proto.observation != "rgb":
-            obs.update(vector_obs(self.arms, d))
+            obs.update(signals.vector_obs(self.arms, d))
         if proto.observation == "state":
             # Explicit privileged track. Include the actual stationary fixture poses.
             obs.update(qpos=d.qpos.copy(), qvel=d.qvel.copy(),
                        body_xyz=d.xpos.copy(), body_xyzw=np.roll(d.xquat, -1, axis=-1))
         return obs
+
+    @property
+    def idx(self):
+        # Count all submitted actions. A rejected pose has no physical duration.
+        return len(self._actions)
+
+    def _capture(self):
+        return self.renderer.observe(self.d, self.rig)
+
+    def freeze_exposure(self):
+        """Keep only the transforms consumed by the mounted cameras and renderer."""
+        from types import SimpleNamespace
+        data = SimpleNamespace(**{k: getattr(self.d, k).copy()
+                                  for k in ("xpos", "xquat", "cam_xpos", "cam_xmat")})
+        renderer, rig = self.renderer, self.rig
+        return lambda: renderer.observe(data, rig)
 
     def _observe(self):
         obs, proto = self._signals(), self.protocol
@@ -140,11 +149,11 @@ class Everyday:
                 from .render import Renderer
                 self.renderer = Renderer(self.m, self.task.arm, self.scene,
                                          proto.width, proto.samples, proto.render_threads)
-            if self.ticks % proto.stride == 0:
-                self._frames = self.renderer.observe(self.d, self.rig)
+            if self.idx % proto.stride == 0 and not self.fault:
+                self.cache = self._capture()
                 self._exposure = self.ticks/proto.hz
             obs["exposure_s"] = np.array([self._exposure])
-            obs["images"] = {k: v.copy() for k, v in self._frames.items()}
+            obs["images"] = {k: v.copy() for k, v in self.cache.items()}
         return obs
 
     def reset(self, *, seed=None, options=None):
@@ -163,31 +172,35 @@ class Everyday:
         if self._done:
             raise RuntimeError("episode has ended")
         u = np.asarray(action, dtype=np.float64)
-        if not self._bounds.contains(u) or not np.isfinite(u).all():
-            raise ValueError("invalid action shape or bounds")
-        # Solve both targets before mutating either actuator. An invalid pose
-        # raises ReachError without advancing simulation time or the other arm.
         proto = self.protocol
-        commands = [a.command(self.d, x, proto.command) for a, x in
-                    zip(self.arms, np.split(u, len(self.arms)), strict=True)]
-        sampled = getattr(self.scene, "control_sampled", False)
-        self._metrics = advance(self.m, self.d, self.arms, commands,
-                                round(1./(proto.hz*DT)), observe=None if sampled else self.scene.measure,
-                                physics=self.physics, on_contact=getattr(self.scene, "on_contact", None))
-        if sampled:
-            self._metrics = self.scene.measure(self.m, self.d, 1./proto.hz)
-        self._validate()
-        self.ticks += 1
+        try:
+            commands = motion.commands(self.arms, self.d.ctrl, u, self._bounds, proto.command)
+        except motion.ReachError:
+            self.fault = "unreachable_pose"
+            self._metrics = dict(self._metrics, success=False)
+        else:
+            sampled = getattr(self.scene, "control_sampled", False)
+            self._metrics = motion.advance(
+                self.m, self.d, self.arms, commands, round(1./(proto.hz*DT)),
+                observe=None if sampled else self.scene.measure,
+                physics=self.physics, on_contact=getattr(self.scene, "on_contact", None))
+            if sampled:
+                self._metrics = self.scene.measure(self.m, self.d, 1./proto.hz)
+            self._validate()
+            self.ticks += 1
         self._states.append(self.d.qpos.copy())
         self._actions.append(u.copy())
         success = bool(self._metrics["success"])
-        timeout = self.ticks >= proto.horizon and not success
-        self._done = success or timeout
-        return self._observe(), float(success), success, timeout, {}
+        terminated = success or bool(self.fault)
+        timeout = self.ticks >= proto.horizon and not terminated
+        self._done = terminated or timeout
+        return self._observe(), float(success)-float(bool(self.fault)), terminated, timeout, {}
 
     def report(self):
         self._require(reset=True)
-        return plain(self._metrics)
+        return plain(dict(self._metrics, strict=bool(self._metrics["success"]), fault=self.fault,
+                          elapsed_s=self.ticks/self.protocol.hz, dt=DT,
+                          ticks=self.ticks*round(1./(self.protocol.hz*DT))))
 
     def specification(self):
         self._require()
@@ -197,22 +210,28 @@ class Everyday:
 
     def interface(self):
         self._require()
-        proto, box = self.protocol, self._bounds
-        calibration = signals.calibration(self.m, self.rig, self.arms, proto)
-        return Interface(self.task.task, self.task.arm, self.task.start, proto.hz,
-                         proto.horizon, proto.observation, proto.cameras,
-                         proto.command, proto.maximum_chunk,
-                         tuple(box.low.tolist()), tuple(box.high.tolist()), calibration,
-                         'both' if len(self.arms) == 2 else 'single')
+        return signals.interface(self.task.task, self.task.arm, self.protocol, self._bounds, self.arms, self.rig)
+
+    def forward(self, q, side=None):
+        """TCP position and rotation matrix in the policy frame for one arm."""
+        self._require()
+        return motion.forward(self.arms, q, side)
+
+    def render(self):
+        """Return the most recent policy exposure without advancing its clock."""
+        self._require(reset=True)
+        if not self.cache:
+            raise RuntimeError("RGB disabled")
+        return self.cache[self.protocol.cameras[0]].copy()
 
     def contact_trace(self):
         """Evaluator-only substep loads. No inferred contact in RGB observations."""
         self._require(reset=True)
         p = self.physics
-        if p is None or not p.logs:
+        if p is None or not self._actions:
             raise ValueError("no contact trace recorded")
         from .buds_load import checksum
-        values = np.stack(p.logs)
+        values = np.stack(p.logs) if p.logs else np.empty((0, len(p.head)))
         if (len(values) != self.ticks*round(1./(self.protocol.hz*DT))
                 or not np.isfinite(values).all()):
             raise FloatingPointError("incomplete or non-finite contact trace")
@@ -223,7 +242,7 @@ class Everyday:
     def save_trace(self, path):
         """Write evaluator-side states for the offline player. Never a policy observation."""
         self._require(reset=True)
-        if not self.ticks:
+        if not self._actions:
             raise ValueError("no action to replay")
         extra = {}
         if self.physics is not None:
@@ -233,7 +252,8 @@ class Everyday:
             np.savez_compressed(f, task=self.task.task, robot=self.task.arm,
                                 model_sha=self.manifest["model_sha"], seed=self.manifest["seed"],
                                 qpos=np.stack(self._states), actions=np.stack(self._actions),
-                                time=np.arange(self.ticks+1)/self.protocol.hz,
+                                time=np.minimum(np.arange(len(self._states)), self.ticks)/self.protocol.hz,
+                                fault=self.fault,
                                 version=VERSION, command=self.protocol.command, hz=self.protocol.hz, **extra)
 
     def _release(self):

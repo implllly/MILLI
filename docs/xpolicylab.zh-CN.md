@@ -110,7 +110,7 @@ bash milli verify-export runs/xpl-suite
 - `vision[相机].color` 为原始 HWC uint8 RGB。`head` 对应 `cam_head`。单臂腕部对应 `cam_wrist`，双臂为 `cam_left_wrist`、`cam_right_wrist`。AC-One 单侧控制时仅工作腕映射到 `cam_wrist`，另一侧若可见则保留侧别。缺失视角不补图。可在评测计划中用 `input_cameras` 选定原始机位。
 - 按 `control_hand` 和接口宽度确定单臂或双臂。单臂用 `milli_single6` 或 `milli_single7`，双臂用 `milli_dual6` 或 `milli_dual7`，数字为每臂关节数。三路图像不代表双臂控制。双臂字段加 `left_`、`right_` 前缀，先左后右。
 - `--action joint` 对应 `action_type=joint`，每臂按 `arm_joint_state` 绝对角度（弧度）、`ee_joint_state` 总开口（米）排列。夹爪值不做归一化或电机角换算。
-- `--action pose_base` 对应 `action_type=ee`，每臂为 `ee_pose` 与总开口。位置单位为米。XPolicyLab 的四元数为 wxyz，MILLI 为 xyzw。工业使用机器人基座系，生活使用环境世界系，不额外变换坐标系。
+- `--action pose_base` 对应 `action_type=ee`，每臂为 `ee_pose` 与总开口。位置单位为米。XPolicyLab 的四元数为 wxyz，MILLI 为 xyzw。两个任务域均使用当前机械臂的固定基座系。
 - 接收动作字典序列或二维数值数组。空块、字段缺失、维度错误、非有限数、非单位四元数及越界动作都会终止本轮。模型需要在服务端完成反归一化。使用绝对动作目标。批量 RPC 由 deploy.yml 控制，也可选择受信任的本地 deploy.py 循环。
 
 ## ACT 数据、训练与闭环评测

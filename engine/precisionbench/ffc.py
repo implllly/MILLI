@@ -1,14 +1,15 @@
 """Two independent AC-One servos. Neither a fixture axis nor a clip command is exposed."""
 from types import SimpleNamespace
 from dataclasses import asdict
-import hashlib,copy,json
+import copy
 import gymnasium as gym
 from gymnasium import spaces
 import numpy as np
+from engine.milli_robots.motion import ReachError
 import mujoco as mj
-from .servo import Servo
-from .ethernet import free,bound,aspose
-from .adapters import System
+from engine.milli_robots.signals import bounds, plain, vector_obs
+from .servo import Servo, paired_plan, active_arms
+from .ethernet import free,aspose
 from .core import snapshot,hash_array
 
 FFC='electronics.ffc.flip_lock/v1'
@@ -16,12 +17,7 @@ FFC='electronics.ffc.flip_lock/v1'
 def decode(u):
     from .servo import public
     return np.r_[public(u[:8]),public(u[8:16])]
-def both(servos,ctrl,action):
-    # Solve BOTH pose plans before applying either. IK uses separate MjData scratch buffers.
-    u,v=np.split(action,2)
-    l,r=[servo.plan(ctrl,delta)for servo,delta in zip(servos,(u,v))]
-    if len(l)!=len(r)or any(x[1]!=y[1]for x,y in zip(l,r)):raise RuntimeError('servo clocks disagree')
-    return [(np.r_[x,y],t)for (x,t),(y,_)in zip(l,r)]
+
 def home(c,survey,seed):
     from flexlock.bench import motions,Policy,parts,raw_input,blend
     p=Policy(**parts('nominal')[1]);rng=np.random.default_rng(np.random.SeedSequence([seed,188,235]))
@@ -38,7 +34,7 @@ class DualFFC(gym.Env):
         from flexlock.bench import TEXT
         p=self.protocol=protocol.validate()
         if arm!='ac':raise ValueError('requires AC-One with both accessory tools')
-        if p.horizon>15*p.hz or p.command=='policy_local':raise ValueError('unsupported FFC protocol')
+        if p.horizon>15*p.hz:raise ValueError('unsupported FFC protocol')
         if p.reward=='privileged_dense'and p.observation!='state':raise ValueError('no dense reward hints')
         if set(p.cameras)-{'head','left_wrist','right_wrist'}:raise ValueError('must use an onboard camera')
         self.task=FFC;self.arm=arm;self.layout=layout;self.precision=precision;self.variant=variant;self.n=12
@@ -65,17 +61,11 @@ class DualFFC(gym.Env):
         self.witness=Watch(s)
         self.servos=[Servo(SimpleNamespace(m=m,a=i,tip=side+'_tcp',d=s.d),self.protocol) for i,side in [(0,'left'),(8,'right')]]
         self.period=self.servos[0].period
-        self.action_space=bound(np.concatenate([g.action_space.low for g in self.servos]),np.concatenate([g.action_space.high for g in self.servos]))
+        self.action_space = bounds(active_arms(self), self.protocol.command)
         self.clone=copy.copy(s);self.clone.d=mj.MjData(m)
     def sensor_contract(self,wrist='both'):
-        from flexlock.bench import TOOLS,CAM_TAG
-        if wrist not in ('both','left_wrist','right_wrist'):raise ValueError('dual contract')
-        systems=[x.contract(wrist,self.task,TOOLS)for x in self.servos]
-        c=self.c
-        data=[systems[0].calibration_sha256,systems[1].calibration_sha256,c.spread,c.back,c.side,c.other,c.hl,c.hr,c.saddle,c.rubber,c.impedance,c.mu]
-        sha=hashlib.sha256(json.dumps(data).encode()).hexdigest()
-        return System('ac',self.protocol.command,self.protocol.hz,systems[0].joints+systems[1].joints,wrist,sha,CAM_TAG,
-                      'left then right, '+systems[0].units,self.task)
+        from .adapters import system
+        return system(self, wrist)
     def specification(self):
         return dict(task=FFC,protocol=asdict(self.protocol),options=dict(arm=self.arm,precision=self.precision,layout=self.layout,variant=self.variant))
     def _advance(self,u,n):
@@ -105,13 +95,11 @@ class DualFFC(gym.Env):
     def _observe(self):
         p=self.protocol;s=self.a;d=s.d;o=dict(instruction=self.text,time_s=np.array([d.time-self.t0]))
         if p.has_rgb:
-            if not self.cache or self.idx%p.stride==0:
+            if not self.cache or (self.idx%p.stride == 0 and self.fault != 'unreachable_pose'):
                 self.cache=self._capture();self.stamp=o['time_s'].copy()
             o.update(images=self.cache,exposure_s=self.stamp)
         if p.observation!='rgb':
-            l,r=[g.sense(d)for g in self.servos]
-            o.update({k:np.concatenate([l[k],r[k]])for k in l})
-            o['finger_q']=d.qpos[[6,7,14,15]]
+            o.update(vector_obs(active_arms(self), d))
         if p.observation=='state':
             q=d.qpos[s.index:s.index+7];base=self.servos[0].base
             springs=np.zeros(12)
@@ -138,8 +126,8 @@ class DualFFC(gym.Env):
         if self.ended:raise RuntimeError('episode ended')
         u=np.array(action,dtype=np.float64,copy=True)
         if not self.action_space.contains(u) or not np.isfinite(u).all():raise ValueError('bimanual action')
-        try:cmd=both(self.servos,self.a.d.ctrl,u)
-        except ArithmeticError:cmd=[];self.fault='unreachable_pose'
+        try:cmd=paired_plan(self, u)
+        except ReachError:cmd=[];self.fault='unreachable_pose'
         for q,n in cmd:self._advance(q,n)
         self.idx+=1;p=self.protocol
         term=bool(self.fault);trunc=self.idx>=p.horizon and not term
@@ -162,4 +150,4 @@ class DualFFC(gym.Env):
         return out
     def report(self):
         if not self.ended or self.last is None:raise RuntimeError('score is sealed until episode ends')
-        return copy.deepcopy(self.last)
+        return plain(self.last)

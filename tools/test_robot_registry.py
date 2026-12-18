@@ -5,12 +5,15 @@ import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import milli_sim
 from engine import milli_robots as robots
 from milli_eval import dimensions
+from scorecard import unified
+from scorecard.schedule import DEFAULTS
 from tools import xpl_tasks
 
 ROOT = Path(robots.__file__).parent / "models"
@@ -72,9 +75,14 @@ class Registry(unittest.TestCase):
             source = robots.resolve("piper")
             root, files, chains, mounts = source.adapter().build(source)
             self.assertFalse(files)
+            # Windows generates engine-relative mesh paths for bundled assets.
+            # The XML fixture lives outside that tree and must own its files.
+            compiler = root.find("compiler")
+            shutil.copytree(Path(compiler.get("meshdir")).resolve(), folder/"meshes")
+            compiler.set("meshdir", "meshes")
             ET.ElementTree(root).write(folder/"model.xml", encoding="utf-8")
             cfg = dict(standby=source.standby, effort=source.effort, everyday=["life/lens"],
-                       industrial=[1], backend="rj45", options=dict(
+                       options=dict(
                            chains=[asdict(c) for c in chains], mounts={k: v[0] for k, v in mounts.items()}))
             (folder/"robot.json").write_text(json.dumps(cfg))
             additions = robots.discover(Path(tmp))
@@ -82,49 +90,66 @@ class Registry(unittest.TestCase):
                 self.assertEqual(len(wc.schedule()), 934)
                 entries = xpl_tasks.registry()
                 self.assertEqual({k for k, t in entries.items() if "test_rig" in t["robots"]},
-                                 {"rj45", "lens"})
-                self.assertEqual(entries["rj45"]["env_cfg_by_robot"]["test_rig"], "milli_single6")
+                                 {"lens"})
+                self.assertEqual(entries["lens"]["env_cfg_by_robot"]["test_rig"], "milli_single6")
                 with self.assertRaises(ValueError):
                     life("life/binder", "test_rig")
                 with self.assertRaises(ValueError):
-                    task(2, "test_rig")
-                for case in (life("life/lens", "test_rig"), task(1, "test_rig")):
-                    env = case.open("proprio", "joint", horizon=1)
-                    try:
-                        first, _ = env.reset(seed=42)
-                        self.assertEqual(env.interface().arm, "test_rig")
-                        last, _, _, cut, _ = env.step(hold(first))
-                        self.assertTrue(cut and env.observation_space.contains(last))
-                        self.assertTrue(env.report())
-                    finally:
-                        env.close()
+                    task(1, "test_rig")
+                env = life("life/lens", "test_rig").open("proprio", "joint", horizon=1)
+                try:
+                    first, _ = env.reset(seed=42)
+                    self.assertEqual(env.interface().arm, "test_rig")
+                    last, _, _, cut, _ = env.step(hold(first))
+                    self.assertTrue(cut and env.observation_space.contains(last))
+                    self.assertTrue(env.report())
+                finally:
+                    env.close()
+                digest = robots.robot_digest("test_rig")
+                asset = next((folder/"meshes").rglob("*.obj"))
+                with asset.open("ab") as stream:
+                    stream.write(b"\n")
+                self.assertNotEqual(digest, robots.robot_digest("test_rig"))
+            cfg.update(industrial=[1])
+            (folder/"robot.json").write_text(json.dumps(cfg))
+            with self.assertRaisesRegex(ValueError, "industrial mount"):
+                robots.discover(Path(tmp))
 
-    def test_same_rigs_in_registered_industrial_scene(self):
+    def test_industrial_inventory(self):
         with milli_sim.session():
             from milli_layouts import task
-            from precisionbench.catalog import hold
-            for robot in robots.MODELS.values():
-                if not robot.enabled or robot.options.get("optional"):
-                    continue
-                probe = replace(robot, industrial=(1,), backend="rj45")
-                with self.subTest(robot=robot.key), selected({**robots.MODELS, robot.key: probe}):
-                    env = task(1, robot.key).open("proprio", horizon=1)
-                    try:
-                        obs, _ = env.reset(seed=42)
-                        self.assertEqual(env.native.rig.keys, robot.cameras)
-                        self.assertEqual(len(env.interface().low), robot.dof + 1)
-                        state, _, _, cut, _ = env.step(hold(obs))
-                        self.assertTrue(cut and env.observation_space.contains(state))
-                        self.assertIs(env.report()["strict"], False)
-                    finally:
-                        env.close()
+            pairs = [(i, key) for i in range(1, 34) for key in robots.available("industrial", i)]
+            self.assertEqual(len(pairs), 45)
+            for number, key in pairs:
+                with self.subTest(number=number, robot=key):
+                    robot = robots.resolve(key)
+                    case = task(number, key)
+                    protocol = case.protocol(dict(observation="rgb_proprio", horizon=1))
+                    self.assertEqual(protocol.cameras, robot.cameras)
 
-    def test_legacy_rules_are_version_bound(self):
-        from milli_eval.registry_compat import PRE_REGISTRY, accepts_rules
-        self.assertTrue(accepts_rules(PRE_REGISTRY))
-        self.assertFalse(accepts_rules("0"*64))
-        with selected({k: s for k, s in robots.MODELS.items() if k != "piper"}):
-            self.assertFalse(accepts_rules(PRE_REGISTRY))
+    def test_plan_binds_effective_robot(self):
+        robot = robots.resolve("ac")
+        changed = replace(robot, effort=(robot.effort[0]-1, *robot.effort[1:]))
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"plan"
+            args = SimpleNamespace(arm=robot.key, seed=42, task=["1", "lens"], domain=None,
+                                   capability=None, episodes=1, profile=None, output=path)
+            saved = unified.save_plan(args, DEFAULTS)
+            self.assertEqual(saved["robot_sha256"], robots.robot_digest(robot.key))
+            with selected({**robots.MODELS, robot.key: changed}):
+                self.assertNotEqual(saved["robot_sha256"], robots.robot_digest(robot.key))
+                with self.assertRaisesRegex(ValueError, "robot model"):
+                    unified.open_plan(path)
+
+    def test_old_task_selector_is_rejected(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"piper"
+            path.mkdir()
+            data = json.loads((ROOT/"piper"/"robot.json").read_bytes())
+            data["backend"] = "rj45"
+            (path/"robot.json").write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "unknown fields"):
+                robots.discover(Path(tmp))
 
     def test_invalid_config(self):
         with TemporaryDirectory() as tmp:

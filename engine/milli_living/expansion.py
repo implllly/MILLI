@@ -95,7 +95,7 @@ def catalog(seed=None):
         raise RuntimeError("household catalog and scene registry disagree")
     if seed is not None:
         seed = check_seed(seed)
-        from .env import plain
+        from engine.milli_robots.signals import plain
 
     from .domestic_reference import EXAMPLE_SEEDS, FAULTS, PLANS
 

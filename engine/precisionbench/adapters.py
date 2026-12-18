@@ -4,8 +4,8 @@ https://github.com/Physical-Intelligence/openpi/blob/main/examples/libero/main.p
 The workspace and gripper calibration are explicitly not LIBERO-compatible trajectories.
 """
 from __future__ import annotations
-from dataclasses import dataclass,asdict
-import hashlib,json
+from dataclasses import dataclass
+from engine.milli_robots.protocol import INTERFACE_VERSION
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 from PIL import Image,ImageOps
@@ -19,39 +19,29 @@ class System:
     joints:tuple
     wrist:str
     calibration_sha256:str
-    calibration_type:str='rj-body-v1'
+    calibration_type:str=INTERFACE_VERSION
     units:str='m/rad/m'
     task:str='industrial.rj45.port5/v1'
-def describe(env,wrist):
-    """Hash the arm, sensor registration, unit conventions and joint order, never the target pose."""
-    if hasattr(env,'servos') and len(env.servos)>1:raise ValueError('use bimanual.dual_contract for coordinated arms')
-    from robot_views import AC_VIEWS, wrist_for
-    if env.protocol.observation!='rgb_proprio':raise ValueError('expected state and RGB images')
-    if wrist != wrist_for(env):raise ValueError('wrist does not match the controlled joints')
-    views = env.protocol.cameras
-    if set(views) != {'head',wrist} and not (env.arm=='ac' and views==AC_VIEWS):
-        raise ValueError('expected the mounted camera rig or a legacy active pair')
-    if env.protocol.command=='policy_local':raise ValueError('privileged control not supported')
-    if hasattr(env,'sensor_contract'):return env.sensor_contract(wrist)
-    m=env.a.m;n=env.n
-    names=tuple(m.joint(i).name for i in range(n+2))
-    val={'robot':env.arm,'rate':env.protocol.hz,'command':env.protocol.command,
-         'joints':names,'limits':m.jnt_range[:n+2].tolist(),'axes':m.jnt_axis[:n+2].tolist(),
-         'jaw_sign':env.a.r.spec.sign,'tcp':list(env.a.r.spec.tcp),'orientation':env.a.r.fixed.tolist(),
-         'camera_order':list(env.protocol.cameras),'width':env.protocol.width,
-         'sensors':[dict(link=m.body(int(m.cam_bodyid[i])).name,pos=m.cam_pos[i].tolist(),quat=m.cam_quat[i].tolist(),
-                      fovy=float(m.cam_fovy[i]),intrinsic=m.cam_intrinsic[i].tolist(),size=m.cam_sensorsize[i].tolist())
-                      for i in [m.camera(k).id for k in views]]}
-    if env.arm=='ac':
-        from ethernet.export import CAMERAS
-        if 'left_wrist' in views:
-            from ac_compare.front import optics
-            val['intrinsics']={k: v for k, v in optics().items() if k in views}
-        else:val['intrinsics']=CAMERAS
-    # This represents a fixed mast. Never infer hardware compatibility from a matching joint count.
-    digest=hashlib.sha256(json.dumps(val,sort_keys=True).encode()).hexdigest()
-    units={'delta_base':'m/rad/m','delta_tool':'m/rad/m','joint':'rad/m','pose_base':'m/xyzw/m'}[env.protocol.command]
-    return System(env.arm,env.protocol.command,env.protocol.hz,names,wrist,digest,units=units,task=env.specification()['task'])
+def system(env, wrist):
+    from .servo import active_arms
+    from engine.milli_robots.signals import interface
+    p = env.protocol
+    task = env.specification()["task"]
+    port = interface(task, env.arm, p, env.action_space, active_arms(env),
+                     getattr(env.a, "onboard", None))
+    cal = port.calibration
+    if wrist != cal["wrist"]:
+        raise ValueError("wrist does not match the controlled joints")
+    return System(env.arm, p.command, p.hz, tuple(cal["joints"]), wrist,
+                  cal["calibration_sha256"], port.version, cal["units"], task)
+
+
+def describe(env, wrist):
+    if env.protocol.observation != "rgb_proprio" or wrist == "both":
+        raise ValueError("expected a single arm with RGB and proprioception")
+    return system(env, wrist)
+
+
 def letterbox(im,size):
     if type(im)!=np.ndarray or im.ndim!=3 or im.shape[2]!=3 or im.dtype!=np.uint8:raise ValueError('RGB uint8 required')
     p=ImageOps.pad(Image.fromarray(im),(size,size),method=Image.Resampling.LANCZOS,color=(0,0,0),centering=(.5,.5))

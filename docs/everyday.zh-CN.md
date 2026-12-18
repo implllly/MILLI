@@ -6,7 +6,7 @@
 
 [![仿真回放。上排从左至右为安装镜头、放回耳机、装活页，下排为补订书钉、拉合拉链、装回滤网。](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head)
 
-[统一五维评测](evaluation.zh-CN.md#63-项任务的统一五维评测)纳入全部 30 项生活任务。原有 `everyday-1` 接口保留。六个新任务均接受六种本体，共 36 个任务与本体组合。原有 [33 项工业任务](tasks.md)、固定档案、评分表和历史相机输入保持原样。工业任务的[随机评测](random-layouts.zh-CN.md)默认启用全部机载相机。
+全部 30 项 Everyday 任务和 [33 项 Industrial 任务](tasks.md) 使用[同一套机器人接口](robot-interface.zh-CN.md)及[统一五维评测](evaluation.zh-CN.md#63-项任务的统一五维评测)。Everyday 的 6 款本体共支持 180 个任务与机器人组合。
 
 本版将耳机任务更新为第二代 AirPods Pro（USB-C），评分和旧记录不可直接比较。[查看双向力曲线、CSV 模板和拟合方法](airpods-pro.zh-CN.md)。默认力学参数为仿真假设。
 
@@ -108,7 +108,7 @@ def evaluate(make_policy, seed=None):
 - `test` 和 `views` 省略 `--seed` 即新抽布局。`reset(seed=n)` 复现同一版本、任务、本体和种子。工程示例 `demo` 默认种子为 4。用一个进程运行一个环境，进入上下文前先解析输出路径。
 - `rgb` 只给指令、时钟、曝光时间与机载图。`rgb_proprio` 再给本体状态和目标。`proprio` 不给图，`state` 另给特权几何量。种子、布局、评分和 `trace.npz` 仅供评测端使用。
 - 默认 20 Hz、320 × 240、每步一次同步曝光。`--stride N` 在其余步复用最近一组图，`exposure_s` 标明曝光时间。控制频率可选 5、10、20、25、40、50、100、200、500 Hz。仿真以 2 kHz 积分，关节目标以 500 Hz 线性过渡。频率均按仿真时间计算。
-- 每臂一个动作块，末项始终是**绝对夹爪开口，单位米**。`joint` 为各关节角（弧度）。`pose_base` 为世界坐标的 XYZ（米）和单位四元数 XYZW。`delta_base` 与 `delta_tool` 为相对于上个目标的位移（米）及旋转向量（弧度），分别在世界系和工具系表达。世界系 X 向前、Y 向左、Z 向上。精确界限见 `port.low` 和 `port.high`。目标越界或逆解失败会报错，两臂均不前进。
+- 每臂动作的最后一项是绝对夹爪开口，单位为米。关节角用弧度。绝对位姿使用对应机械臂的固定基座系，四元数按 xyzw 排列。增量指令相对于上一目标，分别使用基座轴或工具轴。越界或非法输入抛出 ValueError，合法但不可达的目标会以 unreachable_pose 结束本轮，两臂均不前进。
 - 成功时返回奖励 1 并终止，其他步为 0，到时截断。`episode.npz` 保存动作与观测摘要，`--record` 另外保存 `observations.h5`。`audit` 重做动力学，`--with-images` 还会重绘并比较像素摘要。`trace.npz` 为回放单独保存广义位置。
 
 ## 评测后看视频

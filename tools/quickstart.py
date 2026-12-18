@@ -3,7 +3,6 @@ import argparse
 from hashlib import sha256
 import tempfile
 import json
-import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -12,8 +11,7 @@ from milli_sim import RGB_PYTHON, ROOT, session
 
 
 def run_cli(*args):
-    from engine.visual_profile import stamp
-    entry = "tools/registered_visual.py" if stamp() else "runner/milli.py"
+    entry = "runner/milli.py"
     subprocess.run([sys.executable, str(ROOT / entry), *map(str, args)], check=True)
 
 
@@ -86,7 +84,6 @@ def demo(args):
     data = ROOT / "runner/examples"
     item = json.loads((data / "examples.json").read_text())[key]
     tape = data / item["archive"]
-    original = args.number == 5
     output = args.directory.resolve()
     if output.exists():
         raise FileExistsError("Choose an unused demo directory: " + str(output))
@@ -97,28 +94,21 @@ def demo(args):
             raise ValueError("Reference file changed: " + entry)
     with np.load(tape, allow_pickle=False) as f:
         report = json.loads(str(f["report"]))
-        reward = f["rewards"][-1]
-    mode = args.mode
-    if mode == "auto":
-        mode = "archive" if sys.platform == "linux" and platform.machine() == "x86_64" else "native"
-    print(f"Replaying {report['steps']} commands for {item['task']} ({mode}).", flush=True)
+    from engine.milli_robots.protocol import CONTROL_HZ
+    if report["config"]["protocol"]["hz"] not in CONTROL_HZ:
+        raise ValueError("This tape uses a retired clock. Inspect its metadata with milli example "
+                         + str(args.number) + " --json.")
+    print(f"Running {report['steps']} reference targets for {item['task']} on the current robot.", flush=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix="milli-demo-") as folder:
         local = Path(folder) / "episode.npz"
-        with session(legacy_instruction=original):
-            import precisionbench as pb
-            if mode == "native":
-                from native_reference import execute
-                report, reward, verified, comparison = execute(tape, local)
-            else:
-                verified = pb.replay(tape)
-        result = dict(reference=key, task=item["task"], seed=report["seed"], mode=mode,
-                      replay=verified, **milli.result(report, reward))
-        if mode == "native":
-            result["compared_to_archive"] = comparison
+        with session():
+            from native_reference import execute
+            report, reward, verified, comparison = execute(tape, local)
+        result = dict(reference=key, task=item["task"], seed=report["seed"], mode="native",
+                      replay=verified, compared_to_archive=comparison, **milli.result(report, reward))
         output.mkdir(exist_ok=False)
-        if mode == "native":
-            local.replace(output / local.name)
+        local.replace(output / local.name)
         (output / "verdict.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     print("Historical fixed-action replay. Excluded from policy scores.")
@@ -130,9 +120,6 @@ def main():
     d = actions.add_parser("demo", help="replay an archived AC-One action sequence")
     d.add_argument("directory", type=Path)
     d.add_argument("--number", type=int, choices=range(1,34), default=31)
-    d.add_argument("--mode", choices=("auto", "archive", "native"), default="auto",
-                   help="archive audits every bit of the Linux record; native runs the commands, "
-                        "audits a fresh trace and compares to the archive. Auto uses native on macOS, Linux ARM64 and Windows.")
     d.set_defaults(func=demo)
     r = actions.add_parser("render", help="run a one-action camera probe and export RGB PNGs")
     r.add_argument("directory", type=Path)

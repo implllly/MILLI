@@ -38,7 +38,8 @@ def capture(layout,path,dest):
         x,_=e.reset(seed=seed)
         a=e.a;v=a.m;d=a.d;r=a.r
         u,origin,rot=prefix(path,a.c,e.base)
-        assert [v.actuator(i).name for i in range(v.nu)]==['left_j'+str(j)for j in range(1,7)]+['left_finger1','left_finger2']
+        assert [v.actuator(i).name for i in range(v.nu)]==['target/'+v.joint(i).name for i in range(8)]
+        assert v.joint(0).name=='left_j1'
         assert {v.cam(j).name for j in range(v.ncam)}==set(VIEWS) and v.nq==80 and v.ngeom==187
         assert origin['seed']==seed and abs(v.opt.timestep-2.5e-5)<1.e-14
         assert not e.ended and e.idx==0 and not a.contacts()

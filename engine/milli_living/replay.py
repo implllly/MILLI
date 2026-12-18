@@ -22,13 +22,18 @@ def review_pose(eye, target, focal_mm=52.):
 def read_trace(filename):
     with np.load(Path(filename), allow_pickle=False) as z:
         data = {k: z[k] for k in ("qpos", "time", "actions", "model_sha", "task", "robot", "seed",
-                               "version", "command", "hz")}
+                               "version", "command", "hz", "fault")}
         if "contact_profile" in z:
             import json
             data["contact_profile"] = json.loads(str(z["contact_profile"]))
     n = len(data["time"])
+    fault, hz = str(data["fault"]), int(data["hz"])
+    # A rejected command has a terminal observation, but no integration interval.
+    stop = n-1-int(bool(fault))
     if (n < 2 or data["qpos"].ndim != 2 or len(data["qpos"]) != n or
-            len(data["actions"]) != n-1 or not np.all(np.diff(data["time"]) > 0) or
+            len(data["actions"]) != n-1 or fault not in ("", "unreachable_pose") or hz <= 0 or
+            not np.array_equal(data["time"], np.minimum(np.arange(n), stop)/hz) or
+            (fault and not np.array_equal(data["qpos"][-1], data["qpos"][-2])) or
             not all(np.isfinite(data[k]).all() for k in ("qpos", "time", "actions"))):
         raise ValueError("invalid or incomplete episode")
     return data
@@ -67,10 +72,11 @@ class Player:
         if w % 8:
             raise ValueError("video width must be a multiple of eight")
         t = self.trace["time"]
-        n = max(1, round(t[-1]*fps))
+        n = max(int(t[-1] > 0), round(t[-1]*fps))
         # Every frame corresponds to an integrated state, including both endpoints.
         # No synthesis or interpolation through contact.
-        ids = np.rint(np.linspace(0, len(t)-1, n+1)).astype(int)
+        last = len(t)-1-int(bool(str(self.trace["fault"])))
+        ids = np.rint(np.linspace(0, last, n+1)).astype(int)
         with movie(dest, w, fps) as append:
             for i, k in enumerate(ids):
                 append(self.frame(k))
@@ -97,8 +103,7 @@ def play(path, view="review", width=640, samples=12, threads=2):
         n = len(trace["actions"])
         if (str(trace["model_sha"]) != env.manifest["model_sha"] or
                 trace["qpos"].shape != (n+1, env.m.nq) or
-                trace["actions"].shape != (n, *env.action_space.shape) or
-                not np.array_equal(trace["time"], np.arange(n+1)/env.protocol.hz)):
+                trace["actions"].shape != (n, *env.action_space.shape)):
             raise ValueError("trace and model do not agree")
         v = Renderer(env.m, case.arm, env.scene, width, samples, threads, film=True)
         yield Player(trace, env, view, v)

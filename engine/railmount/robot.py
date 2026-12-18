@@ -51,7 +51,7 @@ class Panel:
         c=self.c;pt=c.world(c.tcp_local(u))
         mat=c.R@angle(u[3]+c.cant)@np.diag([1.,-1.,-1.]if c.reverse else[-1.,1.,-1.])
         q=solve(pt,c.hand,math.radians(c.yaw-180.*c.reverse),u[4])[:6]if prev is None else prev[self.a:self.a+6]
-        q=pack(self.ik.solve(pt*.001-self.ik.base,mat,q),u[4]*.001)
+        q=pack(self.ik.solve_fixture(pt*.001-self.ik.base,mat,q),u[4]*.001)
         ctrl=np.r_[q,self.idle]if self.a==0 else np.r_[self.idle,q]
         if np.any(ctrl<self.m.actuator_ctrlrange[:,0])or np.any(ctrl>self.m.actuator_ctrlrange[:,1]):raise ValueError(('servo range',ctrl.round(4)))
         return ctrl

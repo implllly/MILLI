@@ -1,18 +1,18 @@
-"""Observation boundary for the public MILLI-Grus 1.0 Interface."""
+"""Validate the public milli.robot/1 envelope before starting a policy."""
 
 from dataclasses import asdict
-from pathlib import Path
-import re
+import hashlib
+import json
 
 import numpy as np
 
 from .wire import decode, encode, require
 
-MOUNTS = decode(Path(__file__).with_name('mounts.json').read_bytes())
-PORT_KEYS = set('arm action profile task start hz cameras chunk low high calibration horizon control_hand'.split())
-MATCH_KEYS = set('task arm start action hz cameras profile dim'.split())
-CAL_KEYS = set('arm command rate joints wrist calibration_sha256 calibration_type units task'.split())
-PROPRIO = set('q dq tcp gripper target_q target_gripper'.split())
+PORT_KEYS = set("arm action profile task start hz cameras chunk low high calibration horizon "
+                "control_hand version robot task_id mounted_sides active_sides".split())
+MATCH_KEYS = set("version task arm start action hz cameras profile dim control_hand".split())
+CAL_KEYS = set("frame joints sides wrist tcp gap_m units cameras calibration_sha256 robot_sha256".split())
+PROPRIO = set("q dq tcp gripper target_q target_gripper finger_q".split())
 PRIV = set(
     """plug socket latch_rad leaf_rad actor_input
 screw key fixture feed rack free_velocity cable lid spring_deflection
@@ -24,65 +24,54 @@ ferrule port tray wire_end terminal_motion gate_centres nodes angles angular_rat
 
 
 def public(port):
+    from engine.milli_robots.protocol import COMMANDS, CONTROL_HZ, OBSERVATIONS
+
     p = decode(encode(asdict(port)))
     require(set(p) == PORT_KEYS, 'unsupported Interface')
     mode = p['profile']
-    require(mode in ('rgb', 'rgb_proprio', 'proprio', 'state'), 'profile')
-    require(p['action'] in ('delta_base', 'delta_tool', 'joint', 'pose_base'), 'unknown command')
-    require(1 <= p['chunk'] <= 64 and p['hz'] > 0 and p['horizon'] > 0, 'clock')
+    require(mode in OBSERVATIONS, 'profile')
+    require(p['action'] in COMMANDS, 'unknown command')
+    require(all(type(p[k]) is int for k in ('chunk', 'hz', 'horizon')) and
+            1 <= p['chunk'] <= 64 and p['hz'] in CONTROL_HZ and p['horizon'] > 0, 'clock')
     lo, hi = np.asarray(p['low']), np.asarray(p['high'])
     require(lo.shape == hi.shape and lo.ndim == 1 and 1 <= lo.size <= 64 and np.all(lo <= hi), 'limits')
-    cams = p['cameras']
-    options = [
-        c for task, arm, start, c in MOUNTS if [task, arm, start] == [p['task'], p['arm'], p['start']]
-    ]
-    # A deliberately requested legacy active pair is only valid on its own
-    # chain. Mounted runs always use the full registration above.
-    if (p['arm'] == 'ac' and p['control_hand'] in ('left', 'right') and
-            ['head', 'left_wrist', 'right_wrist'] in options):
-        options.append(['head', p['control_hand'] + '_wrist'])
-    require(
-        options and (cams in options if mode.startswith('rgb') else cams == []),
-        'unregistered sensors, task, arm or start',
-    )
-    hand = p['control_hand']
-    if p['arm'] == 'ac':
-        require(hand in ('left', 'right', 'both'), 'invalid AC-One control hand')
-        blocks = 2 if hand == 'both' else 1
-        require(lo.size == blocks * (8 if p['action'] == 'pose_base' else 7),
-                'control hand or action width')
-    else:
-        require(hand == 'single', 'unexpected hand selection')
-    c = p['calibration']
-    if mode == 'rgb_proprio':
-        require(isinstance(c, dict) and set(c) == CAL_KEYS, 'calibration fields')
-        require(
-            c['arm'] == p['arm']
-            and c['task'] == p['task']
-            and c['command'] == p['action']
-            and c['rate'] == p['hz'],
-            'incompatible calibration',
-        )
-        wrist = cams[1] if hand == 'single' else ('both' if hand == 'both' else hand + '_wrist')
-        require(c['wrist'] == wrist, 'wrist and action chain differ')
-        if p['arm'] == 'ac':
-            sides = ('left', 'right') if hand == 'both' else (hand,)
-            require(len(c['joints']) == 8 * len(sides) and
-                    all(c['joints'][8*i] == side + '_j1' for i, side in enumerate(sides)),
-                    'AC-One joint registration')
-        require(re.fullmatch('[a-f0-9]{64}', c['calibration_sha256']), 'calibration hash')
-    else:
-        require(c is None, 'unexpected calibration')
+    from engine.milli_robots import resolve, robot_digest
+    from engine.milli_robots.signals import VERSION, task_id
+    from milli_eval.dimensions import catalog
+
+    require(p["version"] == VERSION and p["robot"] == p["arm"] and p["task_id"] in catalog()
+            and task_id(p["task"]) == p["task_id"], "unregistered task or protocol")
+    spec = catalog()[p["task_id"]]
+    robot = resolve(p["arm"], spec["domain"], spec["native_id"])
+    mounted = ["left", "right"] if robot.dual else ["right"]
+    sides = p["active_sides"]
+    require(p["mounted_sides"] == mounted and sides and
+            sides == [v for v in mounted if v in sides], "invalid active chains")
+    hand = ("both" if len(sides) == 2 else sides[0]) if robot.dual else "single"
+    require(hand == p["control_hand"], "control hand mismatch")
+    width = dict(joint=robot.dof+1, pose_base=8, delta_base=7, delta_tool=7)[p["action"]]
+    require(lo.size == len(sides)*width, "control hand or action width")
+    cams = p["cameras"]
+    require(bool(cams) == mode.startswith("rgb") and len(set(cams)) == len(cams)
+            and set(cams) <= set(robot.cameras), "unregistered sensors")
+    c = p["calibration"]
+    require(isinstance(c, dict) and set(c) == CAL_KEYS, "calibration fields")
+    require(c["robot_sha256"] == robot_digest(robot.key) and c["sides"] == sides
+            and len(c["joints"]) == (robot.dof+2)*len(sides)
+            and len(c["gap_m"]) == len(c["tcp"]) == len(sides)
+            and set(cams) <= set(c["cameras"]) <= set(robot.cameras), "incompatible calibration")
+    require(c["wrist"] == ("wrist" if hand == "single" else "both" if hand == "both"
+                           else hand+"_wrist"), "wrist and action chain differ")
+    payload = {k: v for k, v in c.items() if k != "calibration_sha256"}
+    digest = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    require(digest == c["calibration_sha256"], "calibration hash")
     return p
 
 
 def signature(p):
     result = {k: p[k] for k in sorted(MATCH_KEYS - {'dim'})}
     result['dim'] = len(p['low'])
-    if p['arm'] == 'ac':
-        result['control_hand'] = p['control_hand']
-    if p['calibration'] is not None:
-        result['calibration_sha256'] = p['calibration']['calibration_sha256']
+    result['calibration_sha256'] = p['calibration']['calibration_sha256']
     return result
 
 
@@ -103,7 +92,9 @@ def match(p, cfg):
     require(isinstance(cfg.get('settings', {}), dict), 'model settings')
     if p['cameras']:
         require(
-            type(cfg.get('width')) is int and 64 <= cfg['width'] <= 2048 and cfg['width'] % 16 == 0,
+            type(cfg.get('width')) is int and 96 <= cfg['width'] <= 2048 and cfg['width'] % 16 == 0
+            and all(p['calibration']['cameras'][name]['size_wh'] == [cfg['width'], cfg['width']*3//4]
+                    for name in p['cameras']),
             'image width',
         )
     else:
@@ -117,11 +108,8 @@ def packet(p, width, o, skill):
     optional = set()
     if mode != 'rgb':
         required |= PROPRIO
-        optional.add('finger_q')
-    if mode == 'rgb_proprio':
-        required.add('finger_q')
     if mode == 'state':
-        optional |= PRIV
+        optional |= PRIV | {'qpos', 'qvel', 'body_xyz', 'body_xyzw'}
     if p['cameras']:
         required |= {'images', 'exposure_s'}
     require(required <= set(o) <= required | optional, 'observation fields outside declared profile')
@@ -133,7 +121,7 @@ def packet(p, width, o, skill):
             continue
         require(
             isinstance(v, np.ndarray)
-            and v.ndim == 1
+            and (v.ndim == 1 or (mode == 'state' and k in ('body_xyz', 'body_xyzw') and v.ndim == 2))
             and v.dtype.kind in 'fiu'
             and np.all(np.isfinite(v)),
             'invalid ' + k,
@@ -151,12 +139,8 @@ def packet(p, width, o, skill):
         require(g in (1, 2) and n > 0 and len(o['tcp']) == 7 * g, 'gripper or pose dimensions')
         if 'finger_q' in o:
             require(len(o['finger_q']) == 2 * g, 'finger dimensions')
-        if mode == 'rgb_proprio':
-            require(
-                g == (2 if p['control_hand'] == 'both' else 1)
-                and n + 2 * g == len(p['calibration']['joints']),
-                'joint registration',
-            )
+        require(g == len(p['active_sides']) and n + 2*g == len(p['calibration']['joints']),
+                'joint registration')
         dim = n + g if p['action'] == 'joint' else g * (8 if p['action'] == 'pose_base' else 7)
         require(len(p['low']) == dim, 'action and proprioception dimensions')
     if p['cameras']:
@@ -168,8 +152,7 @@ def packet(p, width, o, skill):
                 isinstance(im, np.ndarray)
                 and im.dtype == np.uint8
                 and im.ndim == 3
-                and im.shape[1:] == (width, 3)
-                and 1 <= im.shape[0] <= 2048,
+                and im.shape == (width*3//4, width, 3),
                 'raw HWC RGB',
             )
             arrays['image/' + k] = im

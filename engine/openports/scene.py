@@ -9,8 +9,7 @@ import numpy as np
 import mujoco as mj
 
 from ethernet.arms import Robot, make_root, compile_root
-from ethernet.cell import Setup
-from ethernet import panda_sensor
+from engine.milli_robots.rig import onboard_for
 from ethernet.mechanics import body, mm, node
 from usbbay.components import (
     Build,
@@ -34,7 +33,7 @@ from usbbay.workcell import Live, FormedSpec, fixtures, instrument, typec, typea
 from workpose.design import fixture, Placement, valid_seed
 
 ARMS = ('l5', 'piper', 'panda')
-LINKS = {'panda': 'hand_camera', 'piper': 'robotwin_wrist', 'l5': 'wrist_cam'}
+LINKS = {key: 'wrist' for key in ARMS}
 USBS = ('usb_c', 'usb_a')
 # Same base datums and optical mounts as the network workstation.
 BASE = {'l5': (5.0, -60.0, 5.0), 'piper': (32.0, -72.0, 45.0), 'panda': (-103.0, -50.0, 0.0)}
@@ -80,9 +79,7 @@ def flange(k):
 
 
 def carrier(k, dt):
-    doc, spec, home = make_root(k, dt, base=BASE[k], head=Setup(k=k).mast())
-    if k == 'panda':
-        panda_sensor.attach(doc, spec.wrist)
+    doc, spec, home = make_root(k, dt, base=BASE[k])
     for i, g in enumerate(doc.findall('.//worldbody//geom')):
         kind = g.get('class')
         if kind == 'visual':
@@ -120,36 +117,8 @@ def populate(doc, c):
     return a, rope
 
 
-def drive(m, k, r, c):
-    """Velocity damping and simulated position gains from the open-body RJ45 profile.
-    Keep the actuator force limits, masses, coupling, original jaw shapes and stroke.
-    Contact properties on fingers use the same specification as the AC-One USB cell.
-    """
-    n = r.n
-    kp = np.array(
-        [1350, 1700, 1250, 360, 235, 160] if n == 6 else [4500, 4500, 3500, 3500, 2000, 2000, 2000]
-    )
-    kv = np.array([28, 32, 23, 5.5, 4.0, 2.5] if n == 6 else [92, 105, 76, 62, 36, 34, 31])
-    m.dof_frictionloss[:n] = 0.0
-    m.actuator_gainprm[:n, 0] = kp
-    m.actuator_biasprm[:n, 1] = -kp
-    m.actuator_biasprm[:n, 2] = -kv
-    scale = 0.04 / 255 if k == 'panda' else 1.0
-    m.actuator_gainprm[-1, 0] = 3200.0 * scale
-    m.actuator_biasprm[-1, 1] = -3200.0
-    m.actuator_biasprm[-1, 2] = -32.0
-    m.eq_solref[:, 0] = max(0.00028, 2.2 * m.opt.timestep)
-    m.eq_solimp[:, :3] = [0.999, 0.9999, 0.000015]
-    pad = r.pads
-    m.geom_solref[pad] = [c.padtau, c.damping]
-    m.geom_solimp[pad, :3] = [c.padimp, 0.9995, 0.00003]
-    m.geom_friction[pad, 0] = c.friction
-    m.geom_friction[pad, 1] = 0.0013
-    m.geom_condim[pad] = 4
-
-
 class Single(Live):
-    """USB workcell with one native robot and its single finger actuator."""
+    """USB workcell with a mounted single-arm rig."""
 
     def __init__(self, arm, c):
         if arm not in ARMS:
@@ -173,21 +142,19 @@ class Single(Live):
         m.opt.impratio = c.ratio
         self.cameras = ('head', LINKS[arm])
         assert len(self.cameras) == m.ncam and all(m.camera(k).bodyid.item() > 0 for k in self.cameras)
-        if arm == 'panda':
-            panda_sensor.verify(m)
+        self.onboard = onboard_for(m, arm)
         self.r = Robot(arm, m, spec, home)
-        self.tip = 'grasp_center'
+        self.tip = 'right_tcp'
         n = self.n = spec.n
-        self.active = slice(0, n + 1)
+        self.active = slice(0, n + 2)
         self.names = [m.geom(i).name for i in range(m.ngeom)]
         self.j = m.joint('plug_free').qposadr.item()
-        assert m.nu == n + 1 and m.neq == 1 and m.eq_type[0] == mj.mjtEq.mjEQ_JOINT
+        assert m.nu == n + 2 and m.neq == 1 and m.eq_type[0] == mj.mjtEq.mjEQ_JOINT
         assert set([int(m.eq_obj1id[0]), int(m.eq_obj2id[0])]) == {n, n + 1}
         assert np.array_equal(m.actuator_trnid[:n, 0], np.arange(n))
         assert self.j >= n + 2 and m.joint('plug_free').type.item() == mj.mjtJoint.mjJNT_FREE
         self.R, self.origin = c.R, c.origin
         self.bitcount = 4 if c.item == 'a' else 16
-        drive(m, arm, self.r, c)
         self.d = mj.MjData(m)
         self.ready = None
         self.d.qpos[: n + 2] = self.r.joints(home, 27.0)

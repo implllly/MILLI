@@ -47,7 +47,7 @@ def inventory():
 def drawing(name, seed):
     """Check standalone MJCF before adding the platform's own links and constraints."""
     from milli_living.domestic import assemble, resolve
-    from milli_living.env import plain
+    from engine.milli_robots.signals import plain
 
     scene = resolve(name)(seed)
     root = ET.fromstring("<mujoco><worldbody/></mujoco>")

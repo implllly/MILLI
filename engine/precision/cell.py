@@ -21,11 +21,7 @@ def model_xml(visual=False, clearance=.00035, dt=.001, fingers="pad",thread=0,ph
         _add(r,'compiler',angle='radian',inertiafromgeom='auto')
         _add(r,'option',timestep=dt,integrator='implicitfast',cone='elliptic',
              impratio=10,iterations=35,tolerance=1e-10,gravity='0 0 -9.81')
-        add_arm(r,visual=visual)
-        if fingers=="stl":
-            from .physical import vendor_contacts
-            vendor_contacts(r)
-        elif fingers!="pad": raise ValueError(fingers)
+        add_arm(r, visual=visual, fingers=fingers)
     else:r=robot.root(dt)
     world=r.find('worldbody')
     _add(world,'light',pos=(.4,-.1,.6),dir=(0,0,-1))

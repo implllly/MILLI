@@ -17,7 +17,7 @@ def parse_views(text):
 
 
 def render_threads(value):
-    """Use one limit for industrial CLI arguments and JSON plans."""
+    """Use one policy renderer thread limit for CLI arguments and JSON plans."""
     if isinstance(value, str) and value.isascii() and value.isdecimal():
         value = int(value)
     if type(value) is not int or not 1 <= value <= 64:
@@ -27,7 +27,7 @@ def render_threads(value):
 
 def add_render_threads(p):
     p.add_argument("--on-demand", action="store_true",
-                   help="render scheduled industrial RGB on first read and record sparse observations")
+                   help="render scheduled RGB on first read and record sparse observations")
     p.add_argument("--render-threads", type=render_threads, default=1, metavar="N",
                    help="CPU threads for policy cameras, 1–64 (default 1, required for fixed scorecards)")
 
@@ -92,14 +92,12 @@ def entry(kind, item, *, prefix="", variant="default", repeat=1):
     name, case, arm = identify(kind, item)
     declared = {k: v for k, v in item.items() if k in {
         "agent", "label", "hand", "posture", "views", "input_cameras", "observation", "action", "hz",
-        "language", "frames", "width", "samples", "chunk", "stride", "original", "threads"
+        "language", "frames", "width", "samples", "chunk", "stride"
     } and v is not None}
-    if kind != "life":
-        # Bundle evidence checks declared.threads against the native render_threads field.
-        declared["threads"] = render_threads(item.get("render_threads", 1))
-        require(type(item.get("on_demand", False)) is bool, "on_demand must be a boolean")
-        if item.get("on_demand"):
-            declared["on_demand"] = True
+    declared["threads"] = render_threads(item.get("render_threads", 1))
+    require(type(item.get("on_demand", False)) is bool, "on_demand must be a boolean")
+    if item.get("on_demand"):
+        declared["on_demand"] = True
     if kind == "fixed":
         declared["split"] = registry()[item["key"]]["split"]
     require(type(repeat) is int and repeat >= 1, "invalid repeat")
@@ -118,9 +116,8 @@ def initialize(root, plan, cfg):
         version = job.setdefault("dimensions_version", protocol_v2.VERSION)
         require(version in (protocol_v2.VERSION, dimensions.VERSION), "unknown capability version")
         if version == protocol_v2.VERSION:
-            from .registry_compat import accepts_rules
             digest = job.setdefault("rules_sha256", protocol_v2.digest())
-            require(accepts_rules(digest), "rules do not match this build")
+            require(digest == protocol_v2.digest(), "rules do not match this build")
     ids = [e["episode_id"].casefold() for e in plan]
     require(len(set(ids)) == len(ids), "duplicate case, set a distinct repeat or variant")
     require(not root.exists(), f"output exists: {root}")
@@ -141,8 +138,8 @@ def single(args, kind, evaluate):
     """Keep historical probes and demos lightweight. Formal runs always produce video."""
     args = copy(args)
     if getattr(args, "on_demand", False):
-        require(kind in ("fixed", "random") and args.observation in ("rgb", "rgb_proprio"),
-                "--on-demand requires an industrial RGB observation")
+        require(args.observation in ("rgb", "rgb_proprio"),
+                "--on-demand requires an RGB observation")
         args.record = True
     diagnostic = bool(getattr(args, "frames", 0)) or getattr(args, "operation", "") == "demo"
     if args.raw_only or (diagnostic and not (args.videos or args.capture_states)):
@@ -221,38 +218,27 @@ def worker_args(kind, opts, path):
     if kind == "random":
         op = [ROOT/"tools/random_eval.py", "test", str(opts["number"])]
     elif kind == "fixed":
-        tool = ("tools/registered_visual.py" if os.environ.get("MILLI_VISUAL_PROFILE", "legacy") != "legacy"
-                else "runner/milli.py")
-        op = [ROOT/tool, "run", opts["key"]]
+        op = [ROOT/"runner/milli.py", "run", opts["key"]]
     elif kind == "life":
         op = [ROOT/"tools/life.py", "test", opts["task"]]
     else:
         raise ValueError("unknown track")
-    original = kind == "fixed" and opts.pop("original", False)
     demand = opts.pop("on_demand", False)
-    require(type(demand) is bool and (not demand or kind != "life"),
-            "on_demand is a boolean for industrial tasks")
-    require(type(original) is bool, "original must be a boolean")
+    require(type(demand) is bool, "on_demand must be a boolean")
     if opts.get("frames") and str(opts.get("observation", "")).startswith("rgb"):
         require(opts.get("stride", 1) <= opts["frames"], "RGB stride exceeds the diagnostic frame count")
     fields = {"agent", "plugins", "observation", "action", "hz", "chunk", "language", "width",
-              "samples", "stride", "input_cameras", "frames"}
+              "samples", "stride", "input_cameras", "frames", "render_threads", "label", "hand", "views"}
     if kind != "fixed":
-        fields.update(("seed", "arm"))
-    if kind != "life":
-        fields.update(("label", "hand", "render_threads"))
-    if kind == "random":
-        fields.update(("views", "posture"))
+        fields.update(("seed", "arm", "posture"))
     if kind == "life":
-        fields.update(("threads", "contact_profile"))
+        fields.add("contact_profile")
     invalid = set(opts) - fields - {"fixed": {"key"}, "random": {"number"}, "life": {"task"}}[kind]
     require(not invalid, f"unknown or incompatible evaluation fields: {sorted(invalid)}")
     require(opts.get("agent"), "agent is required")
     cmd = [sys.executable, *map(str, op), str(path), "--capture-states", "--record"]
     if demand:
         cmd.append("--on-demand")
-    if original:
-        cmd.append("--original")
     for name in sorted(fields & opts.keys()):
         value = opts[name]
         if name == "input_cameras" and not isinstance(value, str):
@@ -262,23 +248,27 @@ def worker_args(kind, opts, path):
     return cmd
 
 
+def _check_visual(plan):
+    if "visual_profile" in plan:
+        from engine.visual_profile import stamp
+        require((stamp() or "legacy") == plan["visual_profile"], "visual settings differ from plan")
+
+
 def read_plan(path):
     doc = load(path/"plan.json" if path.is_dir() else path)
     if doc.get("format") in ("milli.unified/1", "milli.unified/2"):
         from scorecard.unified import open_plan
         plan = open_plan(path)
-        if "visual_profile" in plan:
-            from engine.visual_profile import stamp
-            require((stamp() or "legacy") == plan["visual_profile"], "visual settings differ from plan")
+        _check_visual(plan)
         return plan
     if str(doc.get("format", "")).startswith("milli-scorecard-"):
-        from scorecard.schedule import open_plan, RELEASE
+        from scorecard.schedule import open_plan
         source, rows = open_plan(path)
-        require(source["release_sha256"] == RELEASE, "recreate a current plan before running new evaluations")
+        _check_visual(source)
         options = dict(source["protocol"])
         options["action"] = options.pop("command")
         options["chunk"] = options.pop("maximum_chunk")
-        options["original"] = options.pop("revision") == "original"
+        del options["revision"]  # Already checked by open_plan, not a worker option.
         require(options["render_threads"] == 1, "unsupported registered sensor settings")
         doc = dict(defaults=options, cases=[dict(track="fixed", key=r["key"]) for r in rows])
     require(set(doc) <= {"defaults", "cases", "checkpoint", "checkpoint_sha256", "name"},

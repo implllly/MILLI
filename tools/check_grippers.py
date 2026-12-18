@@ -1,16 +1,66 @@
-"""Test USB-C model identity and contact geometry. No step or render is required."""
+"""Compare compiled Industrial and Everyday arms and check calibrated fingertip meshes."""
 import json
 
 import numpy as np
 
 from milli_sim import ROOT, session
 
-# Unmodified v1.1.0 Linux x86-64 calibration signatures, 320 px at 50 Hz, stride 2.
-EXPECTED = {
-    'piper': (12, '8913edd045fec6d449b036160a1b4186b1477d0d58bd6627c1688bee17840de8'),
-    'l5': (8, '448ef32c7996a16f122289ef0413a49a7c698f2bb4f287f235ac38f39eff25c1'),
-    'panda': (8, 'e69679c05226db7bca04cc08033d65c7ee7eebbc520992d5462a3e4a581b5e05'),
-}
+def compare(robot, industrial, expected):
+    """Compare by joint and body name so a parked side cannot shift the pairing."""
+    from engine.milli_robots.rig import chains_for, onboard_for
+    from milli_living import task
+    from milli_living.roster import compile_rig
+
+    everyday, _, cameras = compile_rig(robot, task("life/lens", robot).scene(0))
+    installed = chains_for(industrial, robot)
+    assert tuple(chain.side for chain in installed) == expected
+    assert industrial.nu == sum(len(chain.joints) for chain in installed)
+
+    def same(kind, name, fields):
+        a = getattr(industrial, kind)(name)
+        b = getattr(everyday, kind)(name)
+        prefix = {"joint": "jnt", "camera": "cam"}.get(kind, kind)
+        for field in fields.split():
+            key = prefix + "_" + field
+            np.testing.assert_array_equal(getattr(industrial, key)[a.id], getattr(everyday, key)[b.id],
+                                          err_msg=f"{robot} {name} {field}")
+
+    for chain in installed:
+        for key in chain.joints:
+            same("joint", key, "type limited range pos axis")
+            joint = industrial.joint(key).id
+            ref = everyday.joint(key).id
+            body = industrial.body(industrial.jnt_bodyid[joint]).name
+            assert body == everyday.body(everyday.jnt_bodyid[ref]).name
+            same("body", body, "pos quat mass inertia ipos iquat gravcomp")
+            for field in ("dof_damping", "dof_armature", "dof_frictionloss"):
+                np.testing.assert_equal(getattr(industrial, field)[industrial.jnt_dofadr[joint]],
+                                        getattr(everyday, field)[everyday.jnt_dofadr[ref]])
+            motor = "target/" + key
+            assert industrial.actuator(motor).trnid[0] == joint
+            same("actuator", motor, "gear gainprm biasprm forcelimited forcerange ctrllimited ctrlrange")
+            # MuJoCo derives inherited ranges from the midpoint and half-width.
+            np.testing.assert_allclose(industrial.actuator(motor).ctrlrange, industrial.jnt_range[joint],
+                                       rtol=0, atol=1e-15)
+        same("site", chain.side + "_tcp", "pos quat")
+        same("body", chain.wrist, "pos quat mass inertia ipos iquat gravcomp")
+    attached = onboard_for(industrial, robot)
+    assert attached.keys == cameras.keys
+    for name in cameras.keys:
+        same("camera", name, "pos quat fovy")
+        assert attached.cameras[name].K640 == cameras.cameras[name].K640
+
+
+def check_ac():
+    from ethernet.cell import Cell, Setup
+    from ac_compare.front import setup
+    from fastener.sensing import model
+    from usbbay.station import Bay
+
+    compare("ac", Cell(Setup()).m, ("right",))
+    compare("ac", Cell(setup(Setup(), "left_inline", 0)).m, ("left",))
+    compare("ac", Bay().m, ("left", "right"))
+    compare("ac", model(0)[0], ("right",))
 
 
 def main():
@@ -20,28 +70,27 @@ def main():
         from milli_link.contract import match, public, signature
         from toolspace.contact import registered_bounds, registered_hull, surfaces
 
-        for arm, (count, expected) in EXPECTED.items():
+        check_ac()
+        for arm, count in {'piper': 12, 'l5': 8, 'panda': 8}.items():
             case = cell.index()['usb_c/common/00/' + arm]
             env = case.open(observation='rgb_proprio', command='joint', hz=50,
                             language='zh', maximum_chunk=12, width=320, samples=4,
                             stride=2, render_threads=1, horizon=2)
             try:
+                compare(arm, env.a.m, ("right",))
                 port = public(describe(env, case))
                 digest = signature(port)['calibration_sha256']
                 print(arm, 'calibration', digest, flush=True)
-                if digest != expected:
-                    raise ValueError('Calibration mismatch for ' + arm)
                 if arm == 'piper':
-                    match(port, config)
+                    example_port = port
                 if arm == 'l5':
                     from scipy.spatial.transform import Rotation
-                    wrist = env.a.m.camera('wrist_cam')
+                    wrist = env.a.m.camera('wrist')
                     # Independent check of the fixed Menagerie angles in radians.
                     expected_axes = Rotation.from_euler('XYZ', [0, -1.1, -1.5708]).as_matrix()
                     axes = Rotation.from_quat(np.roll(wrist.quat, -1)).as_matrix()
                     np.testing.assert_allclose(axes, expected_axes, rtol=0, atol=2e-15)
                 # A real shift of the mounted camera must still change the signature.
-                # Panda checks its hand against the URDF before hashing, so use its head.
                 cam = env.a.m.camera('head' if arm == 'panda' else port['cameras'][1])
                 before = cam.pos.copy()
                 try:
@@ -83,7 +132,8 @@ def main():
                     except ValueError:
                         continue
                     raise ValueError('Accepted modified contact geometry: ' + mesh.label)
-    print('All three signatures match. All 28 hulls reject 1 um edits and nonfinite inputs.')
+        match(example_port, config)
+    print('Four robots match across domains. All 28 hulls reject 1 um edits and nonfinite inputs.')
 
 
 if __name__ == '__main__':

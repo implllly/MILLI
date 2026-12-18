@@ -1,6 +1,6 @@
 """PrecisionBench public API. Only explicitly registered workcells appear here."""
 from .core import ProtocolSpec,register,make,Harness,Invoke,replay,TASKS
-from .ethernet import RJ45,CEM,TASK
+from .ethernet import RJ45,TASK
 register(TASK,RJ45)
 from .fixtures import ICSP,USB_A,USB_C,USB_C2
 from .assembly import register_fixtures

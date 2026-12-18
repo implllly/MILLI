@@ -34,7 +34,7 @@ The first install obtains pinned wheels and may download the Python interpreters
 
 The default Windows demo verifies the source file hash, executes fixed commands from the recorded start and saves a new `episode.npz`. It runs the original exact audit again on that local file. The top-level verdict is computed from the local run. `replay` describes the local audit. `compared_to_archive` separately compares actions, checks, rewards and observation hashes with the historical Linux example. A different CPU, compiler or math library can change the least significant bits, contact evolution or even the outcome. A disagreement stays visible. The demo never substitutes the archived score. Fixed actions have no policy score.
 
-Choose `--mode archive` to require the original byte-level comparisons on any supported OS, or `--mode native` to generate and audit a native trace. Auto uses archive on Linux x86-64 and native on Linux ARM64, macOS and Windows. Normal `audit` of your own recording always retains the exact checks. Perform it in the recording environment.
+The demo applies archived commands to the current model and audits the resulting local trace. Historical results are for reference. Examples 2 and 3 used the retired 800 Hz clock. Inspect those recordings with `milli example 2 --json`.
 
 ## Work with your own policy
 

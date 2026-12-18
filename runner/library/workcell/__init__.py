@@ -74,15 +74,15 @@ class Trial:
         command='joint',
         *,
         hz=20,
-        horizon=160,
+        horizon=None,
         width=320,
         samples=4,
         stride=1,
         maximum_chunk=12,
         language='zh',
-        render_threads=2,
+        render_threads=1,
         hand='auto',
-        legacy=False,
+        views='mounted',
     ):
         """Open a fresh environment. The caller submits every action after reset."""
         if not self.usable:
@@ -90,35 +90,27 @@ class Trial:
         if _keys().get(self.key) != self:
             raise ValueError('unregistered case')
         from robot_views import check_hand
+        from engine.milli_robots import resolve
+        from engine.milli_robots.protocol import protocol
+        from precisionbench.evaluation import seconds
         from .episode import FixedEpisode
 
         check_hand(hand, self.arm)
-        if legacy and hand != 'auto':
-            raise ValueError('legacy replay uses its original action channels')
-        native = self._native(observation, command, hz, horizon, width, samples, stride,
-                              maximum_chunk, language, render_threads, hand, legacy)
+        opts = dict(observation=observation, command=command, hz=hz, horizon=horizon,
+                    width=width, samples=samples, stride=stride, maximum_chunk=maximum_chunk,
+                    language=language, render_threads=render_threads)
+        p = protocol(self.start, resolve(self.arm).cameras, seconds(self), views=views, hand=hand, **opts)
+        opts['horizon'] = p.horizon
+        native = self._native(hand, opts)
         try:
-            return FixedEpisode(native, self, hand, legacy)
+            return FixedEpisode(native, self, hand, views)
         except Exception:
             native.close()
             raise
 
-    def _native(self, observation, command, hz, horizon, width, samples, stride,
-                maximum_chunk, language, render_threads, hand, legacy):
-        opts = dict(
-            hz=hz,
-            horizon=horizon,
-            width=width,
-            samples=samples,
-            stride=stride,
-            maximum_chunk=maximum_chunk,
-            language=language,
-            render_threads=render_threads,
-        )
+    def _native(self, hand, opts):
         if self.track == 'base':
-            return _original()[self.baseline].open(
-                observation, command, hand=hand, legacy=legacy, **opts
-            )
+            return _original()[self.baseline].open(hand=hand, **opts)
         import toolspace
 
         if self.track == 'usb':
@@ -129,8 +121,6 @@ class Trial:
                 self.arm,
                 self.seed,
                 profile=self.profile,
-                observation=observation,
-                command=command,
                 **opts,
             )
         if self.track == 'icsp':
@@ -144,8 +134,6 @@ class Trial:
                 self.seed,
                 sample(self.seed, profile=self.profile),
                 variant=self.variant,
-                observation=observation,
-                command=command,
                 **opts,
             )
         raise ValueError('unknown track')

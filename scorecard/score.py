@@ -1,4 +1,4 @@
-"""MILLI v1.3 portable scorecard. Reads files only and never imports the simulation engine."""
+"""MILLI portable scorecard. Reads files only and never imports the simulation engine."""
 
 import argparse
 import json
@@ -60,11 +60,12 @@ def generate(a):
     if unified.matches(a.plan):
         return unified.report(a)
     data, rows = open_plan(a.plan)
-    first = collect(a.runs, rows, data['protocol'], a.require_receipts, data['release_sha256'])
-    second = (
-        collect(a.compare, rows, data['protocol'], a.require_receipts, data['release_sha256']) if a.compare is not None else None
-    )
+    checks = dict(receipts=a.require_receipts, release=data['release_sha256'],
+                  visual_profile=data.get('visual_profile'))
+    first = collect(a.runs, rows, data['protocol'], **checks)
+    second = collect(a.compare, rows, data['protocol'], **checks) if a.compare is not None else None
     card = report(data, rows, first, second)
+    card.update({k: data[k] for k in ('robot_sha256', 'visual_profile') if k in data})
     if a.require_complete:
         require(
             all(m['coverage']['complete'] for m in card['methods'].values()), 'incomplete submission'
@@ -128,6 +129,7 @@ def main():
     c.add_argument('--episodes', type=int, help='seeds per unified task (default 1)')
     c.add_argument('--seed', type=int, help='first unified seed (default 0)')
     c.add_argument('--hand', choices=('auto', 'left', 'right'))
+    c.add_argument('--views', choices=('mounted', 'active'))
     c.add_argument('--capability', choices=TAGS)
     c.add_argument('--profile')
     c.add_argument('--observation', choices=MODES)
@@ -137,7 +139,6 @@ def main():
     for x in ('width', 'stride', 'samples'):
         c.add_argument('--' + x, type=int)
     c.add_argument('--language', choices=['zh', 'en'])
-    c.add_argument('--original', dest='revision', action='store_const', const='original')
     c.set_defaults(fn=plan_cmd, **DEFAULTS)
     v = cmds.add_parser('verify', help='reconstruct a plan from the release registry')
     v.add_argument('plan', type=Path)

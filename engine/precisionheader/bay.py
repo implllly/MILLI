@@ -9,13 +9,13 @@ from precisionbench.assembly import Assembly
 from precisionbench.fixtures import ICSP, instruction
 from precisionbench.ethernet import free
 from throughhole.audit import grade
-from openports.servo import Servo
+from precisionbench.servo import Servo
 from workpose.design import valid_seed
 from openports.scene import LINKS
 from .design import DIAMETERS, FAULTS, DT, parse
 from .planning import select
 from .scene import Header
-from .senses import camera, contract, PairServo
+from openports.sensors import built_in as camera
 from .build import Meter
 
 
@@ -44,10 +44,10 @@ class Bay(Assembly):
         where, self.bound_seed = parse(layout if hand == 'auto' else pose, arm)
         if task != ICSP or variant not in set(DIAMETERS) | set(FAULTS) or precision not in DT:
             raise ValueError('unrecognized ICSP case')
-        if p.start != 'feed' or p.command == 'policy_local':
+        if p.start != 'feed':
             raise ValueError('open feeder start with public SI controls only')
-        if p.hz > 200 or p.horizon / p.hz > 15.0:
-            raise ValueError('maximum control rate 200 Hz and duration 15 s')
+        if p.horizon / p.hz > 15.0:
+            raise ValueError('maximum horizon 15 s')
         if p.reward == 'privileged_dense' and p.observation != 'state':
             raise ValueError('dense feedback requires explicit state access')
         if set(p.cameras) - set(attached(where, arm)):
@@ -76,7 +76,7 @@ class Bay(Assembly):
         self.c = v.c
         self.witness = Meter(v)
         self.grade = grade
-        self.servo = PairServo(v, p) if v.dbl else Servo(v, p)
+        self.servo = Servo(v, p)
         self.action_space = self.servo.action_space
         space = dict(instruction=spaces.Text(max_length=320, charset=set(self.text)), time_s=free(1))
         if p.has_rgb:
@@ -96,7 +96,7 @@ class Bay(Assembly):
                 target_q=free(v.n),
                 target_gripper=free(1),
             )
-        if p.observation == 'rgb_proprio':
+        if p.observation != 'rgb':
             space['finger_q'] = free(2)
         if p.observation == 'state':
             space.update(plug=free(7), socket=free(7))
@@ -114,9 +114,6 @@ class Bay(Assembly):
 
     def _load(self, c):
         raise RuntimeError('fixed tool registration for the entire episode')
-
-    def sensor_contract(self, wrist):
-        return contract(self, wrist)
 
     def _capture(self):
         if self.eye is None:

@@ -92,7 +92,7 @@ def selfcheck():
             d.qpos[arm.qidx]=q;mj.mj_forward(m,d)
             x=arm.tcp(d);rot=d.site_xmat[arm.site].reshape(3,3)
             err=max(err,np.linalg.norm(x-pos))
-            np.testing.assert_allclose(rot,turn(yaw)@np.array([[0.,0.,1.],[0.,1.,0.],[-1.,0.,0.]]),atol=2e-12,rtol=0.)
+            np.testing.assert_allclose(rot,turn(yaw)@np.diag([-1.,-1.,1.]),atol=2e-12,rtol=0.)
     assert err<1.e-12
     key=equipment(m)
     assert len(np.flatnonzero(m.geom_bodyid==key))==12

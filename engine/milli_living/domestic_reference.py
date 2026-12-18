@@ -8,6 +8,7 @@ or simulator state while producing or executing a plan.
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from engine.milli_robots.motion import ReachError
 from .reference import Path
 from .roster import yaw
 
@@ -118,7 +119,6 @@ def install_cap(env, fault):
     A blank DSA cap admits either orientation 180 degrees apart. Search
     both arms and both pairs of side walls, minimizing joint travel.
     """
-    from .motion import ReachError
 
     cap = env.d.body("keycap")
     switch = env.d.body("switch")
@@ -181,7 +181,6 @@ def connect_power(env, fault):
     Small wrist corrections compensate an estimated slip under cable load.
     The allowed target poses and forces are identical to a policy episode.
     """
-    from .motion import ReachError
 
     scene = env.scene
     arm = env.arms[0]
@@ -263,7 +262,6 @@ def load_cells(env, fault):
     """
     from itertools import product
 
-    from .motion import ReachError
     from .remote import REST
 
     arm = env.arms[0]
@@ -371,7 +369,6 @@ def load_cells(env, fault):
 
 def pen_poses(env, fault):
     """Test both equivalent grips. Match signs to keep the nib forward."""
-    from .motion import ReachError
     from .refill import FRONT, HALF, NIB, R
 
     xy = env.scene.layout["xy_mm"]
@@ -444,7 +441,6 @@ def feed_refill(path, a, p, q, r, start, stop, U, V, W):
 
 
 def insert_refill(env, fault):
-    from .motion import ReachError
 
     for _, *route in sorted(pen_poses(env, fault), key=lambda t: t[0]):
         path = Path(env.d, env.arms, env.protocol.hz)
@@ -505,7 +501,6 @@ def remove_refill(path, scene, arm, i, fault):
 
 
 def replace_refill(env, fault):
-    from .motion import ReachError
 
     for _, arm, *route in sorted(pen_poses(env, ""), key=lambda t: t[0]):
         for sign in (-1, 1):
@@ -524,7 +519,6 @@ def replace_refill(env, fault):
 def screw_bottle(env, fault):
     """Panda wrist sweeps with a regrasp between turns on the free PET bottle."""
     from .bottle import PITCH, SKIRT
-    from .motion import ReachError
     from .parts import wrap
 
     layout = env.scene.layout
@@ -587,7 +581,6 @@ def screw_bottle(env, fault):
 def fit_sleeve(env, fault):
     """Pick an upright ear tip. Insert in the inclined nozzle frame."""
     from .ear_section import AXES, CENTER, ORIGIN
-    from .motion import ReachError
 
     src = env.d.body("sleeve")
     bud = env.d.body("earpiece")
@@ -638,7 +631,6 @@ def fit_sleeve(env, fault):
 def open_cupboard(env, fault):
     """Hand a flat key from a vertical pinch to an axial grip of the bow."""
     from .cabinet_drawing import AXIS, THICK
-    from .motion import ReachError
     from .reference import blend
 
     s = env.scene
@@ -710,7 +702,6 @@ def open_cupboard(env, fault):
 
 def fasten_button(env, fault):
     """Spread the folded slit edge with two fingertips on a loose shirt."""
-    from .motion import ReachError
 
     s = env.scene
     if not s.draped:

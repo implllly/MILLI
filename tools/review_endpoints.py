@@ -88,7 +88,7 @@ def photograph(src, dest, name, verdicts, width, samples, threads):
             if (
                 sha != result["trace_sha"]
                 or result["layout_sha"] != verdicts[0]["layout_sha"]
-                or result["fault"] != fault
+                or result["example_fault"] != fault or result["fault"]
                 or row["action_sha256"] != report["action_sha256"]
                 or report["metrics"]["success"] != (not fault)
                 or not row["physics"]

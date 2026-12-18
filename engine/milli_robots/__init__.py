@@ -1,10 +1,11 @@
 """Internal, dependency-free robot discovery. Simulation code loads on demand only."""
-import csv
 from dataclasses import dataclass
 from functools import lru_cache
+from hashlib import sha256
 from importlib import import_module
 import json
 import math
+import os
 from pathlib import Path
 import re
 from types import MappingProxyType
@@ -22,7 +23,6 @@ class Robot:
     lift: float
     industrial: tuple
     everyday: tuple
-    backend: str
     options: MappingProxyType
 
     @property
@@ -50,13 +50,9 @@ def _vector(values, n):
     return tuple(values)
 
 
-@lru_cache(maxsize=1)
-def _archive_pairs():
-    """Independent boundary for the versioned industrial backend. No new IDs here."""
-    file = Path(__file__).resolve().parents[2]/"scorecard/registry.csv"
-    with file.open(encoding="utf-8-sig", newline="") as stream:
-        return frozenset((r["arm"], int(r["number"])) for r in csv.DictReader(stream)
-                         if not r["exclusion"])
+# The single-arm connector fixtures have calibrated mounts for these models.
+# This bounds what a manifest can claim. Task builders never use this table.
+_MENAGERIE = {"piper": "agilex_piper", "l5": "arx_l5", "panda": "franka_emika_panda"}
 
 
 def _read(path):
@@ -84,25 +80,19 @@ def _read(path):
                         (everyday, lambda i: isinstance(i, str) and re.fullmatch("life/[a-z0-9-]+", i))):
         if not isinstance(rows, list) or (rows != ["*"] and not all(map(valid, rows))) or len(set(rows)) != len(rows):
             raise ValueError("invalid task selection")
-    backend = data.pop("backend", "adapter")
     options = data.pop("options", {})
-    if data or not isinstance(options, dict) or backend not in ("archive", "adapter", "rj45"):
+    if data or not isinstance(options, dict):
         raise ValueError(f"invalid robot options or unknown fields {tuple(data)}")
-    if backend == "rj45" and industrial != [1]:
-        raise ValueError("RJ45 adapter requires industrial=[1]")
-    if backend == "archive":
-        numbers = range(1, 34) if industrial == ["*"] else industrial
-        if any((key, n) not in _archive_pairs() for n in numbers):
-            raise ValueError("unregistered archive pair. Use a shared or custom backend")
-    if enabled and industrial and backend == "adapter" and not (path.parent/"adapter.py").is_file():
-        raise ValueError("industrial adapter is missing")
+    if enabled and industrial and key != "ac":
+        if key not in _MENAGERIE or len(standby) != 1 or not set(industrial) <= {1, 2, 3, 9}:
+            raise ValueError(f"no calibrated industrial mount for {key} on {industrial}")
     if enabled and not (path.parent/"adapter.py").is_file():
         if not (path.parent/"model.xml").is_file():
             raise ValueError("missing adapter.py or model.xml")
         if not {"chains", "mounts"} <= options.keys():
             raise ValueError("XML robots need chains and mounts")
     return Robot(key, path.parent, order, enabled, n, standby, tuple(effort), lift,
-                 tuple(industrial), tuple(everyday), backend, MappingProxyType(options))
+                 tuple(industrial), tuple(everyday), MappingProxyType(options))
 
 
 def discover(root):
@@ -131,3 +121,58 @@ def resolve(key, domain=None, task=None):
     if spec is None or not spec.enabled or (domain and not spec.accepts(domain, task)):
         raise ValueError(f"{key} is unavailable for {domain or 'robot'} {task or ''}".strip())
     return spec
+
+
+@lru_cache(maxsize=512)
+def _file_digest(path, size, modified_ns):
+    """Reuse unchanged mesh hashes across plan builds in one process."""
+    data = path.read_bytes()
+    if path.suffix.lower() in {".py", ".xml", ".json", ".obj", ".urdf"}:
+        data = data.replace(b"\r\n", b"\n")
+    return sha256(data).hexdigest()
+
+
+def _model_files(robot):
+    """Use stable logical names, independent of checkout and asset locations."""
+    here = Path(__file__).resolve().parent
+    engine = here.parent
+    source = robot.options.get("source")
+    for path in here.glob("*.py"):
+        if path.name != "menagerie.py" or source in _MENAGERIE:
+            yield "shared/" + path.name, path
+    roots = {"model": robot.folder}
+    if source in _MENAGERIE:
+        parent = Path(os.environ.get("MENAGERIE", engine/"references/menagerie"))
+        roots["menagerie"] = parent / _MENAGERIE[source]
+        for name in ("bench/robots.py", "bench/mounted.py", "bench/wrist_calibration.json"):
+            yield name, engine / name
+    if robot.key == "ac" or robot.options.get("intrinsics") == "ac":
+        roots["ac"] = engine / "workbench/precisioncell/data"
+    for prefix, root in roots.items():
+        if not root.is_dir():
+            raise FileNotFoundError(root)
+        for path in root.rglob("*"):
+            rel = path.relative_to(root)
+            if ("__pycache__" in rel.parts or any(p.startswith(".") for p in rel.parts)
+                    or path.suffix.lower() in {".pyc", ".md"} or not path.is_file()):
+                continue
+            if prefix == "ac" and path.suffix.lower() not in {".xml", ".stl", ".json", ".png"}:
+                continue
+            yield f"{prefix}/{rel.as_posix()}", path
+
+
+def robot_digest(key):
+    """Bind a plan to the active manifest, rig, controls and source assets.
+
+    This requires no simulator imports or model downloads. Optional vendor
+    archives are pinned and verified by their checked-in model factory.
+    """
+    robot = resolve(key)
+    spec = dict(vars(robot), options=dict(robot.options))
+    del spec["folder"]
+    files = {}
+    for name, path in _model_files(robot):
+        stat = path.stat()
+        files[name] = _file_digest(path, stat.st_size, stat.st_mtime_ns)
+    encoded = json.dumps([spec, files], sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return sha256(encoded.encode("utf-8")).hexdigest()

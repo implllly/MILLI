@@ -8,46 +8,11 @@ from pathlib import Path
 from typing import Protocol
 import numpy as np
 
-@dataclass(frozen=True)
-class ProtocolSpec:
-    """Observation rights and control conventions are orthogonal except for privileged frames."""
-    observation:str='rgb_proprio'
-    command:str='delta_base'
-    start:str='feed'
-    cameras:tuple=('head',)
-    width:int=320
-    stride:int=1
-    samples:int=4
-    render_threads:int=3
-    language:str='zh'
-    hz:int=20
-    horizon:int=130
-    maximum_chunk:int=12
-    reward:str='sparse'
-    def validate(self):
-        if self.observation not in ('rgb','rgb_proprio','proprio','state'):raise ValueError('observation')
-        if self.command not in ('delta_base','delta_tool','pose_base','joint','policy_local'):raise ValueError('command')
-        if self.start not in ('feed','handoff'):raise ValueError('start')
-        if self.language not in ('zh','en'):raise ValueError('language')
-        if self.reward not in ('sparse','privileged_dense'):raise ValueError('reward')
-        if self.command=='policy_local'and (self.observation!='state'or self.start!='handoff' or self.hz!=20):
-            raise ValueError('The demonstration actor uses a privileged port basis at the handoff only.')
-        sizes=(self.maximum_chunk,self.horizon,self.hz,self.width,self.samples,self.stride,self.render_threads)
-        if any(type(z)is not int for z in sizes):raise ValueError('integer protocol fields')
-        if self.hz not in (5,10,20,25,40,50,100,200,400,500,800,1000):raise ValueError('frequency')
-        if not 1<=self.maximum_chunk<=64 or not 1<=self.horizon<=max(1000,self.hz*15):raise ValueError('duration')
-        if self.has_rgb:
-            if not self.cameras or len(set(self.cameras))!=len(self.cameras):raise ValueError('camera list')
-            if self.width%16 or self.width<64 or self.width>2048:raise ValueError('width')
-            if self.samples<1 or not 1<=self.stride<=self.horizon or self.render_threads<1:raise ValueError('rendering')
-        elif self.cameras:raise ValueError('non-visual runs must set cameras=()')
-        return self
-    @property
-    def has_rgb(self):return self.observation in ('rgb','rgb_proprio')
+from engine.milli_robots.protocol import ProtocolSpec
 
 class Policy(Protocol):
     def act(self,observation:dict):...
-class Backend(Protocol):
+class Environment(Protocol):
     protocol:ProtocolSpec
     action_space:object
     def reset(self,*,seed:int)->tuple[dict,dict]:...
@@ -91,7 +56,7 @@ class Invoke:
     execute:int=1
 
 class Harness:
-    def __init__(self,env:Backend,policy:Policy,skills=None):
+    def __init__(self,env:Environment,policy:Policy,skills=None):
         self.env=env;self.policy=policy;self.skills=dict(skills or {})
     def reset(self,seed):
         self.steps=0;self.inferences=[];self.queue=[];self.events=[];self.actlog=[]

@@ -2,14 +2,15 @@
 from dataclasses import asdict
 from types import SimpleNamespace
 from functools import partial
-import copy,hashlib,json
+import hashlib,json
 import numpy as np
+from engine.milli_robots.motion import ReachError
 import mujoco as mj
 import gymnasium as gym
 from gymnasium import spaces
+from engine.milli_robots.signals import plain
 from .core import hash_array,snapshot
 from .servo import Servo
-from .adapters import System
 from .ethernet import free
 from .longform import LongProtocol
 
@@ -28,7 +29,7 @@ class M3(gym.Env):
         self.protocol=p=protocol.validate()
         self.mode=mode;self.task=TASK[mode];self.arm=arm;self.layout=layout;self.precision=precision;self.variant=variant
         self.conditional=mode in ('undo','store')or (mode=='drive'and p.start=='handoff')
-        if arm!='ac' or variant!='nominal' or p.command=='policy_local':raise ValueError('unsupported M3 configuration')
+        if arm!='ac' or variant!='nominal':raise ValueError('unsupported M3 configuration')
         if p.reward!='sparse' and p.observation!='state':raise ValueError('privileged reward')
         from robot_views import AC_VIEWS
         if set(p.cameras)-set(AC_VIEWS):raise ValueError('unmounted camera')
@@ -40,9 +41,14 @@ class M3(gym.Env):
         lang=int(p.language=='en')
         self.text=TEXT[mode][lang]
         if not self.conditional:
-            if p.start=='feed':self.text=('从供料座抓起螺钉。','Pick the screw from the feed pocket. ')[lang]+self.text
-            else:self.text=('从孔旁的夹持状态开始。','Start with the screw held near the opening. ')[lang]+self.text
-            if mode=='drive':self.text=TEXT['half'][lang]+self.text
+            # MILLI instruction revision 1. The handoff is already ready for the hex key.
+            if p.start=='feed':
+                start=('从供料座抓起螺钉。','Pick the screw from the feed pocket. ')[lang]
+            else:
+                start=('从孔旁的夹持状态开始。','Start with the screw held near the opening. ')[lang]
+            if mode=='drive':
+                self.text=TEXT['half'][lang]+(' ' if lang else '')+self.text
+            self.text=start+self.text
         self.n=6;self.eye=None;self.cache={};self.ended=True;self.last=None;self.case_id=None
         obs=dict(instruction=spaces.Text(max_length=384,charset=set(self.text)),time_s=free(1))
         if p.has_rgb:
@@ -67,22 +73,8 @@ class M3(gym.Env):
         if isinstance(self.protocol,LongProtocol):out['timer']='long-1'
         return out
     def sensor_contract(self,wrist='right_wrist'):
-        if wrist!='right_wrist':raise ValueError('the M3 actuator chain is on the right')
-        from usbbay.bimanual import cams,dual
-        from .servo import TCP_AXES
-        m=self.a.m;p=self.protocol
-        names=tuple(m.joint(j).name for j in range(8))
-        reg={}
-        for name in p.cameras:
-            v=dual.camera(name)
-            assert dual.body(v.bodyid.item()).name==cams[name]['parent']
-            reg[name]=dict(pos=v.pos.tolist(),quat=v.quat.tolist(),source=cams[name])
-        contract=dict(joints=names,order=list(p.cameras),mounts=reg,width=p.width,interval=p.stride,rate=p.hz,kind=p.command,
-           base=self.servo.base.tolist(),tip=self.servo.local.tolist(),rot=TCP_AXES.tolist(),limits=m.jnt_range[:8].tolist(),
-           axis=m.jnt_axis[:8].tolist(),gain=m.actuator_gainprm[:8,0].tolist(),tool='m3-stock-pads-v1')
-        unit={'joint':'rad/m','delta_base':'m/rad/m','delta_tool':'m/rad/m','pose_base':'m/xyzw/m'}
-        return System('ac',p.command,p.hz,names,wrist,hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest(),
-                   'ac-right-M3-v1',unit[p.command],self.task)
+        from .adapters import system
+        return system(self, wrist)
     def _advance(self,q,n):
         d=self.a.d;i=self.cursor;j=i+n
         if n<1 or j>len(self.raw):raise RuntimeError('witness capacity')
@@ -138,11 +130,11 @@ class M3(gym.Env):
         p=self.protocol;d=self.a.d;m=self.a.m
         o=dict(instruction=self.text,time_s=np.r_[d.time-self.clock0])
         if p.has_rgb:
-            if not self.cache or self.idx%p.stride==0:
+            if not self.cache or (self.idx%p.stride == 0 and self.fault != 'unreachable_pose'):
                 self.cache=self._capture();self.stamp=o['time_s'].copy()
             o.update(images=self.cache,exposure_s=self.stamp)
         if p.observation!='rgb':
-            o.update(self.servo.sense(d));o.update(finger_q=d.qpos[6:8])
+            o.update(self.servo.sense(d))
         if p.observation=='state':
             def body(i):
                 a=d.qpos[i:i+7];return np.r_[a[:3]-self.servo.base,np.roll(a[3:],-1)]
@@ -162,7 +154,7 @@ class M3(gym.Env):
         if not self.action_space.contains(u)or not np.isfinite(u).all():raise ValueError('bad M3 command')
         if not self.fault:
             try:seq=self.servo.plan(self.a.d.ctrl,u)
-            except ArithmeticError:self.fault='unreachable_pose';seq=[]
+            except ReachError:self.fault='unreachable_pose';seq=[]
             for q,n in seq:
                 self._advance(q,n)
                 if self.fault:break
@@ -200,6 +192,6 @@ class M3(gym.Env):
         return out
     def report(self):
         if not self.ended or self.last is None:raise RuntimeError('outcome sealed until episode end')
-        return copy.deepcopy(self.last)
+        return plain(self.last)
 def register_fasteners(register):
     for name,task in TASK.items():register(task,partial(M3,mode=name))

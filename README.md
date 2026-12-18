@@ -112,7 +112,7 @@ These are fixed reference commands. They illustrate the [physical checks](runner
 
 - The 33 archived AC-One replays include 32 strict passes and the RJ45 failure. The [failure pack](diagnostics/failures) contains 33 task labels and 32 distinct command arrays, including truncated sequences.
 - The [registry](runner/data/index.csv) contains 934 runnable cases and 14 exclusions. The 688 base cases share [388 physical starts](runner/data/MILLI-starts-388.csv). The extension includes 49 layouts shared by all four robots. Case counts alone do not establish independent trials.
-- Linux x86-64 defaults to exact archive comparison. Other platforms replay the same commands and audit the new trajectory locally. See [replay modes](docs/guide.md#reference-replay) for floating-point differences.
+- The demo applies archived commands to the current model and audits the resulting local trace. Historical results are for reference. Examples 2 and 3 used the retired 800 Hz clock. Inspect those recordings with `milli example 2 --json`.
 
 ```bash
 bash milli demo runs/both-pins --number 33
@@ -137,6 +137,8 @@ bash milli record-info runs/rj45
 Inspect the synchronized exposures in `runs/rj45/frames/`. [Case-by-case sensor and arm map](runner/data/camera-map.csv) · [Left-arm integration](docs/guide.md#ac-one-camera-and-arm-selection) · [USB-C views](https://milli-project.github.io/?lang=en#workcells/2/0/ac/left_wrist/base)
 
 ## Evaluate your policy
+
+Industrial and Everyday use one robot model and control interface per embodiment. The [Python example](examples/environment.py) runs the same policy on both. Read `port.active_sides` after reset to obtain the action order. Regenerate plans and action data for `milli.robot/1`.
 
 [LeRobot ACT with AC-One RJ45](docs/lerobot.zh-CN.md) covers training, loading a checkpoint in MILLI, and running the same task from LeRobot's evaluator.
 

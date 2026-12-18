@@ -44,6 +44,6 @@ bash milli record-info runs/usb
 
 若预编译包无法下载，或显式执行 `MILLI_MUJOCO_SOURCE=1 bash install.sh`，安装器会核验 [MuJoCo 3.16.0 的 macOS SDK](https://github.com/google-deepmind/mujoco/releases/tag/3.16.0) 和 [Python 源码包](https://pypi.org/project/mujoco/3.16.0/#files)，只读挂载 SDK，使用 Apple Clang 编译，卸载磁盘映像后再安装。Apple 芯片直接使用上游的 arm64 Python 包。
 
-**回放方式**　Linux x86-64 默认用 `--mode archive` 和原始 Linux 记录逐步比对。Linux ARM64、macOS 和 Windows 默认用 `--mode native`，先核对原文件摘要，再在本机执行固定动作并保存新轨迹，最后按相同的严格判据重新回放本机轨迹。`compared_to_archive` 单列动作、观测、奖励和判决与历史记录的差异。架构变化可能影响浮点结果，自己的轨迹请在采集环境执行 `audit`。示例动作不计入策略成绩。
+各平台均使用当前模型执行示例动作，再复核本机生成的新轨迹。原归档成绩只供查阅。02 和 03 的示例使用已停用的 800 Hz，可用 `milli example 2 --json` 查看记录。
 
 若要移动目录或更换架构，请在新目录重新安装并保留旧的运行记录。需要接入模型时，参见[示例配置](../link/example.json)和[接入说明](guide.md)。

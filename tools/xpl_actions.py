@@ -114,13 +114,11 @@ def controller_targets(item, state, action, action_type, *, layout=None, tcp=Non
         np.testing.assert_allclose(state[0], reset, rtol=0, atol=1e-8)
         if single:
             require(fingerprint(env.manifest) == fingerprint(layout), "M3 layout differs from source")
-            # Servo.forward accounts for the tool site, TCP_AXES and base_link.
-            forwards = [env.native.servo.forward]
         else:
             require(env.manifest["model_sha"] == model_sha
-                    and [a.side for a in env.arms] == ["left", "right"], "Everyday rig mismatch")
-            # Everyday's public pose_base uses its own world-space Arm.at transform.
-            forwards = [a.at for a in env.arms]
+                    and port.active_sides == ("left", "right"), "Everyday rig mismatch")
+        from functools import partial
+        forwards = [partial(env.forward, side=side) for side in port.active_sides]
         if action_type == "joint":
             return state, action
         measured = _tcp(state, forwards)

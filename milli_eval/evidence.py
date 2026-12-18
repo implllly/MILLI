@@ -6,6 +6,9 @@ import json
 import h5py
 import numpy as np
 
+from engine.milli_robots import robot_digest
+from engine.milli_robots.protocol import INTERFACE_VERSION
+from runner import milli
 from runner.capture import DENSE_FORMAT, ON_DEMAND, SPARSE_FORMAT, sparse_layout, verify_sparse
 
 from . import STATE_FORMAT
@@ -94,8 +97,7 @@ def native(raw, job, files):
             declared.get("on_demand", False) is (mode == ON_DEMAND),
             "declared exposure mode mismatch")
     for key, actual in (("agent", r["method"]), ("label", r.get("label")), ("hand", r.get("hand")),
-                        ("posture", r.get("posture")), ("views", r.get("views")), ("split", case.get("split")),
-                        ("original", r.get("revision") == "original")):
+                        ("posture", r.get("posture")), ("views", r.get("views")), ("split", case.get("split"))):
         if key in declared:
             require(declared[key] == actual, "declared "+key+" mismatch")
     for key in ("action", "hz", "language", "width", "samples", "chunk", "stride", "threads", "observation"):
@@ -115,6 +117,14 @@ def native(raw, job, files):
                 r["forces"]["profile_sha"] == files["profile.json"], "force data mismatch")
     tag = load(local(raw, "launch.json"))
     require(all(r[k] == v for k, v in tag.items()), "launch and result disagree")
+    interface = load(local(raw, "interface.json"))
+    require(interface["version"] == tag["revision"] == INTERFACE_VERSION and
+            interface["arm"] == job["robot"] and interface["task_id"] == job["task"] and
+            interface["calibration"]["robot_sha256"] == robot_digest(job["robot"]) and
+            interface["control_hand"] == tag["control_hand"] and interface["cameras"] == r["cameras"],
+            "robot interface or installed model differs from launch")
+    require(tag["runner"] == milli.CORE_VERSION and tag["build"] == milli.BUILD
+            and tag["release"] == milli.sha(milli.HERE / "inventory.json"), "different runner release")
     require(mode == tag.get("exposure_mode") == p.get("config", {}).get("exposure_mode"),
             "inconsistent exposure mode")
     if mode == ON_DEMAND:
@@ -125,6 +135,8 @@ def native(raw, job, files):
         require(json.loads(str(archive["report"])) == p, "report and archived report disagree")
         require(len(archive["actions"]) == r["steps"] == p["steps"] == len(archive["observations"])-1,
                 "action count mismatch")
+        require(len(archive["rewards"]) == r["steps"] and
+                archive["rewards"][-1] == r["terminal_reward"], "reward mismatch")
         actions = np.ascontiguousarray(archive["actions"])
         h = hashlib.sha256(str((actions.shape, actions.dtype.str)).encode())
         h.update(actions.tobytes())
@@ -137,11 +149,29 @@ def native(raw, job, files):
                     for event in events), "policy query changed")
         require(len(events) == p["queries"], "request count mismatch")
     m = p["metrics"]
-    verdict = m["success" if kind == "life" else "strict"]
+    verdict = m["strict"]
     require(type(verdict) is bool and r["strict"] is verdict, "incorrect native verdict")
-    if kind != "life":
-        require(r["action_sha256"] == p["action_sha256"] and r["observation_chain"] == p["observation_chain"]
-                and r["fault"] == (m.get("fault") or ""), "result and report disagree")
+    fault = m.get("fault") or ""
+    require(r["action_sha256"] == p["action_sha256"] and r["observation_chain"] == p["observation_chain"]
+            and r["fault"] == fault, "result and report disagree")
+    if kind == "life":
+        stop = r["steps"]-int(m["fault"] == "unreachable_pose")
+        hz = r["options"]["hz"]
+        require(m["success"] is verdict and not (verdict and m["fault"]) and
+                m["elapsed_s"] == r["recorded_seconds"] == stop/hz and
+                m["ticks"] == stop*round(1./(hz*m["dt"])),
+                "inconsistent Everyday episode")
+        with np.load(local(raw, "trace.npz"), allow_pickle=False) as trace:
+            require(str(trace["fault"]) == m["fault"] and np.array_equal(actions, trace["actions"]) and
+                    np.array_equal(trace["time"], np.minimum(np.arange(r["steps"]+1), stop)/hz),
+                    "trace and actions disagree")
+            if m["fault"]:
+                states = trace["qpos"]
+                require(m["fault"] == "unreachable_pose" and r["terminal_reward"] == -1 and
+                        np.array_equal(states[-1], states[-2]) and
+                        (mode == ON_DEMAND or observations[-1] == observations[-2]),
+                        "unreachable command changed final state")
+    else:
         checks = (m.get("detail") or {}).get("checks") or {}
         require(r.get("observed_checks", {}) == checks and
                 r["failed"] == [k for k, v in checks.items() if not v] and

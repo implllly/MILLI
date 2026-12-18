@@ -63,8 +63,8 @@ def check_interface(trial, route, selected, render):
         assert signature(public(port))['control_hand'] == selected
         assert len(port.low) == (14 if selected == 'both' else 7)
         if selected != 'both':
-            assert port.calibration.wrist == selected + '_wrist'
-            assert port.calibration.joints[0] == selected + '_j1'
+            assert port.calibration["wrist"] == selected + '_wrist'
+            assert port.calibration["joints"][0] == selected + '_j1'
         if render:
             obs, _ = env.reset()
             images = obs['images']

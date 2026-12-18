@@ -6,30 +6,19 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from ethernet.mechanics import node, fmt, mm
 from openports.scene import BASE
-from ethernet.cell import Setup
 from throughhole.model import ALL, BOARD
 
-FIXED_AIM = np.array([404.0, -10.0, 35.0])
 CARRIER = 'base-post-electronics-v1'
 
 
 def orient(doc, arm):
-    eye, _, vfov = Setup(k=arm).mast()
+    """Add the housing at the registered head pose without moving the camera."""
     base = np.array(BASE[arm])
     parent = doc.find('./worldbody/body')
     cam = parent.find("camera[@name='head']")
-    assert cam is not None and float(cam.get('fovy')) == vfov
-    np.testing.assert_allclose(
-        np.fromstring(cam.get('pos'), sep=' ') * 1e3 + base, eye, atol=1e-6, rtol=0.0
-    )
-    eye = np.asarray(eye)
-    forward = FIXED_AIM - eye
-    forward /= np.linalg.norm(forward)
-    right = np.cross(forward, [0.0, 0.0, 1.0])
-    right /= np.linalg.norm(right)
-    up = np.cross(right, forward)
-    cam.set('xyaxes', fmt(np.r_[right, up]))
-    R = np.stack((right, up, -forward), axis=1)
+    eye = np.fromstring(cam.get('pos'), sep=' ') * 1e3 + base
+    right, up = np.fromstring(cam.get('xyaxes'), sep=' ').reshape(2, 3)
+    R = np.stack((right, up, np.cross(right, up)), axis=1)
 
     def body(label, p, size, axes=None, colour=(0.23, 0.25, 0.26)):
         kw = {}

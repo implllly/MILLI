@@ -5,9 +5,8 @@ import numpy as np
 import mujoco as mj
 from throughhole.model import TOOL, HOUSE, BUSH, PADS, TOP, LAND, R3
 from openports.audit import Guard
-from openports.sensors import sight
 from workpose.kinematics import SIDES, extension
-from .senses import camera
+from openports.sensors import built_in as camera, sight
 
 
 def pairs(one, two):

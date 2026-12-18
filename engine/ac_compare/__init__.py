@@ -26,7 +26,6 @@ def connector(name,side=None,*,placement=None,jitter=False,observation='rgb_prop
     from robot_views import AC_VIEWS
     cameras=AC_VIEWS if observation in ('rgb','rgb_proprio')else()
     if horizon is None:horizon=hz*10
-    if name=='rj45'and hz>50:raise ValueError('the RJ45 rate is at most 50 Hz')
     if name=='rj45'and horizon>hz*15:raise ValueError('at most 15 seconds')
     spec=ProtocolSpec(observation=observation,cameras=cameras,start='feed',command=command,
            width=width,samples=samples,render_threads=threads,hz=hz,language=language,horizon=horizon,stride=stride)

@@ -8,8 +8,6 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "runner/milli.py"
-if os.environ.get("MILLI_VISUAL_PROFILE", "legacy") != "legacy":
-    RUNNER = ROOT / "tools/registered_visual.py"
 PY = [sys.executable, "-B"]
 
 

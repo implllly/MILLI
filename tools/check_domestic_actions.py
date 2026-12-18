@@ -40,7 +40,7 @@ def run_example(directory, task, spec, fault, audit_only):
     require(
         saved["seed"] == seed
         and saved["case"] == dict(key=task, arm=arm)
-        and saved["fault"] == fault,
+        and saved["example_fault"] == fault and not saved["fault"],
         "unexpected demo configuration",
     )
     audit = life.audit(argparse.Namespace(directory=output, with_images=False))

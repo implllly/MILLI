@@ -1,7 +1,7 @@
 """AC-One dual arm carrier. USB-C coupon at the edge of a mounted PCB. Human units mm.
 Two articulated arms, dynamic plug, two jaw contacts, no fixture constraint on the plug.
 """
-from model_paths import model_path
+from engine.milli_robots.models.ac.adapter import mounted
 from .bimanual import DATA,cams,parked,solve,offset,H,P,C,A,dual
 from .components import Build,Model,body,node,xml,mm,MALE,INSERT,LATCH,LEAF,GROUND,BOARD,OTHER,ROBOT,WIRE,OUTER,PLASTIC,np,mj,dataclass,time,sys,replace
 from scipy.spatial.transform import Rotation as Rot
@@ -11,15 +11,12 @@ from pathlib import Path
 SHELL_CONTACT=MALE|INSERT|LATCH|LEAF|GROUND
 AMBIENT=BOARD|OTHER
 def robot():
-    x=xml.parse(DATA/'dual.xml').getroot()
-    x.find('compiler').set('meshdir',model_path(DATA.resolve()))
-    for g in x.findall('.//worldbody//geom'):
-        if g.get('group')=='3':
-            g.attrib.update(contype=str(ROBOT),conaffinity=str(SHELL_CONTACT|AMBIENT|WIRE|OUTER|PLASTIC))
-    for u in x.findall('.//worldbody//body'):
-        k=u.get('name')
-        if k.startswith(('right_link','left_link')) and k not in ('right_link17','right_link18','left_link7','left_link8'):
-            node(u,'geom',name='guard_'+k,type='mesh',mesh=k,mass=0,contype=ROBOT,conaffinity=AMBIENT|WIRE|OUTER|SHELL_CONTACT,group=3,rgba='0 0 0 0')
+    x=mounted()
+    for g in x.findall(".//worldbody//geom[@group='3']"):
+        mask=SHELL_CONTACT|AMBIENT|WIRE|OUTER
+        if not g.get('name','').startswith('guard_'):
+            mask|=PLASTIC
+        g.attrib.update(contype=str(ROBOT),conaffinity=str(mask))
     return x
 def fixtures(a,span=-104.,bias=16.):
     def box(p,n,pos,dim):
@@ -107,13 +104,6 @@ class Bay:
     self.active=slice(i,i+8);self.idle=slice(8-i,16-i);self.tip='left_tcp' if not i else 'right_tcp'
     self.j=m.joint('plug_free').qposadr.item()
     self.names=[m.geom(j).name for j in range(m.ngeom)]
-    pad=m.geom_contype==ROBOT
-    m.geom_solref[pad]=[c.padtau,c.damping]
-    m.geom_solimp[pad,:3]=[c.padimp,.9995,.00003]
-    m.geom_friction[pad,0]=c.friction
-    m.geom_friction[pad,1]=.0013;m.geom_condim[pad]=4
-    for r,strength in [(slice(i,i+6),c.arm),(slice(i+6,i+8),c.finger)]:
-        m.actuator_gainprm[r,0]*=strength;m.actuator_biasprm[r,1]*=strength;m.actuator_biasprm[r,2]*=np.sqrt(strength)
     self.reset()
  def reset(self,above=19,gap=27):
     d=self.d;m=self.m;c=self.c

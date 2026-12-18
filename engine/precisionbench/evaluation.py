@@ -50,37 +50,17 @@ class Track:
         require(self.command in ('joint','pose_base','delta_base','delta_tool'),'unsupported command')
         return dict(config,horizon=ticks or seconds(c)*self.hz)
 
-@dataclass(frozen=True)
-class Interface:
-    task:str
-    arm:str
-    start:str
-    hz:int
-    horizon:int
-    profile:str
-    cameras:tuple
-    action:str
-    chunk:int
-    low:tuple
-    high:tuple
-    calibration:object=None
-    control_hand:str='single'
+from engine.milli_robots.signals import Interface, interface
 
-def describe(e,c):
-    from robot_views import control_hand, wrist_for, check_mounts
-    p=e.protocol
-    hand=control_hand(e)
+
+def describe(e, c):
+    from robot_views import check_mounts
+    from .servo import active_arms
     check_mounts(e, c.station)
-    cal=None
-    if p.observation=='rgb_proprio':
-        if hand=='both':
-            from .bimanual import dual_contract
-            cal=dual_contract(e)
-        else:
-            from .adapters import describe as contract
-            cal=contract(e,wrist_for(e))
-    return Interface(c.task,c.arm,p.start,p.hz,p.horizon,p.observation,tuple(p.cameras),p.command,p.maximum_chunk,
-       tuple(e.action_space.low.tolist()),tuple(e.action_space.high.tolist()),cal,hand)
+    return interface(c.task, c.arm, e.protocol, e.action_space, active_arms(e),
+                     getattr(e.a, "onboard", None))
+
+
 def stationary(port):
     require(port.profile!='rgb','stationary demo requires proprioception')
     return lambda observation:hold(observation,port.action)

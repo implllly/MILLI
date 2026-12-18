@@ -34,7 +34,6 @@
   "everyday": [
     "*"
   ],
-  "backend": "archive",
   "options": {
     "earbud_grasps": [
       [

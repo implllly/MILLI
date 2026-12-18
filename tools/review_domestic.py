@@ -83,7 +83,7 @@ def shoot(name, seed, folder, width, samples, threads, views, arm):
     print("rendering", name, seed, width, samples, file=sys.stderr, flush=True)
     with milli_sim.environment("life/" + name, arm=arm, observation="proprio") as (_, e):
         e.reset(seed=seed)
-        from milli_living.env import plain
+        from engine.milli_robots.signals import plain
         from milli_living.render import Renderer
 
         vis = Renderer(e.m, arm, e.scene, width, samples, threads, film=True)

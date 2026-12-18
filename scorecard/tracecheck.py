@@ -5,6 +5,7 @@ import json
 import re
 from zipfile import ZipFile
 
+from engine.milli_robots import robot_digest
 from schedule import (
     RUNNER,
     BUILD,
@@ -169,7 +170,7 @@ def case_config(r, p, cfg):
     require(cfg.get('timer') == ('long-1' if r['seconds'] > 15 else None), 'task timer')
 
 
-def run(folder, rows, protocol, release=RELEASE):
+def run(folder, rows, protocol, release=RELEASE, visual_profile=None):
     launch = load(folder / 'launch.json')
     require(
         launch['runner'] == RUNNER and launch['release'] == release and launch['build'] == BUILD,
@@ -177,7 +178,9 @@ def run(folder, rows, protocol, release=RELEASE):
     )
     require(launch['budget'] == 'full-budget', 'diagnostic or reduced budget')
     require('exposure_mode' not in launch, 'registered scorecards require full exposures')
-    require(launch['revision'] == protocol['revision'], 'instruction revision')
+    require(launch['revision'] == protocol['revision'], 'robot revision')
+    if visual_profile is not None:
+        same(launch.get('visual_profile', 'legacy'), visual_profile, 'visual profile')
     require(type(launch['capture']) is bool, 'capture mode')
     method = launch['method']
     label = launch['label']
@@ -198,6 +201,9 @@ def run(folder, rows, protocol, release=RELEASE):
     same({k: launch.get(k) for k in route}, route, 'hand selection')
     same(checksum(folder / 'interface.json'), launch['interface_sha'], 'interface digest')
     interface = load(folder / 'interface.json')
+    same(interface['version'], protocol['revision'], 'robot interface')
+    same(interface['arm'], r['arm'], 'robot ID')
+    same(interface['calibration']['robot_sha256'], robot_digest(r['arm']), 'robot model')
     same(interface['control_hand'], route['control_hand'], 'controlled joints')
     same(interface['cameras'], sensors(protocol, r), 'interface cameras')
     submitted = load(folder / 'result.json')
@@ -219,9 +225,8 @@ def run(folder, rows, protocol, release=RELEASE):
     same(len(interface['high']), dimension, 'interface action width')
     same(submitted['cameras'], sensors(protocol, r), 'sensor list')
     if r['number'] == 5:
-        suffix = 'revised' if protocol['revision'] == 'instruction-1' else 'original'
         require(
-            sha(submitted['instruction'].encode()) == r[protocol['language'] + '_' + suffix],
+            sha(submitted['instruction'].encode()) == r[protocol['language'] + '_instruction'],
             'M3 instruction',
         )
     if launch['capture']:
@@ -234,7 +239,6 @@ def run(folder, rows, protocol, release=RELEASE):
     if receipt.exists():
         expected = dict(
             verified=True,
-            legacy=False,
             control_hand=route['control_hand'],
             cameras=interface['cameras'],
             case=key,
@@ -247,7 +251,7 @@ def run(folder, rows, protocol, release=RELEASE):
     return dict(key=key, method=method, label=label, archive=digest, receipt=receipt.exists(), **result)
 
 
-def collect(root, rows, protocol, receipts=False, release=RELEASE):
+def collect(root, rows, protocol, receipts=False, release=RELEASE, visual_profile=None):
     require(root.is_dir(), 'runs directory missing')
     if (root / 'records' / 'plan.json').is_file():
         from milli_eval.bundle import plan_at
@@ -270,7 +274,7 @@ def collect(root, rows, protocol, receipts=False, release=RELEASE):
             if (folder / 'records' / 'plan.json').is_file():
                 from milli_eval.route import episode_path
                 folder = episode_path(folder)
-            v = run(folder, expected, protocol, release)
+            v = run(folder, expected, protocol, release, visual_profile)
             k = v['key']
             require(k not in results and v['archive'] not in seen, 'duplicate case or archive ' + k)
             require(not receipts or v['receipt'], 'missing audit receipt audit.json')

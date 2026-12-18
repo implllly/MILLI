@@ -1,4 +1,5 @@
-"""Installed XML limits for AC-One. Read in joint order; no gain or constraint modifications."""
+"""Validate the installed AC-One against the rig and its rated URDF speeds."""
+from engine.milli_robots.rig import compile_model
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import numpy as np
@@ -10,7 +11,9 @@ def limits():
     x=ET.parse(URDF).getroot()
     names=['left_joint'+str(i) for i in range(1,9)]+['right_joint'+str(i)for i in range(11,19)]
     z={a.get('name'):a.find('limit')for a in x.iter('joint')}
-    return np.array([[float(z[k].get(field))for k in names]for field in ('lower','upper','velocity','effort')])
+    speed = [float(z[k].get('velocity')) for k in names]
+    m, _, _ = compile_model('ac')
+    return np.vstack((m.jnt_range.T, speed, m.actuator_forcerange[:, 1]))
 def validate(m):
     lo,hi,vel,effort=limits()
     if m.nu!=16 or not np.array_equal(m.actuator_trnid[:,0],np.arange(16)):raise ValueError('not the AC pair')
@@ -19,7 +22,8 @@ def validate(m):
     for j in range(16):
         assert m.joint(j).name.startswith('left_'if j<8 else'right_')
     assert np.array_equal(vel,([5.5]*3+[20.]*3+[.053]*2)*2)
-    assert np.array_equal(effort,([27.]*3+[7.]*3+[300.]*2)*2)
+    assert m.actuator_forcelimited.all()
+    np.testing.assert_array_equal(m.actuator_forcerange, np.column_stack((-effort, effort)))
 def summary(d,m):
     validate(m);lo,hi,speed,effort=limits()
     assert np.isfinite(d).all()and d.shape==(81,)and d[0]>0

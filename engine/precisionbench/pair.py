@@ -1,29 +1,25 @@
 """Shared AC-One interface for workcells with two independently commanded hands."""
 from dataclasses import asdict
 from types import SimpleNamespace
-import copy,json,hashlib
+import copy
 import gymnasium as gym
 import mujoco as mj
 import numpy as np
+from engine.milli_robots.motion import ReachError
 from gymnasium import spaces
-from .servo import Servo,public
-from .ethernet import free,bound
+from engine.milli_robots.signals import bounds, plain, vector_obs
+from .servo import Servo, paired_plan, active_arms, public
+from .ethernet import free
 from .core import snapshot,hash_array
-from .adapters import System
 
 def decode(ctrl):
     return np.r_[public(ctrl[:8]),public(ctrl[8:16])]
-def both(servos,ctrl,action):
-    # A failed plan must leave the other arm untouched.
-    u,v=np.split(action,2)
-    l,r=[servo.plan(ctrl,delta)for servo,delta in zip(servos,(u,v))]
-    if len(l)!=len(r)or any(x[1]!=y[1]for x,y in zip(l,r)):raise RuntimeError('servo clocks disagree')
-    return [(np.r_[x,y],t)for (x,t),(y,_)in zip(l,r)]
+
 class Coordinated(gym.Env):
     metadata={'render_modes':['rgb_array'],'render_fps':20}
     def __init__(self,protocol,*,arm='ac',layout='fixture',precision='full',variant='nominal'):
         p=self.protocol=protocol.validate()
-        if arm!='ac' or p.command=='policy_local' or p.horizon>p.hz*15:raise ValueError('dual AC-One protocol')
+        if arm!='ac' or p.horizon>p.hz*15:raise ValueError('dual AC-One protocol')
         if p.reward=='privileged_dense'and p.observation!='state':raise ValueError('privileged reward')
         if set(p.cameras)-{'head','left_wrist','right_wrist'}:raise ValueError('only installed cameras')
         self.arm=arm;self.layout=layout;self.precision=precision;self.variant=variant
@@ -49,18 +45,13 @@ class Coordinated(gym.Env):
         self.servos=[Servo(SimpleNamespace(m=m,a=j,tip=side+'_tcp',d=s.d),self.protocol)
             for j,side in [(0,'left'),(8,'right')]]
         self.period=self.servos[0].period
-        self.action_space=bound(*[np.concatenate([getattr(g.action_space,k)for g in self.servos])for k in ('low','high')])
+        self.action_space = bounds(active_arms(self), self.protocol.command)
         self.clone=copy.copy(s);self.clone.d=mj.MjData(m)
     def specification(self):
         return dict(task=self.task,protocol=asdict(self.protocol),options=dict(arm=self.arm,precision=self.precision,layout=self.layout,variant=self.variant))
     def sensor_contract(self,wrist='both'):
-        if wrist not in ('both','left_wrist','right_wrist'):raise ValueError('dual camera')
-        name,signature,tag=self.tools()
-        systems=[g.contract(wrist,self.task,name)for g in self.servos]
-        sig=dict(pair=[x.calibration_sha256 for x in systems],tool=signature,camera=tag)
-        digest=hashlib.sha256(json.dumps(sig,sort_keys=True).encode()).hexdigest()
-        return System('ac',self.protocol.command,self.protocol.hz,systems[0].joints+systems[1].joints,wrist,digest,tag,
-                      'left then right, '+systems[0].units,self.task)
+        from .adapters import system
+        return system(self, wrist)
     def _apply(self,q,n):
         d=self.a.d;m=self.a.m;step=self.block
         if n<1 or self.cursor+n>len(self.raw):raise RuntimeError('observer capacity')
@@ -105,13 +96,11 @@ class Coordinated(gym.Env):
     def _observe(self):
         p=self.protocol;d=self.a.d;o=dict(instruction=self.text,time_s=np.array([d.time-self.t0]))
         if p.has_rgb:
-            if not self.cache or self.idx%p.stride==0:
+            if not self.cache or (self.idx%p.stride == 0 and self.fault != 'unreachable_pose'):
                 self.cache=self._capture();self.stamp=o['time_s'].copy()
             o.update(images=self.cache,exposure_s=self.stamp)
         if p.observation!='rgb':
-            l,r=[g.sense(d)for g in self.servos]
-            o.update({k:np.concatenate([l[k],r[k]])for k in l})
-            o['finger_q']=d.qpos[[6,7,14,15]]
+            o.update(vector_obs(active_arms(self), d))
         if p.observation=='state':o.update(self.state_data())
         if not self.observation_space.contains(o):raise RuntimeError('sensor schema')
         return snapshot(o)
@@ -126,8 +115,8 @@ class Coordinated(gym.Env):
         u=np.array(action,dtype=np.float64,copy=True)
         if not self.action_space.contains(u)or not np.isfinite(u).all():raise ValueError('bimanual action')
         if not self.fault:
-            try:steps=both(self.servos,self.a.d.ctrl,u)
-            except ArithmeticError:steps=[];self.fault='unreachable_pose'
+            try:steps=paired_plan(self, u)
+            except ReachError:steps=[];self.fault='unreachable_pose'
             for q,n in steps:
                 self._apply(q,n)
                 if self.fault:break
@@ -151,4 +140,4 @@ class Coordinated(gym.Env):
         return out
     def report(self):
         if not self.ended or self.last is None:raise RuntimeError('score is sealed until episode ends')
-        return copy.deepcopy(self.last)
+        return plain(self.last)

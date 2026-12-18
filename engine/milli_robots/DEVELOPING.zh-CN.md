@@ -13,8 +13,7 @@
   "effort": [27, 30, 25, 12, 10, 7],
   "standby": [[0, 1.4, -1.2, 0, 1.3, 0]],
   "everyday": ["life/lens"],
-  "industrial": [1],
-  "backend": "rj45",
+  "industrial": [],
   "options": {
     "chains": [{
       "side": "right",
@@ -35,32 +34,45 @@
 5. 模型需要预处理时，可用同目录 `adapter.py` 的 `build(robot)` 替代直接加载 XML。返回全新的 `(root, files, chains, mounts)`。参考 `models/ac/adapter.py` 和 `models/tianji/adapter.py`。注册阶段不导入仿真库或下载厂商模型。适配器是受信任的仓库代码，仅在实际构建时导入。
 6. `everyday` 使用完整任务 ID，`["*"]` 覆盖所有生活任务。按需标定摘黄叶场景的 `balcony_lift` 和耳机参考动作的 `options.earbud_grasps`。参考动作参数不会进入策略输入。
 
-## 工业适配
+## 在两类任务中使用同一个本体
 
-两类任务都用 `available(domain, task)` 查找本体，使用 `resolve` 检查选择。共享的模型入口为 `rig.compile_model(id, populate)`，工位用 populate 把物体装入 MJCF。运动学、关节目标、夹爪、相机、观测和标定接口分别位于 motion、rig、optics、signals 模块。
+`milli_sim.environment` 接受统一任务 ID 和机器人 ID。先复位，再读取由工位和布局确定的可控臂。下面的代码对同一台 PiPER 执行两次单步测试。
 
-| backend | 作用 |
-| --- | --- |
-| `archive` | 现有工业适配器专用。受原始登记的任务和机器人组合限制，保留原标定、采样、动力学和判分。 |
-| `rj45` | 使用共享模型构建 RJ45，声明 `industrial: [1]`。只允许 home、mounted 和自动选手。控制右臂，双臂本体左臂保持待机。沿用原生接触记录与终态判据。布局仅检查边界和初始碰撞，需另外验证抓取可达性。 |
-| `adapter` | 特殊工位由本体目录的 `adapter.py` 定义 `industrial(robot, task, draw, settings, *, hand)`。返回环境和可重放的布局描述。可复用共享 RJ45 构建器。 |
+```python
+import numpy as np
+import milli_sim
 
-新工业工位对接时参考 `../milli_layouts/shared_network.py`。保持确定性采样，使用 `draw.rng()`，布局不可行时抛出 `Infeasible`。提供 `reset_layout(seed, posture)`、`robot_interface()`、标准 step、report、specification、close，以及记录器需要的 `a.m` 和 `a.d`。保留物理判据、状态证据和受控关节语义。仅声明任务 ID 不会自动产生工位适配器。现有 M3 交接状态及双臂工装仍有专用物理实现。
+for task_id in ("rj45", "lens"):
+    with milli_sim.environment(task_id=task_id, robot="piper",
+                               observation="proprio", command="joint", horizon=1) as (_, env):
+        obs, _ = env.reset(seed=42)
+        port = env.interface()
+        assert port.version == "milli.robot/1"
+        assert port.active_sides == ("right",)
+        position, rotation = env.forward(obs["q"])
+        env.step(np.r_[obs["target_q"], obs["target_gripper"]])
+```
 
-## 增减和复测
+- `available(domain, task)` 返回可选本体，`resolve` 检查选择。`industrial` 和 `everyday` 仅声明适用范围。注册表拒绝未知字段和没有工业安装标定的组合。
+- `rig.base(id)` 构造新 MJCF、资产、关节链和相机安装表。工位可以附加工具、零件、基座定位和接触规则。`rig.chains_for`、`rig.onboard_for` 按名字识别安装后的关节与相机。`rig.compile_model(id, populate)` 可在编译前通过回调加入场景。
+- `motion.Arm` 负责正逆运动学、开度和控制目标。`protocol` 模块定义指令、观测模式和频率。`signals` 生成观测和接口，`optics` 读取相机内参。彩色图像均为 4∶3。L5 腕部相机按原始画面中央的 960×720 区域标定。
+- `mounted_sides` 是本体上安装的臂，`active_sides` 决定观测和动作顺序。每臂先给关节角或位姿，再给夹爪开度。双臂依次拼接左、右两个动作块。工具位姿使用各臂固定基座坐标系，长度单位为米，角度单位为弧度，四元数顺序为 xyzw。多臂调用 `env.forward(q, side)` 时需指定一条活动臂并传入该臂的关节向量。
+- 布局选择、抓取可达性检查、夹具、物理判据和证据记录由工位负责。新工位用 `draw.rng()` 确定性采样，不可行时抛出 `Infeasible`。在 `milli_layouts` 按工位接入构建器，复用现有的复位、动作和标定流程。机器人目录的 `adapter.py` 只构建本体。
 
-- 暂停本体时将自己的 `enabled` 改为 false。也可移出目录。仅退出某一类任务时清空对应数组，并在移除 RJ45 后把 backend 改为 adapter。未指定机器人时默认使用 ac，停用后应显式指定本体。
-- 固定评测的 948 项登记和 934 项可运行案例独立保留。不要为新机器人改写历史 CSV、索引数量或评分规则。保留原始模型和代码版本，以便重放。统一评测计划绑定本体覆盖表及规则指纹。增减本体后新建计划，旧计划在原始覆盖表下验证。
-- 在仓库内运行下列检查。将 myrobot 替换为新目录名。每次录制使用新输出目录。hold 测试只检查接口和物理稳定性。
+## 支持范围与回归
+
+当前 Industrial 有 45 个任务与本体组合。AC-One 支持全部 33 项，PiPER、L5、Panda 各支持 1、2、3、9 四项。dual_piper 和 tianji 只参加 Everyday。新增工业安装时，先完成工位定位、工具、碰撞与可达性验证，再更新注册表的安装范围和对应的 `industrial` 列表。双臂本体在单臂工位可能只有一条活动臂，默认仍提供全部已安装相机。
+
+暂停本体时将其 `enabled` 改为 false 或移出目录。退出一个领域时清空对应数组。默认本体为 ac，停用后请显式指定其他本体。
+
+计划中的 `robot_sha256` 绑定生效的机器人配置、共享模型与控制代码、本体目录和内置资产。固定计划按本体保存摘要。可选厂商资源由模型工厂内的固定摘要校验。改动这些输入后重新启动进程并生成新计划。旧版计划和旧的评分规则摘要不能用于新提交。
+
+从仓库根目录运行检查。接入示例见 `tools/test_robot_registry.py` 的 `test_directory_only_model`。单步检查只验证接口、姿态和物理稳定性。合入前还应检查多视角图像、多个种子、动作可达性、物理接触和反例。
 
 ```bash
 bash milli verify --engine
-bash milli python tools/check_life.py --arm myrobot --include-expansion --seed 42
-bash milli python tools/check_layouts.py --arm myrobot --number 1 --seed 42
-bash milli test 1 runs/new-rj45 --arm myrobot --seed 42 --agent hold --observation proprio --frames 2 --raw-only
-bash milli audit runs/new-rj45
-bash milli life test lens runs/new-lens --arm myrobot --seed 42 --agent hold --observation proprio --frames 2 --raw-only
-bash milli audit runs/new-lens
+bash milli python tools/test_robot_registry.py
+bash milli python tools/check_life.py --arm piper --include-expansion --seed 42
+bash milli python tools/check_layouts.py --arm piper --number 1 2 3 9 --seed 42 --paired
+bash milli python tools/check_layouts.py --arm ac --number 6 10 --action delta_tool --seed 42
 ```
-
-合入前还需检查真实多视角画面、多种种子、动作可达性、接触和反例。原始六本体回归使用 `bash milli python tools/test_robot_registry.py`。完整的接入示例见其中的 `test_directory_only_model`。开发接入无单独的用户命令或上传入口。

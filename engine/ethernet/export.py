@@ -6,7 +6,6 @@ from .roll import *
 from .cord import segments
 import sys,os,subprocess,tempfile,shutil,hashlib
 from PIL import Image
-CAMERAS=json.loads(Path("workbench/precisioncell/data/cameras.json").read_text())
 def matrix(x,r):
     M=np.eye(4);M[:3,:3]=r.reshape(3,3);M[:3,3]=np.asarray(x)*1e3
     return M.tolist()
@@ -49,25 +48,7 @@ class Frame:
     m=self.m;c=self.c
     assert m.ncam>=2 and (m.cam_bodyid>0).all()
     self.ids=[m.cam(i).name for i in range(m.ncam)]
-    self.K={}
-    for i,n in enumerate(self.ids):
-        if hasattr(a, 'onboard'):
-            self.K[n]=list(a.onboard.cameras[n].K640)
-        elif c.k=='ac' and n=='left_wrist':
-            from ac_compare.front import optics
-            self.K[n]=optics()[n]['K']
-        elif c.k=='ac':self.K[n]=CAMERAS[n]['K']
-        elif n=='hand_camera':
-            from .panda_sensor import K,verify
-            verify(m)
-            self.K[n]=list(K)
-        elif c.k=='l5' and n=='wrist_cam':
-            assert tuple(m.cam_resolution[i])==(1280,720)
-            fx,fy=m.cam_intrinsic[i,:2]/m.cam_sensorsize[i]*m.cam_resolution[i]
-            self.K[n]=[float(fx),float(fy),639.5,359.5]
-        else:
-            f=240./np.tan(np.deg2rad(m.cam_fovy[i]*.5))
-            self.K[n]=[f,f,319.5,239.5]
+    self.K={name:list(lens.K640) for name,lens in a.onboard.cameras.items()}
     sh=extract(a,self.dd)
     self.bodies=sorted(set(u['body']for u in sh)|{'leaf%d'%j for j in range(8)})
     self.spec=dict(scene='ethernet',shapes=sh,items={},variation=0,dim=False,width=w,spp=spp,threads=threads,
@@ -88,8 +69,7 @@ class Frame:
     assert bid>0
     cam=d.camera(name)
     assert np.linalg.norm(cam.xpos-(d.xpos[bid]+d.xmat[bid].reshape(3,3)@m.cam_pos[cid]))<1.e-8
-    reference=[1280,720]if c.k=='l5'and name=='wrist_cam'else[640,480]
-    if name=='hand_camera':reference=[128,128]
+    reference=[640,480]
     req=dict(camera=name,K=self.K[name],reference=reference,mount=matrix(cam.xpos,cam.xmat),transforms={n:matrix(d.body(n).xpos,d.body(n).xmat)for n in self.bodies},seq=self.order)
     if c.cord:
         coords=[d.body('utp%d'%i).xpos.copy()*1000. for i in range(c.cord)]

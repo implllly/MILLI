@@ -2,20 +2,12 @@
 The same 16 joint commands can run through Harness. No constraint or force is applied to the seal.
 """
 from .cycle import *
+from metrology.acone import validate
 from .examine import target
 URDF=Path('assets/acone/acone.urdf')
 def rate_sources():
     return dict(sources(),**{f:sha(f)for f in [str(URDF),'pistongland/production.py','pistongland/examine.py',
           'pistongland/measure.cpp',str(OUT/'measure.so')]})
-def validate(m):
-    lim=[x.find('limit').attrib for x in ET.parse(URDF).getroot().iter('joint')if x.find('limit')is not None]
-    assert len(lim)==16
-    velo=np.array([float(k['velocity'])for k in lim]);eff=np.array([float(k['effort'])for k in lim])
-    np.testing.assert_array_equal(velo,[5.5]*3+[20.]*3+[.053]*2+[5.5]*3+[20.]*3+[.053]*2)
-    np.testing.assert_array_equal(eff,([27.]*3+[7.]*3+[300.]*2)*2)
-    assert np.all(m.jnt_range[:16,0]>=[float(k['lower'])for k in lim])and np.all(m.jnt_range[:16,1]<=[float(k['upper'])for k in lim])
-    assert m.actuator_forcelimited.all()and np.all(np.abs(m.actuator_forcerange)<=eff[:,None])
-    assert np.array_equal(m.actuator_trnid[:,0],np.arange(16))
 class Production(Machine):
     def __init__(self,c):
         super().__init__(c);validate(self.m);w=self.meter

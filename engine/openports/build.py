@@ -31,11 +31,10 @@ def generated():
         before,
         """m->nu!=16||m->neq||n<1||
      plug<16||plug+7>m->nq||back>=m->nq""",
-        """(m->nu!=7 && m->nu!=8)||m->neq!=1||n<1||
+        """(m->nu!=8 && m->nu!=9)||m->neq!=1||n<1||
      m->eq_type[0]!=mjEQ_JOINT||
-     !((m->eq_obj1id[0]==m->nu-1 && m->eq_obj2id[0]==m->nu)||
-       (m->eq_obj2id[0]==m->nu-1 && m->eq_obj1id[0]==m->nu))||
-     plug<m->nu+1||plug+7>m->nq||back>=m->nq||back<0""",
+     m->eq_obj1id[0]!=m->nu-2||m->eq_obj2id[0]!=m->nu-1||
+     plug<m->nu||plug+7>m->nq||back>=m->nq||back<0""",
     )
     core = ' for(int t=0;t<n;t++){'
     if before[before.index(core) :] != after[after.index(core) :]:

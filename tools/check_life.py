@@ -37,7 +37,6 @@ def cameras(e):
 def controls(case, seed):
     from precisionbench.catalog import hold
     from precisionbench.core import fingerprint
-    from milli_living.motion import ReachError
     for mode in ("joint", "pose_base", "delta_base", "delta_tool"):
         env = case.open("proprio", mode, hz=50, horizon=2)
         try:
@@ -46,6 +45,13 @@ def controls(case, seed):
             manifest = env.manifest
             assert env.observation_space.contains(first)
             assert "qpos" not in first and "images" not in first
+            rejected(env.render, RuntimeError)
+            assert env.control_hand == env.interface().control_hand
+            n = len(env.arms)
+            for i, arm in enumerate(env.arms):
+                q = first["q"].reshape(n, -1)[i]
+                xyz, _ = env.forward(q, side=arm.side if n > 1 else None)
+                np.testing.assert_allclose(xyz, first["tcp"].reshape(n, 7)[i, :3])
             first["q"][:] = 0  # the controller must never own a live MuJoCo view
             assert fingerprint(env.reset(seed=seed)[0]) == sig
             assert env.manifest == manifest
@@ -56,12 +62,23 @@ def controls(case, seed):
             if mode == "pose_base":
                 invalid = a.copy()
                 invalid[-5:-1] = 0.
+                invalid[:3] = 1.3
                 rejected(lambda: env.step(invalid))
                 far = a.copy()
+                # Only the last arm fails. The other arm must not move, even
+                # when the first gripper command would have changed its target.
+                far[7] = 0.
                 far[-8:-5] = 1.3
-                rejected(lambda: env.step(far), ReachError)
+                obs, reward, done, cut, info = env.step(far)
+                assert reward == -1 and done and not cut and not info
+                assert env.report()["fault"] == "unreachable_pose"
+                assert env.report()["ticks"] == 0 and fingerprint(obs) == sig
+                rejected(lambda: env.step(a), RuntimeError)
             assert env.d.time == t and np.array_equal(ctrl, env.d.ctrl)
             assert np.array_equal(q, env.d.qpos) and np.array_equal(v, env.d.qvel)
+            if mode == "pose_base":
+                env.reset(seed=seed)
+                assert not env.report()["fault"]
             env.step(a)
             assert np.max(np.abs(ctrl-env.d.ctrl)) < .001
             _, reward, done, cut, _ = env.step(a)
@@ -111,6 +128,10 @@ def stationary(case, seed, pictures):
         if see:
             from PIL import Image
             assert tuple(obs["images"]) == port.cameras == case.cameras
+            frame = e.render()
+            assert np.array_equal(frame, obs["images"][port.cameras[0]])
+            frame[:] = 0
+            assert np.array_equal(e.render(), obs["images"][port.cameras[0]])
             assert len(set(x.tobytes() for x in obs["images"].values())) == len(case.cameras)
             for name, img in obs["images"].items():
                 assert img.shape == (240, 320, 3) and img.dtype == np.uint8
@@ -137,7 +158,7 @@ def stationary(case, seed, pictures):
 
 def execute(case, seed, fault):
     from milli_living.reference import example
-    from milli_living.motion import ReachError
+    from engine.milli_robots.motion import ReachError
     e = case.open("proprio", hz=50)
     try:
         e.prepare(seed)

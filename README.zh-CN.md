@@ -113,7 +113,7 @@ bash milli criteria 1
 
 - 33 份 AC-One 原始参考回放中，32 份严格通过，RJ45 插接未通过。[失败反例包](diagnostics/failures)覆盖 33 个任务标签，包含 32 组不同的动作序列，其中部分为截段。
 - [注册表](runner/data/index.csv)列出 934 个可运行配置和 14 个排除项。688 个基础配置共用 [388 组物理初态](runner/data/MILLI-starts-388.csv)。扩展配置中有 49 个布局供四种本体共用。统计独立试验次数时需考虑初态复用。
-- Linux x86-64 默认逐步比对原始归档。其他平台执行相同动作，再在本机严格复核新轨迹。不同平台可能存在浮点差异，详见[回放模式](docs/guide.md#reference-replay)。
+- 各平台均使用当前模型执行示例动作，再复核本机生成的新轨迹。原归档成绩只供查阅。02 和 03 的示例使用已停用的 800 Hz，可用 `milli example 2 --json` 查看记录。
 
 ```bash
 bash milli demo runs/both-pins --number 33
@@ -138,6 +138,8 @@ bash milli record-info runs/rj45
 在 `runs/rj45/frames/` 查看三路同步画面。[按用例查相机与可选操作臂](runner/data/camera-map.csv) · [接入左臂模型](docs/guide.md#ac-one-camera-and-arm-selection) · [USB-C 三路视角](https://milli-project.github.io/?lang=zh#workcells/2/0/ac/left_wrist/base)
 
 ## 接入自己的策略
+
+Industrial 和 Everyday 共用 [机器人接口 milli.robot/1](docs/robot-interface.zh-CN.md)。使用统一的任务 ID 和机器人 ID 打开环境，复位后按 `port.active_sides` 的顺序发送动作。升级后请重新生成评测计划和动作数据。
 
 [用 LeRobot ACT 训练并评测 AC-One 的 RJ45 插接](docs/lerobot.zh-CN.md)。可从 MILLI 加载检查点生成评测报告，也可从 LeRobot 调用 MILLI 环境。
 

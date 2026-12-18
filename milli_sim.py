@@ -5,18 +5,18 @@ import os
 import sys
 
 from engine.runtime_paths import RGB_PYTHON
+from engine.milli_robots.protocol import INTERFACE_VERSION
 
 ROOT = Path(__file__).resolve().parent
 WORKCELL = ROOT / "engine"
 
 
 @contextmanager
-def session(*, legacy_instruction=False):
+def session():
     """Expose workcell.index() and workcell.schedule() under a scoped project cwd.
 
     The environment loads relative MJCF/measurement files. Resolve your own output
-    paths before entry. Do not share a process with threads changing cwd or mix
-    instruction revisions in one process.
+    paths before entry. Do not share a process with threads changing cwd.
     """
     if not __debug__:
         raise RuntimeError("MILLI needs Python assertions enabled")
@@ -26,31 +26,41 @@ def session(*, legacy_instruction=False):
         from runner import milli
         sys.path.insert(0, str(ROOT / "runner"))
         sys.path.insert(0, str(ROOT / "link"))
-        yield milli.init(WORKCELL, legacy_instruction)
+        yield milli.init(WORKCELL)
     finally:
         os.chdir(where)
         sys.path[:] = paths
 
 
 @contextmanager
-def environment(key=None, *, number=None, arm=None, on_demand=False, **settings):
-    """A task number draws a fresh layout on reset. A full key keeps the frozen case.
+def environment(key=None, *, task_id=None, robot=None, number=None, arm=None,
+                interface=INTERFACE_VERSION, on_demand=False, **settings):
+    """Open one registered task with a milli.robot/1 controller.
 
-    Resolve output paths before entering this context. For random episodes call
-    reset() to draw a seed or reset(seed=n) to reproduce it. Read env.manifest
-    on the evaluator side only. Fixed and random AC-One visual observations
-    include head, left_wrist and right_wrist. Use hand="left" or "right" to
-    require a particular single-arm controller. Inspect env.interface().control_hand
-    before inference. The action chain is independent of the image keys.
-    Everyday keys such as "life/lens" take arm= and expose all mounted cameras.
-    For industrial RGB, on_demand=True returns a lazy images mapping. Read
-    pixels before reset/close. Use the CLI's --on-demand for audited recordings.
+    Use task_id="rj45" or "lens" and robot="ac" for a fresh layout. Native
+    task numbers, life/<slug> and fully specified case keys are also accepted.
+    reset(seed=n) binds an episode. interface().active_sides gives the action
+    order, independently of the mounted cameras. forward(q, side) returns the
+    registered TCP in the arm base. Keep manifest on the evaluator side.
+    With on_demand=True, access lazy RGB images before reset or close.
     """
+    if interface != INTERFACE_VERSION:
+        raise ValueError("expected milli.robot/1")
+    if robot is not None:
+        if arm is not None:
+            raise ValueError("supply one robot")
+        arm = robot
+    if task_id is not None:
+        if key is not None or number is not None:
+            raise ValueError("supply one task identifier")
+        from milli_eval.protocol_v2 import catalog
+        if not isinstance(task_id, str) or task_id not in catalog():
+            raise ValueError(f"unknown task {task_id!r}")
+        key = catalog()[task_id]["native_id"]
     if type(on_demand) is not bool:
         raise TypeError("on_demand must be a boolean")
-    if on_demand and ((isinstance(key, str) and key.startswith("life/")) or
-                      settings.get("observation", "rgb_proprio") not in ("rgb", "rgb_proprio")):
-        raise ValueError("on_demand requires an industrial RGB observation")
+    if on_demand and settings.get("observation", "rgb_proprio") not in ("rgb", "rgb_proprio"):
+        raise ValueError("on_demand requires an RGB observation")
     with session() as wc:
         if isinstance(key, str) and key.startswith("life/"):
             if number is not None:

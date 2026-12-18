@@ -1,14 +1,9 @@
 """Mounted pinhole calibration and deterministic frustum checks. No camera follows the goal."""
 
-from dataclasses import asdict, dataclass
-import hashlib
-import json
+from dataclasses import dataclass
 
 import mujoco as mj
 import numpy as np
-
-from ethernet import panda_sensor
-from precisionbench.adapters import System
 
 
 @dataclass(frozen=True)
@@ -47,32 +42,11 @@ class Camera:
 def built_in(v, name):
     m = v.m
     if name not in v.cameras:
-        raise ValueError('only the mounted pair can be requested')
-    i = m.camera(name).id
-    parent = m.body(m.cam_bodyid[i]).name
-    if m.cam_bodyid[i] <= 0 or m.cam_mode[i] != mj.mjtCamLight.mjCAMLIGHT_FIXED:
-        raise ValueError('camera detached from its link')
-    if name == 'wrist_cam':
-        assert v.arm == 'l5' and tuple(m.cam_resolution[i]) == (1280, 720)
-        size = (1280, 720)
-        fx, fy = m.cam_intrinsic[i, :2] / m.cam_sensorsize[i] * m.cam_resolution[i]
-        K = (float(fx), float(fy), 639.5, 359.5)
-        model = 'menagerie-l5-native'
-    elif name == 'hand_camera':
-        assert v.arm == 'panda'
-        panda_sensor.verify(m)
-        size = panda_sensor.NATIVE
-        K = panda_sensor.K
-        model = panda_sensor.MOUNT
-    else:
-        assert name in ('head', 'robotwin_wrist')
-        # Preserve the original pair's 4:3 projection and half-pixel convention.
-        size = (640, 480)
-        f = float(240.0 / np.tan(np.deg2rad(m.cam_fovy[i] * 0.5)))
-        K = (f, f, 319.5, 239.5)
-        model = 'base-post-usb-rj45' if name == 'head' else 'robotwin-piper'
-    assert parent == (m.body(1).name if name == 'head' else v.r.spec.wrist)
-    return Camera(name, parent, size, K, tuple(m.cam_pos[i]), tuple(m.cam_quat[i]), model)
+        raise ValueError('only mounted cameras can be requested')
+    lens = v.onboard.cameras[name]
+    i = lens.camera_id
+    return Camera(name, lens.parent, (640, 480), lens.K640,
+                  tuple(m.cam_pos[i]), tuple(m.cam_quat[i]), lens.calibration)
 
 
 def sight(v, d, camera, pts):
@@ -90,39 +64,3 @@ def sight(v, d, camera, pts):
         hits.append(v.m.body(v.m.geom_bodyid[hit[0]]).name if 0.0 <= t < dist - 0.0001 else None)
     result['arm_in_front'] = hits
     return result
-
-
-def contract(env, wrist):
-    x, p = env.a, env.protocol
-    m, n = x.m, x.n
-    if wrist != x.cameras[1] or set(p.cameras) != set(x.cameras):
-        raise ValueError('two mounted views required')
-    names = tuple(m.joint(i).name for i in range(n + 2))
-    extrinsic = [asdict(built_in(x, k)) for k in p.cameras]
-    data = dict(
-        arm=env.arm,
-        joints=names,
-        axes=m.jnt_axis[: n + 2].tolist(),
-        limits=m.jnt_range[: n + 2].tolist(),
-        rate=p.hz,
-        interval=p.stride,
-        cameras=extrinsic,
-        width=p.width,
-        command=p.command,
-        tcp=list(x.r.spec.tcp),
-        attitude=x.r.fixed.tolist(),
-        sign=x.r.spec.sign,
-        bias=x.r.spec.bias,
-        base=m.body_pos[1].tolist(),
-        motor=m.actuator_gainprm[:, 0].tolist(),
-        ctrllimits=m.actuator_ctrlrange.tolist(),
-        output=x.r.spec.fingers,
-    )
-    tag = hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()
-    units = {
-        'joint': 'rad/m',
-        'pose_base': 'm/xyzw/m',
-        'delta_tool': 'm/rad/m',
-        'delta_base': 'm/rad/m',
-    }[p.command]
-    return System(env.arm, p.command, p.hz, names, wrist, tag, 'open-usb-v1', units, env.task)

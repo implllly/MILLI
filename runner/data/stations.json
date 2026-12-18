@@ -24,7 +24,7 @@
     "source": "original",
     "frames": [
      "head",
-     "robotwin_wrist"
+     "wrist"
     ],
     "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
     "track": "base",
@@ -35,7 +35,7 @@
     "source": "original",
     "frames": [
      "head",
-     "wrist_cam"
+     "wrist"
     ],
     "mount": "仿真基座立柱与模型腕部相机",
     "track": "base",
@@ -46,9 +46,9 @@
     "source": "original",
     "frames": [
      "head",
-     "robotwin_wrist"
+     "wrist"
     ],
-    "mount": "仿真基座立柱与早期 robotwin_wrist 安装位",
+    "mount": "仿真基座立柱与早期 wrist 安装位",
     "track": "base",
     "key": ""
    }
@@ -97,7 +97,7 @@
     "source": "usb",
     "frames": [
      "head",
-     "robotwin_wrist"
+     "wrist"
     ],
     "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
     "track": "usb",
@@ -108,7 +108,7 @@
     "source": "usb",
     "frames": [
      "head",
-     "wrist_cam"
+     "wrist"
     ],
     "mount": "仿真基座立柱与模型腕部相机",
     "track": "usb",
@@ -119,9 +119,9 @@
     "source": "usb",
     "frames": [
      "head",
-     "hand_camera"
+     "wrist"
     ],
-    "mount": "仿真基座立柱与 ManiSkill 腕部安装位",
+    "mount": "仿真基座立柱与校准后的 RoboTwin 腕部安装位",
     "track": "usb",
     "key": "usb_c/common/00/panda"
    }
@@ -168,7 +168,7 @@
     "source": "usb",
     "frames": [
      "head",
-     "robotwin_wrist"
+     "wrist"
     ],
     "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
     "track": "usb",
@@ -179,7 +179,7 @@
     "source": "usb",
     "frames": [
      "head",
-     "wrist_cam"
+     "wrist"
     ],
     "mount": "仿真基座立柱与模型腕部相机",
     "track": "usb",
@@ -190,9 +190,9 @@
     "source": "usb",
     "frames": [
      "head",
-     "hand_camera"
+     "wrist"
     ],
-    "mount": "仿真基座立柱与 ManiSkill 腕部安装位",
+    "mount": "仿真基座立柱与校准后的 RoboTwin 腕部安装位",
     "track": "usb",
     "key": "usb_a/common/00/panda"
    }
@@ -337,7 +337,7 @@
     "source": "icsp",
     "frames": [
      "head",
-     "robotwin_wrist"
+     "wrist"
     ],
     "mount": "仿真基座立柱与 RoboTwin 腕部安装位",
     "track": "icsp",
@@ -348,7 +348,7 @@
     "source": "icsp",
     "frames": [
      "head",
-     "wrist_cam"
+     "wrist"
     ],
     "mount": "仿真基座立柱与模型腕部相机",
     "track": "icsp",
@@ -359,9 +359,9 @@
     "source": "icsp",
     "frames": [
      "head",
-     "hand_camera"
+     "wrist"
     ],
-    "mount": "仿真基座立柱与 ManiSkill 腕部安装位",
+    "mount": "仿真基座立柱与校准后的 RoboTwin 腕部安装位",
     "track": "icsp",
     "key": "icsp/centre/01/panda"
    }

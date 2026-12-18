@@ -10,19 +10,12 @@ import json
 import time
 from pathlib import Path
 
-CORE_VERSION = 'milli-1.3.0'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from engine.milli_robots.protocol import INTERFACE_VERSION
+
+CORE_VERSION = 'milli-2.0.0'
 VERSION = CORE_VERSION
-# An old release is accepted only for replay with its original physical chain.
-PRE_REGISTRY = '30620c109f709521e6700514692ddc3902dd909e9c2296e753c74258d0c6d6d0'
-PRE_EXPORT = '23eaaf3bf6fe9c387612058a482d6d129094ce5d8158cd85c19d3ae0be58be76'
-PRE_RENDER_THREADS = 'a5370aa2d9cd9f3a9ff55ae7a66f87875d1355e0dddccc0dff06a888073d777a'
-PRE_DEMAND = 'd5311dd646dd1da90ea9b4febe36ef3e9e527f7d1b33329661aaa9c789f2c41e'
-# Grus comparison recordings use v1 before additional replay checks.
-DEMAND_PREVIEW = '3f10f991bb6b956dd1a87211bfbf7ee889266fcc2f9b6ef6abf527c6f6416e3a'
-PREVIOUS = ('milli-1.0.0', 'b5b622779cd35b08df13f613f2e0b2cde77c6ceb29ed827b6847a60c21c92a0d')
 BUILD = '66a3bdee43a6bea00d2e7b9bb9d897c8b6d6614ac0a0ea6286c504ef55efbc57'
-OLD = '9c01256532a79ca7ed4c149753cb1d503a1dbc16e39fbda039eb97f15fb29262'
-NEW = '8f594034ab4b75ba1ec518c41ca57078d3532dd01262bb1bebbd67f9076e9642'
 HERE = Path(__file__).resolve().parent
 
 
@@ -290,32 +283,16 @@ def key_for(k):
     return k
 
 
-def init(path, original):
-    """The overlay only changes the two-language M3 feed instruction order."""
+def init(path):
+    """Resolve the single engine implementation used by both task families."""
     p = path.resolve()
-    require(
-        sha(p / 'workcell.json') == BUILD and sha(p / 'precisionbench/fasten.py') == OLD,
-        'need workcellTest04 or the matching Workcell 2.0 build',
-    )
+    require(sha(p / 'workcell.json') == BUILD, 'workcell build mismatch')
     os.chdir(p)
-    sys.path[:0] = [str(HERE / 'library'), str(p), str(HERE / 'methods')]
-    if not original:
-        overlay = HERE / 'instruction_patch'
-        rev = load(overlay / 'revision.json')
-        require(
-            rev['build'] == BUILD and rev['old'] == OLD and rev['files']['fasten.py'] == NEW,
-            'instruction release',
-        )
-        for file, expected in rev['files'].items():
-            active = overlay / 'precisionbench' / file
-            require(sha(active) == expected, 'bad overlay ' + file)
-            if file != 'fasten.py':
-                require(sha(p / 'precisionbench' / file) == expected, 'mismatched source ' + file)
-        sys.path.insert(0, str(overlay))
-    from precisionbench import fasten
+    sys.path[:0] = [str(HERE / 'library'), str(p), str(HERE / 'methods'), str(p.parent)]
+    import precisionbench
     import workcell
 
-    require(sha(Path(fasten.__file__)) == (OLD if original else NEW), 'module path mismatch')
+    require(Path(precisionbench.__file__).resolve().parent == p / 'precisionbench', 'module path mismatch')
     require(workcell.VERSION == 'workcell-2.0', 'workcell version')
     return workcell
 
@@ -385,7 +362,7 @@ def run(args):
         sys.path.append(str(args.plugins.resolve()))
     root = args.workcell
     row = catalog()[1][key]
-    wc = init(root, args.original)
+    wc = init(root)
     import precisionbench as pb
     from precisionbench.evaluation import factory, seconds
 
@@ -434,7 +411,7 @@ def run(args):
     require(not dest.exists(), 'output directory already exists')
     tag = dict(
         runner=VERSION,
-        revision='original' if args.original else 'instruction-1',
+        revision=INTERFACE_VERSION,
         build=BUILD,
         release=sha(HERE / 'inventory.json'),
         case=names(row),
@@ -444,20 +421,24 @@ def run(args):
         label=args.label,
         capture=bool(args.record),
     )
+    from engine.visual_profile import record
+    record(tag)
     st = time.monotonic()
-    e = t.open(hand=args.hand, **opts)
+    e = t.open(hand=args.hand, views=args.views, **opts)
     stream = None
     try:
         interface = e.interface()
         expected = row['control_hand'] if args.hand == 'auto' else args.hand
         require(interface.control_hand == expected, 'actuator chain disagrees with registry')
         sensors = row['rgb_sensors'].split(' + ') if args.observation.startswith('rgb') else []
+        if sensors and args.views == 'active' and expected in ('left', 'right'):
+            sensors = ['head', expected+'_wrist']
         require(list(interface.cameras) == sensors, 'camera rig disagrees with registry')
         from milli_eval.capture import attach, policy_interface, policy_session
         candidate = factory(args.agent)(policy_interface(interface, args))
         dest.mkdir(parents=True, exist_ok=False)
         write(dest / 'interface.json', asdict(interface))
-        tag.update(hand=args.hand, control_hand=interface.control_hand,
+        tag.update(hand=args.hand, views=args.views, control_hand=interface.control_hand,
                    interface_sha=sha(dest / 'interface.json'))
         if getattr(args, 'on_demand', False):
             from demand import MODE, DemandHarness
@@ -515,25 +496,20 @@ def audit(args):
     dest = args.directory.resolve()
     launch = load(dest / 'launch.json')
     r = load(dest / 'result.json')
-    require(launch['revision'] in ('instruction-1', 'original'), 'unrecognized revision')
-    current = (VERSION, sha(HERE / 'inventory.json'))
-    previous = (PREVIOUS[0] + VERSION.removeprefix(CORE_VERSION), PREVIOUS[1])
-    identity = (launch['runner'], launch['release'])
-    require(identity in (current, previous, (VERSION, PRE_REGISTRY), (VERSION, PRE_EXPORT), (VERSION, PRE_RENDER_THREADS),
-                         (VERSION, PRE_DEMAND), (VERSION, DEMAND_PREVIEW))
+    require(launch['revision'] == INTERFACE_VERSION, 'unrecognized revision')
+    require((launch['runner'], launch['release']) == (VERSION, sha(HERE / 'inventory.json'))
             and launch['build'] == BUILD, 'other runner version')
-    legacy = identity == previous
-    interface = None
-    if not legacy:
-        require(sha(dest / 'interface.json') == launch['interface_sha'], 'interface digest')
-        interface = load(dest / 'interface.json')
-        require(launch['control_hand'] == interface['control_hand'] and
-                r['cameras'] == interface['cameras'], 'action chain or camera registration')
+    require(sha(dest / 'interface.json') == launch['interface_sha'], 'interface digest')
+    interface = load(dest / 'interface.json')
+    require(launch['control_hand'] == interface['control_hand'] and
+            r['cameras'] == interface['cameras'], 'action chain or camera registration')
     require(
         r['launch_sha'] == sha(dest / 'launch.json') and all(r[k] == v for k, v in launch.items()),
         'run metadata',
     )
-    wc = init(args.workcell, launch['revision'] == 'original')
+    wc = init(args.workcell)
+    from engine.visual_profile import check
+    check(launch)
     from workcell.evaluation import audit as native, read as archive
 
     f = dest / 'episode.npz'
@@ -553,14 +529,13 @@ def audit(args):
         check_file(dest)
     k = launch['case']['key']
     require(names(catalog()[1][k]) == launch['case'], 'submitted case')
-    v = native(wc.index()[k], f, hand='auto' if legacy else launch['hand'],
-               legacy=legacy, interface=interface)
+    v = native(wc.index()[k], f, hand=launch['hand'],
+               interface=interface)
     print(
         json.dumps(
             dict(
                 verified=True,
-                legacy=legacy,
-                control_hand=None if legacy else interface['control_hand'],
+                control_hand=interface['control_hand'],
                 cameras=r['cameras'],
                 strict=v.strict,
                 case=k,
@@ -622,7 +597,7 @@ def main():
     a = subs.add_parser('run')
     a.add_argument('key')
     a.add_argument('output', type=Path)
-    a.add_argument('--original', action='store_true', help='use the original wording for M3 drive')
+    a.add_argument('--views', default='mounted', choices=('mounted', 'active'))
     a.add_argument('--hand', default='auto', choices=('auto', 'left', 'right'),
                    help='select an AC-One actuator chain at the registered layout. Does not select cameras')
     a.add_argument('--agent', required=True, help='module:factory, hold or route')
@@ -690,7 +665,7 @@ def verify(args):
                 str(HERE.parent / 'engine'),
             )
         )
-        wc = init(root, False)
+        wc = init(root)
         native = wc.index()
         require(rows.keys() == native.keys(), 'bad engine registry')
         for k, r in rows.items():

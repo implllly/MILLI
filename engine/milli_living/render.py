@@ -67,7 +67,7 @@ def description(model, path, platform, scene):
         cfg.update(product=scene.kit.draw(path/"shape.npz"), layout={})
     elif hasattr(scene, "object_links"):
         from .domestic import geometry
-        from .env import plain
+        from engine.milli_robots.signals import plain
         cfg["layout"] = {"objects": plain(geometry(model, scene))}
     return cfg
 

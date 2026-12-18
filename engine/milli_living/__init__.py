@@ -9,6 +9,7 @@ from .zipper import Wardrobe
 from .laundry import Laundry
 from .roster import PLATFORMS
 from engine.milli_robots import resolve as robot_spec
+from engine.milli_robots.protocol import protocol
 from .domestic import SCENES, resolve
 from .products import PRODUCTS
 
@@ -52,31 +53,18 @@ class Case:
 
     def open(self, observation="rgb_proprio", command="joint", *, hz=20, horizon=None,
              width=320, samples=4, stride=1, maximum_chunk=12, language="zh",
-             render_threads=2, posture=None, views="mounted", contact_profile=None):
-        from precisionbench.longform import LongProtocol
+             render_threads=1, posture=None, views="mounted", hand="auto", contact_profile=None):
         from .env import Everyday
-        if posture not in (None, "home") or views != "mounted":
-            raise ValueError("Everyday starts at home and uses all mounted cameras")
-        if command not in ("joint", "pose_base", "delta_base", "delta_tool"):
-            raise ValueError("invalid control mode")
-        if type(hz) is not int or hz not in (5, 10, 20, 25, 40, 50, 100, 200, 500):
-            raise ValueError("frequency must fall on the 2 kHz integration grid")
-        max_steps = int(hz*self.scene.seconds)
-        if horizon is None:
-            horizon = max_steps
-        if type(horizon) is not int or not 1 <= horizon <= max_steps:
-            raise ValueError("invalid time budget")
-        visual = observation in ("rgb", "rgb_proprio")
-        protocol = LongProtocol(
-            observation=observation, command=command, start=self.start,
-            cameras=self.cameras if visual else (), width=width, samples=samples, stride=stride,
-            maximum_chunk=maximum_chunk, language=language, render_threads=render_threads,
-            hz=hz, horizon=horizon).validate()
-        if visual and (width < 96 or samples > 512 or render_threads > 64):
-            raise ValueError("invalid rendering budget")
+        if posture not in (None, "home") or hand != "auto":
+            raise ValueError("Everyday starts at home with all installed arms active")
+        # All arms move here, so the active and mounted camera sets coincide.
+        p = protocol(self.start, self.cameras, self.scene.seconds, views=views, hand=hand,
+                     observation=observation, command=command, hz=hz, horizon=horizon,
+                     width=width, samples=samples, stride=stride, maximum_chunk=maximum_chunk,
+                     language=language, render_threads=render_threads)
         if contact_profile is not None and self.task != "life/earbuds":
             raise ValueError("contact_profile applies only to life/earbuds")
-        return Everyday(self, protocol, contact_profile=contact_profile)
+        return Everyday(self, p, contact_profile=contact_profile)
 
 
 def task(key, arm="ac"):

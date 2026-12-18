@@ -52,11 +52,12 @@ class Contract(unittest.TestCase):
             make(port(profile="state"))
         with self.assertRaises(ValueError):
             make(port(action="delta_tool"))
-        for name in ("wrist", "wrist_cam", "hand_camera", "robotwin_wrist"):
-            p = make(port("single", cameras=(name,), profile="rgb"))
-            packet = p.observation(dict(images={name: sample()["images"]["head"]}, instruction="go"))
-            self.assertEqual(set(packet["vision"]), {"cam_wrist"})
-            self.assertEqual(packet["state"], {})
+        p = make(port("single", cameras=("wrist",), profile="rgb"))
+        packet = p.observation(dict(images={"wrist": sample()["images"]["head"]}, instruction="go"))
+        self.assertEqual(set(packet["vision"]), {"cam_wrist"})
+        self.assertEqual(packet["state"], {})
+        with self.assertRaisesRegex(ValueError, "Unknown MILLI camera"):
+            make(port("single", cameras=("extra",), profile="rgb"))
         p = make(port("single", width=7, cameras=(), profile="proprio"))
         packet = p.observation(dict(q=np.ones(7), gripper=[.07], instruction="go"))
         self.assertEqual(packet["vision"], {})

@@ -174,7 +174,7 @@ def render(x):
     flex(x)
     cam.matrix_world=Matrix(x['mount'])
     # The URDF includes the front window of the head sensor itself, 0.21–4.4 mm from its optical centre.
-    optics.clip_start=6. if x['camera']=='head' else (5. if x['camera']=='wrist_cam'else 1.)
+    optics.clip_start=6. if x['camera']=='head' else (5. if cfg.get('carrier')=='l5' else 1.)
     ww,hh=x.get('reference',(640,480))
     s.render.resolution_y=round(W*hh/ww)
     fx,fy,cx,cy=x['K']
