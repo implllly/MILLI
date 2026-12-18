@@ -1,0 +1,3 @@
+config:
+  robot: milli_single6
+  sim: milli

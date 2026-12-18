@@ -1,4 +1,5 @@
 """Capture actual post-integration states without driving the simulator or renderer."""
+from contextlib import nullcontext
 from dataclasses import replace
 import hashlib
 import os
@@ -9,6 +10,12 @@ import numpy as np
 
 from . import STATE_FORMAT
 from .common import TASKS, dumps, require, require_names, save, sha, task_name
+
+
+def policy_session(policy):
+    """Let a remote policy release resources on success and on rollout errors."""
+    session = getattr(policy, "milli_episode", None)
+    return session() if session is not None else nullcontext()
 
 
 def policy_interface(port, args):

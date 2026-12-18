@@ -18,7 +18,7 @@ def identity(case, layout):
 
 
 def evaluate(args):
-    from milli_eval.capture import attach, policy_interface
+    from milli_eval.capture import attach, policy_interface, policy_session
     dest = args.directory.resolve()
     if dest.exists():
         raise FileExistsError(f"choose a new output directory: {dest}")
@@ -69,7 +69,8 @@ def evaluate(args):
                 h = DemandHarness(env, stream, fn, skills)
             else:
                 h = Harness(stream if stream is not None else env, fn, skills=skills)
-            report = h.run(seed, save=dest / "episode.npz")
+            with policy_session(fn):
+                report = h.run(seed, save=dest / "episode.npz")
             outcome = result(report, h.rewards[-1])
             require(set(h.current.get("images", ())) == set(env.protocol.cameras), "wrong cameras")
             obs = dict(instruction=h.current["instruction"], cameras=list(env.protocol.cameras),

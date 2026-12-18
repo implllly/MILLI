@@ -452,7 +452,7 @@ def run(args):
         require(interface.control_hand == expected, 'actuator chain disagrees with registry')
         sensors = row['rgb_sensors'].split(' + ') if args.observation.startswith('rgb') else []
         require(list(interface.cameras) == sensors, 'camera rig disagrees with registry')
-        from milli_eval.capture import attach, policy_interface
+        from milli_eval.capture import attach, policy_interface, policy_session
         candidate = factory(args.agent)(policy_interface(interface, args))
         dest.mkdir(parents=True, exist_ok=False)
         write(dest / 'interface.json', asdict(interface))
@@ -472,7 +472,8 @@ def run(args):
             h = DemandHarness(e, stream, fn, skills)
         else:
             h = pb.Harness(stream if stream is not None else e, fn, skills=skills)
-        report = h.run(t.seed, save=dest / 'episode.npz')
+        with policy_session(fn):
+            report = h.run(t.seed, save=dest / 'episode.npz')
         outcome = result(report, h.rewards[-1])
         o = h.current
         require(not o.get('images') or set(o['images']) == set(e.protocol.cameras), 'wrong sensors')

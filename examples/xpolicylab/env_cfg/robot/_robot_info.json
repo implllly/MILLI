@@ -1,0 +1,6 @@
+{
+  "milli_single6": {"arm_dim": [6], "ee_dim": [1]},
+  "milli_single7": {"arm_dim": [7], "ee_dim": [1]},
+  "milli_dual6": {"arm_dim": [6, 6], "ee_dim": [1, 1]},
+  "milli_dual7": {"arm_dim": [7, 7], "ee_dim": [1, 1]}
+}

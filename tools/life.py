@@ -38,7 +38,7 @@ def key(name):
 
 def evaluate(args):
     from runner.capture import Stream
-    from milli_eval.capture import attach, policy_interface
+    from milli_eval.capture import attach, policy_interface, policy_session
     dest = args.directory.resolve()
     if dest.exists():
         raise FileExistsError(f"choose a new output directory: {dest}")
@@ -96,7 +96,8 @@ def evaluate(args):
         try:
             stream, fn, skills = attach(stream, fn, skills, port, args)
             h = Harness(stream if stream is not None else env, fn, skills=skills)
-            report = h.run(seed, save=dest / "episode.npz")
+            with policy_session(fn):
+                report = h.run(seed, save=dest / "episode.npz")
             success = bool(report["metrics"]["success"])
             require(success == bool(h.rewards[-1]), "inconsistent objective")
             env.save_trace(dest / "trace.npz")

@@ -149,6 +149,8 @@ bash milli record-info runs/rj45
 
 先运行 [Python 环境示例](examples/environment.py)，再参照[示例策略](examples/hold_policy.py)接入自己的模型。接口支持 Gymnasium 风格的单步交互、动作序列、技能分发和[独立模型进程](link)。观测可选机载 RGB、本体感知或两者组合。使用特权状态时请单独报告成绩。
 
+[将 MILLI 接入 XPolicyLab](docs/xpolicylab.zh-CN.md)。运行 `bash milli xpl setup` 注册基准后，将策略自带的 `eval.sh` 的第一个参数设为 `MILLI`。通过 `bash milli xpl tasks` 查询可用任务和机器人。
+
 ```bash
 bash milli python examples/environment.py
 bash milli score catalog

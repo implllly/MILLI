@@ -1,0 +1,5 @@
+config:
+  robot: milli_dual6
+  sim: milli
+observation:
+  collect_freq: 10
