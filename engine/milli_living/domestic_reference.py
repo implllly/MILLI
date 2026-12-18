@@ -345,7 +345,10 @@ def load_cells(env, fault):
 
                 def press(label, t, angle, x, z, indent=0.32):
                     A = slope(angle)
-                    pos = origin + B @ ([x, 0.0, z] + A @ [32.0, 0.0, 8.25 - indent])
+                    # The first cell can catch on the positive rim. Follow it
+                    # 0.30 mm farther along the pad normal after the drag.
+                    extra = 0.30 if i == 0 and label in ("seat", "end", "clear") else 0.0
+                    pos = origin + B @ ([x, 0.0, z] + A @ [32.0, 0.0, 8.25 - indent - extra])
                     move(label, t, pos * 0.001, B @ A @ H)
 
                 press("above", 0.61, 18.23, -19.5, 6.96, -12.0)
