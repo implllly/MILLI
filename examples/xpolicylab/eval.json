@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "agent": "milli_xpl:make",
+    "observation": "rgb_proprio",
+    "action": "joint",
+    "frames": 3,
+    "width": 160,
+    "samples": 1,
+    "stride": 2
+  },
+  "cases": [
+    {"track": "fixed", "key": "base/01-ac-n00", "input_cameras": ["head", "left_wrist"]},
+    {"track": "random", "number": 2, "arm": "ac", "seed": 1003, "on_demand": true},
+    {"track": "life", "task": "lens", "arm": "piper", "seed": 4}
+  ]
+}

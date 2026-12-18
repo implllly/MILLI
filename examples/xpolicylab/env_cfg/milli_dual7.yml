@@ -1,0 +1,3 @@
+config:
+  robot: milli_dual7
+  sim: milli

@@ -1,0 +1,5 @@
+datasets==4.1.1
+dill==0.4.0
+huggingface-hub==0.35.3
+lerobot==0.4.4
+multiprocess==0.70.18

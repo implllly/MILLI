@@ -148,6 +148,8 @@ After installing this checkout, try `bash milli test 1 runs/new --agent hold --f
 
 Start with the [Python environment](examples/environment.py) or the [example agent](examples/hold_policy.py). The interface supports Gymnasium-style stepping, action chunks, skill dispatch and a [separate model process](link). Choose onboard RGB, proprioception, both, or a separately reported privileged state.
 
+[Run MILLI with XPolicyLab](docs/xpolicylab.md). Register the benchmark with `bash milli xpl setup`, then use `MILLI` as the first argument to the policy’s own `eval.sh`. Run `bash milli xpl tasks` to see compatible tasks and robots.
+
 ```bash
 bash milli python examples/environment.py
 bash milli score catalog
