@@ -131,7 +131,14 @@ class Installed(unittest.TestCase):
         run(*args)
         run("verify-export", root)
         self.assertEqual({x.name for x in root.iterdir()},
-                         {"report.html", "summary.json", "episodes.csv", "videos", "records"})
+                         {"report.html", "summary.json", "evaluation.json", "episodes.csv", "videos", "records"})
+        self.assertIn('href="evaluation.json"', (root/"report.html").read_text("utf8"))
+        detail = load(root/"evaluation.json")
+        checks = detail["episodes"]["rj45/seed-1000"]["checks"]
+        self.assertEqual(checks["pins"]["group"], "insertion")
+        self.assertEqual(checks["latch"]["group"], "locking")
+        self.assertTrue(checks["pins"]["requirement"])
+        self.assertEqual(detail["summary"]["groups"], load(root/"summary.json")["milli"]["groups"])
         raw = local(root, plan_at(root)["cases"][0]["raw"])
         evidence = {x.name: sha(x) for x in raw.iterdir()}
         m = load(root/"records/manifest.json")["episodes"]["rj45/seed-1000"]["media"]
@@ -162,6 +169,7 @@ class Installed(unittest.TestCase):
         run("verify-export", root, expected=None)
         run("export", "--resume", root, "--only", "report")
         run("verify-export", root)
+        self.assertEqual(detail, load(root/"evaluation.json"))
         with h5py.File(raw/"states.h5", "r+") as s:
             s["state"][1, 0] += .01
         run("verify-export", root, expected=None)
@@ -185,6 +193,13 @@ class Installed(unittest.TestCase):
         run("verify-export", self.root, "--allow-incomplete")
         summary = load(self.root/"summary.json")
         self.assertEqual(summary["scored_rollouts"], 1)
+        detail = load(self.root/"evaluation.json")
+        self.assertEqual(detail["summary"]["scored"], 1)
+        stopped = detail["episodes"]["rj45/seed-1000"]
+        self.assertEqual(stopped["strict"], "UNKNOWN")
+        self.assertTrue(stopped["outcome_reason"])
+        self.assertEqual(stopped["failure_reasons"], {})
+        self.assertIsNone(stopped["checks"]["pins"]["actual"])
         self.assertIsNone(summary["by_variant"]["default"]["strict_rate"])
         row = load(self.root/"records/manifest.json")["episodes"]["rj45/seed-1000"]
         self.assertEqual((row["score_status"], row["video_status"]), ("interrupted", "partial"))

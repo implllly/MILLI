@@ -31,8 +31,11 @@ def payload_for(rows, summary):
     return payload
 
 
-def html(rows, summary):
+def html(rows, summary, *, final=True):
     payload = dumps(payload_for(rows, summary)).replace("<", "\\u003c").replace(">", "\\u003e")
     template = (WEB/"index.html").read_text(encoding="utf8")
+    link = ('<a href="evaluation.json" download data-t="Evaluation JSON|评测明细 JSON"></a>'
+            if final and rows and "v2" in rows[0] else "")
     return (template.replace("__STYLE__", (WEB/"style.css").read_text(encoding="utf8"))
+            .replace("__EVALUATION__", link)
             .replace("__APP__", (WEB/"app.js").read_text(encoding="utf8")).replace("__DATA__", payload))

@@ -32,7 +32,7 @@ case "${1:-}" in
     cat <<'HELP'
 MILLI v1.3.0  Robotic assembly and inspection
 
-  milli eval --plan P --out DIR     Run a suite with report and videos
+  milli eval --plan P --out DIR     Write evaluation.json (v2), report.html and videos
   milli export --resume DIR         Rebuild missing media from saved evidence
   milli verify-export DIR           Verify scores, recorded state and MP4 timelines
   milli smoke                       Test physics, HDF5 and replay

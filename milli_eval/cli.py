@@ -128,7 +128,11 @@ def initialize(root, plan, cfg):
     root.mkdir(parents=True)
     for part in ("global", "inputs"):
         (root/"videos"/part).mkdir(parents=True)
-    save(root/"records"/"plan.json", dict(format="milli.eval.plan/1", video=cfg, cases=plan))
+    frozen = dict(format="milli.eval.plan/1", video=cfg, cases=plan)
+    if plan[0]["dimensions_version"] == protocol_v2.VERSION:
+        from .evaluation import FORMAT
+        frozen["evaluation_format"] = FORMAT
+    save(root/"records"/"plan.json", frozen)
 
 
 def single(args, kind, evaluate):
@@ -186,7 +190,10 @@ def single(args, kind, evaluate):
 def links(root, summary):
     extra = {}
     if "milli" in summary:
+        from . import evaluation, protocol_v2
         milli = summary["milli"]
+        if milli["version"] == protocol_v2.VERSION:
+            extra["evaluation"] = str(root / evaluation.FILENAME)
         groups = [{k: v for k, v in g.items() if k not in ("by_task", "by_domain")}
                   for g in milli["groups"]]
         extra["milli"] = dict(milli, groups=groups)
@@ -324,14 +331,17 @@ def batch(args):
             proc = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT)
         if proc.returncode:
             failure(root, job, subprocess.CalledProcessError(proc.returncode, "MILLI worker"))
-        summary = publish(root, changed=job["episode_id"])
+        # Keep live video and ledger updates, but only serialize the full rule
+        # and measurement report once per batch, including failed rollouts.
+        summary = publish(root, changed=job["episode_id"], final=i == len(pending))
     return root, summary
 
 
 def main():
     p = argparse.ArgumentParser(prog="milli")
     subs = p.add_subparsers(dest="command", required=True)
-    a = subs.add_parser("eval", help="evaluate a declared suite and write a self-contained report")
+    a = subs.add_parser("eval", help="evaluate a declared suite and write a self-contained report",
+                        description="Write evaluation.json (Protocol v2), report.html and videos under --out.")
     a.add_argument("--plan", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--agent")

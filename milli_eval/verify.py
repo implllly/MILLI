@@ -1,8 +1,9 @@
 """Independent read-only reconstruction of the ledger and media index."""
 import json
 
+from . import evaluation, protocol_v2
 from .bundle import manifest_for, plan_at, read_episode
-from .common import load, local, require, sha
+from .common import dumps, load, local, require, sha
 from .ledger import summarize, table
 
 
@@ -10,11 +11,26 @@ def verify(root, *, allow_incomplete=False):
     from .report import payload_for
     root = root.resolve(strict=True)
     plan = plan_at(root)
-    expected = {"summary.json", "episodes.csv", "report.html", "videos", "records"}
+    index = load(local(root, "records/index.json"))
+    files = {"summary.json", "episodes.csv", "records/manifest.json", "report.html"}
+    # Earlier v2 plans lack the marker. Re-exporting their reports adds an
+    # indexed evaluation.json without changing the original plan or run ID.
+    text = local(root, "report.html").read_text(encoding="utf8")
+    advertised = 'href="evaluation.json"' in text or evaluation.FILENAME in index
+    # The CLI commits the detailed report once, after the last scheduled job.
+    # Only an explicitly incomplete, still-pending batch may lack that file.
+    live = "evaluation_format" in plan and allow_incomplete and not advertised
+    detailed = not live and ("evaluation_format" in plan or (
+        advertised and plan["cases"][0].get("dimensions_version") == protocol_v2.VERSION))
+    if detailed:
+        files.add(evaluation.FILENAME)
+    expected = (files - {"records/manifest.json"}) | {"videos", "records"}
     require({p.name for p in root.iterdir() if not p.name.startswith(".")} == expected, "unexpected root layout")
     require({p.name for p in local(root, "videos").iterdir()} == {"global", "inputs"}, "unexpected video groups")
     manifest = local(root, "records/manifest.json")
     rows = [read_episode(root, job, plan["video"], "verify") for job in plan["cases"]]
+    require(not live or any(r["score_status"] == "pending" for r in rows),
+            "missing final evaluation.json")
     doc = manifest_for(root, plan, rows)
     require(load(manifest) == doc, "manifest does not match raw evidence")
     summary = summarize(rows, doc["run_id"])
@@ -23,11 +39,11 @@ def verify(root, *, allow_incomplete=False):
     require(local(root, "episodes.csv").read_bytes() == table(rows, doc["run_id"]).encode(), "CSV mismatch")
     # A later checkout can have different CSS. Validate the committed HTML bytes
     # against the writer's receipt and its embedded data against the rebuilt ledger.
-    index = load(local(root, "records/index.json"))
-    require(index == {name: sha(local(root, name)) for name in
-                      ("summary.json", "episodes.csv", "records/manifest.json", "report.html")},
+    require(index == {name: sha(local(root, name)) for name in files},
             "changed report files")
-    text = local(root, "report.html").read_text(encoding="utf8")
+    if detailed:
+        actual = load(local(root, evaluation.FILENAME))
+        require(dumps(actual) == dumps(evaluation.build(root, rows, summary)), "evaluation.json mismatch")
     prefix = '<script type="application/json" id="data">'
     require(text.count(prefix) == 1 and json.loads(text.split(prefix)[1].split("</script>")[0]) ==
             payload_for(rows, summary), "offline report mismatch")

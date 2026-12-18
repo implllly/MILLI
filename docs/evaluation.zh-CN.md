@@ -14,6 +14,7 @@ bash milli verify-export runs/check
 ```text
 runs/check/
   report.html        离线播放器与回合列表
+  evaluation.json    v2 五维成绩、逐项通过条件、实测值与失败原因
   summary.json       覆盖率、失败数和严格成功率
   episodes.csv       每个计划回合一行，含相对路径
   videos/
@@ -27,7 +28,26 @@ runs/check/
     traces/rj45/seed-1000/         时间轴、视频校验信息和终态图 terminal.png
 ```
 
-请完整保留目录。只分享播放效果时，可复制 `report.html` 和它旁边的 `videos/`。`records/` 包含仿真内部状态、日志和物体真值，请与被测策略隔离。只加载可信的计划、插件、录像与编译模型。
+请完整保留目录。只分享播放效果时，可复制 `report.html` 和它旁边的 `videos/`。要使用页面上的评测明细链接，还需复制 `evaluation.json`。`records/` 和明细中包含仿真真值，请与被测策略隔离。只加载可信的计划、插件、录像与编译模型。
+
+## 读懂 evaluation.json
+
+用 `--out` 指定输出目录。Protocol v2 的 `milli eval` 在处理完计划后自动写入该目录的 `evaluation.json`，同时在终端输出 `evaluation` 路径。打开离线报告也可以点击“评测明细 JSON”。文件覆盖本轮计划中的任务，包含执行中断的回合。评测过程中可先看 `summary.json`。
+
+| 要看什么 | JSON 中的位置 |
+|---|---|
+| 版本和覆盖范围 | `schema_version` 为 `milli.evaluation/1`，`protocol` 为 `milli-63-v2`。`summary` 中的 `tasks`、`planned`、`scored` 分别为任务数、计划回合数、已计分回合数 |
+| 成绩 | `summary.groups[]` 依照正式协议分组。`dimensions` 给出五维通过率，`gates` 给出质量、验证、有效性条件，`overall.rate` 为任务等权严格成功率，`milli_score` 为百分制总分。`by_task` 和 `by_domain` 可分别展开到任务和场景 |
+| 回合 | 在 `episodes` 中查找回合 ID，如 `rj45/seed-1000`。查看 `strict`、`dimensions`、`gates` 和 `outcome_reason`。`failure_reasons` 只汇总判为失败的判据 |
+| 判据 | 例如 `episodes["rj45/seed-1000"].checks.pins`。`group` 是归属，`requirement` 是通过阈值或事件条件，`unit` 和 `window` 标明单位与测量时段。`actual` 按原始字段名给出读数，`status` 和 `reason` 说明结果，`blocked_by` 列出未满足的前置判据 |
+
+例如 RJ45 的 `pins` 属于 `insertion`，要求 8 路触点各大于 0.01 N 且错接不超过 0.01 N。若进入触点检测且 `actual["detail.pin_min"]` 为 0，最小接触力未达标。若尚未达到检测深度，查看 `blocked_by` 中的 `audit_depth`。
+
+`measurements` 保留补充的原始字段。仿真提前停止时，部分字段可能仍是初始化值。请以各判据的 `status` 和 `actual` 为准。原始记录仅提供事件结果时保留布尔值，未记录的数值不作推算。`actual: null` 表示没有可列出的实测字段。生活任务正常运行时可能省略故障字段，此时显示 `fault_recorded: false`。
+
+遇到 `NOT_REACHED` 时，即使存在部分读数也不能当成该阶段已执行。`N/A` 表示不适用，`UNKNOWN` 表示证据不足，`INVALID` 表示无效。短测、证据不全或缺少适用维度时，`milli_score` 为 `null`。
+
+已有的 v2 目录可在原评测环境中用 `bash milli export --resume runs/check --only report` 重建报告。该操作会更新报告文件并复核视频，无需重跑策略。建议在副本上操作。用 `bash milli verify-export runs/check` 核对原始记录和明细。历史 v1 计划保留原格式。
 
 ## 63 项任务的统一五维评测
 

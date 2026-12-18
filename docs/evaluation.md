@@ -51,6 +51,7 @@ Open **`runs/check/report.html`** locally. The example holds position for four c
 ```text
 runs/check/
   report.html        offline player and episode list
+  evaluation.json    v2 scores, pass conditions, measurements and failure reasons
   summary.json       coverage, failures and strict rates
   episodes.csv       one row per planned episode, with relative paths
   videos/
@@ -64,7 +65,26 @@ runs/check/
     traces/rj45/seed-1000/         timeline, media checks and terminal.png
 ```
 
-Keep the directory together. The player works offline with its adjacent `videos/` tree. Keep `records/` private during evaluation. It contains simulator state, logs and privileged geometry. Only process trusted plans, plugins, recordings and compiled models.
+Keep the directory together. The player works offline with its adjacent `videos/` tree. Include `evaluation.json` for the detailed report link. Keep `records/` and the detailed report private during evaluation. They contain privileged measurements. Only process trusted plans, plugins, recordings and compiled models.
+
+## Reading evaluation.json
+
+Protocol v2 writes `evaluation.json` directly under `--out` when `milli eval` finishes the batch. Find its path in the terminal's `evaluation` field or follow the **Evaluation JSON** link in the offline player. The file covers the tasks in this plan, including interrupted episodes. During a run, use `summary.json` to follow progress.
+
+| Question | Where to look |
+|---|---|
+| What was evaluated? | `schema_version` is `milli.evaluation/1` and `protocol` is `milli-63-v2`. Under `summary`, read `tasks`, `planned` and `scored` for the number of tasks, planned episodes and scored episodes. |
+| How well did the policy perform? | Each `summary.groups[]` entry follows the official grouping. Read `dimensions` for the five capability rates, `gates` for quality, verification and validity, `overall.rate` for task-macro strict success and `milli_score` for the score out of 100. Expand `by_task` or `by_domain` for a breakdown. |
+| What happened in an episode? | Look up an ID such as `rj45/seed-1000` in `episodes`. Read `strict`, `dimensions`, `gates` and `outcome_reason`. The `failure_reasons` map covers failed checks only. |
+| Why did a check fail? | For example, inspect `episodes["rj45/seed-1000"].checks.pins`. Read `group` for the owner, `requirement` for the threshold or event condition, `unit` and `window` for units and timing, `actual` for readings keyed by source field, and `status`, `reason` and `blocked_by` for the decision and its prerequisites. |
+
+RJ45's `pins` belongs to `insertion`. Each of eight contact forces must exceed 0.01 N and incorrect contacts must stay at or below 0.01 N. Once tested, a reading of 0 in `actual["detail.pin_min"]` fails the minimum force condition. If the plug never reached the inspection depth, check `blocked_by` for `audit_depth`.
+
+The episode's `measurements` include extra raw fields. Some fields may retain initialization values after an early stop. Use each check's `status` and `actual` for interpretation. Event-only observers retain booleans. A missing numeric reading stays missing. `actual: null` means no fields were available. Everyday may omit the fault field on a normal run, reported as `fault_recorded: false`.
+
+A `NOT_REACHED` stage may still have partial readings. `N/A` means inapplicable, `UNKNOWN` means insufficient evidence and `INVALID` indicates an invalid result. Diagnostic runs, incomplete evidence or missing capability coverage leave `milli_score` null.
+
+For older v2 bundles, run `bash milli export --resume runs/check --only report` in the original evaluation environment, preferably on a copy. This updates reports and rechecks media without calling the policy. Run `bash milli verify-export runs/check` to check the detailed report against the evidence. Frozen v1 plans retain their original format.
 
 ## Run a policy
 
