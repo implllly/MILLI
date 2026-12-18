@@ -89,6 +89,8 @@ A `NOT_REACHED` stage may still have partial readings. `N/A` means inapplicable,
 
 The scorecard opens first in `report.html`. Choose a group and task, then select a bar to inspect a rollout or watch replay. The `milli.points/1` scoring layer preserves the v2 strict verdict and success rate.
 
+Reports open in English. The language menu also offers Simplified Chinese, Japanese, Korean, French, German and Spanish. Technical criteria and formulas appear in English or Simplified Chinese. Fonts and translations work offline.
+
 1. **Episode score.** Average checks within each applicable skill and weight the skills equally. Combine 80% skills with 20% operations, which average task quality and external verification checks. Skills receive the full weight when there are no operation checks.
 2. **Task score.** Average the episodes for one task under one protocol.
 3. **MILLI score.** Within each task, combine each applicable skill with operations using the same weights. Average these results equally across applicable tasks for each skill, then equally across covered skills. A single task receives its task score. Compare only matching protocols and coverage.

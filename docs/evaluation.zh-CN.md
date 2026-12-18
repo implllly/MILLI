@@ -11,6 +11,8 @@ bash milli verify-export runs/check
 
 直接打开 **`runs/check/report.html`**。示例在三个工位各保持原姿态四个控制步，仅 RJ45 请求 RGB。这是接口短测，不能用于正式排名。
 
+报告默认英文。右上角可切换简体中文、日语、韩语、法语、德语或西班牙语。判据和公式说明提供中英两版，其他语言下显示英文。字体和译文均可离线使用。
+
 ```text
 runs/check/
   report.html        离线播放器与回合列表
