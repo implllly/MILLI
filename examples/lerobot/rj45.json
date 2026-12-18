@@ -1,0 +1,9 @@
+{
+  "defaults": {
+    "agent": "milli_lerobot.policy:make", "observation": "rgb_proprio",
+    "action": "joint", "hz": 50, "chunk": 40, "stride": 40,
+    "language": "en", "width": 640, "samples": 2, "render_threads": 12,
+    "posture": "ready", "arm": "ac", "track": "random", "number": 1
+  },
+  "cases": [{"seed": 1000}]
+}

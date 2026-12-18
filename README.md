@@ -138,6 +138,8 @@ Inspect the synchronized exposures in `runs/rj45/frames/`. [Case-by-case sensor 
 
 ## Evaluate your policy
 
+[LeRobot ACT with AC-One RJ45](docs/lerobot.zh-CN.md) covers training, loading a checkpoint in MILLI, and running the same task from LeRobot's evaluator.
+
 **[Evaluation and video](docs/evaluation.md)** · Run `bash milli eval --plan examples/eval.json --out runs/check` from the current checkout. Open `runs/check/report.html` to review the original simulation from a fixed camera alongside the RGB views delivered to the policy. Browse `videos/global/` and `videos/inputs/` directly or load `episodes.csv` for analysis.
 
 **Three levels of scoring** · Open `runs/check/report.html` for the MILLI score, five capabilities and strict success rate. Choose a task for its mean score and select an episode bar for measurements, points and synchronized replay. All 63 tasks also export the scores to [`evaluation.json`](docs/evaluation.md#reading-evaluationjson) and `episodes.csv`.

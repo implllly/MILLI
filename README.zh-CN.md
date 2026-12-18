@@ -139,6 +139,8 @@ bash milli record-info runs/rj45
 
 ## 接入自己的策略
 
+[用 LeRobot ACT 训练并评测 AC-One 的 RJ45 插接](docs/lerobot.zh-CN.md)。可从 MILLI 加载检查点生成评测报告，也可从 LeRobot 调用 MILLI 环境。
+
 **[评测与视频导出](docs/evaluation.zh-CN.md)** · 在当前源码下运行 `bash milli eval --plan examples/eval.json --out runs/check`，打开 `runs/check/report.html` 即可对照全局视角与策略收到的机载画面。直接查看视频可进入 `videos/global/` 和 `videos/inputs/`，逐回合数据见 `episodes.csv`。
 
 **查看三级成绩单** · 63 项任务共用[百分制评分](docs/protocol-v2.zh-CN.md#三级百分制)。打开 `runs/check/report.html`，首页并列显示 MILLI 综合分、五维能力分与严格成功率。选择任务查看均分，点击柱条检查单回合得分、实测值和同步回放。相同成绩自动写入 [`evaluation.json`](docs/evaluation.zh-CN.md#读懂-evaluationjson) 与 `episodes.csv`。

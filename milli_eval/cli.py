@@ -286,6 +286,11 @@ def read_plan(path):
 
 def batch(args):
     doc = read_plan(args.plan)
+    if getattr(args, "policy", None) == "lerobot":
+        from milli_lerobot.launch import configure
+        configure(args, doc)
+    elif getattr(args, "checkpoint", None) or getattr(args, "lerobot_python", None):
+        raise ValueError("--checkpoint and --lerobot-python require --policy lerobot")
     root = args.out.resolve()
     defaults = doc.get("defaults", {})
     require(isinstance(defaults, dict) and isinstance(doc["cases"], list), "invalid suite plan")
@@ -349,7 +354,11 @@ def main():
                         description="Write evaluation.json (Protocol v2), report.html and videos under --out.")
     a.add_argument("--plan", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
-    a.add_argument("--agent")
+    policy = a.add_mutually_exclusive_group()
+    policy.add_argument("--agent")
+    policy.add_argument("--policy", choices=["lerobot"], help="Use a LeRobot ACT checkpoint")
+    a.add_argument("--checkpoint", type=Path, help="ACT pretrained_model directory")
+    a.add_argument("--lerobot-python", type=Path, help="Python executable in the LeRobot environment")
     a.add_argument("--plugins", type=Path)
     add_media(a, single_run=False)
     a = subs.add_parser("export", help="import existing runs, or rebuild media without a policy")
