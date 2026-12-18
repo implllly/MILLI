@@ -39,6 +39,25 @@ def expansion(_):
                                    **_eligibility(k, PLATFORMS)) for k, s in scenes.items()})
 
 
+def prototypes(args):
+    """Engineering examples with known poses, separate from the policy catalog."""
+    with milli_sim.session():
+        from milli_living.expansion import catalog as prototype_catalog
+        return prototype_catalog(args.seed)
+
+
+def models(args):
+    dest = args.directory.resolve() if args.directory else None
+    with milli_sim.session():
+        from milli_living.product_index import models as index
+        if args.design is None:
+            return index()
+        if args.design not in index()["designs"]:
+            raise ValueError("unknown model, see life models")
+        from milli_living.product_table import export_scene
+        return export_scene(args.design, dest, args.seed, contents=args.contents)
+
+
 def key(name):
     return name if name.startswith("life/") else "life/"+name
 
@@ -286,6 +305,15 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="milli life", description="MILLI Everyday")
     sub = p.add_subparsers(dest="operation", required=True)
     sub.add_parser("expansion", help="List the opt-in household tasks").set_defaults(fn=expansion)
+    a = sub.add_parser("prototypes", help="Inspect privileged household examples and fault controls")
+    a.add_argument("--seed", type=int, help="Preview layout proposals for this seed")
+    a.set_defaults(fn=prototypes)
+    a = sub.add_parser("models", help="Inspect product geometry and export arm-independent MJCF")
+    a.set_defaults(fn=models)
+    a.add_argument("design", nargs="?", help="Name from milli life models")
+    a.add_argument("--contents", action="store_true", help="Include loose contents in a chest or cabinet")
+    a.add_argument("directory", type=Path, nargs="?")
+    a.add_argument("--seed", type=int, default=17, help="Unsigned 32-bit placement seed")
     sub.add_parser("list", help="List the six workcells and mounted cameras").set_defaults(fn=catalog)
     for name, help_text in (
             ("demo", "Replay a privileged engineering example in the physics engine"),
@@ -293,11 +321,11 @@ def main(argv=None):
             ("views", "Save only the reset observation from the mounted cameras")):
         a = sub.add_parser(name, help=help_text)
         a.set_defaults(fn=stills if name == "views" else evaluate)
-        a.add_argument("task", help="see life list" if name == "demo" else
+        a.add_argument("task", help="see life list or life prototypes" if name == "demo" else
                        "task ID from life list or life expansion (life/ prefix optional)")
         a.add_argument("directory", type=Path)
-        a.add_argument("--arm", default="ac", choices=available("everyday"))
-        a.add_argument("--seed", type=int, default=4 if name == "demo" else None)
+        a.add_argument("--arm", default=None if name == "demo" else "ac", choices=available("everyday"))
+        a.add_argument("--seed", type=int, default=None)
         a.add_argument("--width", type=int, default=640 if name == "views" else 320)
         a.add_argument("--samples", type=int, default=12 if name == "views" else 4)
         a.add_argument("--threads", type=int, default=2)
@@ -313,7 +341,7 @@ def main(argv=None):
         a.add_argument("--language", choices=("zh", "en"), default="zh")
         a.add_argument("--record", action="store_true", help="Write observations.h5")
         if name == "demo":
-            a.add_argument("--fault", default="", help="See milli life list for negative controls")
+            a.add_argument("--fault", default="", help="See life list or life prototypes for negative controls")
         else:
             a.add_argument("--agent", required=True, help="module:factory, hold or route")
             a.add_argument("--plugins", type=Path)
@@ -344,6 +372,19 @@ def main(argv=None):
     a.add_argument("--threads", type=int, default=2)
     a.add_argument("--fps", type=int, default=10)
     args = p.parse_args(argv)
+    if args.operation == "models":
+        if args.contents and args.design not in ("chest", "cabinet"):
+            p.error("--contents requires the chest or cabinet model")
+        if args.design is not None and args.directory is None:
+            p.error("models DESIGN requires a new destination directory")
+    if args.operation in ("models", "prototypes") and args.seed is not None and not 0 <= args.seed < 2**32:
+        p.error("--seed must be a uint32")
+    if args.operation == "demo" and (args.arm is None or args.seed is None):
+        spec = prototypes(argparse.Namespace(seed=None))["tasks"].get(key(args.task), {})
+        if args.arm is None:
+            args.arm = spec.get("example_arms", ["ac"])[0]
+        if args.seed is None:
+            args.seed = spec.get("example_seed", 4)
     from milli_eval.cli import single
     value = single(args, "life", evaluate) if args.fn is evaluate else args.fn(args)
     print(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2))

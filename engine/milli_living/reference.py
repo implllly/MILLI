@@ -439,17 +439,19 @@ def example(env, fault=""):
     """Construct an evaluator-side joint example for a prepared layout."""
     from . import TASKS
     case = env.task
-    if case.task not in TASKS:
-        raise ValueError("Reference demonstrations exist only for the original six. Use life test with an agent.")
     if env.protocol.command != "joint" or env.protocol.hz != 50:
         raise ValueError("reference examples use 50 Hz joint commands")
-    if fault and fault not in case.faults:
-        raise ValueError(f"choose a fault from {case.faults}")
     if not env._pending:
         raise RuntimeError("prepare the layout before requesting a reference path")
-    label = TASKS[case.task][1]
-    kw = {"platform": case.arm} if label == "bud_path" else {}
-    plan = globals()[label](env.scene, env.d, env.arms, hz=50, fault=fault, **kw)
+    if case.task in TASKS:
+        if fault and fault not in case.faults:
+            raise ValueError(f"choose a fault from {case.faults}")
+        label = TASKS[case.task][1]
+        kw = {"platform": case.arm} if label == "bud_path" else {}
+        plan = globals()[label](env.scene, env.d, env.arms, hz=50, fault=fault, **kw)
+    else:
+        from .domestic_reference import prepare
+        plan = prepare(env, fault)
     if len(plan.commands) > env.protocol.horizon:
         raise ValueError("horizon too short for this demonstration")
     if not all(env.action_space.contains(x) for x in plan.commands):

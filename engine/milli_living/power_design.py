@@ -14,6 +14,7 @@ from .modelkit import (
     bezel,
     joined,
     loft,
+    logtube,
     orient,
     rounded,
     slab,
@@ -516,7 +517,35 @@ def cable_path(k):
     )
 
 
-def make(name):
+def cable(k):
+    radius = k.dims["cord_radius"]
+    points = cable_path(k)
+    mat = "woven" if k.product in MAC else "black_tpe"
+    if mat == "woven":
+        # Two opposing thread paths subtly displace the actual braid silhouette.
+        data = logtube(points, radius, n=32)
+        k.part("lead", "jacket", mat, data, zone="lead")
+        sample = np.linspace(0, 1, 330)
+        sample = sample * 25
+        axis = np.column_stack([np.interp(sample, np.arange(len(points)), col) for col in points.T])
+        t = np.gradient(axis, axis=0)
+        t /= np.linalg.norm(t, axis=1)[:, None]
+        h = np.cross(t, [0.0, 0.0, 1.0])
+        h /= np.linalg.norm(h, axis=1)[:, None]
+        v = np.cross(t, h)
+        d = np.cumsum(np.linalg.norm(np.gradient(axis, axis=0), axis=1))
+        braid = []
+        for s in [-1, 1]:
+            for j in range(12):
+                a = (s * d * 0.519 + j * np.pi / 6)[:, None]
+                rad = radius - 0.099 + s * 0.037 * np.sin(d * 12.46)[:, None]
+                braid.append(logtube(axis + rad * (np.cos(a) * h + np.sin(a) * v), 0.121, 6))
+        k.part("lead", "braid", mat, joined(braid), zone="lead")
+    else:
+        k.part("lead", "cord", mat, logtube(points, radius, 28), zone="lead")
+
+
+def make(name, *, with_cable=False):
     if name not in NAMES:
         raise KeyError(name)
     from .notebooks import build
@@ -531,4 +560,6 @@ def make(name):
         from .think_connectors import plug
 
         plug(k)
+    if with_cable:
+        cable(k)
     return k

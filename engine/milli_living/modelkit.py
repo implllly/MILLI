@@ -6,6 +6,7 @@ Indexed triangles describe appearance. Separate convex solids describe contacts.
 from dataclasses import dataclass, field
 
 import numpy as np
+from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 from shapely.geometry import Polygon
 
@@ -153,6 +154,17 @@ def logtube(points, radius, n=12, loop=False):
     return loft(rows, closed=loop)
 
 
+def hull(points):
+    poly = ConvexHull(points)
+    vi, indices = np.unique(poly.simplices, return_inverse=True)
+    f = indices.reshape(-1, 3)
+    v = np.asarray(points)[vi]
+    a, b, c = v[f].transpose(1, 0, 2)
+    rev = np.sum(np.cross(b - a, c - a) * poly.equations[:, :3], axis=1) < 0
+    f[rev] = f[rev, ::-1]
+    return v, f
+
+
 @dataclass
 class Surface:
     body: str
@@ -174,6 +186,16 @@ class Solid:
     size: np.ndarray
     zone: str
     mu: float
+
+    def render(self):
+        if self.kind == "box":
+            data = slab(self.size)
+        elif self.kind == "cylinder":
+            r, h = self.size
+            data = turn([(-h * 0.5, r), (h * 0.5, r)], 64)
+        else:
+            data = hull(self.size)
+        return orient(data, self.p, self.R)
 
 
 @dataclass
