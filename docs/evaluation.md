@@ -73,8 +73,9 @@ Protocol v2 writes `evaluation.json` directly under `--out` when `milli eval` fi
 
 | Question | Where to look |
 |---|---|
-| What was evaluated? | `schema_version` is `milli.evaluation/1` and `protocol` is `milli-63-v2`. Under `summary`, read `tasks`, `planned` and `scored` for the number of tasks, planned episodes and scored episodes. |
-| How well did the policy perform? | Each `summary.groups[]` entry follows the official grouping. Read `dimensions` for the five capability rates, `gates` for quality, verification and validity, `overall.rate` for task-macro strict success and `milli_score` for the score out of 100. Expand `by_task` or `by_domain` for a breakdown. |
+| What was evaluated? | `schema_version` is `milli.evaluation/2` and `protocol` is `milli-63-v2`. Under `summary`, read `tasks`, `planned` and `scored` for the number of tasks, planned episodes and known strict outcomes. |
+| What were the scores? | Read `summary.scorecard.groups[]` for `milli_score`, `dimension_scores`, `coverage`, `strict_rate` and `by_task[task].task_score`. Each episode contains `episode_score`. Each check has `points`, `credit_basis` and `formula`. |
+| What passed? | Each `summary.groups[]` entry retains v2 capability rates, `gates`, task-macro strict success in `overall.rate` and the historical five-rate average in `milli_score`. |
 | What happened in an episode? | Look up an ID such as `rj45/seed-1000` in `episodes`. Read `strict`, `dimensions`, `gates` and `outcome_reason`. The `failure_reasons` map covers failed checks only. |
 | Why did a check fail? | For example, inspect `episodes["rj45/seed-1000"].checks.pins`. Read `group` for the owner, `requirement` for the threshold or event condition, `unit` and `window` for units and timing, `actual` for readings keyed by source field, and `status`, `reason` and `blocked_by` for the decision and its prerequisites. |
 
@@ -82,7 +83,17 @@ RJ45's `pins` belongs to `insertion`. Each of eight contact forces must exceed 0
 
 The episode's `measurements` include extra raw fields. Some fields may retain initialization values after an early stop. Use each check's `status` and `actual` for interpretation. Event-only observers retain booleans. A missing numeric reading stays missing. `actual: null` means no fields were available. Everyday may omit the fault field on a normal run, reported as `fault_recorded: false`.
 
-A `NOT_REACHED` stage may still have partial readings. `N/A` means inapplicable, `UNKNOWN` means insufficient evidence and `INVALID` indicates an invalid result. Diagnostic runs, incomplete evidence or missing capability coverage leave `milli_score` null.
+A `NOT_REACHED` stage may still have partial readings. `N/A` means inapplicable, `UNKNOWN` means insufficient evidence and `INVALID` indicates an invalid result. Incomplete evidence withholds affected scores. Diagnostic runs show preview scores. For groups differing only in image stride, `summary.scorecard.mixed_preview` provides a separate diagnostic view.
+
+### Process points
+
+The scorecard opens first in `report.html`. Choose a group and task, then select a bar to inspect a rollout or watch replay. The `milli.points/1` scoring layer preserves the v2 strict verdict and success rate.
+
+1. **Episode score.** Average checks within each applicable skill and weight the skills equally. Combine 80% skills with 20% operations, which average task quality and external verification checks. Skills receive the full weight when there are no operation checks.
+2. **Task score.** Average the episodes for one task under one protocol.
+3. **MILLI score.** Within each task, combine each applicable skill with operations using the same weights. Average these results equally across applicable tasks for each skill, then equally across covered skills. A single task receives its task score. Compare only matching protocols and coverage.
+
+Passed checks earn 100 points. Unreached checks and failed event flags earn zero. Reliable numeric shortfalls earn up to 95 points. A positive minimum uses the observed fraction of the target. A nonnegative upper limit deducts the relative excess from 1. Clamp ratios to [0,1] and use the weakest term for conjunctions. See each check for the exact formula. The highest [action milestone](../milli_eval/points.py) caps each component to avoid credit for the resting pose. Motion safety stops score zero. Validity and motion safety checks carry no points. Invalid, excluded or incomplete episodes have no total. Use full-budget groups for comparisons.
 
 For older v2 bundles, run `bash milli export --resume runs/check --only report` in the original evaluation environment, preferably on a copy. This updates reports and rechecks media without calling the policy. Run `bash milli verify-export runs/check` to check the detailed report against the evidence. Frozen v1 plans retain their original format.
 

@@ -8,7 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>MILLI · Evaluation</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23006C61'/%3E%3Cpath d='M9 29V11l11 11 11-11v18' stroke='white' stroke-width='4' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-<style>__STYLE__</style>
+<style>__STYLE__
+__POINTS_CSS__</style>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,12 +26,24 @@
 <header>
 <div class="shell bar">
 <a class="brand" href="#review" aria-label="MILLI"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="var(--solid)"/><path d="M8 26V10l10 10 10-10v16" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" fill="none"/><path d="M15 26h6" stroke="#8cf5bf" stroke-width="3"/></svg>MILLI</a>
-<nav><a href="#review" data-t="Replay|同步回放"></a><a href="#episodes"><span data-t="Episodes|回合清单"></span><span id="count"></span></a><a href="#files" data-t="Evidence|导出说明"></a></nav>
+<nav><a href="#card" id="card-tab" data-t="Scores|成绩单" hidden></a><a href="#review" data-t="Replay|同步回放"></a><a href="#episodes"><span data-t="Episodes|回合清单"></span><span id="count"></span></a><a href="#files" data-t="Evidence|导出说明"></a></nav>
 <div class="actions"><button id="lang" class="txt">中文</button>
 <a class="action" href="episodes.csv" download><svg class="ico"><use href="#i-down"/></svg>CSV</a></div>
 </div></header>
 <noscript>Enable JavaScript for synchronized playback or open episodes.csv and the videos folder.</noscript>
 <main class="shell">
+<section id="card" hidden aria-labelledby="card-title">
+  <div class="intro">
+    <div><p class="eyebrow" id="card-run"></p><h1 id="card-title"></h1></div>
+    <div class="card-tools"><select id="point-scope" data-label="Scoring group|评分分组"></select>__EVALUATION__</div>
+  </div>
+  <div id="point-note"></div>
+  <div id="point-summary"></div>
+  <div id="point-tasks"></div>
+  <div id="point-charts"></div>
+  <div id="point-evidence"></div>
+  <details id="point-help"><summary data-t="How scores work|三级评分怎么算"></summary><div id="point-explain"></div></details>
+</section>
 <section id="review" aria-labelledby="review-title">
 <div class="intro">
   <div><p class="eyebrow" id="identity"></p>
@@ -118,5 +131,6 @@ __EVALUATION__<a href="summary.json">summary.json</a><a href="episodes.csv" down
 <div class="dialog-head"><h2 id="detail-title"></h2><button id="close" data-label="Close|关闭"><svg class="ico"><use href="#i-clear"/></svg></button></div>
 <div id="detail-content"></div></dialog>
 <script type="application/json" id="data">__DATA__</script>
-<script>__APP__</script>
+<script>__POINTS_JS__
+__APP__</script>
 </body></html>

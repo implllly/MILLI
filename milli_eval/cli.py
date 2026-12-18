@@ -197,6 +197,11 @@ def links(root, summary):
         groups = [{k: v for k, v in g.items() if k not in ("by_task", "by_domain")}
                   for g in milli["groups"]]
         extra["milli"] = dict(milli, groups=groups)
+    if "scorecard" in summary:
+        card = summary["scorecard"]
+        extra["scorecard"] = dict(version=card["version"], groups=[
+            {k: g[k] for k in ("method", "config_sha256", "stride", "milli_score", "strict_rate",
+                               "dimension_scores", "coverage", "comparable")} for g in card["groups"]])
     return dict(**extra, report=str(root/"report.html"), summary=str(root/"summary.json"),
                 episodes=str(root/"episodes.csv"), video_complete=summary["video_complete"],
                 evaluation_complete=summary["evaluation_complete"], media=summary["media"],

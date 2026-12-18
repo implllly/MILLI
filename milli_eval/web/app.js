@@ -102,7 +102,9 @@ function skills(v) {
     const value = v.dimensions[key], item = node("div");
     const status = v.v2 ? stateName(v.v2.groups[key]) : value === undefined ? na() : value === null ? tr("No evidence","缺证据") :
       value ? tr("Passed","通过") : tr("Failed","未通过");
-    item.append(node("dt",label(name)),node("dd",status,value == null ? "hint" : value ? "good" : "fail"));
+    const score = v.points?.dimension_scores[key];
+    item.append(node("dt",label(name)),node("dd",score == null ? status : decimal(score)+" · "+status,
+      value == null ? "hint" : value ? "good" : "fail"));
     list.append(item);
   }
   return list;
@@ -121,10 +123,11 @@ function skillScores() {
   $("milli-cols").replaceChildren(...cols.map(name => node("th",label(name))));
   const tasks = n => n+tr(n === 1 ? " task" : " tasks"," 项任务");
   $("milli-rows").replaceChildren();
-  for (const g of groups) {
+  for (const [gi,g] of groups.entries()) {
+    const graded = report.scorecard?.groups[gi];
     const line = node("tr"), group = node("th",[g.variant,robot(g)].filter(Boolean).join(" · "));
     group.scope = "row";
-    group.append(node("small", [g.method,g.protocol].filter(Boolean).join(" · ")));
+    group.append(node("small", [g.method,g.protocol,graded?.stride && tr("Stride ","采样间隔 ")+graded.stride].filter(Boolean).join(" · ")));
     if (g.unresolved_protocol)
       group.append(node("small",tr("Unknown protocol for missing runs","缺失回合协议不明"),"missing"));
     const coverage = node("td",g.scored+" / "+g.planned);
@@ -146,7 +149,7 @@ function skillScores() {
     }
     if (rules) {
       const cell = node("td");
-      cell.append(node("b",decimal(g.milli_score)),node("small",tr("Native SR ","原生成功率 ")+percent(g.native_overall.rate)));
+      cell.append(node("b",decimal(graded ? graded.milli_score : g.milli_score)),node("small",tr("Native SR ","原生成功率 ")+percent(g.native_overall.rate)));
       line.append(cell);
     }
     $("milli-rows").append(line);
@@ -274,6 +277,7 @@ function choose(v) {
   word("identity", [row.method, row.variant, robot(row)].filter(Boolean).join("  /  "));
   word("review-title", title(row.task));
   word("verdict",outcome(row));
+  if (row.points) word("verdict",decimal(row.points.episode_score)+" / 100 · "+outcome(row));
   $("verdict").className = badge(row);
   const meta = [domain(row),row.seed != null ? tr("Seed ","种子 ")+row.seed : row.case_key,
                 posture(row.posture), profile(row.budget), observation(row.observation)].filter(Boolean);
@@ -331,6 +335,14 @@ function detail(v) {
   }
   const body = $("detail-content");
   body.replaceChildren(dl);
+  if (v.points) {
+    const p = v.points;
+    body.prepend(node("p",tr("Episode score ","回合分 ")+decimal(p.episode_score)+" / 100    ·    "+
+      tr("Skills ","能力 ")+decimal(p.skill_score)+"    ·    "+tr("Operations ","操作 ")+decimal(p.operation_score),"point-numbers"));
+    if (p.score_reason) body.prepend(node("p",pointReason(p),"point-warning"));
+    dl.append(node("dt",tr("Action evidence","动作依据")),node("dd",p.milestones.map(k=>criterionTitle(v.task,k)).join(" / ")));
+    if (p.milestone_cap!=null) dl.append(node("dt",tr("Component cap","分项上限")),node("dd",decimal(p.milestone_cap)));
+  }
   if (v.dimensions) body.prepend(skills(v));
   if (v.v2) {
     const gates = {quality:"Quality|操作质量", verification:"External verification|外部验收",
@@ -347,6 +359,13 @@ function detail(v) {
         node("b",stateName(status),status === "PASS" ? "good" : status === "FAIL" ? "fail" : "hint"));
       item.append(head,node("p",spec.requirement+" · "+spec.unit+" · "+spec.window),
         node("code",spec.source));
+      const c = v.points?.checks[spec.key];
+      if (c) {
+        if (c.points != null) head.append(node("strong",decimal(c.points)+tr(" pts"," 分"),"point-credit"));
+        if (c.actual) item.append(node("pre",JSON.stringify(c.actual,null,2)));
+        if (c.formula) item.append(node("p",tr("Partial credit · ","部分分 · ")+c.formula));
+        if (c.reason) item.append(node("p",c.reason));
+      }
       if (spec.requires.length) item.append(node("p",tr("Requires ","前置条件 ")+spec.requires.join(", ")));
       body.append(item);
     }
@@ -380,6 +399,7 @@ function filter() {
     const trEl = node("tr");
     const name = node("td"), verdict = node("td"), actions = node("td");
     name.append(node("b",title(v.task)),node("span",v.episode_id.split("/")[1],"seed"));
+    if (v.points) name.append(node("strong",tr("Episode ","回合分 ")+decimal(v.points.episode_score),"point-credit"));
     verdict.append(node("span",outcome(v),badge(v)));
     const video = node("td",mediaStatus(v));
     video.dataset.label = tr("Video  ","录像　");
@@ -470,7 +490,8 @@ function guide() {
   }
 }
 function route() {
-  const id = ["review","episodes","files"].find(k => location.hash === "#"+k) || "review";
+  const home = $("card-tab").hidden ? "review" : "card";
+  const id = ["review","episodes","files"].find(k => location.hash === "#"+k) || home;
   if (id !== "review") stop();
   for (const a of nav) {
     const section = a.hash.slice(1);
@@ -486,8 +507,8 @@ function setup() {
   if (rules) {
     word("verdict-note",tr("Strict success requires all applicable skills and gates. Open details for evidence.",
       "严格成功要求适用能力与验收条件全部通过。详情中可查测量来源、阈值和时段。"));
-    word("scores-note",tr("Rates weight tasks equally. Unreached stages count as failures. A complete, full-budget run covering all five skills receives an equally weighted score out of 100.",
-      "各项通过率按适用任务等权平均。未到达按端到端失败计。五维都有证据且完整执行预算时，按五维等权计算百分制综合分。"));
+    word("scores-note",tr("Rates weight tasks equally. Unreached stages count as failures. The scorecard shows separate process points out of 100.",
+      "各项通过率按适用任务等权平均，未到达计入端到端失败。百分制过程分的明细见成绩单。"));
   }
   for (const el of document.querySelectorAll("[data-label]")) {
     el.title = label(el.dataset.label);
@@ -509,6 +530,7 @@ function setup() {
   ].map(([k,t]) => new Option(t,k)));
   choose(row || episodes.find(v => v.global_video) || episodes[0]);
   scores();
+  initScorecard();
   guide();
   filter();
   route();

@@ -12,7 +12,8 @@ from . import dimensions, measure_assembly, measure_everyday, measure_precision,
 from .common import local, require
 from .v2_rules import BLOCKED, FAIL, GATES, INVALID, NA, PASS, UNKNOWN
 
-FORMAT = "milli.evaluation/1"
+LEGACY = "milli.evaluation/1"
+FORMAT = "milli.evaluation/2"
 FILENAME = "evaluation.json"
 STATES = {
     PASS: "通过", FAIL: "未满足要求", BLOCKED: "未到达，计入端到端失败",
@@ -132,7 +133,7 @@ def _metrics(root, row):
     return v2_metrics(raw, row["files"], row["task"], json.loads(data)["metrics"])
 
 
-def build(root, rows, summary):
+def build(root, rows, summary, *, legacy=False):
     """Use the existing task-macro groups, never pool different protocols."""
     report = summary["milli"]
     require(report["version"] == protocol_v2.VERSION, "expected Protocol v2")
@@ -142,5 +143,8 @@ def build(root, rows, summary):
                   scored=summary["scored_rollouts"], evaluation_complete=summary["evaluation_complete"],
                   full_budget=summary["full_budget"], strict_counts={s: states[s] for s in STATES},
                   aggregation=report["aggregation"], excluded=report["excluded"], groups=report["groups"])
-    return dict(schema_version=FORMAT, protocol=report["version"], run_id=summary["run_id"],
+    if not legacy:
+        from .points import build as scorecard
+        totals["scorecard"] = scorecard(rows, episodes, report)
+    return dict(schema_version=LEGACY if legacy else FORMAT, protocol=report["version"], run_id=summary["run_id"],
                 rules_sha256=protocol_v2.digest(), summary=totals, states=STATES, episodes=episodes)

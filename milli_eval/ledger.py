@@ -170,7 +170,7 @@ def _cell(v):
     return v
 
 
-def table(rows, run_id):
+def table(rows, run_id, *, detail=None):
     buf = io.StringIO(newline="")
     buf.write("\ufeff")
     writer = csv.writer(buf)
@@ -178,6 +178,8 @@ def table(rows, run_id):
     v2 = bool(rows and "v2" in rows[0])
     more = ["dimensions_version", "native_strict", "strict_status", "quality", "verification",
             "validity", "not_reached", "unknown_checks", "invalid_checks", "checks"] if v2 else []
+    if detail:
+        more.extend(["episode_score", "task_score", "milli_score", *[a+"_score" for a in axes]])
     writer.writerow(COLUMNS + (["domain", *axes] if axes else []) + more)
     for row in rows:
         values = [_cell(run_id if k == "run_id" else row.get(k)) for k in COLUMNS]
@@ -193,5 +195,12 @@ def table(rows, run_id):
                 flags = row["dimensions"]
                 values.extend("N/A" if k not in flags else "unknown" if flags[k] is None
                               else _cell(flags[k]) for k in axes)
+        if detail:
+            e = detail["episodes"][row["episode_id"]]
+            group = (detail["summary"]["scorecard"]["groups"][e["group_index"]]
+                     if e["group_index"] is not None else {})
+            task = group.get("by_task", {}).get(e["task"], {})
+            values.extend([e["episode_score"], task.get("task_score"), group.get("milli_score"),
+                           *[e["dimension_scores"][a] for a in axes]])
         writer.writerow(values)
     return buf.getvalue()

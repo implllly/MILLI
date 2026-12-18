@@ -35,18 +35,27 @@ def verify(root, *, allow_incomplete=False):
     require(load(manifest) == doc, "manifest does not match raw evidence")
     summary = summarize(rows, doc["run_id"])
     summary["manifest_sha256"] = sha(manifest)
+    detail = None
+    actual = load(local(root, evaluation.FILENAME)) if detailed else None
+    if detailed:
+        legacy = (plan.get("evaluation_format") != evaluation.FORMAT and
+                  actual.get("schema_version") == evaluation.LEGACY)
+        expected_report = evaluation.build(root, rows, summary, legacy=legacy)
+        if not legacy:
+            detail = expected_report
+            summary["scorecard"] = detail["summary"]["scorecard"]
     require(load(local(root, "summary.json")) == summary, "summary mismatch")
-    require(local(root, "episodes.csv").read_bytes() == table(rows, doc["run_id"]).encode(), "CSV mismatch")
+    require(local(root, "episodes.csv").read_bytes() == table(rows, doc["run_id"], detail=detail).encode(),
+            "CSV mismatch")
     # A later checkout can have different CSS. Validate the committed HTML bytes
     # against the writer's receipt and its embedded data against the rebuilt ledger.
     require(index == {name: sha(local(root, name)) for name in files},
             "changed report files")
     if detailed:
-        actual = load(local(root, evaluation.FILENAME))
-        require(dumps(actual) == dumps(evaluation.build(root, rows, summary)), "evaluation.json mismatch")
+        require(dumps(actual) == dumps(expected_report), "evaluation.json mismatch")
     prefix = '<script type="application/json" id="data">'
     require(text.count(prefix) == 1 and json.loads(text.split(prefix)[1].split("</script>")[0]) ==
-            payload_for(rows, summary), "offline report mismatch")
+            payload_for(rows, summary, detail), "offline report mismatch")
     videos = set()
     count = states = 0
     for row in rows:

@@ -155,6 +155,9 @@ def _read_bundle(root, plan, complete):
     groups = summary["milli"]["groups"]
     require(len(groups) == 1 and groups[0]["planned"] == len(jobs), "mixed or excluded runs")
     group = groups[0]
+    if "scorecard" in summary:
+        points = summary["scorecard"]
+        group = dict(group, scorecard=dict(version=points["version"], **points["groups"][0]))
     require(not complete or (summary["evaluation_complete"] and summary["full_budget"] and
             group.get("evidence_complete", True) and group["overall"]["missing"] == 0 and
             all(d["missing"] == 0 for d in group["dimensions"].values())), "incomplete unified submission")
@@ -190,9 +193,14 @@ def report(args):
                 extra = {"milli_score": target["milli_score"],
                          "native_strict_rate": target["native_overall"]["rate"],
                          "changed_strict": target["changed_strict"]} if "milli_score" in target else {}
+                if "scorecard" in group:
+                    card = group["scorecard"]
+                    progress = card if scope == "overall" else card["by_task"].get(scope, {})
+                    extra.update(process_score=progress.get("milli_score", progress.get("task_score")),
+                                 dimension_score=progress.get("dimension_scores", {}).get(dimension))
                 scores.append(dict(method=name, scope=scope, dimension=dimension, **result, **extra))
     table(args.output/"scores.csv", scores)
     return dict(plan_sha256=plan["plan_sha256"], methods={
         k: {field: m[field] for field in ("method", "planned", "scored", "overall", "dimensions",
-                                         "milli_score", "changed_strict", "evidence_complete") if field in m}
+                                         "milli_score", "scorecard", "changed_strict", "evidence_complete") if field in m}
         for k, m in methods.items()})
