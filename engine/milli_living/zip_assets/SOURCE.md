@@ -29,3 +29,8 @@ profile. No modern supplier CAD or brand artwork is included.
   Generalized inertia and damping regularize the fast return motion of the
   plastic. No force or leak calibration has been carried out. Scores cannot
   identify a defect shorter than a station or certify a hermetic seal.
+* `bash milli python tools/check_zip_bag.py` uses a separate removable pressing head.
+  Each trial omits the centre, finishes it and then spreads the local hooks
+  again. A station must have been contacted and flexed on both sides. The
+  score requires all stations to remain caught after withdrawal. The order of
+  pressing is unrestricted.

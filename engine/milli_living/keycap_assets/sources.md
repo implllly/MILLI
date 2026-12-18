@@ -28,3 +28,11 @@ Hashes refer to upstream bytes, with LF for the OpenSCAD files.
 ## Validation limits
 
 Switch preload, flex stiffness, loss, friction, mass, inertia, allowed misalignment, actuation and dwell thresholds are simulation hypotheses awaiting physical measurement. The socket cheeks are independently spring-loaded relative to the cap. There are no inter-object springs. Seating requires material contact and alignment, with actual depressed travel under hand contact followed by release and spring return. The score does not certify electrical continuity, extraction force, fit of a production switch, or a stabilised long key.
+
+Run `bash milli python tools/check_keycap.py` for layout, contact and unloaded/loaded checks. The test applies loads to an isolated sample outside the task. It does not establish policy success.
+
+## Probe results and scope
+
+On Grus, MuJoCo 3.16, seed 13, a 0.9 N simulated load followed by a 0.2 s linear unload gave a 4.013 mm peak stroke on the aligned sample. The switch returned to rest with the cap still seated and each cheek displaced by about 0.016 mm. At 4 mm lateral offset the switch still moved by 2.402 mm but the gauge rejected the fit. Neither isolated sample earns task success, since no robot handled a cap. An abrupt force removal in an earlier, softer socket model partially ejected the cap. High-speed release and pull-off require further testing. The simulated travel and flex are not measurements of a physical keyboard.
+
+This revision samples 66 positions across six rows. It deliberately excludes long keys and their stabilizers. Other installed caps are passive pieces on the board; the benchmark cannot score electrical input or unintended neighbouring keypresses. Initial visibility and the ability to insert a cap between neighbours must be evaluated for each robot.
