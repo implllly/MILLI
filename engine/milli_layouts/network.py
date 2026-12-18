@@ -18,12 +18,14 @@ from .connectors import head_frame, in_frame
 from .sampling import Infeasible, pose
 
 
-def propose(arm, draw):
+def propose(arm, draw, *, installation=None):
     r = draw.rng()
     # The mast is fixed. Place a continuous two-point arrangement around
     # the central work area, keeping the two supporting bases independent.
     angle = r.choice((-1, 1)) * r.uniform(23, 96)
-    c = replace(setup(arm, step_us=25, cord=14, pad=1), angle=angle,
+    if installation is None:
+        installation = setup(arm, step_us=25, cord=14, pad=1)
+    c = replace(installation, angle=angle,
                 length=r.uniform(121, 157), lateral=r.uniform(-8, 29))
     midpoint = np.array([r.uniform(320, 417), r.uniform(-64, 66)])
     port = midpoint + (c.center() - c.start())[:2] / 2

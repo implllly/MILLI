@@ -9,27 +9,34 @@ import time
 import numpy as np
 
 import milli_sim
+from engine.milli_robots import available, resolve
 from engine import visual_profile
 from runner.milli import load, require, sha, write
 
 
+def _eligibility(key, platforms):
+    # Keep the legacy shape when every listed rig supports the task.
+    keys = available("everyday", key)
+    return {} if keys == platforms else {"robots": keys}
+
+
 def catalog(_):
     with milli_sim.session():
-        from milli_living import PLATFORMS, TASKS, VERSION, task
+        from milli_living import PLATFORMS, TASKS, VERSION
         return dict(version=VERSION,
-                    robots={k: task("life/lens", k).cameras for k in PLATFORMS},
+                    robots={k: resolve(k).cameras for k in PLATFORMS},
                     tasks={k: dict(zh=s.instruction[0], en=s.instruction[1],
-                                   seconds=s.seconds, faults=f) for k, (s, _, f) in TASKS.items()})
+                                   seconds=s.seconds, faults=f, **_eligibility(k, PLATFORMS)) for k, (s, _, f) in TASKS.items()})
 
 
 def expansion(_):
     with milli_sim.session():
-        from milli_living import EXPANSION, PLATFORMS, task
-        scenes = {k: task(k).scene for k in EXPANSION}
+        from milli_living import EXPANSION, PLATFORMS, Case
+        scenes = {k: Case(k, "").scene for k in EXPANSION}
         return dict(version="everyday-extension-1",
-                    robots={k: task("life/lens", k).cameras for k in PLATFORMS},
-                    tasks={k: dict(zh=s.instruction[0], en=s.instruction[1], seconds=s.seconds)
-                           for k, s in scenes.items()})
+                    robots={k: resolve(k).cameras for k in PLATFORMS},
+                    tasks={k: dict(zh=s.instruction[0], en=s.instruction[1], seconds=s.seconds,
+                                   **_eligibility(k, PLATFORMS)) for k, s in scenes.items()})
 
 
 def key(name):
@@ -289,7 +296,7 @@ def main(argv=None):
         a.add_argument("task", help="see life list" if name == "demo" else
                        "task ID from life list or life expansion (life/ prefix optional)")
         a.add_argument("directory", type=Path)
-        a.add_argument("--arm", default="ac", help="ac, piper, dual_piper, l5, panda or tianji")
+        a.add_argument("--arm", default="ac", choices=available("everyday"))
         a.add_argument("--seed", type=int, default=4 if name == "demo" else None)
         a.add_argument("--width", type=int, default=640 if name == "views" else 320)
         a.add_argument("--samples", type=int, default=12 if name == "views" else 4)

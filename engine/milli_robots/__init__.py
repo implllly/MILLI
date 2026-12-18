@@ -1,0 +1,133 @@
+"""Internal, dependency-free robot discovery. Simulation code loads on demand only."""
+import csv
+from dataclasses import dataclass
+from functools import lru_cache
+from importlib import import_module
+import json
+import math
+from pathlib import Path
+import re
+from types import MappingProxyType
+
+
+@dataclass(frozen=True)
+class Robot:
+    key: str
+    folder: Path
+    order: int
+    enabled: bool
+    dof: int
+    standby: tuple
+    effort: tuple
+    lift: float
+    industrial: tuple
+    everyday: tuple
+    backend: str
+    options: MappingProxyType
+
+    @property
+    def dual(self):
+        return len(self.standby) == 2
+
+    @property
+    def cameras(self):
+        return ("head", "left_wrist", "right_wrist") if self.dual else ("head", "wrist")
+
+    def accepts(self, domain, task):
+        if domain not in ("industrial", "everyday"):
+            raise ValueError(f"unknown domain {domain}")
+        rows = getattr(self, domain)
+        return self.enabled and bool(rows) and (task is None or rows == ("*",) or task in rows)
+
+    def adapter(self):
+        return import_module(f"{__name__}.models.{self.key}.adapter")
+
+
+def _vector(values, n):
+    if not isinstance(values, list) or len(values) != n or not all(
+            type(v) in (float, int) and math.isfinite(v) for v in values):
+        raise ValueError(f"expected {n} finite numbers")
+    return tuple(values)
+
+
+@lru_cache(maxsize=1)
+def _archive_pairs():
+    """Independent boundary for the versioned industrial backend. No new IDs here."""
+    file = Path(__file__).resolve().parents[2]/"scorecard/registry.csv"
+    with file.open(encoding="utf-8-sig", newline="") as stream:
+        return frozenset((r["arm"], int(r["number"])) for r in csv.DictReader(stream)
+                         if not r["exclusion"])
+
+
+def _read(path):
+    key = path.parent.name
+    if not re.fullmatch("[a-z][a-z0-9_]*", key):
+        raise ValueError("invalid robot directory")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    enabled = data.pop("enabled", True)
+    order = data.pop("order", 100)
+    if type(enabled) is not bool or type(order) is not int:
+        raise ValueError("invalid enabled or order")
+    effort = data.pop("effort")
+    n = len(effort)
+    if n not in (6, 7) or min(_vector(effort, n)) <= 0:
+        raise ValueError("expected six or seven positive joint effort limits")
+    standby = tuple(_vector(q, n) for q in data.pop("standby"))
+    if len(standby) not in (1, 2):
+        raise ValueError("expected one or two chains")
+    lift, = _vector([data.pop("balcony_lift", 0.)], 1)
+    industrial = data.pop("industrial", [])
+    everyday = data.pop("everyday", [])
+    for rows, valid in ((industrial, lambda i: type(i) is int and 1 <= i <= 33),
+                        (everyday, lambda i: isinstance(i, str) and re.fullmatch("life/[a-z0-9-]+", i))):
+        if not isinstance(rows, list) or (rows != ["*"] and not all(map(valid, rows))) or len(set(rows)) != len(rows):
+            raise ValueError("invalid task selection")
+    backend = data.pop("backend", "adapter")
+    options = data.pop("options", {})
+    if data or not isinstance(options, dict) or backend not in ("archive", "adapter", "rj45"):
+        raise ValueError(f"invalid robot options or unknown fields {tuple(data)}")
+    if backend == "rj45" and industrial != [1]:
+        raise ValueError("RJ45 adapter requires industrial=[1]")
+    if backend == "archive":
+        numbers = range(1, 34) if industrial == ["*"] else industrial
+        if any((key, n) not in _archive_pairs() for n in numbers):
+            raise ValueError("unregistered archive pair. Use a shared or custom backend")
+    if enabled and industrial and backend == "adapter" and not (path.parent/"adapter.py").is_file():
+        raise ValueError("industrial adapter is missing")
+    if enabled and not (path.parent/"adapter.py").is_file():
+        if not (path.parent/"model.xml").is_file():
+            raise ValueError("missing adapter.py or model.xml")
+        if not {"chains", "mounts"} <= options.keys():
+            raise ValueError("XML robots need chains and mounts")
+    return Robot(key, path.parent, order, enabled, n, standby, tuple(effort), lift,
+                 tuple(industrial), tuple(everyday), backend, MappingProxyType(options))
+
+
+def discover(root):
+    result = []
+    for path in sorted(root.glob("*/robot.json")):
+        if path.parent.name.startswith((".", "_")):
+            continue
+        try:
+            result.append(_read(path))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+    return MappingProxyType({s.key: s for s in sorted(result, key=lambda x: (x.order, x.key))})
+
+
+# A process sees one immutable roster, independent of cwd, CLI flags and policy plugins.
+MODELS = discover(Path(__file__).resolve().parent / "models")
+
+
+def available(domain=None, task=None):
+    return tuple(k for k, s in MODELS.items() if s.enabled and
+                 (domain is None or s.accepts(domain, task)))
+
+
+def resolve(key, domain=None, task=None):
+    spec = MODELS.get(key)
+    if spec is None or not spec.enabled or (domain and not spec.accepts(domain, task)):
+        raise ValueError(f"{key} is unavailable for {domain or 'robot'} {task or ''}".strip())
+    return spec

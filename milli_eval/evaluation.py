@@ -135,6 +135,9 @@ def _metrics(root, row):
 
 def build(root, rows, summary, *, legacy=False):
     """Use the existing task-macro groups, never pool different protocols."""
+    from .registry_compat import accepts_rules
+    digests = {r.get("rules_sha256", protocol_v2.digest()) for r in rows}
+    require(len(digests) == 1 and accepts_rules(next(iter(digests))), "incompatible evaluation rules")
     report = summary["milli"]
     require(report["version"] == protocol_v2.VERSION, "expected Protocol v2")
     episodes = {row["episode_id"]: episode(row, _metrics(root, row)) for row in rows}
@@ -147,4 +150,4 @@ def build(root, rows, summary, *, legacy=False):
         from .points import build as scorecard
         totals["scorecard"] = scorecard(rows, episodes, report)
     return dict(schema_version=LEGACY if legacy else FORMAT, protocol=report["version"], run_id=summary["run_id"],
-                rules_sha256=protocol_v2.digest(), summary=totals, states=STATES, episodes=episodes)
+                rules_sha256=digests.pop(), summary=totals, states=STATES, episodes=episodes)

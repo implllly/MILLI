@@ -13,6 +13,7 @@ from pathlib import Path
 CORE_VERSION = 'milli-1.3.0'
 VERSION = CORE_VERSION
 # An old release is accepted only for replay with its original physical chain.
+PRE_REGISTRY = '30620c109f709521e6700514692ddc3902dd909e9c2296e753c74258d0c6d6d0'
 PRE_EXPORT = '23eaaf3bf6fe9c387612058a482d6d129094ce5d8158cd85c19d3ae0be58be76'
 PRE_RENDER_THREADS = 'a5370aa2d9cd9f3a9ff55ae7a66f87875d1355e0dddccc0dff06a888073d777a'
 PRE_DEMAND = 'd5311dd646dd1da90ea9b4febe36ef3e9e527f7d1b33329661aaa9c789f2c41e'
@@ -518,7 +519,7 @@ def audit(args):
     current = (VERSION, sha(HERE / 'inventory.json'))
     previous = (PREVIOUS[0] + VERSION.removeprefix(CORE_VERSION), PREVIOUS[1])
     identity = (launch['runner'], launch['release'])
-    require(identity in (current, previous, (VERSION, PRE_EXPORT), (VERSION, PRE_RENDER_THREADS),
+    require(identity in (current, previous, (VERSION, PRE_REGISTRY), (VERSION, PRE_EXPORT), (VERSION, PRE_RENDER_THREADS),
                          (VERSION, PRE_DEMAND), (VERSION, DEMAND_PREVIEW))
             and launch['build'] == BUILD, 'other runner version')
     legacy = identity == previous

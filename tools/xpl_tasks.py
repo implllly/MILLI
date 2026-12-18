@@ -3,6 +3,7 @@ from collections import Counter
 from copy import copy
 from functools import lru_cache
 
+from engine.milli_robots import resolve
 from milli_eval import protocol_v2
 from milli_eval.common import TASKS, require
 
@@ -36,7 +37,7 @@ def registry():
     from milli_sim import session
     with session():
         import milli_living as life
-        from milli_layouts import task as industrial
+        from milli_layouts import describe as industrial
         from precisionbench.catalog import BY_NAME
         from precisionbench.evaluation import seconds
 
@@ -48,13 +49,14 @@ def registry():
         entries = {}
         for name, spec in index.items():
             everyday = spec["domain"] == "everyday"
-            case = life.task(spec["native_id"]) if everyday else industrial(spec["native_id"])
+            case = life.Case(spec["native_id"], "") if everyday else industrial(spec["native_id"])
             side = "LR" if everyday else BY_NAME[case.task].side
             chain = {"LR": "both", "R": "right"}.get(side, "single")
             configs = {}
             for robot in spec["robots"]:
-                dual = robot in life.DUAL_ARMS if everyday else robot == "ac" and side == "LR"
-                joints = 7 if robot in ("panda", "tianji") else 6
+                model = resolve(robot)
+                dual = model.dual and (everyday or side == "LR")
+                joints = model.dof
                 configs[robot] = f"milli_{'dual' if dual else 'single'}{joints}"
             entries[name] = dict(task=name, native_id=spec["native_id"], domain=spec["domain"],
                                  en=spec["en"], zh=spec["zh"], criteria=list(spec["criteria"]),

@@ -8,14 +8,14 @@ from .stapler import Stapler
 from .zipper import Wardrobe
 from .laundry import Laundry
 from .roster import PLATFORMS
-from .optics import DUAL, SINGLE
+from engine.milli_robots import resolve as robot_spec
 from .domestic import SCENES, resolve
 from .products import PRODUCTS
 
 EXPANSION = tuple(PRODUCTS) + tuple(SCENES)
 
 VERSION = "everyday-1"
-DUAL_ARMS = ("ac", "dual_piper", "tianji")
+DUAL_ARMS = tuple(k for k in PLATFORMS if robot_spec(k).dual)
 TASKS = {
     "life/lens": (Photo, "lens_path", ("misindex", "unlocked")),
     "life/earbuds": (Buds, "bud_path", ("swapped", "open")),
@@ -42,7 +42,7 @@ class Case:
 
     @property
     def cameras(self):
-        return DUAL if self.arm in DUAL_ARMS else SINGLE
+        return robot_spec(self.arm, "everyday", self.task).cameras
 
     @property
     def faults(self):
@@ -82,6 +82,5 @@ class Case:
 def task(key, arm="ac"):
     if key not in TASKS and key not in EXPANSION:
         raise KeyError(f"expected a workcell in {tuple(TASKS)+EXPANSION}")
-    if arm not in PLATFORMS:
-        raise ValueError(f"expected a platform in {PLATFORMS}")
+    robot_spec(arm, "everyday", key)
     return Case(key, arm)
