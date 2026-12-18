@@ -3,12 +3,13 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from statistics import mean
 
+from engine.milli_robots import available
 from . import industrial_dimensions as industrial, life_dimensions as life
 from .common import TASKS, fingerprint, require
 
 VERSION = "milli-63-v1"
 AXES = ("mounting", "insertion", "locking", "loosening", "inspection")
-ROBOTS = ("ac", "piper", "l5", "panda", "dual_piper", "tianji")
+ROBOTS = available()
 
 
 @lru_cache(maxsize=1)
@@ -17,12 +18,8 @@ def catalog():
     result = {}
     for domain, tasks in (("industrial", industrial.TASKS), ("everyday", life.TASKS)):
         for key, (zh, en, checks) in tasks.items():
-            if domain == "industrial":
-                name = TASKS[key]
-                robots = ROBOTS[:4] if key in (1, 2, 3, 9) else ("ac",)
-            else:
-                name = key.removeprefix("life/")
-                robots = ROBOTS
+            name = TASKS[key] if domain == "industrial" else key.removeprefix("life/")
+            robots = available(domain, key)
             require(name not in result and checks and set(checks) <= set(AXES), "invalid task "+name)
             result[name] = dict(task=name, domain=domain, native_id=key, zh=zh, en=en,
                                 robots=list(robots), criteria={a: checks[a] for a in AXES if a in checks})

@@ -51,7 +51,9 @@ class Frame:
     self.ids=[m.cam(i).name for i in range(m.ncam)]
     self.K={}
     for i,n in enumerate(self.ids):
-        if c.k=='ac' and n=='left_wrist':
+        if hasattr(a, 'onboard'):
+            self.K[n]=list(a.onboard.cameras[n].K640)
+        elif c.k=='ac' and n=='left_wrist':
             from ac_compare.front import optics
             self.K[n]=optics()[n]['K']
         elif c.k=='ac':self.K[n]=CAMERAS[n]['K']

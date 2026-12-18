@@ -4,6 +4,7 @@ import csv
 import io
 
 from . import SCHEMA, dimensions, protocol_v2
+from .registry_compat import accepts_rules
 from .common import dumps, fingerprint, load
 
 COLUMNS = (
@@ -20,7 +21,7 @@ def initial(job):
     extra = {}
     if "dimensions_version" in job:
         if job["dimensions_version"] == protocol_v2.VERSION:
-            if job.get("rules_sha256") != protocol_v2.digest():
+            if not accepts_rules(job.get("rules_sha256")):
                 raise ValueError("v2 evaluation rules differ from frozen plan")
             spec = protocol_v2.catalog()[job["task"]]
         elif job["dimensions_version"] == dimensions.VERSION:

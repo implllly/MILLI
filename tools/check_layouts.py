@@ -9,6 +9,7 @@ import json
 import numpy as np
 
 import milli_sim
+from engine.milli_robots import available
 
 
 def probe(t, seed, posture, action):
@@ -63,7 +64,7 @@ def check(case, seed, paired, action):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--arm", choices=("ac", "l5", "piper", "panda"))
+    parser.add_argument("--arm", choices=available("industrial"))
     parser.add_argument("--number", type=int, nargs="+", choices=range(1, 34))
     parser.add_argument("--paired", action="store_true")
     parser.add_argument("--action", default="joint",
@@ -73,12 +74,11 @@ def main():
         from milli_layouts import task
         from precisionbench.catalog import BY_NAME
 
-        pairs = {(t.task, t.arm) for t in wc.schedule().values()}
-        assert len(pairs) == 45 and len(BY_NAME) == 33
+        assert len(BY_NAME) == 33
         count = 0
         for number, name in enumerate(BY_NAME, 1):
-            for arm in wc.ARMS:
-                if (name, arm) not in pairs or (args.number and number not in args.number):
+            for arm in available("industrial", number):
+                if args.number and number not in args.number:
                     continue
                 if args.arm is not None and arm != args.arm:
                     continue

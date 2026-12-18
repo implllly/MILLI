@@ -7,6 +7,7 @@ import sys
 import time
 
 import milli_sim
+from engine.milli_robots import available
 from engine import visual_profile
 from runner import milli
 from runner.milli import load, require, result, sha, write
@@ -101,7 +102,7 @@ def audit(args):
             and all(saved[k] == value for k, value in launch.items()), "launch metadata")
     require(launch["revision"] == "instruction-1" and launch["runner"] == milli.VERSION
             and launch["build"] == milli.BUILD
-            and launch["release"] in (milli.PRE_EXPORT, milli.PRE_RENDER_THREADS, milli.PRE_DEMAND,
+            and launch["release"] in (milli.PRE_REGISTRY, milli.PRE_EXPORT, milli.PRE_RENDER_THREADS, milli.PRE_DEMAND,
                                       milli.DEMAND_PREVIEW, sha(milli.HERE / "inventory.json")), "release")
     path = dest / "episode.npz"
     require(saved["archive"] == sha(path), "archive integrity")
@@ -166,7 +167,7 @@ def main():
     p.add_argument("directory", type=Path, help="new output directory")
     p.add_argument("--agent", required=True, help="module:factory or a hold diagnostic")
     p.add_argument("--plugins", type=Path, help="directory of trusted policy modules")
-    p.add_argument("--arm", choices=("ac", "l5", "piper", "panda"), default="ac")
+    p.add_argument("--arm", choices=available("industrial"), default="ac")
     p.add_argument("--seed", type=int, help="uint32, omit to draw a new seed")
     p.add_argument("--hand", default="auto", choices=("auto", "left", "right"),
                    help="require this control hand on the same draw. Does not select cameras")

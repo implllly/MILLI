@@ -118,7 +118,9 @@ def initialize(root, plan, cfg):
         version = job.setdefault("dimensions_version", protocol_v2.VERSION)
         require(version in (protocol_v2.VERSION, dimensions.VERSION), "unknown capability version")
         if version == protocol_v2.VERSION:
-            job["rules_sha256"] = protocol_v2.digest()
+            from .registry_compat import accepts_rules
+            digest = job.setdefault("rules_sha256", protocol_v2.digest())
+            require(accepts_rules(digest), "rules do not match this build")
     ids = [e["episode_id"].casefold() for e in plan]
     require(len(set(ids)) == len(ids), "duplicate case, set a distinct repeat or variant")
     require(not root.exists(), f"output exists: {root}")
@@ -314,6 +316,8 @@ def batch(args):
         if "plan_sha256" in doc:
             job["unified_plan_sha256"] = doc["plan_sha256"]
             job["dimensions_version"] = doc["version"]
+            if "rules_sha256" in doc:
+                job["rules_sha256"] = doc["rules_sha256"]
             if "visual_profile" in doc:
                 job["declared"]["visual_profile"] = doc["visual_profile"]
         if doc.get("checkpoint"):

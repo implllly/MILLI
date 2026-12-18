@@ -8,6 +8,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from .motion import ReachError
+from engine.milli_robots import resolve
 from .roster import yaw
 
 
@@ -129,19 +130,6 @@ def pad_cloud(d, arm, opening=3.):
     return pts
 
 
-# Pinch width and release clearance reflect the different finger shapes.
-# Parameters give a feasible first guess, not joint trajectories or poses.
-# Nominal roll, tilt (degrees), TCP shift, width, release height (mm).
-_GRASPS = {
-    "ac": ((66., 15., -2.62, 15.25, 9.), (88., 15., -2.62, 15.25, 7.8)),
-    "tianji": ((66., 8., 6.13, 14.7, 8.), (88., 15., 6.13, 14.7, 7.8)),
-    "piper": ((88., 15., -3.52, 15.3, 13.2),)*2,
-    "dual_piper": ((88., 15., -3.52, 15.3, 13.2),)*2,
-    "l5": ((88., 15., -3.52, 15.3, 10.8),)*2,
-    "panda": ((88., 15., .2, 14.8, 17.8),)*2,
-}
-
-
 def bud_path(scene, d, arms, hz=50, fault="", *, platform):
     """Pinch relative to each settled bulb. Release above the two contacts."""
     from .buds_shape import HEAD, mirror, DECK, HINGE, CASE_H, OPEN
@@ -155,7 +143,10 @@ def bud_path(scene, d, arms, hz=50, fault="", *, platform):
         target = "LR"[1-i] if fault == "swapped" else k
         bud = d.body("bud_"+k)
         R = bud.xmat.reshape(3, 3).copy()
-        roll, tilt, offset, pinch, leave = _GRASPS[platform][i]
+        grasps = resolve(platform).options.get("earbud_grasps")
+        if not grasps:
+            raise ReachError(f"{platform}: no reference earbud grasp")
+        roll, tilt, offset, pinch, leave = grasps[i]
 
         def carry(turn):
             stage = Path(d, arms, hz)

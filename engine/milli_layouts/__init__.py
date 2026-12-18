@@ -3,6 +3,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from numbers import Integral
 
+from engine.milli_robots import resolve
 from precisionbench.catalog import BY_NAME
 from precisionbench.core import ProtocolSpec
 from precisionbench.longform import LongProtocol
@@ -21,7 +22,8 @@ class Task:
     def protocol(self, settings, cameras=None):
         vision = settings.get("observation", "rgb_proprio") in ("rgb", "rgb_proprio")
         if cameras is None:
-            cameras = BY_NAME[self.task].cameras(self.arm)
+            robot = resolve(self.arm, "industrial", self.number)
+            cameras = BY_NAME[self.task].cameras(self.arm) if robot.backend == "archive" else robot.cameras
         cls = LongProtocol if self.station == 4 else ProtocolSpec
         return cls(start=self.start, cameras=tuple(cameras) if vision else (), **settings).validate()
 
@@ -51,6 +53,9 @@ class Task:
             raise ValueError(f"allowed postures for this task: {valid}")
         if views not in ("mounted", "active"):
             raise ValueError("expected mounted or active views")
+        robot = resolve(self.arm, "industrial", self.number)
+        if robot.backend == "rj45" and (posture != "home" or views != "mounted" or hand != "auto"):
+            raise ValueError("shared RJ45 rigs use home, mounted cameras and automatic routing")
         from robot_views import check_hand
         check_hand(hand, self.arm)
         if hand != "auto" and (self.station > 5 or (self.station == 4 and hand != "right")):
@@ -58,22 +63,28 @@ class Task:
         return RandomEnv(self, settings, posture, views, hand)
 
 
-def task(number, arm="ac"):
-    """An objective and carrier, without a fixture pose or a rollout seed."""
-    import workcell
+def describe(number, arm="ac"):
+    """Station metadata is independent of installed robots and frozen cases."""
     if isinstance(number, bool) or not isinstance(number, Integral) or not 1 <= number <= len(BY_NAME):
         raise ValueError("expected a task number from 1 to 33")
-    if arm not in workcell.ARMS:
-        raise ValueError("arm must be ac, piper, l5 or panda")
     name = tuple(BY_NAME)[int(number)-1]
-    try:
-        row = next(iter(workcell.schedule(task=name, arm=arm).values()))
-    except ValueError as exc:
-        raise ValueError(f"task {number} is unavailable on {arm}") from exc
-    return Task(int(number), name, row.station, arm, row.start)
+    site = BY_NAME[name]
+    return Task(int(number), name, site.index, arm, site.role(name))
+
+
+def task(number, arm="ac"):
+    spec = describe(number, arm)
+    resolve(arm, "industrial", spec.number)
+    return spec
 
 
 def _build(t, draw, settings, hand='auto'):
+    robot = resolve(t.arm, "industrial", t.number)
+    if robot.backend == "adapter":
+        return robot.adapter().industrial(robot, t, draw, settings, hand=hand)
+    if robot.backend == "rj45":
+        from .shared_network import build
+        return build(robot, t, draw, settings)
     if t.station in (1, 2, 3, 5):
         from .connectors import build
         return build(t, draw, settings, hand=hand)
@@ -142,8 +153,12 @@ class RandomEnv:
                     locked = True
                 candidate, summary = _build(self.task, draw, self.settings, self.hand)
                 check_route(candidate, self.hand)
-                configure(self.task, candidate, self.views)
-                observation, info = initial_observation(self.task, candidate, seed, self.posture)
+                if not hasattr(candidate, "robot_interface"):
+                    configure(self.task, candidate, self.views)
+                if hasattr(candidate, "reset_layout"):
+                    observation, info = candidate.reset_layout(seed, self.posture)
+                else:
+                    observation, info = initial_observation(self.task, candidate, seed, self.posture)
                 self._validate(candidate)
                 self.manifest = dict(sampler=VERSION, seed=seed, attempt=attempt, rejected=reasons,
                                      number=self.task.number, arm=self.task.arm,
@@ -190,7 +205,10 @@ class RandomEnv:
     @property
     def control_hand(self):
         from robot_views import control_hand
-        return control_hand(self._get())
+        native = self._get()
+        if hasattr(native, "robot_interface"):
+            return native.robot_interface().control_hand
+        return control_hand(native)
 
     @property
     def protocol(self):
@@ -220,6 +238,8 @@ class RandomEnv:
     def interface(self):
         from precisionbench.evaluation import describe
         native = self._get()
+        if hasattr(native, "robot_interface"):
+            return native.robot_interface()
         return describe(native, self.task)
 
     def render(self):

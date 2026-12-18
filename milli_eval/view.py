@@ -17,7 +17,8 @@ def camera(scene, robot, width):
     """Use a deterministic fixture-side view. Extrinsics in metres, -Z forward, Y up."""
     scene.restore(0)
     # All camera decisions use the initial setup only, never the outcome.
-    dual = robot in ("ac", "dual_piper", "tianji")
+    from engine.milli_robots import MODELS
+    dual = robot in MODELS and MODELS[robot].dual
     if dual:
         target = np.array([.205, .019, .210])
         eye = np.array([.680, .558, .580])

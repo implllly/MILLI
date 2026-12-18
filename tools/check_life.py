@@ -6,6 +6,7 @@ import sys
 
 import numpy as np
 import milli_sim
+from engine.milli_robots import resolve
 
 
 def rejected(call, exception=ValueError):
@@ -179,10 +180,15 @@ def main():
     with milli_sim.session():
         import mujoco
         from milli_living import EXPANSION, PLATFORMS, TASKS, VERSION, task
-        arms = args.arm or [a for a in PLATFORMS if args.include_tianji or a != "tianji"]
+        arms = args.arm or [a for a in PLATFORMS if args.include_tianji or not resolve(a).options.get("optional")]
         for robot in arms:
-            controls(task("life/lens", robot), args.seed)
             names = tuple(TASKS) + (EXPANSION if args.include_expansion else ())
+            names = [k for k in names if resolve(robot).accepts("everyday", k)]
+            if not names:
+                if args.arm:
+                    raise ValueError(f"no selected Everyday tasks for {robot}")
+                continue
+            controls(task(names[0], robot), args.seed)
             for name in names:
                 case = task(name, robot)
                 item = stationary(case, args.seed, pictures)

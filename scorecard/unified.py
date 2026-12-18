@@ -118,6 +118,12 @@ def open_plan(path):
     plan = load(root/"plan.json" if path.is_dir() else path)
     require(0 < plan["selection"]["episodes"] <= len(plan["cases"]), "invalid episode count")
     rebuilt, _ = build(plan["selection"], plan["protocol"], plan.get("visual_profile"), version=plan["version"])
+    if plan["version"] == protocol_v2.VERSION and plan.get("rules_sha256") != rebuilt["rules_sha256"]:
+        from milli_eval.registry_compat import accepts_rules
+        require(accepts_rules(plan.get("rules_sha256")), "changed evaluation rules")
+        rebuilt["rules_sha256"] = plan["rules_sha256"]
+        del rebuilt["plan_sha256"]
+        rebuilt["plan_sha256"] = fingerprint(rebuilt)
     require(canonical(plan) == canonical(rebuilt) and sha(root/"cases.csv") == plan["cases_sha256"],
             "unified plan, rules or case table changed")
     if "rules_csv_sha256" in plan:
