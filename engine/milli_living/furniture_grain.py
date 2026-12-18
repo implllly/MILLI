@@ -1,4 +1,4 @@
-"""Furniture cutting coordinates for Cycles. Coordinates are millimetres.
+"""Furniture cutting coordinates for both Cycles and glTF. Coordinates are millimetres.
 
 Both source scans run along U and cover a metre. End grains use the transverse
 face of the stock. UVs belong to triangle corners to keep sharp seams at cuts.
@@ -78,3 +78,55 @@ def planar(v, f):
     norm = np.abs(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]))
     sizes = np.linalg.norm(norm, axis=1)
     return (norm.max(axis=1) >= sizes * 0.9999994) & (sizes > 0.06)
+
+
+def indexed(label, mat, v, f, smooth=33):
+    """Index by vertex, corner normal and face UV without bridging cut edges.
+
+    MSH and glTF use one UV/normal per index. The source triangles keep their
+    topology, while these drawing indices split at UV and shading discontinuities.
+    Texture images and returned UVs use the upper left as origin.
+    """
+    f = np.asarray(f, dtype=np.int32)
+    v = np.asarray(v, dtype=np.float64)
+    tri = v[f]
+    normal = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1.0e-18)
+    ids = f.ravel()
+    cn = np.repeat(normal, 3, axis=0)
+    if smooth:
+        # The true angle at each corner avoids weighting a long fan based
+        # on the arbitrary number of diagonals across a board.
+        a, b = (np.roll(tri, s, axis=1) - tri for s in (1, -1))
+        angle = np.arctan2(np.linalg.norm(np.cross(a, b), axis=2), (a * b).sum(axis=2)).ravel()
+        first = np.r_[0, np.bincount(ids, minlength=len(v)).cumsum()]
+        order = np.argsort(ids, kind="stable")
+        counts = np.diff(first)[ids]
+        out = np.zeros_like(cn)
+        limit = np.cos(np.deg2rad(smooth))
+        for j in range(int(counts.max())):
+            here = np.flatnonzero(counts > j)
+            there = order[first[ids[here]] + j]
+            weight = np.where((cn[here] * cn[there]).sum(axis=1) >= limit, angle[there], 0.0)
+            out[here] += cn[there] * weight[:, None]
+        good = np.linalg.norm(out, axis=1) > 1e-14
+        if (
+            mat in SCANS
+            or mat in ("oat_suede", "suede_welt", "oat_thread")
+            or label.startswith(("catch ", "2100 "))
+        ):
+            good &= ~planar(v, f).repeat(3)
+        cn[good] = out[good] / np.linalg.norm(out[good], axis=1, keepdims=True)
+    uv = None
+    key = np.column_stack([ids, np.rint(cn * 1e6)]).astype(np.int64)
+    if mat in SCANS:
+        uv = veneer(label, mat, v, f).reshape(-1, 2)
+        uv[:, 1] = 1.0 - uv[:, 1]
+        key = np.column_stack([key, uv.view(np.int32)])
+    _, keep, draw = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    return (
+        v[ids[keep]],
+        draw.reshape(f.shape).astype("i"),
+        cn[keep],
+        None if uv is None else uv[keep],
+    )

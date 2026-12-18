@@ -2,7 +2,9 @@
 
 * [OpenEarable 2.0.1 enclosure archive, official design files](https://open-earable.teco.edu/assets/blob/OpenEarable-Enclosure-2.0.zip).
   SHA-256 `390ab1501b92af084f0ac7ecf4fdc8e065560e48b0fb5ef5c69e75474b1cdfc7`.
-  The front and back STEP parts supply the housing and nozzle. The authors state that the 3D design files are [MIT](LICENSE.txt)
+  The front and back STEP files, identified independently by SHA-256 in
+  [the reproducible conversion](../../../tools/prepare_earpiece.py), supply the
+  housing and nozzle. The authors state that the 3D design files are [MIT](LICENSE.txt)
   in §4.2.1 of the paper below. No radio firmware is used.
 * Tobias Röddiger, Michael Küttner, Philipp Lepold, Tobias King, Dennis Moschina,
   Oliver Bagge, Joseph A. Paradiso, Christopher Clarke and Michael Beigl,
@@ -15,7 +17,8 @@
 
 ## Extraction and changes
 
-The two housings are triangulated from STEP,
+Run `python tools/prepare_earpiece.py OpenEarable-Enclosure-2.0.zip` in an
+environment with NumPy and cadquery-ocp. The two housings are triangulated,
 with each surface's local transform and winding, to create `housing.npz`.
 The parametric tip cross-section in [ear_section.py](../ear_section.py) is
 a reconstruction from the published assembly drawing. Its adaptations are
@@ -37,3 +40,7 @@ available under CC BY 4.0. The author drawings are not reproduced here.
   six free degrees of freedom. Shell collisions use four convex exterior
   sections. The small acoustic cavity is closed for collision, open and
   meshed for appearance. Electronics and finish are illustrative.
+* `bash milli python tools/check_ear_tip.py` checks loose starts, then only in a bench
+  copy holds the housing, applies a finite sleeve load and releases it.
+  These measurements test mechanical seating and rejection of lateral and
+  angular errors. Without a gripper pickup they must give no task credit.

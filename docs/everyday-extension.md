@@ -2,7 +2,19 @@
 
 [原始图纸、重建尺寸和中文说明](everyday-extension.zh-CN.md) · [Original six tasks and policy interface](everyday.md)
 
-The extension exposes 24 additional tasks on `ac`, `dual_piper`, `tianji`, `piper`, `l5` and `panda`. All 30 Everyday tasks share the [unified scorecard](evaluation.md#unified-five-capability-evaluation) with 33 industrial tasks. Use `life expansion` for the new IDs and both instruction languages. `life list` and `life demo` retain the original six.
+The extension exposes 24 additional tasks on `ac`, `dual_piper`, `tianji`, `piper`, `l5` and `panda`. All 30 Everyday tasks share the [unified scorecard](evaluation.md#unified-five-capability-evaluation) with 33 industrial tasks. Use `life expansion` for the new IDs and both instruction languages. `life list` retains the original six. For 13 household tasks, `life prototypes` lists privileged engineering examples and negative controls. Use `life demo` to run them. Their plans use the initial scene geometry and are excluded from policy results.
+
+## Standalone models
+
+[Ten ready-to-load MJCF scenes](../examples/everyday-mjcf/README.md) include eight products and two stocked furniture variants. They run in MuJoCo without a robot. To inspect the family names or export a new placement, run
+
+```sh
+bash milli life models
+bash milli life models cabinet runs/cabinet --seed 37 --contents
+bash milli life prototypes --seed 4
+bash milli life demo yellow-leaf runs/leaf
+bash milli life audit runs/leaf
+```
 
 ## Run a check
 

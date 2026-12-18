@@ -22,6 +22,9 @@ The geometry omits a clicker, a threaded nose, a spring and a writing test.
   `67ccb88ff3d6a9ab936c0716c6e0b66730054293c2e05d6210945ffb37c43fee`.
   The source snapshot `data/train-00000-of-00001.parquet` hashes to
   `5815a78f668abcb8ec1373e2bd49a468521ef732eee8e53104132f71373f8ef7`.
+  Use `python engine/milli_living/refill_assets/verify.py /path/to/snapshot.parquet`
+  to check the source record without connecting to a network. The optional
+  audit uses PyArrow. It is independent of the simulation runtime.
 * The predecessor [OpenSWAG Pen](https://www.thingiverse.com/thing:948783)
   independently documents the same intended 3 and 4 mm mating diameters
   and a different barrel. No code or dimensions from that version are used.
@@ -60,6 +63,13 @@ dwell are provisional. The fit allows axial sliding. The task measures
 insertion and short post-release stability, not a press fit or tensile
 retention. No printed text or brand marks are present.
 
+`bash milli python tools/check_refill.py` uses moving instruments in an independent
+contact bench. The barrel and refill remain free. A fully inserted stick
+must remain seated after the instruments are withdrawn. A 3 mm offset,
+reverse approach and a push without opposing grip are negative controls.
+The bench starts at the bore height. In the episode both objects lie
+directly on the desk at their own resting heights.
+
 ## Exchange procedure
 
 Both sticks use the same nominal drawing, collision profile and free
@@ -78,3 +88,8 @@ through the same entry, feed and seating sequence as the single phase.
 Returning the spent stick, leaving the barrel empty or stopping the
 new one short cannot satisfy the final conditions. No joint, external
 force or snap lock holds a stick inside the bore.
+
+For a reproducible example run `bash milli life demo change-refill <dir> --arm
+piper --seed 20 --observation proprio`. Use fresh directories with
+`--fault reuse` and `--fault empty` for the two negative controls.
+For the single phase use `bash milli life demo refill <dir>` and `--fault short`.

@@ -21,9 +21,15 @@ interior, sealing performance or measured holding torque is claimed.
   BOSL2 assembly. This puts the open mouth at 203 mm instead of the source mesh's
   202 mm, giving the same nominal 205 mm height when closed. This is a hybrid
   assembly. The 500 mL designation is nominal. The empty mass estimate is 22 g.
+  Reproduce `shell.npz` and the handset keypad together with
+  [prepare_household.py](../../../tools/prepare_household.py) and the
+  [handset source](../remote_assets/SOURCE.md).
 - [ALPLA KR-500-1881 dimensional drawing](https://product-catalogue.alpla.com/sites/default/files/2020-12/kr-500-1881.pdf#page=1)
   independently gives Ø65 mm and a 20 g preform for a different 228 mm bottle.
   Its footprint is not used in this model.
+- `closure.scad` is the separate open-source mating gauge with two necks.
+  It is not loaded into the scene. The episode contains one full-height
+  upright bottle (`bottle.py`, `pet_art.py`) and a loose cap.
 - See `_bc_pco_dimensions`, `_bc_pet_specs`, `_bc_standard_cap_profile`,
   `_bc_cap_entry_radius`, and `_bc_resolve_cap`. The finish has a
   24.2 mm root diameter, 27.4 mm crest diameter, 2.70 mm single-start
@@ -48,3 +54,20 @@ simulation approximations. The moving surfaces do not resolve molded
 radii, leakage, elastic seal compression, or tamper bands. Rigid-body
 inertias, friction, tracking thresholds and release dwell are provisional
 and need validation against physical measurements.
+
+Run `bash milli python tools/check_bottle.py` to sample the mating path and
+exercise gravity settling, interference and observer rejection. Prescribed
+poses belong only to the offline gauge. This test is independent of robot
+policy performance.
+
+The dynamic check starts from an aligned free cap with its ceiling
+8.5 mm above the mouth. It uses a 0.05 N axial force, a bounded
+0.55 mN·m torque with a velocity target and no lateral support. It checks
+the slope of axial feed against measured relative rotation, unloads,
+pulls with 0.065 N for 250 ms and unloads again. The loading schedule is
+a numerical regression, not a claim of representative user-applied
+forces. The cap receives no prescribed trajectory. The same initial
+condition with axial load only and with reverse torque should both
+leave a gap. This is deliberately a contact test at one initial phase.
+The episode success flag must remain false on all three paths because
+no robot gripped or lifted the lid.

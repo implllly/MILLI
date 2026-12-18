@@ -30,3 +30,15 @@ lid removal and replacement, the IR board, wiring and electrical tests.
 All distances below are mm. Extracted solid and face bounds with OpenCascade. The first holder solid spans X −2.585 to 56.925, Y −23.955 to 8.965 and Z 0.1 to 15.1 above the PC pins. The local origin moves to (27.17, −7.495, 0.1). End walls are 2 thick. Positive plates are at X −0.535 and 54.875 in the source. Spring-end geometry includes the outer 11.60 base circle and the inner contact disk of diameter 3.866 (Y −16.678 to −12.812). The simplified model retains just the base and contact faces. The curved cradles are approximated by a flat-bottom tray with end walls, side walls and edge tabs. The AA's full length is 50.4, jacket diameter 14.3, positive terminal radius 2.7 and negative end radius 4.75.
 
 The KiCad spring is shown collapsed. Its 6.5 free projection, 4.5 stroke, 145 N/m rate and damping are engineering assumptions. With a 55.46 clear span and 50.4 cell, nominal seated compression is 1.44. Mass, inertia, friction, colors, contact compliance and score tolerances also need calibration. This task tests mechanical contact only and makes no electrical, service life or retention-force claim.
+
+`bash milli python tools/check_remote.py` checks unsupported free-body resets, a preloaded positive contact sample, and a reversed-cell control. Even an initially correct assembly must score zero without both cells having been lifted by the robot.
+
+## Reproducible extraction
+
+Download the above handset GLB and the [bottle GLB](../bottle_assets/README.md).
+Run from the root using Python and NumPy. The tool verifies both SHA-256 values
+before writing the two local mesh archives. It retains source scale in mm.
+
+```sh
+python tools/prepare_household.py remote.glb bottle.glb build/household
+```

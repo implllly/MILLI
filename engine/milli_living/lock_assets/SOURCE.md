@@ -13,7 +13,8 @@ scale is applied to the small case. The author photographed and tested the
 smaller version and specifically notes that the larger version was not print
 tested by them. No claim of real-world reliability or security is made.
 
-The runtime mesh `details.npz` retains the full
+Run `bash milli python tools/prepare_lockbox.py path/to/Scaled200Pct` to check all
+five original SHA-256 hashes and rebuild `details.npz`. It retains the full
 triangulations, re-indexes coincident vertices, swaps latch axes with winding
 correction, and translates the round key tip to the origin. The enclosure
 measures 151.53 × 101.01 × 115.49 mm including the hinge. The key is 54.468 mm
@@ -29,3 +30,8 @@ wood relief are visual. Printed masses, flexural stiffness, friction and the
 motion thresholds are simulation assumptions. The loose body can slide,
 roll or tip over. No wall fixture, auxiliary key holder, powered lock action,
 lid-opening spring or catch-release event is added.
+
+`bash milli python tools/check_lockbox.py` uses a separate test instrument to turn
+the key and measures opening under the same applied torque with and without
+tooth contact. No such instrument is present in the benchmark. The test
+does not certify a policy. This is a keepsake box, not a household door.

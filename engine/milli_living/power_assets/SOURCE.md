@@ -42,6 +42,11 @@ Electrical design files are CERN-OHL-S v2 and are not included. No marks are use
   The LCD is dark. Keys and other ports are exterior detail. The single box
   for the keyboard is not a second keyboard manipulation task.
 
+Run `bash milli python tools/check_barrel.py` in the simulation environment. It applies
+a finite test load to the plug, releases it under gravity, checks lateral and
+angular rejection and repeats without jaw contact to exclude false credit.
+This test starts at the port and makes no assertion about robot reach or grasping.
+
 ### Source fingerprints
 
 Relative to the tree above. Filenames ending in `.step` in the first three rows
@@ -95,7 +100,8 @@ the vendor's supplied power adapter or test power negotiation.
   Neither the grip drawing nor the USB-IF specification is claimed to have
   an open hardware licence. The open plug CAD establishes the mating section.
   The simulator uses a new compatible assembly, with no copied logos or artwork.
-* Full travel from the outer plate is 1 + 4.805 mm. The two
+* `tools/check_usbc.py` measures insertion and retention of a pre-aligned cable
+  under gravity. Full travel from the outer plate is 1 + 4.805 mm. The two
   spring contacts must remain compressed and the plug must stay seated after
   release. The 3.9 N probe limit, friction, spring rates, permitted error and
   dwell time are simulation settings. A measured electrical connection or
@@ -108,8 +114,29 @@ the vendor's supplied power adapter or test power negotiation.
 | J12 STEP | `7ba0eef38f40730d7e5f251b6a01b3631d17687cddd02d9d9422ea24207543ff` |
 | Raspberry Pi RP-008245-DS-1 | `d5b4cc0d9724b7e917f29a76155d1f049802ed86e4d806990aee099ab91f66a9` |
 
+## Reproducible mechanical evidence
+
+* [Framework Laptop 13 CAD.stp](https://github.com/FrameworkComputer/Framework-Laptop-13/blob/9680262347b80efe2314673bf1f26eb955165fca/Framework%20Laptop%2013%20CAD.stp), Framework Computer Inc., [CC BY 4.0](https://github.com/FrameworkComputer/Framework-Laptop-13/blob/9680262347b80efe2314673bf1f26eb955165fca/LICENSE). The Classic assembly has 107 solids. In STEP axes Y is vertical. The measured expansion-card envelopes are 30 × 6.8 × 30 mm, centered at X ±133.315, Y −7.15, Z 42.8 or 83.4 mm. These are exterior envelopes. Their centers alone do not establish the receptacle datum or contact depths. Original SHA-256 `19778e9a7c8f229451922b42717647c7cf9f4a7ef05a09a36c368d4480127f31`.
+* [Adafruit 5978 STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5978%20USB-C%20Plug%20Breakout/5978%20USB-C%20Plug%20Breakout.step), Adafruit Industries, [MIT repository](https://github.com/adafruit/Adafruit_CAD_Parts/tree/0be074c1c4855bdb660f1d18809d5897756d6f3c). The nose end face spans X 2.86–11.11 and Z 0.82–3.22 mm. The [actual part](https://www.adafruit.com/product/5978) is a bare plug breakout. Its PCB is unsuitable as the grasp surface of a charging cable. Original SHA-256 `3b02df4a75821a9fc4d926a50b21af70d455752270cc9764eefd0d40e09c3d40`.
+* [Adafruit 6118 STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/6118%20USB-C%20HDMI%20Extension%20Cable/6118%20USB-C%20HDMI%20Extension%20Cable.step), same repository. The STEP covers the panel end. It cannot establish the dimensions of the male charging cable overmould. SHA-256 `2d1d0ab6ee0e0374afe81ce7e5002bc64070a53b68a1b375012192704931a7df`.
+* [KiCad USB4105 receiver](../../../THIRD_PARTY.md) from the existing industrial benchmark has a CAD envelope of 8.94 × 7.78 × 4.26 mm. The Framework card's bill of materials has not been matched to this part. No substitution was made.
+
+Run `bash milli python tools/check_laptop_power.py` to check the local receiver mesh. To reproduce the two assembly measurements, provide the original pinned STEP files and install the optional OpenCascade Python bindings (`cadquery-ocp`) in a separate environment with NumPy.
+
+```sh
+python tools/check_laptop_power.py --laptop "Framework Laptop 13 CAD.stp" --breakout "5978 USB-C Plug Breakout.step"
+```
+
 ## Layout restrictions
+
+The [industrial socket fixture](../../usbbay/station.py) has a pallet, riser, clamps and supports. The [one-axis instrument](../../usbbay/coupon.py) removes gravity and drives a slide. Neither can be used for Everyday. Place the actual laptop feet and free cable directly in contact with the desk. Derive inlet height from the feet and chassis drawing. Vary the relative yaw, lead routing and side reach. Reject infeasible starts without adding supports or changing object scale. Validate retention after release under cable load, and keep mechanical seating separate from electrical charging.
 
 The common placement sampler tests the swept projection of the open screen
 against the combined home wrist ranges. A rejected combination is resampled
-from the same distribution for every platform.
+from the same distribution for every platform. `tools/check_power_layouts.py`
+reconstructs 4,096 relaxed leads per design. The R2 trials exit the two sides
+2,176 and 1,920 times respectively. The R3 counts are 2,174 and 1,922.
+`tools/check_domestic.py --tasks laptop-power laptop-usbc --seeds 16 --arms ac piper dual_piper l5 panda tianji`
+checks actual contact at reset and during the subsequent stationary episode.
+The example cable pickups and their shallow-insertion controls are in
+`tools/check_domestic_actions.py`.

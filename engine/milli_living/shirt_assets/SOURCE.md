@@ -38,3 +38,15 @@ while its sewn base remains behind the lower surface. At retention the
 detector also checks the projected thread bundle at the slit, the heights
 of the two folding edges, and a 0.03 mm allowance for numerical contact.
 The plackets must remain still after all hand contact with the garment ends for 200 ms.
+
+Run `bash milli python tools/check_shirt.py` from the repository root.
+Sixteen draped starts check gravity and initial clearance. A separate whole
+garment test checks a pre-threaded pose under gravity for 600 ms. It remains
+seated but may not score. The free-drop tests isolate the same sewn panels
+from the rest of the garment and compare centred and offset openings.
+Separate prescribed contact samples test the observer, including a
+partially exposed disc and a tilted rim. For a separate full joint example run
+`bash milli life demo shirt-button trials/shirt` then
+`bash milli life audit trials/shirt`. Its Piper example starts with overlapping
+fronts at seed 41. The control `--fault press` omits the lateral spreading stroke.
+The example does not solve the wider spread layouts.

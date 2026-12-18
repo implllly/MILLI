@@ -1,0 +1,3 @@
+**/*.xml linguist-generated=true
+**/*.msh binary linguist-generated=true
+**/*.png binary linguist-generated=true

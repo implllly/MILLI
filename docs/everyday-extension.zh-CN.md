@@ -14,7 +14,7 @@ bash milli life audit runs/usb
 bash milli python tools/check_life.py --include-expansion --arm piper --seed 0
 ```
 
-评测自己的策略时，使用[标准接口](everyday.zh-CN.md)和实际策略入口，移除两帧限制。原版的 `life demo` 脚本只覆盖原有 6 项。`life views` 和 RGB 观测需要安装渲染环境。附带产品场景的接触几何和外观网格分别定义。使用 `--video-renderer cycles` 可在评测后按外观网格渲染。
+评测自己的策略时，使用[标准接口](everyday.zh-CN.md)和实际策略入口，移除两帧限制。原有 6 项和 [13 个家庭场景](everyday-expansion.zh-CN.md)可运行 `life demo`，工程示例使用已知位姿，不计入策略成绩。用 `life models` 查看独立产品模型，或直接加载[十套 MJCF](../examples/everyday-mjcf/README.md)。`life views` 和 RGB 观测需要安装渲染环境。附带产品场景的接触几何和外观网格分别定义。使用 `--video-renderer cycles` 可在评测后按外观网格渲染。
 
 ## 任务范围
 

@@ -42,3 +42,11 @@ to the floor, the key to the door or a finger to the key. The episode contains
 no powered object motion or alignment controller. The key rests on the floor
 on its own two faces. The score requires paired pad contact, lift, ordered
 entry and seating, driven contact, clearance at both jambs, and opening.
+
+Run `bash milli python tools/check_door_key.py` in the simulation environment. One
+instrument compares identical opening loads with no key, with an unturned
+key and with a turned key. A separate two-pad carriage starts 5 mm from
+the slot holding a free key. Only the carriage receives its control loads.
+Shallow engagement and excess jaw separation are negative controls. The
+carriage never appears in a scene. These checks do not establish an
+autonomous floor pickup or a success rate for a robot policy.
