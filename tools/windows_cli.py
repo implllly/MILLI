@@ -40,7 +40,7 @@ def main(args):
     if op in ("--help", "-h"):
         print(r"""MILLI | Native Windows x64
   .\milli.cmd smoke               Check physics, capture and replay
-  .\milli.cmd eval --plan P --out DIR   Run a suite with report and videos
+  .\milli.cmd eval --plan P --out DIR   Write evaluation.json (v2), report.html and videos
   .\milli.cmd export --resume DIR       Repair missing media
   .\milli.cmd verify-export DIR         Verify the bundle
   .\milli.cmd life --help        Everyday workcells, mounted views and replay

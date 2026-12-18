@@ -3,9 +3,7 @@ const $ = id => document.getElementById(id);
 const {summary: report, episodes, titles, rules} = JSON.parse($("data").textContent);
 const nav = [...document.querySelectorAll("nav a")];
 const panes = [];
-let zh = navigator.language.toLowerCase().startsWith("zh");
 let row, now = 0, duration = 0, playing = false, frame = 0, start = 0;
-const tr = (en, cn) => zh ? cn : en;
 const label = s => tr(...s.split("|"));
 const word = (id, value) => $(id).textContent = value;
 const node = (name, body, style) => {
@@ -37,6 +35,8 @@ function icon(name) {
   return svg;
 }
 function title(task) {
+  const localName = strings.tasks[task]?.[locales.indexOf(language)];
+  if (localName) return localName;
   return ({
     "rj45": tr("RJ45 cable insertion","RJ45 网线插接"),
     "usb-c": tr("USB-C insertion","USB-C 接口插接"),
@@ -76,7 +76,7 @@ function outcome(v) {
 }
 const badge = v => v.strict === null || v.split === "fault" ? "pill" : v.strict ? "good" : "fail";
 const yes = value => value == null ? "—" : value ? tr("Yes","是") : tr("No","否");
-const decimal = value => Number.isFinite(value) ? value.toFixed(2) : "—";
+const decimal = value => formatted(value,2);
 const mediaStatus = v => ({complete:tr("Complete","齐全"),partial:tr("Partial","部分"),
   missing:tr("Missing","缺失")})[v.video_status];
 const posture = key => ({home:tr("Home","待机起步"), ready:tr("Pre-grasp","预抓取起步"),
@@ -90,7 +90,7 @@ const robot = v => [v.robot === "ac" ? "AC-One" : v.robot,
   ({left:tr("Left","左臂"),right:tr("Right","右臂")})[v.arm] || v.arm].filter(Boolean).join(" ");
 const pad = n => String(n).padStart(2,"0");
 const clock = t => pad(Math.floor(t/60)) + ":" + pad(Math.floor(t)%60) + "." + pad(Math.floor(t*100+1e-6)%100);
-const percent = value => value == null ? "—" : (value*100).toFixed(1)+"%";
+const percent = value => value == null ? "—" : formatted(value*100,1)+"%";
 const rate = g => percent(g.strict_rate);
 const dimensions = {mounting:"Mounting|安装", insertion:"Insertion|插接", locking:"Locking|锁紧",
   loosening:"Loosening|松脱", inspection:"Inspection|检验"};
@@ -102,7 +102,9 @@ function skills(v) {
     const value = v.dimensions[key], item = node("div");
     const status = v.v2 ? stateName(v.v2.groups[key]) : value === undefined ? na() : value === null ? tr("No evidence","缺证据") :
       value ? tr("Passed","通过") : tr("Failed","未通过");
-    item.append(node("dt",label(name)),node("dd",status,value == null ? "hint" : value ? "good" : "fail"));
+    const score = v.points?.dimension_scores[key];
+    item.append(node("dt",label(name)),node("dd",score == null ? status : decimal(score)+" · "+status,
+      value == null ? "hint" : value ? "good" : "fail"));
     list.append(item);
   }
   return list;
@@ -121,10 +123,11 @@ function skillScores() {
   $("milli-cols").replaceChildren(...cols.map(name => node("th",label(name))));
   const tasks = n => n+tr(n === 1 ? " task" : " tasks"," 项任务");
   $("milli-rows").replaceChildren();
-  for (const g of groups) {
+  for (const [gi,g] of groups.entries()) {
+    const graded = report.scorecard?.groups[gi];
     const line = node("tr"), group = node("th",[g.variant,robot(g)].filter(Boolean).join(" · "));
     group.scope = "row";
-    group.append(node("small", [g.method,g.protocol].filter(Boolean).join(" · ")));
+    group.append(node("small", [g.method,g.protocol,graded?.stride && tr("Stride ","采样间隔 ")+graded.stride].filter(Boolean).join(" · ")));
     if (g.unresolved_protocol)
       group.append(node("small",tr("Unknown protocol for missing runs","缺失回合协议不明"),"missing"));
     const coverage = node("td",g.scored+" / "+g.planned);
@@ -138,7 +141,7 @@ function skillScores() {
         if (metric.not_reached) cell.append(node("small",metric.not_reached+tr(" not reached"," 未到达")));
         if (metric.invalid) cell.append(node("small",metric.invalid+tr(" invalid"," 无效")));
         const missing = metric.unknown ?? metric.missing;
-        if (missing) cell.append(node("small",tr(missing+" unknown","缺证据 "+missing+" 回合"),"missing"));
+        if (missing) cell.append(node("small",missing+tr(" unknown"," 回合缺证据"),"missing"));
         if (metric.not_reached && metric.reached) cell.append(node("small",
           tr("Once reached ","到达后 ")+percent(metric.reached_rate)));
       }
@@ -146,7 +149,7 @@ function skillScores() {
     }
     if (rules) {
       const cell = node("td");
-      cell.append(node("b",decimal(g.milli_score)),node("small",tr("Native SR ","原生成功率 ")+percent(g.native_overall.rate)));
+      cell.append(node("b",decimal(graded ? graded.milli_score : g.milli_score)),node("small",tr("Native SR ","原生成功率 ")+percent(g.native_overall.rate)));
       line.append(cell);
     }
     $("milli-rows").append(line);
@@ -226,8 +229,7 @@ function expand(pane) {
 }
 function showError() {
   $("error").hidden = false;
-  word("error",tr("Cannot play this MP4. Keep the videos folder alongside report.html and try the file links below.",
-                  "视频无法播放。请保留与报告同级的 videos 目录，也可用下方链接单独打开。"));
+  word("error",tr("Video unavailable. Check the videos folder.","无法播放，请检查 videos 目录。"));
 }
 function videoPane(key, path, offset) {
   const video = node("video");
@@ -274,6 +276,7 @@ function choose(v) {
   word("identity", [row.method, row.variant, robot(row)].filter(Boolean).join("  /  "));
   word("review-title", title(row.task));
   word("verdict",outcome(row));
+  if (row.points) word("verdict",decimal(row.points.episode_score)+" / 100 · "+outcome(row));
   $("verdict").className = badge(row);
   const meta = [domain(row),row.seed != null ? tr("Seed ","种子 ")+row.seed : row.case_key,
                 posture(row.posture), profile(row.budget), observation(row.observation)].filter(Boolean);
@@ -293,19 +296,12 @@ function choose(v) {
   $("progress").disabled = $("play").disabled = !duration;
   word("length",clock(duration));
   sync(true);
-  const facts = [outcome(row),ending(row), row.steps != null ? row.steps+tr(" steps"," 步") : "",
-    row.feed_lift != null ? (row.feed_lift ? tr("Lifted","已提起") : tr("No lift","未提起")) : "",
-    row.inserted_and_retained != null ? (row.inserted_and_retained ? tr("Retained","已插入并保持") : tr("Retention not achieved","未达到插入保持条件")) : "",
-    row.failed_checks?.length ? tr("Failed checks ","未通过判据 ")+row.failed_checks.join(", ") : "",
-    row.fault, row.duration_s === 0 ? tr("0 s · still frame only","仿真时长为 0 秒，仅展示静帧") : ""].filter(Boolean);
-  word("outcome",facts.join(" · "));
-  const origin = row.global_video ? tr("Global view from saved states, outside the policy. ","全景来自原始状态，仅供回放。") :
-    tr("No verified global view. ","缺少可验证的全景。");
-  const use = row.boundary === "declared_legacy" ? tr("Views declared on import.","导入时声明的相机。") :
-    row.input_count == null ? tr("Unknown camera usage.","输入相机未确认。") :
-    row.input_count ? tr("Views delivered to the policy adapter","送达策略接口的相机")+" · "+row.input_cameras.map(camera).join(", ") :
-    tr("No camera delivered.","未发送相机图像。");
-  word("source",origin+use+(row.missing_media.length ? " · "+row.missing_media.join(", ") : ""));
+  const facts = [ending(row), row.steps != null ? row.steps+tr(" steps"," 步") : "",
+    row.failed_checks?.length ? tr("Failed","未通过")+" · "+row.failed_checks.map(k=>criterionTitle(row.task,k)).join(", ") : "",
+    row.fault].filter(Boolean);
+  word("outcome",facts.join(" · ") || outcome(row));
+  const views = [row.global_video && camera(""), ...(row.input_cameras || []).map(camera)].filter(Boolean);
+  word("source",views.join(" · ") || "—");
 }
 
 function detail(v) {
@@ -331,6 +327,14 @@ function detail(v) {
   }
   const body = $("detail-content");
   body.replaceChildren(dl);
+  if (v.points) {
+    const p = v.points;
+    body.prepend(node("p",tr("Episode score ","回合分 ")+decimal(p.episode_score)+" / 100    ·    "+
+      tr("Skills ","能力 ")+decimal(p.skill_score)+"    ·    "+tr("Operations ","操作 ")+decimal(p.operation_score),"point-numbers"));
+    if (p.score_reason) body.prepend(node("p",pointReason(p),"point-warning"));
+    dl.append(node("dt",tr("Action evidence","动作依据")),node("dd",p.milestones.map(k=>criterionTitle(v.task,k)).join(" / ")));
+    if (p.milestone_cap!=null) dl.append(node("dt",tr("Component cap","分项上限")),node("dd",decimal(p.milestone_cap)));
+  }
   if (v.dimensions) body.prepend(skills(v));
   if (v.v2) {
     const gates = {quality:"Quality|操作质量", verification:"External verification|外部验收",
@@ -345,9 +349,17 @@ function detail(v) {
       const head = node("summary");
       head.append(node("span",label(dimensions[spec.group] || gates[spec.group])+" · "+spec.key+" "),
         node("b",stateName(status),status === "PASS" ? "good" : status === "FAIL" ? "fail" : "hint"));
-      item.append(head,node("p",spec.requirement+" · "+spec.unit+" · "+spec.window),
-        node("code",spec.source));
-      if (spec.requires.length) item.append(node("p",tr("Requires ","前置条件 ")+spec.requires.join(", ")));
+      const prefix=status==="FAIL" ? tr("Requirement not met","未满足要求")+" · " : "";
+      item.append(head,node("p",prefix+physicalRule(spec)),node("code",spec.source));
+      const c = v.points?.checks[spec.key];
+      if (c) {
+        if (c.points != null) head.append(node("strong",decimal(c.points)+tr(" pts"," 分"),"point-credit"));
+        if (c.actual) item.append(node("pre",JSON.stringify(c.actual,null,2)));
+        if (c.formula) item.append(node("p",formulaText(c.formula)));
+        const reason=checkReason(c,status,v);
+        if (reason) item.append(node("p",reason));
+      }
+      if (spec.requires.length && !c?.blocked_by.length) item.append(node("p",tr("Requires ","前置条件 ")+spec.requires.join(", ")));
       body.append(item);
     }
   }
@@ -380,6 +392,7 @@ function filter() {
     const trEl = node("tr");
     const name = node("td"), verdict = node("td"), actions = node("td");
     name.append(node("b",title(v.task)),node("span",v.episode_id.split("/")[1],"seed"));
+    if (v.points) name.append(node("strong",tr("Episode ","回合分 ")+decimal(v.points.episode_score),"point-credit"));
     verdict.append(node("span",outcome(v),badge(v)));
     const video = node("td",mediaStatus(v));
     video.dataset.label = tr("Video  ","录像　");
@@ -403,8 +416,7 @@ function filter() {
   word("found",batch.length+" / "+episodes.length);
 }
 function scores() {
-  word("episodes-title",tr(report.scored_rollouts+" of "+report.planned+" episodes scored",
-      "已评分 "+report.scored_rollouts+" / "+report.planned+" 个回合"));
+  word("episodes-title",tr("Episodes","回合")+" · "+report.scored_rollouts+" / "+report.planned);
   const m = report.media;
   const facts = [report.unique_layouts+tr(" layouts"," 个布局"),
     tr("Verified global ","已验证全景 ")+m.accepted_global+"/"+m.expected_global,
@@ -448,20 +460,10 @@ function scores() {
 function guide() {
   $("guide").replaceChildren();
   const cards = [
-    [tr("Global view","固定全景"),
-     tr("A separate renderer restores recorded physical states and checks all body poses. The policy has no access to this camera. The final state is a separate image.",
-        "独立渲染器恢复评测时保存的物理状态并核对全部刚体位姿。全景不送入策略，终态另存为图片。")],
-    [tr("Inputs","策略输入"),
-     tr("Each MP4 follows requests at the policy API. Inactive cameras are hidden in this player. The original RGB pixels remain in observations.h5. Internal model masks are unknown.",
-        "输入视频按照策略接口的请求取帧。未发送的相机在本页遮盖，无损像素保存在 observations.h5。模型内部掩码未知。")],
-    [tr("Simulation time","仿真时间"),
-     tr("Use the arrows to step through requests. A reused exposure can appear more than once. Videos stop at the episode boundary. The timeline holds exact timestamps for each source.",
-        "左右方向键逐次查看请求。重复使用的原图可能出现多次，视频在回合边界结束。精确时间见逐帧索引。")],
-    [tr("Scores and missing evidence","评分与缺项"),
-     rules ? tr("Strict success requires all applicable capabilities and acceptance checks. Missing evidence, invalid physics and diagnostic runs cannot produce a complete MILLI score.",
-       "严格成功要求所有适用能力和验收条件通过。缺少证据、物理无效或仅做诊断时，不发布完整 MILLI 分数。") :
-     tr("Verdicts come from the native scorer. Missing media never changes a verdict. Diagnostic runs and privileged examples are separate from full-budget tests. Imported views may be declared rather than measured.",
-        "原生评分器决定判定，缺失视频不改变分数。诊断、特权示例与完整预算评测分开统计。旧记录的视角可能由导入者声明。")]
+    [tr("Global view","固定全景"),"videos/global/"],
+    [tr("Input views","输入相机"),"videos/inputs/"],
+    [tr("Physical criteria","物理判据"),document.querySelector(".card-tools a")?.getAttribute("href") || "records/manifest.json"],
+    [tr("Frame index","逐帧索引"),"records/traces/"]
   ];
   for (const [key,body] of cards) {
     const card = node("div",null,"notes");
@@ -470,25 +472,22 @@ function guide() {
   }
 }
 function route() {
-  const id = ["review","episodes","files"].find(k => location.hash === "#"+k) || "review";
+  const home = $("card-tab").hidden ? "review" : "card";
+  const id = ["review","episodes","files"].find(k => location.hash === "#"+k) || home;
   if (id !== "review") stop();
   for (const a of nav) {
     const section = a.hash.slice(1);
     $(section).hidden = section !== id;
     if (section === id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   }
+  if (id === "card") fitSeeds();
   window.scrollTo(0,0);
 }
 function setup() {
-  document.documentElement.lang = zh ? "zh-CN" : "en";
-  word("lang",zh ? "EN" : "中文");
+  document.documentElement.lang = language;
+  document.title = "MILLI · "+tr("Evaluation","评测");
+  $("lang").value = language;
   for (const el of document.querySelectorAll("[data-t]")) el.textContent = label(el.dataset.t);
-  if (rules) {
-    word("verdict-note",tr("Strict success requires all applicable skills and gates. Open details for evidence.",
-      "严格成功要求适用能力与验收条件全部通过。详情中可查测量来源、阈值和时段。"));
-    word("scores-note",tr("Rates weight tasks equally. Unreached stages count as failures. A complete, full-budget run covering all five skills receives an equally weighted score out of 100.",
-      "各项通过率按适用任务等权平均。未到达按端到端失败计。五维都有证据且完整执行预算时，按五维等权计算百分制综合分。"));
-  }
   for (const el of document.querySelectorAll("[data-label]")) {
     el.title = label(el.dataset.label);
     el.setAttribute("aria-label",el.title);
@@ -509,11 +508,27 @@ function setup() {
   ].map(([k,t]) => new Option(t,k)));
   choose(row || episodes.find(v => v.global_video) || episodes[0]);
   scores();
+  initScorecard();
   guide();
   filter();
   route();
 }
-$("lang").onclick = () => { zh = !zh; setup(); };
+$("lang").onchange = () => {
+  const state = ["task","variant","status"].map(id=>[id,$(id).value]);
+  const time = now, view = panes.find(p=>p.el.classList.contains("main"))?.key;
+  const running = playing, y = window.scrollY;
+  language = $("lang").value;
+  setup();
+  for (const [id,value] of state) $(id).value = value;
+  filter();
+  const main = panes.find(p=>p.key===view);
+  if (main) expand(main);
+  if (!$("review").hidden) {
+    setTime(time);
+    if (running) toggle();
+  }
+  window.scrollTo(0,y);
+};
 $("choose").onchange = () => choose(episodes[$("choose").selectedIndex]);
 $("checks").onclick = () => { stop(); detail(row); };
 $("close").onclick = () => $("detail").close();

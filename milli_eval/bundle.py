@@ -5,7 +5,7 @@ import subprocess
 import sys
 import traceback
 
-from . import SCHEMA
+from . import SCHEMA, evaluation, protocol_v2
 from .common import ROOT, atomic, fingerprint, load, local, require, save, sha, token
 from .evidence import evidence_files, native
 from .ledger import finish, initial, scored, summarize, table
@@ -19,6 +19,10 @@ def plan_at(root):
             1 <= cfg["samples"] <= 512 and 1 <= cfg["threads"] <= 16 and
             cfg["renderer"] in ("auto", "cycles", "mujoco"), "invalid video plan")
     require(len({j.get("dimensions_version") for j in plan["cases"]}) == 1, "mixed capability versions")
+    if "evaluation_format" in plan:
+        require(plan["evaluation_format"] in (evaluation.LEGACY, evaluation.FORMAT) and
+                plan["cases"][0].get("dimensions_version") == protocol_v2.VERSION,
+                "unsupported evaluation report format")
     ids, folders = set(), set()
     for job in plan["cases"]:
         task, stem = job["episode_id"].split("/")
@@ -113,8 +117,7 @@ def manifest_for(root, plan, rows):
                 video=plan["video"], episodes={r["episode_id"]: r for r in rows})
 
 
-def publish(root, changed=None, report_only=False, environment=None):
-    from .report import html
+def publish(root, changed=None, report_only=False, environment=None, *, final=True):
     root = root.resolve(strict=True)
     plan = plan_at(root)
     manifest_path = local(root, "records/manifest.json")
@@ -150,11 +153,24 @@ def publish(root, changed=None, report_only=False, environment=None):
     summary = summarize(rows, manifest["run_id"])
     save(manifest_path, manifest)
     summary["manifest_sha256"] = sha(manifest_path)
+    return write_reports(root, rows, summary, final=final)
+
+
+def write_reports(root, rows, summary, *, final=True):
+    """Publish all reader-facing files from one set of scores."""
+    from .report import html
+    detail = None
+    if final and "v2" in rows[0]:
+        detail = evaluation.build(root, rows, summary)
+        summary = dict(summary, scorecard=detail["summary"]["scorecard"])
     save(local(root, "summary.json"), summary)
-    atomic(local(root, "episodes.csv"), table(rows, summary["run_id"]))
-    atomic(local(root, "report.html"), html(rows, summary))
-    save(local(root, "records/index.json"), {name: sha(local(root, name))
-         for name in ("summary.json", "episodes.csv", "records/manifest.json", "report.html")})
+    atomic(local(root, "episodes.csv"), table(rows, summary["run_id"], detail=detail))
+    atomic(local(root, "report.html"), html(rows, summary, final=final, detail=detail))
+    files = ["summary.json", "episodes.csv", "records/manifest.json", "report.html"]
+    if detail is not None:
+        save(local(root, evaluation.FILENAME), detail)
+        files.append(evaluation.FILENAME)
+    save(local(root, "records/index.json"), {name: sha(local(root, name)) for name in files})
     return summary
 
 

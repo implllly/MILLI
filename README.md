@@ -140,6 +140,8 @@ Inspect the synchronized exposures in `runs/rj45/frames/`. [Case-by-case sensor 
 
 **[Evaluation and video](docs/evaluation.md)** · Run `bash milli eval --plan examples/eval.json --out runs/check` from the current checkout. Open `runs/check/report.html` to review the original simulation from a fixed camera alongside the RGB views delivered to the policy. Browse `videos/global/` and `videos/inputs/` directly or load `episodes.csv` for analysis.
 
+**Three levels of scoring** · Open `runs/check/report.html` for the MILLI score, five capabilities and strict success rate. Choose a task for its mean score and select an episode bar for measurements, points and synchronized replay. All 63 tasks also export the scores to [`evaluation.json`](docs/evaluation.md#reading-evaluationjson) and `episodes.csv`.
+
 **Fresh layouts on `main`** · [Download current source](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [Layout and control guide](docs/random-layouts.md)
 
 After installing this checkout, try `bash milli test 1 runs/new --agent hold --frames 2 --record` (Windows `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`). Omit the seed to draw a new layout or add `--seed 42` to repeat one. The policy starts at the robot’s home posture for 31 tasks. `--posture ready` selects a pre-grasp comparison. Tasks 06 and 07 preserve their M3 handoffs. Fixed `run` keys use their registered starts. Archived demos retain their recorded action chains.
