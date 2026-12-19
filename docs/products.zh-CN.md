@@ -10,7 +10,7 @@
 
 | 模型 | 可核对的尺寸与资料 | 重建与假设 |
 | --- | --- | --- |
-| `mac-mag` | [Apple · 14 英寸机身图](https://developer.apple.com/download/files/accessories/dimensional-drawings/macbook-pro-14-inch.pdf#page=4)与[Apple · 接口说明](https://support.apple.com/en-us/108928)给出 14 英寸 MacBook Pro 的外形和接口位置。机身 310.84 × 216.30，左侧 MagSafe 3 中心距机身中线 81.23。 | 按机身图的标注比例估读入口。五触点间距约 1.90，唇口约 16.54 × 3.31。握持包胶和 1.22 插入量为假设。无磁吸或通电逻辑。 |
+| `mac-mag` | [Apple · 14 英寸机身图](https://developer.apple.com/download/files/accessories/dimensional-drawings/macbook-pro-14-inch.pdf#page=4)与[Apple · 接口说明](https://support.apple.com/en-us/108928)给出 14 英寸 MacBook Pro 的外形和接口位置。机身 310.84 × 216.30，左侧 MagSafe 3 中心距机身中线 81.23。 | 按机身图的标注比例估读入口。五触点间距约 1.90，唇口约 16.54 × 3.31。握持包胶和 1.22 插入量为假设。运行时使用[磁吸等效模型](magsafe.md)，未模拟通电。 |
 | `mac-usb` | 同一机身两个 USB-C 中心距中线 62.73 和 47.86，使用前者。[Adafruit 5978 · STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5978%20USB-C%20Plug%20Breakout/5978%20USB-C%20Plug%20Breakout.step) 的鼻端约 8.25 × 2.40。[MNT Reform · J12](https://source.mnt.re/reform/reform/-/blob/73c561875a542665881ee8266c7242f327388084/reform2-motherboard30-pcb/reform2-motherboard30.kicad_pcb) 所引用母座约 8.34 × 2.56。[USB-IF 检验表](https://www.usb.org/sites/default/files/USB_Type-C_Compliance_Document_rev_1_2.pdf#page=48)用于比对公头。 | 跨厂商公开零件用于确定兼容接口，未取得 Apple 母座原始 CAD。6.50 为检查深度。触片刚度、包胶过渡与接触电阻未校准。适用的 CAD 来源与开放许可见[接口来源记录](../engine/milli_living/power_assets/SOURCE.md)。 |
 | `p52` | 按[联想 P52 规格](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_P52/ThinkPad_P52_Spec.PDF)的非触控 ThinkPad P52 外形 377.4 × 252.3 及[P52 后视图 · 24 页](https://download.lenovo.com/pccbbs/mobiles_pdf/p52_ug_20m9_20ma_ug_en.pdf#page=24)定位。[联想方口外形尺寸](https://www.delock.de/produkt/87970/pdf.html?sprache=it#page=1)约 11 × 4.5。 | 端口横向坐标来自后视图估读。[同型 Slim Tip 长度](https://www.sparepartworld.com/lenovo/notebook/thinkpad-serie/t/thinkpad-t440-20b7-20b6/adapter-8547235)给出另一款同型件 11.5 的伸出长度，未核实 170 W 原装线的内部尺寸。中心针、弹片和防折套独立补建。 |
 | `x230` | [X230 规格 · 2 页](https://psref.lenovo.com/syspool/Sys/PDF/withdrawnbook/ThinkPad_X230.pdf#page=2)给出机身 305 × 206.5。[X230 后视图 · 24 页](https://download.lenovo.com/ibmdl/pub/pc/pccbbs/mobiles_pdf/x230_x230i_ug_en.pdf#page=24)用于定位，[联想圆头规格](https://www.sparepartworld.com/laptop-spare-parts/ac-adapters/adapter-adlx65nct2a-144664615)给出同型适配器外径 7.9、内径 5.5、伸出量 11。 | 圆筒、绝缘环、细针及针座分层。轴向检查长度 10.71。接触弹片及其刚度有待复测。 |
@@ -70,7 +70,7 @@ foreach ($name in $names) {
 - `surface` 记录带材质的索引几何。`contact` 为独立凸体、盒和圆柱的预览。圆柱预览用 64 段，MuJoCo 仍使用解析圆柱。零件配合检查不使用可见表面贴图判定接触。
 - `sections.json` 的 `views` 按所选完整零件统计面数和边长。三角边在单个零件内按索引去重。裁剪、遮挡不会减少统计的背面。P50 是中位数，P95 是第 95 百分位数。数值包含长直面。单看三角面数量无法说明几何公差或抓取难度。
 - `profiles` 为局部坐标中的装配平面交线。弯曲表面使用原始三角面求交，未替换为光滑曲线。出音口含声网，扣环含滤网，另提供独立的 `flange`、`snap-ring` 和 `tooth` 视图供检查。
-- `simulation/<编号>/table.xml` 是可迁移 MJCF，必须和同级 `shapes` 一起保留。桌面固定，主要物件有自由根关节。线缆有 19 个被动球关节。无抬高插头的小台、隐藏卡位、磁吸或插入成功触发器。评审图中带纹理的 RGB 输出和 MuJoCo 默认查看器材质有差异。
+- `simulation/<编号>/table.xml` 是可迁移 MJCF，必须和同级 `shapes` 一起保留。桌面固定，主要物件有自由根关节。线缆有 19 个被动球关节。无抬高插头的小台、隐藏卡位或插入成功触发器。单独加载 XML 只包含机械结构。`mac-mag` 的磁力由 Python 运行时逐步计算。评审图中带纹理的 RGB 输出和 MuJoCo 默认查看器材质有差异。
 - `review.json` 记录 3 秒落放的初态、末态和 9 条独立装配路径。正向检查要求碰撞穿入小于 0.005 mm，错位反例大于 0.015 mm。错位包含平移、过推或角度干涉，不能用来证明特定公差。装配路径为规定位置，没有外力积分。
 - `surface-fit.json` 对上述 729 个姿态另算外观面之间的实体交集。只检查当前装配步骤的固定件与活动件，包围盒不相交的直接排除。每对零件的体积超过 0.0000001 mm³ 记一次干涉。该检查不覆盖采样之间、随机抓取或任意同组零件间的自交。
 - `release-checks.json` 为八套模型在 19 个种子上的自由落放检查，合计 152 次。记录超过 0.03 mm 的初始穿入、非有限状态、仿真告警和末态速度，并核对相对位姿随种子变化。17 与 93 两组有材质图。随机范围为本次设定，不能视作全部生活布局分布。

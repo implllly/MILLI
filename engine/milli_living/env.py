@@ -69,9 +69,12 @@ class Everyday:
             self.scene.initial(m, d)
         motion.standby(m, d, self.task.arm, self.arms, balcony=self.scene.category == "yellow_leaf")
         self.scene.bind(m, d, self.arms)
+        self.magnet = getattr(self.scene, "magnet", None)
         self.physics = getattr(self.scene, "physics", None)
         if self.physics is not None:
             self.physics.step(m, d, 200, log=False)
+        elif self.magnet is not None:
+            self.magnet.step(m, d, round(self.scene.settle_seconds/DT))
         else:
             mj.mj_step(m, d, round(getattr(self.scene, "settle_seconds", 0.1)/DT))
         mj.mj_forward(m, d)
@@ -79,6 +82,8 @@ class Everyday:
         self.ticks = 0
         self.fault = ""
         self.collision = CollisionMonitor(m, d, self.arms, getattr(self.scene, "on_contact", None))
+        if self.magnet is not None:
+            self.magnet.intermediate = self.collision.intermediate
         self.collision.boundary(m, d)
         self._metrics = self.scene.measure(m, d, 0.)
         self._states, self._actions = [d.qpos.copy()], []
@@ -91,6 +96,10 @@ class Everyday:
             from .buds_load import checksum
             self.manifest["model_sha"] = checksum([self.manifest["model_sha"],
                                                     self.scene.revision, self.physics.cfg])
+        elif self.magnet is not None:
+            from .buds_load import checksum
+            self.manifest["magnetic_field"] = self.magnet.profile.copy()
+            self.manifest["model_sha"] = checksum([self.manifest["model_sha"], self.magnet.profile])
         self._pending = True
         return seed
 
@@ -191,7 +200,8 @@ class Everyday:
             self._metrics = motion.advance(
                 self.m, self.d, self.arms, commands, round(1./(proto.hz*DT)),
                 observe=None if sampled else self.scene.measure,
-                physics=self.physics, on_contact=self.collision.substep)
+                physics=self.magnet if self.magnet is not None else self.physics,
+                on_contact=self.collision.substep)
             if sampled:
                 self._metrics = self.scene.measure(self.m, self.d, 1./proto.hz)
             self._validate()

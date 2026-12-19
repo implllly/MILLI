@@ -185,6 +185,10 @@ class Product:
             root.find("equality").append(constraint)
 
     def bind(self, m, d, arms):
+        if self.category == "mac-mag":
+            from .magsafe import MagSafe3
+
+            self.magnet = MagSafe3(m)
         self.guards = finger_bodies(m, arms, guards_only=True)
         self.padset = np.array([pad for arm in arms for pad in arm.pads])
         for c in d.contact:

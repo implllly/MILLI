@@ -177,6 +177,12 @@ class CollisionMonitor:
         self._sample(m, d, self.steps, integrated=True)
         self.steps += 1
 
+    def intermediate(self, m, d):
+        # Refined intervals still belong to the same 2 kHz reporting tick.
+        if self.callback is not None:
+            self.callback(m, d)
+        self._sample(m, d, self.steps, integrated=False)
+
     def boundary(self, m, d):
         # mj_forward refreshes the endpoint, including the last pose of a successful action.
         self._sample(m, d, self.steps, integrated=False)

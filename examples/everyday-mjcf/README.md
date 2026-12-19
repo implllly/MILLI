@@ -36,6 +36,8 @@ bash milli python tools/check_product_models.py --seeds 17 37 93
 
 The single-model export produces `table.xml`, `shapes/` and `review.json`. The batch builder groups both furniture variants under one folder to share their meshes. It refuses to write over an existing directory. On Windows, use `.\milli.cmd` in place of `bash milli`.
 
+The `mac-mag` XML contains the contact surfaces. To include the [MagSafe 3 field](../../docs/magsafe.md), step the scene through the Everyday environment or call `MagSafe3(model).step` as shown in the field notes. A standalone MJCF viewer only simulates the mechanical drawing.
+
 Use the [Everyday tasks](../../docs/everyday-extension.md) for policy evaluation. Parts here are parametric reconstructions with estimated physical parameters. They do not certify electrical behavior, magnetic retention, real key compatibility or measured insertion forces. See the [drawings and assumptions](../../docs/products.zh-CN.md), [furniture notes](../../docs/furniture.zh-CN.md) and [household engineering examples](../../docs/everyday-expansion.zh-CN.md).
 
 Wood textures are derived from Jenelle van Heerden’s CC0 American Walnut Veneer and Oak Veneer 05 scans on Poly Haven. [Sources and hashes](../../engine/milli_living/furniture_assets/sources.json) are included. The optional analysis tools use manifold3d for intersection tests, Numba for wireframes, OCP for source CAD rechecks, PyArrow for the refill source record and the separate MILLI RGB environment for Blender renders.
