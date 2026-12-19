@@ -29,6 +29,34 @@ def mount_plate(arm):
     return 'base_mount', ((low + high) / 2).tolist(), (high - low).tolist()
 
 
+def _fit_connector_pads(root, arm, fingers):
+    """Install the jaw faces used to calibrate the industrial connector fixtures.
+
+    USB clips the visual mesh at these faces to construct its registered contact
+    hulls. ICSP adds a tip and a separate shell, and RJ45 fits a calibrated seat.
+    Keeping the general-purpose guards here would duplicate the fixture contacts.
+    """
+    for finger, sign in zip(fingers, (-1, 1), strict=True):
+        body = root.find(f".//body[@name='{finger}']")
+        body.remove(body.find(f"body[@name='{finger}/guard']"))
+        # Fixture coordinates and box half-extents in the finger frame, in mm.
+        if arm == 'piper':
+            boxes = (((0, sign * 15, -2.5), (12, 15, 2.5)),
+                     ((0, sign * 45, -2.5), (15, 15, 2.5)))
+        else:
+            boxes = (((50, sign * 23, 0), (20, 2, 5.25)),
+                     ((15, sign * 23, 0), (15, 2, 18)))
+        for label, (center, half) in zip(('pad_tip', 'pad_inner'), boxes, strict=True):
+            pad = body.find(f"geom[@name='{finger}/{label}']")
+            # Each fixture assigns its own stable names to the load surfaces.
+            del pad.attrib['name']
+            pad.attrib.update(pos=fmt(mm(center)), size=fmt(mm(half)))
+    asset = root.find('asset')
+    for mesh in asset.findall('mesh'):
+        if mesh.get('name', '').startswith('finger_guard_'):
+            asset.remove(mesh)
+
+
 A=np.deg2rad(-50)
 H=R.from_euler('z',A).as_matrix()
 U,V,Z=H.T
@@ -36,7 +64,7 @@ P=np.array([335.,77.,54.]);C=np.array([398.,-5.,68.])
 S=np.array([0.,0.,16.25])
 def rot(y=0,yaw=0,roll=0):return R.from_euler('xyz',[roll,y,yaw],degrees=True).as_matrix()
 def make_root(k,dt,base=None,side="right"):
-    """Mount the shared robot at the workstation. Only the collision masks are local."""
+    """Mount the shared robot at the workstation. Apply the local contact calibration."""
     if k=='ac':
         root=mounted(side)
         spec=SimpleNamespace(wrist=side+("_link6" if side=="left" else "_link16"),
@@ -55,6 +83,8 @@ def make_root(k,dt,base=None,side="right"):
         # Fixture planners measure clearance at the physical pad faces.
         # Panda uses the raised corners, whose offset from the slides is zero.
         spec=replace(REGISTRY[k],bias=0.) if k=='panda' else REGISTRY[k]
+        if k in ('piper', 'l5'):
+            _fit_connector_pads(root, k, spec.fingers)
         home=np.array(chain.home)
         if base is None:
             base=BASE[k]

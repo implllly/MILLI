@@ -9,8 +9,30 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from engine.milli_robots.motion import ReachError
-from .reference import Path
+from .reference import Path as JointPath
 from .roster import yaw
+
+
+# The prototype Cartesian waypoints were specified for a work face 1.1 mm
+# below the TCP. Keep that surface on the planned path as the wrist rotates.
+class Path(JointPath):
+    def __init__(self, env):
+        super().__init__(env.d, env.arms, env.protocol.hz)
+        self.offset = 0.0
+        if env.task.arm in ("piper", "dual_piper"):
+            m, d = env.m, env.d
+            point, R = self.xyz[0]
+            pad = m.geom(m.body(env.arms[0].pads[0]).name + "/pad_tip").id
+            projected = abs(R[:, 2] @ d.geom_xmat[pad].reshape(3, 3)) @ m.geom_size[pad]
+            below = projected - (d.geom_xpos[pad] - point) @ R[:, 2]
+            self.offset = round(below - 0.0011, 7)
+
+    def move(self, arm, label, seconds, p=None, U=None, jaw=None):
+        if p is not None and self.offset:
+            axis = self.xyz[self.arms.index(arm)][1] if U is None else U
+            p = np.asarray(p) + axis[:, 2] * self.offset
+        super().move(arm, label, seconds, p, U, jaw)
+
 
 # Fixed examples for repeatable engineering tests, never used for policy evaluation.
 EXAMPLE_SEEDS = {
@@ -59,13 +81,13 @@ FAULTS = {
 
 
 def seal(env, fault):
-    """Six overlapping presses using the Piper pad's 24 mm flat.
+    """Six overlapping presses using the Piper pad's 20 mm flat.
 
     In the negative control, leave one station between two presses untouched.
     """
     from .zip_section import MOUTH, X
 
-    path = Path(env.d, env.arms, env.protocol.hz)
+    path = Path(env)
     arm = env.arms[0]
     base = env.d.body("pouch")
     R = base.xmat.reshape(3, 3)
@@ -89,7 +111,7 @@ def seal(env, fault):
 
 def pluck(env, fault):
     """Enter the canopy obliquely, close across the petiole, pull axially."""
-    path = Path(env.d, env.arms, env.protocol.hz)
+    path = Path(env)
     arm = env.arms[0]
     scene = env.scene
     root = env.d.xpos[scene.roots[0]]
@@ -98,17 +120,20 @@ def pluck(env, fault):
     n = np.cross([0.0, 0.0, 1.0], t)
     n /= np.linalg.norm(n)
     local = np.column_stack((t, n, np.cross(t, n)))
-    R = local @ Rotation.from_euler("x", scene.side * 25.0, degrees=True).as_matrix()
-    R = R @ Rotation.from_euler("y", 59.0, degrees=True).as_matrix() @ np.diag([-1.0, -1.0, 1.0])
+    R = (
+        local
+        @ Rotation.from_euler("y", 45.0, degrees=True).as_matrix()
+        @ np.diag([-1.0, -1.0, 1.0])
+    )
     h = R[:, 2]
-    p = root + 0.35 * v - 0.001 * h
-    path.move(arm, "seek", 1.31, p + 0.1 * h, R, 0.009)
-    path.move(arm, "near", 0.68, p + 0.018 * h)
+    p = root + 0.41 * v + 0.0001 * h
+    path.move(arm, "seek", 1.42, p + 0.070 * h, R, 0.009)
+    path.move(arm, "near", 0.69, p + 0.015 * h)
     path.move(arm, "slide", 0.53, p)
-    path.move(arm, "close", 0.32, jaw=0.0034 if fault else 0.0011)
-    path.move(arm, "pinch", 0.10)
-    path.move(arm, "pull", 0.54, p + 0.065 * t)
-    path.move(arm, "hold", 0.34)
+    path.move(arm, "close", 0.32, jaw=0.0034 if fault else 0.00062)
+    path.move(arm, "pinch", 0.13)
+    path.move(arm, "pull", 0.64, p + 0.062 * t)
+    path.move(arm, "hold", 0.49)
     path.side = arm.side
     return path
 
@@ -151,7 +176,7 @@ def install_cap(env, fault):
                     continue
                 trials.append((cost, arm, U, W))
     for _, arm, U, W in sorted(trials, key=lambda k: k[0]):
-        path = Path(env.d, env.arms, env.protocol.hz)
+        path = Path(env)
         try:
             path.move(arm, "approach", 1.47, pick + [0, 0, 0.045], U, 0.0245)
             path.move(arm, "lower", 0.56, pick + [0, 0, height])
@@ -175,6 +200,63 @@ def install_cap(env, fault):
     raise ReachError("No continuous upright transfer to this switch")
 
 
+def connect_dc(e, fault):
+    """Approach the barrel jack at a shallow pitch, then straighten under load.
+
+    All positions below are TCP targets in millimetres. The final insertion
+    follows the spring, keeping the cable off the case during release.
+    """
+
+    def ry(a):
+        return Rotation.from_euler("y", a, degrees=True).as_matrix()
+
+    def rz(a):
+        return Rotation.from_euler("z", a, degrees=True).as_matrix()
+
+    path = JointPath(e.d, e.arms, e.protocol.hz)
+    a = e.arms[0]
+    plug = yaw(e.scene.heading)
+    port = yaw(e.scene.angle)
+    take = e.scene.start.copy().astype(float) - plug[:, 0] * 20.4
+    take[2] = 7.88
+    home = e.d.body("notebook").xpos.copy()
+
+    def move(lab, sec, xyz=None, U=None, g=None):
+        path.move(a, lab, sec, xyz, U, g)
+
+    move("approach", 1.42, (take + [0, 0, 33]) * 0.001, plug @ ry(-10), 0.018)
+    move("reach", 0.65, take * 0.001)
+    move("align", 0.10)
+    move("close", 0.28, g=0.00732)
+    move("pinch", 0.16)
+    move("lift", 0.71, (take + [0, 0, 37]) * 0.001)
+    move("wait", 0.12)
+
+    def seat(lab, t, x, y, z, pitch, az=-0.3):
+        move(
+            lab, t, home + port @ np.array([x, y, z]) * 0.001, port @ rz(az) @ ry(pitch)
+        )
+
+    seat("carry", 1.26, -37.86, 0, 26.26, -7.45, 0)
+    move("settle", 0.1)
+    seat("lower", 0.83, -37.72, 0.04, 3.6, -5.48)
+    move("settle", 0.08)
+    seat("align", 0.55, -37.61, 0.03, 3.81, -4.26)
+    seat("approach", 0.72, -31.5, 0.04, 3.89, -3.79)
+    move("index", 0.18)
+    seat("meet", 0.88, -28.57, 0.05, 4.025, -3.0)
+    move("index", 0.18)
+    if not fault:
+        seat("insert", 1.04, -21.34, 0.03, 4.42, -0.56)
+        seat("index", 0.18, -21.39, 0.04, 4.50, 0.06)
+        seat("seat", 0.28, -21.28, 0.04, 4.62, 0.88)
+    move("release", 0.37, g=0.019)
+    seat("withdraw", 0.68, -37.0, 0.04, 35.0, 0.88)
+    move("wait", 0.54)
+    path.side = a.side
+    return path
+
+
 def connect_power(env, fault):
     """Lay out the lift and insertion relative to the actual port and plug.
 
@@ -184,17 +266,12 @@ def connect_power(env, fault):
 
     scene = env.scene
     arm = env.arms[0]
-    usb = scene.kind == "usb-c"
-    if usb:
-        x, z, gap = -19.6, -1.5, 10.5
-        pitch, roll = 0.19, -0.18
-        dy, dz, feed = -0.024, 0.084, 0.0
-        start, end = -11.0, -0.51
-    else:
-        x, z, gap = -19.9, -1.8, 7.4
-        pitch, roll = 2.8, -9.0
-        dy, dz, feed = -0.589, 0.085, -0.40
-        start, end = -15.35, -0.6
+    if scene.kind != "usb-c":
+        return connect_dc(env, fault)
+    x, z, gap = -19.6, -1.5, 10.5
+    pitch, roll = 0.19, -0.18
+    dy, dz, feed = -0.024, 0.084, 0.0
+    start, end = -11.0, -0.51
     if fault:
         end -= 2.3
     plug = yaw(scene.heading)
@@ -231,7 +308,7 @@ def connect_power(env, fault):
         poses.append((cost, U, V))
     for _, U, V in sorted(poses, key=lambda trial: trial[0]):
         V = V @ Rotation.from_euler("x", roll, degrees=True).as_matrix()
-        path = Path(env.d, env.arms, env.protocol.hz)
+        path = Path(env)
         try:
             path.move(arm, "approach", 1.36, take + [0, 0, 0.036], U, 0.017)
             path.move(arm, "reach", 0.61, take)
@@ -242,7 +319,9 @@ def connect_power(env, fault):
             path.move(arm, "lower", 0.55, approach)
             path.move(arm, "ready", 0.16)
             path.move(arm, "meet", 0.33, approach + 0.0042 * B[:, 0])
-            path.move(arm, "press", 1.0, last + B @ [(end + 1.0) * 0.001, 0.0, feed * 0.001])
+            path.move(
+                arm, "press", 1.0, last + B @ [(end + 1.0) * 0.001, 0.0, feed * 0.001]
+            )
             path.move(arm, "wait", 0.24)
             path.move(arm, "release", 0.31, jaw=0.017)
             path.move(arm, "withdraw", 0.50, last + B @ [-0.02, 0, 0.03])
@@ -313,7 +392,7 @@ def load_cells(env, fault):
                 trials.append((a[0] + b[0], (a, b)))
 
     for _, choices in sorted(trials, key=lambda x: x[0]):
-        path = Path(env.d, env.arms, env.protocol.hz)
+        path = Path(env)
         try:
             for i, (_, pick, place, U, V, H, B) in enumerate(choices):
                 if i and fault:
@@ -345,9 +424,18 @@ def load_cells(env, fault):
                     A = slope(angle)
                     # The first cell can catch on the positive rim. Follow it
                     # 0.30 mm farther along the pad normal after the drag.
-                    extra = 0.30 if i == 0 and label in ("seat", "end", "clear") else 0.0
-                    pos = origin + B @ ([x, 0.0, z] + A @ [32.0, 0.0, 8.25 - indent - extra])
-                    move(label, t, pos * 0.001, B @ A @ H)
+                    extra = (
+                        0.30 if i == 0 and label in ("seat", "end", "clear") else 0.0
+                    )
+                    pos = origin + B @ (
+                        [x, 0.0, z] + A @ [32.0, 0.0, 8.25 - indent - extra]
+                    )
+                    target = pos * 0.001
+                    # Move the first stroke away from the pack rim. On the
+                    # narrower pad the corner otherwise catches the AA jacket.
+                    if i == 0 and label in ("touch", "drag", "seat", "end"):
+                        target += (pack[:, 0] * 1.5 + [0.0, 0.0, -0.32]) * 0.001
+                    move(label, t, target, B @ A @ H)
 
                 press("above", 0.61, 18.23, -19.5, 6.96, -12.0)
                 press("touch", 0.42, 18.23, -19.5, 6.96)
@@ -412,10 +500,10 @@ def pen_poses(env, fault):
                     q0 = t
             except ReachError:
                 continue
-            yield cost, arm, p, q, r, start, stop, U, V, W
+            yield cost, arm, p, q, r, start, stop, U, V, W, A
 
 
-def feed_refill(path, a, p, q, r, start, stop, U, V, W):
+def feed_refill(path, a, p, q, r, start, stop, U, V, W, A, *, exchange=False):
     def go(label, t, P=None, H=None, w=None):
         path.move(a, label, t, P, H, w)
 
@@ -431,19 +519,26 @@ def feed_refill(path, a, p, q, r, start, stop, U, V, W):
     go("letgo", 0.24, w=0.009)
     go("clear", 0.42, r + [0, 0, 0.022])
     # Finish from behind the writing point after the tube enters the bore.
-    go("back", 0.72, start + [0, 0, 0.022], V, 0.00025)
-    go("touch", 0.46, start)
-    go("push", 1.8, stop)
+    # Press with the new 20 mm face. A small pitch helps the shoulder
+    # clear the 0.35 mm radial clearance at the end of the barrel.
+    pitch = A @ Rotation.from_euler("y", 3.0, degrees=True).as_matrix() @ A.T
+    height = 0.45 if exchange else 0.75
+    above = A @ [0.0, 0.0, height] * 0.001
+    offset = A @ [-2.0, 0.0, height] * 0.001
+    go("back", 0.72, start + [0, 0, 0.022] + above, pitch @ V, 0.00025)
+    go("touch", 0.46, start + above)
+    go("push", 1.55, stop + offset)
+    if exchange:
+        go("seat", 0.23, stop + offset - A[:, 0] * 0.0012)
     go("wait", 0.2)
-    go("free", 0.41, stop + 0.012 * (start - stop) / np.linalg.norm(start - stop))
-    go("withdraw", 0.45, stop + [0, 0, 0.036])
+    go("free", 0.41, stop + offset + A[:, 0] * 0.012)
+    go("withdraw", 0.45, stop + offset + [0, 0, 0.036])
     path.side = a.side
 
 
 def insert_refill(env, fault):
-
     for _, *route in sorted(pen_poses(env, fault), key=lambda t: t[0]):
-        path = Path(env.d, env.arms, env.protocol.hz)
+        path = Path(env)
         try:
             feed_refill(path, *route)
             return path
@@ -501,14 +596,13 @@ def remove_refill(path, scene, arm, i, fault):
 
 
 def replace_refill(env, fault):
-
     for _, arm, *route in sorted(pen_poses(env, ""), key=lambda t: t[0]):
         for sign in (-1, 1):
-            path = Path(env.d, env.arms, env.protocol.hz)
+            path = Path(env)
             try:
                 remove_refill(path, env.scene, arm, sign, fault)
                 if not fault:
-                    feed_refill(path, arm, *route)
+                    feed_refill(path, arm, *route, exchange=True)
                 path.side = arm.side
                 return path
             except ReachError:
@@ -531,16 +625,20 @@ def screw_bottle(env, fault):
     first = bottle + sector * round((102.0 - bottle) / sector)
     for delta in (0, -2, 2, -4, 4):
         angle = first + delta * sector
-        path = Path(env.d, env.arms, env.protocol.hz)
+        path = Path(env)
 
         def go(label, t, p=None, deg=None, w=None):
-            path.move(arm, label, t, p, None if deg is None else yaw(np.deg2rad(deg)), w)
+            path.move(
+                arm, label, t, p, None if deg is None else yaw(np.deg2rad(deg)), w
+            )
 
         z = 3.6
         p = np.r_[layout["cap_mm"][:2], z] * 0.001
 
         def above(gap):
-            return 0.001 * (np.array(layout["bottle_mm"]) + [0.0, 0.0, gap - SKIRT + z - 0.025])
+            return 0.001 * (
+                np.array(layout["bottle_mm"]) + [0.0, 0.0, gap - SKIRT + z - 0.025]
+            )
 
         def clearance(remaining):
             # Follow the lower thread flank, including its axial clearance.
@@ -566,7 +664,12 @@ def screw_bottle(env, fault):
                         go("close", 0.24, w=0.0304)
                     step = min(15 * sector, remaining - 15.0)
                     remaining -= step
-                    go("turn", 1.91 * step / 180.0, above(clearance(remaining)), angle - step)
+                    go(
+                        "turn",
+                        1.91 * step / 180.0,
+                        above(clearance(remaining)),
+                        angle - step,
+                    )
                     go("wait", 0.13)
             go("release", 0.29, w=0.046)
             go("withdraw", 0.61, above(83.0))
@@ -603,7 +706,7 @@ def fit_sleeve(env, fault):
             H = yaw(phi)
             for s in (0.0, np.pi):
                 V = T @ yaw(s + twist) @ H
-                path = Path(env.d, env.arms, env.protocol.hz)
+                path = Path(env)
 
                 def move(*args, **kw):
                     path.move(arm, *args, **kw)
@@ -638,10 +741,12 @@ def open_cupboard(env, fault):
     right = next(a for a in env.arms if a.side == "right")
     left = next(a for a in env.arms if a.side == "left")
     reach, grab, bow, z = 97.0, 17.0, 49.5, 2.28
-    depth = 24.7
+    depth = 25.2
     # Approach the ring at an angle in its plane to keep the wrist off the
     # floor for the entire quarter turn. The chamfered pads let the key sag.
-    J = yaw(np.deg2rad(-12.0)) @ np.array([[-1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]])
+    J = yaw(np.deg2rad(-12.0)) @ np.array(
+        [[-1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]]
+    )
     G = Rotation.from_euler("x", -3.0, degrees=True).as_matrix() @ J
     turned = Rotation.from_euler("y", -90.7, degrees=True).as_matrix() @ G
 
@@ -651,7 +756,7 @@ def open_cupboard(env, fault):
     handoff = world(0.0, reach + grab, z - THICK / 2)
     p = 0.001 * (s.start + B @ [0.0, grab, z - s.start[2]])
     for sign in (1.0, -1.0):
-        path = Path(env.d, env.arms, env.protocol.hz)
+        path = Path(env)
         path.side = "both"
         H = yaw(np.pi / 2 * sign)
 
@@ -710,7 +815,7 @@ def fasten_button(env, fault):
     A = yaw(s.yaw + s.spreads[1])
 
     def height(h):
-        # Bottom of the two flat Piper pads is 1.1 mm below the TCP.
+        # Path converts this nominal 1.1 mm work-face offset to the installed pad.
         return np.r_[x[:2], 0.0] + 0.001 * A @ [0.0, 0.0, h + 1.1]
 
     def opening(half_spacing):
@@ -719,7 +824,7 @@ def fasten_button(env, fault):
     for arm in env.arms:
         for sign in (1.0, -1.0):
             U = A @ yaw(sign * np.pi / 2)
-            path = Path(env.d, env.arms, env.protocol.hz)
+            path = Path(env)
 
             def go(label, t, h=None, w=None, M=None):
                 path.move(
@@ -783,9 +888,11 @@ def open_box(env, fault):
         W = spin(theta)
         # Small feed-forward correction for weight and pad deflection.
         sag = spin(theta - 90.0) @ [-0.68, -0.017, 0.076]
-        return 0.001 * (base + A @ ([0.0, FACE - depth, AXIS] + W @ offset + sag)), A @ W @ V
+        return 0.001 * (
+            base + A @ ([0.0, FACE - depth, AXIS] + W @ offset + sag)
+        ), A @ W @ V
 
-    path = Path(env.d, env.arms, env.protocol.hz)
+    path = Path(env)
     path.side = "both"
 
     def go(name, t, *args, arm=right, **kw):
@@ -852,7 +959,9 @@ PLANS = {
 def prepare(env, fault):
     key = env.task.task, env.task.arm
     if key not in PLANS:
-        raise ValueError(f"No privileged example for {key}. Use life views or life test.")
+        raise ValueError(
+            f"No privileged example for {key}. Use life views or life test."
+        )
     if fault and fault not in FAULTS[key[0]]:
         raise ValueError(f"choose a fault from {FAULTS[key[0]]}")
     return PLANS[key](env, fault)

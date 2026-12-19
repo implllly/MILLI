@@ -1,5 +1,7 @@
 {
   "无求解器异常或无效的预置交接": "No solver error or invalid preset handoff",
+  "指令可达、无受力自碰撞，机器人接触穿透与夹指穿入支撑面均 ≤ 1 mm": "Commands reachable, no load-bearing robot self-contact, robot contact penetration and finger penetration into supports both ≤ 1 mm",
+  "全程逐物理步": "Every physics step over the full episode",
   "无不可达指令、碰撞或超限停机": "No stops due to unreachable commands, collisions, or limit violations",
   "夹持镜头并抬高至相对机身高度 > 7 mm": "The gripper lifted the lens to a height > 7 mm relative to the camera body",
   "镜头横向偏差 < 0.88 mm": "Lens lateral offset < 0.88 mm",

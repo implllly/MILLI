@@ -9,6 +9,7 @@ engagement or copies slider travel into the link coordinates.
 import math
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, body, box, cylinder, inertia, shape, table
 from .roster import HANDS, yaw
 
@@ -137,6 +138,7 @@ class Wardrobe:
             d.joint(f"link/{i}").qpos[0] = self.shift[0]*u*.001
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.pads = [set(a.pads) for a in arms]
         self.tips = [a.tcp for a in arms]
         self.fold = {m.geom("pin/fold"+str(i)).id for i in (-1, 1)}
@@ -163,7 +165,7 @@ class Wardrobe:
         shifts = d.qpos[self.links]*1000.
         dz = d.qpos[self.springs]*1000.
         locked = (shifts > 4.05) & (shifts < 5.36) & (np.abs(dz) < .115)
-        clean = not (self.fingers & (grip | pins)) and all(d.site_xpos[s][2] > .052 for s in self.tips)
+        clean = self.finger_bodies.isdisjoint(grip | pins) and all(d.site_xpos[s][2] > .052 for s in self.tips)
         good = (self.pulled and engaged and clean and travel >= LIMIT-1.4 and locked.all())
         self.dwell = self.dwell+elapsed if good else 0.
         return dict(success=bool(self.dwell >= .18), inserted=bool(engaged),

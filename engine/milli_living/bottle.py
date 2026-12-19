@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import azimuth, body, box, cylinder, inertia, offset, relative, table, wrap
 from .roster import DETAIL, FIXED, HANDS, PART, yaw
 
@@ -206,6 +207,7 @@ class Bottle:
         _helix(cap, True, cover)
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.hands = [set(a.pads) for a in arms]
         self.tcp = [a.tcp for a in arms]
         self.bottle, self.cap = (m.body(k).id for k in ("bottle", "cap"))
@@ -235,7 +237,7 @@ class Bottle:
         if grip and d.xpos[self.cap, 2] > (SKIRT + 3.0) / 1000:
             self.lifted = True
         self._track(gap, radial, tilt, yaw_deg, thread)
-        clear = not any(hand & (touched | held) for hand in self.hands)
+        clear = self.finger_bodies.isdisjoint(touched | held)
         clear &= all(
             min(np.linalg.norm(d.site_xpos[t] - d.xpos[i]) for i in (self.bottle, self.cap)) > 0.062
             for t in self.tcp

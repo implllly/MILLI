@@ -90,6 +90,8 @@ def episode(row, metrics):
             # from a missing episode, without inventing a raw fault value.
             if not values and metrics and spec["domain"] == "everyday":
                 values = {"fault_recorded": False}
+            if key == "motion_safe" and spec["domain"] == "everyday":
+                values.update({k: metrics[k] for k in ("geometry", "ticks") if k in metrics})
         else:
             values = adapter.measurements(task, rule, metrics)
         actual = _clean(values) or None

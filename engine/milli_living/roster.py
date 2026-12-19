@@ -5,11 +5,16 @@ from engine.milli_robots.rig import (
     Chain, add, attach, base, configure, fmt, quat, yaw, compile_model,
 )
 
+from .self_collision import enable_self_collision
+
 PLATFORMS = available("everyday")
 
 
 def compile_rig(platform, scene=None):
     def populate(root):
+        enable_self_collision(root, platform)
+        if scene is None:
+            return
         from .domestic import SCENES, assemble
         from .products import Product
         # A renderer category need not match the Python module name.
@@ -18,4 +23,4 @@ def compile_rig(platform, scene=None):
             assemble(scene, root)
         else:
             scene.assemble(root)
-    return compile_model(platform, populate if scene is not None else None)
+    return compile_model(platform, populate)

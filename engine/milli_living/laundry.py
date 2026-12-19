@@ -2,6 +2,7 @@
 import math
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import body, add, box, cylinder, inertia, relative, table, azimuth
 from .roster import PART, FIXED, HANDS, yaw
 
@@ -97,6 +98,7 @@ class Laundry:
             box(mesh, f"frame/toe{i}", (x, -46., 3.51), (6.55, 7.78, 2.91), **kw)
 
     def bind(self, m, d, arms):
+        self.guards = finger_bodies(m, arms, guards_only=True)
         self.pads = [set(a.pads) for a in arms]
         self.filter_id = m.body("filter").id
         self.tips = [a.tcp for a in arms]
@@ -127,7 +129,7 @@ class Laundry:
         heights = [(pos+Q @ np.array([x, y, 0.]))[2] for x in (-18., 18.) for y in (-41.,41.)]
         level = max(abs(x) for x in heights) < .35
         latched = self.compressed and abs(travel) < .18 and abs(pos[1]) < .51
-        away = all(d.site_xpos[s][2] > .078 for s in self.tips)
+        away = self.guards.isdisjoint(touched) and all(d.site_xpos[s][2] > .078 for s in self.tips)
         good = all(under) and level and latched and away
         self.dwell = self.dwell+elapsed if good else 0.
         return dict(success=bool(self.dwell >= .15), lifted=self.lifted, hooks=under,

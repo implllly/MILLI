@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, azimuth, body, box, inertia, relative, table, wrap
 from .roster import DETAIL, FIXED, HANDS, PART, yaw
 
@@ -256,6 +257,7 @@ class Keycap:
         _loose_cap(w, self)
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.pads = {p for arm in arms for p in arm.pads}
         self.parts = {m.body(k).id for k in ("keycap", "keycap/cheek-1", "keycap/cheek1")}
         self.key = m.body("switch").id
@@ -287,7 +289,9 @@ class Keycap:
         grounded = False
         for g, h in d.contact.geom:
             a, b = m.geom_bodyid[g], m.geom_bodyid[h]
-            if (a in self.pads and h in self.neighbors) or (b in self.pads and g in self.neighbors):
+            if (a in self.finger_bodies and h in self.neighbors) or (
+                b in self.finger_bodies and g in self.neighbors
+            ):
                 self.neighbor_touch = True
             if (a == self.board_id and h == self.floor) or (b == self.board_id and g == self.floor):
                 grounded = True
@@ -313,7 +317,7 @@ class Keycap:
             np.linalg.norm(d.qvel[self.vel : self.vel + 3]) < 0.005
             and np.linalg.norm(d.qvel[self.vel + 3 : self.vel + 6]) < 0.15
         )
-        released = not holding
+        released = self.finger_bodies.isdisjoint(touched)
         returned = abs(travel) < 0.18
         ok = self.pressed and released and grounded and returned and seated and stable
         self.dwell = self.dwell + elapsed if ok else 0.0

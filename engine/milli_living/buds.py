@@ -2,6 +2,7 @@
 import math
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import (add, body, box, cylinder, inertia, relative, table, shape, wrap,
                     azimuth, arc)
 from .roster import DETAIL, FIXED, HANDS, PART, GUIDE, yaw, fmt, quat
@@ -238,6 +239,7 @@ class Buds:
         d.joint("lid/hinge").qpos[0] = OPEN-.001
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.hands = [set(a.pads) for a in arms]
         self.tips = [a.tcp for a in arms]
         self.targets = {k: m.body("bud_"+k).id for k, _ in SIDES}
@@ -256,7 +258,7 @@ class Buds:
                 if b == self.targets[k] or b == physics.tips[i]:
                     touched[k].add(int(a))
             if self.lid_id in (a, b):
-                lid_contact |= any(bool({a, b} & t) for t in self.hands)
+                lid_contact |= a in self.finger_bodies or b in self.finger_bodies
         for i, (k, sg) in enumerate(SIDES):
             p, Q = relative(d, "case", "bud_"+k)
             z = float(p[2]-WELL)
@@ -281,7 +283,7 @@ class Buds:
                              tip_mm=float(d.qpos[physics.fq[i]]*1000),
                              pull_N=float(physics.last[u+2]))
         angle = math.degrees(float(d.joint("lid/hinge").qpos[0]))
-        away = (not lid_contact and not any(hand & ts for hand in self.hands for ts in touched.values())
+        away = (not lid_contact and all(self.finger_bodies.isdisjoint(ts) for ts in touched.values())
                 and min(np.linalg.norm(d.site_xpos[s]-d.xpos[physics.case])
                         for s in self.tips) > .085)
         shut = abs(angle) < 1.5 and abs(d.joint("lid/hinge").qvel[0]) < .04

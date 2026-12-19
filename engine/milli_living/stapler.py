@@ -6,6 +6,7 @@ No score is granted for firing a staple. This task ends at successful reload.
 from math import degrees
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, body, box, cylinder, inertia, relative, table, azimuth, wrap
 from .roster import FIXED, HANDS, PART, GUIDE, DETAIL, yaw
 
@@ -89,6 +90,7 @@ class Stapler:
             box(strip, f"rack/leg{sign}", (sign*6.13, 0., 2.95), (.56, LENGTH, 5.90), **kw)
 
     def bind(self, m, d, arms):
+        self.guards = finger_bodies(m, arms, guards_only=True)
         self.strip_id = m.body("staples").id
         self.pusher = m.body("follower").id
         self.pads = [set(a.pads) for a in arms]
@@ -117,7 +119,7 @@ class Stapler:
         if self.lifted and seated and angle > 70.:
             self.loaded = True
         fed = self.pusher in touched and -.1 < forward < .38 and abs(y+13.4) < .46
-        free = all(d.site_xpos[t][2] > .069 for t in self.tips)
+        free = self.guards.isdisjoint(touched) and all(d.site_xpos[t][2] > .069 for t in self.tips)
         ok = self.loaded and seated and fed and abs(angle) < 1.2 and free
         self.dwell = self.dwell+elapsed if ok else 0.
         return dict(success=bool(self.dwell >= .15), lifted=self.lifted, loaded=self.loaded,

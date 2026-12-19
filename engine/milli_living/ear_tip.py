@@ -8,6 +8,7 @@ import numpy as np
 from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 
+from .finger_contact import finger_bodies
 from .ear_section import AXES, CENTER, LENGTH, ORIGIN
 from .parts import add, body, box, cylinder, inertia, relative, table
 from .roster import DETAIL, FIXED, HANDS, PART, quat, yaw
@@ -169,6 +170,7 @@ class EarTip:
         _sleeve(root, w, self)
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.tip = m.body("sleeve").id
         self.stem = m.body("earpiece").id
         self.tabs = [m.body(f"skirt/{i}").id for i in (-1, 1)]
@@ -193,7 +195,7 @@ class EarTip:
                 if t in self.tabs:
                     hit[self.tabs.index(t)] = True
         grip = any(hand <= touched for hand in self.pads)
-        pressed = any(hand & touched for hand in self.pads)
+        pressed = not self.finger_bodies.isdisjoint(touched)
         self.picked |= bool(grip and not resting and d.xpos[self.tip, 2] > 0.007)
         if self.entered:
             self.contact |= hit & (gap > 0.11)

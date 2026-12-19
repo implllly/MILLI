@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, body, box, cylinder, inertia, relative, table
 from .roster import DETAIL, FIXED, HANDS, PART, yaw
 
@@ -317,6 +318,7 @@ class Shirt:
             ).set("rgba", DYE)
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.ids = {m.body(k).id for k in ("lip-1", "lip1", "facing", "button", "band")}
         self.lips = {m.body(k).id for k in ("lip-1", "lip1")}
         self.disc = m.geom("button/disc").id
@@ -343,7 +345,9 @@ class Shirt:
         for i, j in d.contact.geom:
             a, b = m.geom_bodyid[i], m.geom_bodyid[j]
             touch |= (a in self.pads and b in self.ids) or (b in self.pads and a in self.ids)
-            held |= (a in self.pads and b in self.fabric) or (b in self.pads and a in self.fabric)
+            held |= (a in self.finger_bodies and b in self.fabric) or (
+                b in self.finger_bodies and a in self.fabric
+            )
             lip |= (i == self.disc and b in self.lips) or (j == self.disc and a in self.lips)
         self.touched |= touch
         angles = d.qpos[self.fold]

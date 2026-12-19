@@ -11,6 +11,7 @@ from engine.milli_robots.signals import plain
 
 from milli_layouts.sampling import check_seed, fresh_seed
 from . import VERSION
+from .collision import CollisionMonitor
 from .roster import compile_rig, DT
 
 
@@ -20,6 +21,7 @@ def physics_id(m):
     for k in ("body_pos body_quat body_mass body_inertia body_ipos body_iquat body_parentid "
               "jnt_type jnt_axis jnt_pos jnt_range jnt_stiffness qpos0 qpos_spring dof_damping "
               "dof_frictionloss dof_armature geom_contype geom_conaffinity geom_type geom_size "
+              "exclude_signature pair_geom1 pair_geom2 geom_bodyid geom_group "
               "geom_pos geom_quat geom_friction geom_solref geom_solimp geom_dataid mesh_vert "
               "mesh_face actuator_trnid actuator_gear actuator_gainprm actuator_biasprm "
               "actuator_ctrllimited actuator_ctrlrange actuator_forcelimited actuator_forcerange "
@@ -28,6 +30,10 @@ def physics_id(m):
         a = np.ascontiguousarray(getattr(m, k))
         h.update(str((k, a.shape, a.dtype.str)).encode("ascii"))
         h.update(a.tobytes())
+    if m.npair:
+        for key in ("pair_dim", "pair_solref", "pair_solreffriction", "pair_solimp",
+                    "pair_friction", "pair_margin", "pair_gap", "pair_adhesion"):
+            h.update(np.ascontiguousarray(getattr(m, key)).tobytes())
     for k in ("timestep", "integrator", "cone", "solver", "iterations", "gravity"):
         h.update(np.asarray(getattr(m.opt, k)).tobytes())
     return h.hexdigest()
@@ -72,6 +78,8 @@ class Everyday:
         self._validate()
         self.ticks = 0
         self.fault = ""
+        self.collision = CollisionMonitor(m, d, self.arms, getattr(self.scene, "on_contact", None))
+        self.collision.boundary(m, d)
         self._metrics = self.scene.measure(m, d, 0.)
         self._states, self._actions = [d.qpos.copy()], []
         self._bounds = signals.bounds(self.arms, self.protocol.command)
@@ -183,14 +191,15 @@ class Everyday:
             self._metrics = motion.advance(
                 self.m, self.d, self.arms, commands, round(1./(proto.hz*DT)),
                 observe=None if sampled else self.scene.measure,
-                physics=self.physics, on_contact=getattr(self.scene, "on_contact", None))
+                physics=self.physics, on_contact=self.collision.substep)
             if sampled:
                 self._metrics = self.scene.measure(self.m, self.d, 1./proto.hz)
             self._validate()
             self.ticks += 1
+            self.collision.boundary(self.m, self.d)
         self._states.append(self.d.qpos.copy())
         self._actions.append(u.copy())
-        success = bool(self._metrics["success"])
+        success = bool(self._metrics["success"]) and self.collision.valid
         terminated = success or bool(self.fault)
         timeout = self.ticks >= proto.horizon and not terminated
         self._done = terminated or timeout
@@ -198,7 +207,10 @@ class Everyday:
 
     def report(self):
         self._require(reset=True)
-        return plain(dict(self._metrics, strict=bool(self._metrics["success"]), fault=self.fault,
+        completed = bool(self._metrics["success"])
+        success = completed and self.collision.valid
+        return plain(dict(self._metrics, task_complete=completed, geometry=self.collision.report(),
+                          success=success, strict=success, fault=self.fault,
                           elapsed_s=self.ticks/self.protocol.hz, dt=DT,
                           ticks=self.ticks*round(1./(self.protocol.hz*DT))))
 
