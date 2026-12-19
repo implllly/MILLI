@@ -6,6 +6,7 @@
 *.stl binary
 *.STL binary
 *.png binary
+*.pdf binary
 *.npz binary
 *.npy binary
 *.h5 binary

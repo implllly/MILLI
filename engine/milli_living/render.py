@@ -1,4 +1,5 @@
 """State-to-Cycles adapter. Both observation and film use the same asset graph."""
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,8 @@ from .roster import AC_PATH
 def descriptor(model, path, platform):
     """Mesh in link coordinates, as compiled, including each mesh's inertial transform."""
     arrays, items = {}, []
-    with np.load(AC_PATH/"surfaces.npz", allow_pickle=False) as scan:
+    colors = np.load(AC_PATH/"surfaces.npz", allow_pickle=False) if platform == "ac" else nullcontext()
+    with colors as scan:
         for i in range(model.ngeom):
             if model.geom_group[i] != 2:
                 continue
@@ -25,7 +27,7 @@ def descriptor(model, path, platform):
             code = str(i)
             material = int(model.geom_matid[i])
             rgb = (g.rgba[:3] if material < 0 else model.mat_rgba[material, :3]).tolist()
-            rec = dict(code=code, link=link, rgb=rgb)
+            rec = dict(code=code, link=link, rgb=rgb, name=g.name)
             if model.geom_type[i] == mj.mjtGeom.mjGEOM_MESH:
                 j = int(model.geom_dataid[i])
                 v, f = model.mesh_vertadr[j], model.mesh_faceadr[j]
@@ -34,16 +36,12 @@ def descriptor(model, path, platform):
                 triangles = model.mesh_face[f:f+model.mesh_facenum[j]]
                 rec["source"] = model.mesh(j).name
                 if platform == "ac":
-                    # dual.xml uses simplified render meshes. Draw the original
-                    # CAD in the same link frame and keep the registered colors.
-                    raw = AC_PATH.parents[2]/"assets/acone/meshes"/(rec["source"]+".STL")
-                    record = np.dtype([("n", "<3f"), ("v", "<9f"), ("group", "<u2")])
-                    points = np.frombuffer(raw.read_bytes(), dtype=record, offset=84)["v"].reshape(-1, 3)
-                    p, indices = np.unique(points, axis=0, return_inverse=True)
-                    triangles = indices.reshape(-1, 3).astype(np.int32)
+                    # The registered meshes already contain the full-resolution CAD.
+                    rec["source"] = rec["source"].removeprefix("hi_")
                 arrays["v"+code] = p.astype(np.float32)
                 arrays["f"+code] = triangles
-                if platform == "ac" and link in scan.files:
+                # Apply scan colors only to the original link mesh behind the wrist camera.
+                if scan is not None and rec["source"] == link and link in scan.files:
                     idx = np.rint((p-scan[link+"_origin"])/float(scan["voxel"])).astype(int)
                     x, y, z = np.clip(idx, 0, np.array(scan[link].shape[:3])-1).T
                     arrays["c"+code] = scan[link][x, y, z]

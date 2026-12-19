@@ -4,9 +4,63 @@ texture moves with the link, including where it leaves the wrist camera view.
 Use the optional left-jaw atlas only when the selected dataset has requested it.
 No photograph of a test scene is used.
 """
+from contextlib import ExitStack
 import json
+
+
+def near_clip_mm(camera, arm):
+    # The front lens surfaces lie 4.17 mm ahead of each AC-One wrist origin.
+    if camera == 'head':
+        return 6.
+    if camera in ('left_wrist', 'right_wrist') or arm == 'l5':
+        return 5.
+    return 3. if arm == 'piper' else 1.
+
+
+def _assemble_ac(scene):
+    """Read compiled link geometry or a legacy CAD-only scene description."""
+    import os
+    from pathlib import Path
+
+    import numpy as np
+
+    src, data, folder = scene['src'], scene['data'], scene['folder']
+    originals = src.parents[1] / 'assets/acone/meshes'
+    default = originals if originals.is_dir() else data / 'native'
+    root = Path(os.environ.get('PRECISIONCELL_ROBOT_MESHES', default))
+    with ExitStack() as stack:
+        arrays = None
+        for shape in scene['cfg']['shapes']:
+            if shape['type'] != 'robot':
+                continue
+            name = shape['link']
+            finger = name in ('right_link17', 'right_link18', 'left_link7', 'left_link8')
+            if 'rgb' in shape:
+                material = scene['plain'](name, shape['rgb'])
+            elif finger:
+                material = scene['jaw']
+            else:
+                material = scene['pale' if name in ('base_white', 'right_link13', 'left_link3') else 'base']
+            if 'geometry' in shape:
+                if arrays is None:
+                    arrays = stack.enter_context(np.load(folder / 'ac_meshes.npz', allow_pickle=False))
+                i = shape['geometry']
+                obj = scene['mesh'](name, arrays[f'v{i}'].tolist(), arrays[f'f{i}'].tolist(), material)
+            else:
+                filename = name + '.STL'
+                path = root / filename if (root / filename).is_file() else data / filename
+                scene['b'].ops.wm.stl_import(filepath=str(path.resolve()), global_scale=1000.)
+                obj = scene['b'].context.object
+                scene['bake_scale'](obj)
+                scene['apply'](obj, material)
+            if finger:
+                scene['bevel'](obj, .026, 2)
+            scene['link'](obj, shape['body'], scene['Matrix'].Identity(4))
+
+
 def setup(G):
     globals().update({n:v for n,v in G.items() if not n.startswith('_')})
+    _assemble_ac(G)
     recipe=json.loads((data/'jaw.json').read_text())
     def finish(o,link_name):
         P=recipe[link_name]

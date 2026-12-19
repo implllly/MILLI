@@ -72,6 +72,10 @@ def configure(root, robot):
     for t in ("actuator", "equality", "tendon", "keyframe", "contact", "sensor"):
         for a in root.findall(t):
             root.remove(a)
+    # Embedded MJCF already assigns collision masks to individual geoms.
+    # A disabled base and its collidable camera stand share a body.
+    if robot.options.get("assembly"):
+        return add(root, "actuator")
     for b in root.findall(".//worldbody//body"):
         name = b.get("name", "")
         explicit = robot.options.get("collision_sides", {}).get(name)

@@ -8,8 +8,10 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
+from shapely import LineString
 
 from .modelkit import UP, I, logtube, rot
+from .mounts import TABLE_MOUNTS, clear_hands
 
 CONNECTORS = ("mac-mag", "mac-usb", "p52", "x230")
 ELEMENT = ET.SubElement
@@ -137,7 +139,7 @@ def scene_root(name):
     return root, ELEMENT(root, "asset"), ELEMENT(root, "worldbody")
 
 
-def placement(kit, key, seed, shift_x, *, contents=False):
+def placement(kit, key, seed, shift_x, *, shift_y=0.0, contents=False):
     """Positions in mm and orientations in degrees. No endpoint pose is used."""
     if not isinstance(seed, (int, np.integer)) or not 0 <= seed < 2**32:
         raise ValueError("seed must be uint32")
@@ -149,22 +151,58 @@ def placement(kit, key, seed, shift_x, *, contents=False):
         furnish(kit)
     if key == "cabinet":
         top = next(s for s in kit.solids if s.body == "cabinet" and s.label == "top")
-        centre = top.p + [-32.0, kit.dims["lock_offset"], kit.dims["lock_height"]]
+        origin = np.array([-32.0, kit.dims["lock_offset"], kit.dims["lock_height"]])
+        centre = top.p + origin
+        # At wrist height the cabinet sides extend past the closed door.
+        stiles = [
+            s
+            for s in kit.solids
+            if (s.body == "lock" and "stile" in s.label) or s.label in ("outer stile", "hinge side")
+        ]
+        corners = np.array(
+            [s.p + origin + sign * (abs(s.R) @ s.size) * 0.5 for s in stiles for sign in (-1, 1)]
+        )
+        panel = (corners.min(axis=0) + corners.max(axis=0)) * 0.5
+        panel_size = np.ptp(corners, axis=0)
+        panel_rotation = I
+    elif key in CONNECTORS:
+        from .power_design import cable_path
+
+        d = kit.dims
+        pc = key in ("x230", "p52")
+        y = d["port_from_midline"] * (1 if not pc else -1)
+        loc = np.array([-27.0, y * 0.76, d["inlet_height"]])
+        lid = next(s for s in kit.solids if s.body == "computer" and s.label == "lid")
+        panel, panel_size, panel_rotation = loc + lid.p, lid.size, lid.R
+        points = cable_path(kit)
+        points = points[np.linspace(0, len(points) - 1, 20, dtype=int)]
+        radius = d["cord_radius"]
     rng = np.random.default_rng(seed)
     u = rng.uniform
-    for _ in range(128):
+    for _ in range(512):
         offsets = np.array([u(-29, 31), u(-46, 46), 0.12])
         yaw = rot("z", u(-17.6, 18.65))
-        if key != "cabinet":
+        position = offsets + [shift_x, shift_y, 0]
+        if key == "cabinet":
+            near_x = position[0] + yaw[0] @ centre - 0.5 * (abs(yaw[0] @ top.R) @ top.size)
+            if near_x < 416.0:
+                continue
+        elif key in CONNECTORS:
+            lead = loc + np.array(
+                [u(-149.0, -84.0) if pc else u(-124.0, -54.0), u(-87.0, 85.0), 0.0]
+            )
+            lead[2] = d["rest_height"] + 0.041
+            plug = rot("z", u(-61.0, 15.0))
+            # Test the whole sampled cable, including each jacket's radius.
+            path = (lead + points @ plug.T) @ yaw.T
+            if LineString(position[:2] + path[:, :2]).distance(TABLE_MOUNTS) <= radius:
+                continue
+        else:
             break
-        # The tall cabinet reaches the parked wrists. Reject the full layout
-        # if its front edge enters the common six-rig home envelope. Use the
-        # projected half width of the actual top, including its overhang.
-        near_x = shift_x + offsets[0] + yaw[0] @ centre - 0.5 * (abs(yaw[0] @ top.R) @ top.size)
-        if near_x >= 416.0:
+        if clear_hands(position + yaw @ panel, yaw @ panel_rotation, panel_size):
             break
     else:
-        raise ValueError("Could not sample a cabinet clear of the home posture")
+        raise ValueError(f"Could not place {key} clear of the robots at home")
     bodies = {}
 
     def free(name, p, R, mass):
@@ -189,20 +227,8 @@ def placement(kit, key, seed, shift_x, *, contents=False):
         )
 
     if key in CONNECTORS:
-        d = kit.dims
-        pc = key in ("x230", "p52")
-        y = d["port_from_midline"] * (1 if not pc else -1)
-        loc = np.array([-27.0, y * 0.76, d["inlet_height"]])
         free("computer", loc, I, {"p52": 2.45, "x230": 1.475}.get(key, 1.61))
-        lead = loc + np.array([u(-149.0, -84.0) if pc else u(-124.0, -54.0), u(-87.0, 85.0), 0.0])
-        lead[2] = d["rest_height"] + 0.041
-        free("plug", lead, rot("z", u(-61.0, 15.0)), 0.014 if pc else 0.0087)
-        from .power_design import cable_path
-
-        points = cable_path(kit)
-        knots = np.linspace(0, len(points) - 1, 20, dtype=int)
-        radius = d["cord_radius"]
-        points = points[knots]
+        free("plug", lead, plug, 0.014 if pc else 0.0087)
         # The initial slack is authored as a curve. It becomes a chain of
         # freely moving links, and only the first end belongs to the plug.
         for i, (a, b) in enumerate(zip(points, points[1:])):
@@ -351,7 +377,7 @@ def drawing(kit, bodies):
             name=name,
             **frame(row["p"], row["R"]),
         )
-        if not "parent" in row:
+        if "parent" not in row:
             ELEMENT(obj, "freejoint", name="free/" + name)
         elif row["joint"]:
             ELEMENT(obj, "joint", name="joint/" + name, **row["joint"])

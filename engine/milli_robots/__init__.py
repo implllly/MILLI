@@ -5,7 +5,6 @@ from hashlib import sha256
 from importlib import import_module
 import json
 import math
-import os
 from pathlib import Path
 import re
 from types import MappingProxyType
@@ -52,7 +51,7 @@ def _vector(values, n):
 
 # The single-arm connector fixtures have calibrated mounts for these models.
 # This bounds what a manifest can claim. Task builders never use this table.
-_MENAGERIE = {"piper": "agilex_piper", "l5": "arx_l5", "panda": "franka_emika_panda"}
+_SINGLE_MOUNTS = {"piper", "l5", "panda"}
 
 
 def _read(path):
@@ -83,8 +82,14 @@ def _read(path):
     options = data.pop("options", {})
     if data or not isinstance(options, dict):
         raise ValueError(f"invalid robot options or unknown fields {tuple(data)}")
+    if enabled and "assembly" in options:
+        if options["assembly"] != "robot.h5" or not (path.parent/"robot.h5").is_file():
+            raise ValueError("missing registered robot.h5")
+        _vector(options["home"], n)
+        if type(options.get("coupled", True)) is not bool:
+            raise ValueError("invalid gripper coupling")
     if enabled and industrial and key != "ac":
-        if key not in _MENAGERIE or len(standby) != 1 or not set(industrial) <= {1, 2, 3, 9}:
+        if key not in _SINGLE_MOUNTS or len(standby) != 1 or not set(industrial) <= {1, 2, 3, 9}:
             raise ValueError(f"no calibrated industrial mount for {key} on {industrial}")
     if enabled and not (path.parent/"adapter.py").is_file():
         if not (path.parent/"model.xml").is_file():
@@ -136,16 +141,12 @@ def _model_files(robot):
     """Use stable logical names, independent of checkout and asset locations."""
     here = Path(__file__).resolve().parent
     engine = here.parent
-    source = robot.options.get("source")
     for path in here.glob("*.py"):
-        if path.name != "menagerie.py" or source in _MENAGERIE:
-            yield "shared/" + path.name, path
+        yield "shared/" + path.name, path
     roots = {"model": robot.folder}
-    if source in _MENAGERIE:
-        parent = Path(os.environ.get("MENAGERIE", engine/"references/menagerie"))
-        roots["menagerie"] = parent / _MENAGERIE[source]
-        for name in ("bench/robots.py", "bench/mounted.py", "bench/wrist_calibration.json"):
-            yield name, engine / name
+    if robot.key in _SINGLE_MOUNTS and robot.industrial:
+        # The connector stations use the source gripper dimensions for IK.
+        yield "bench/robots.py", engine / "bench/robots.py"
     if robot.key == "ac" or robot.options.get("intrinsics") == "ac":
         roots["ac"] = engine / "workbench/precisioncell/data"
     for prefix, root in roots.items():
@@ -164,8 +165,7 @@ def _model_files(robot):
 def robot_digest(key):
     """Bind a plan to the active manifest, rig, controls and source assets.
 
-    This requires no simulator imports or model downloads. Optional vendor
-    archives are pinned and verified by their checked-in model factory.
+    This requires no simulator imports or model downloads.
     """
     robot = resolve(key)
     spec = dict(vars(robot), options=dict(robot.options))

@@ -53,6 +53,15 @@
       ]
     ],
     "lift_axis": 0,
-    "optional": true
+    "assembly": "robot.h5",
+    "home": [
+      0.0,
+      -0.2,
+      0.6,
+      -1.85,
+      -0.1,
+      0.0,
+      0.0
+    ]
   }
 }

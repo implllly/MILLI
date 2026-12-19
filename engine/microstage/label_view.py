@@ -8,8 +8,8 @@ class LabelSensors(Sensors):
         self.site=False;self.s=SimpleNamespace(cameras=cams)
         assert set(cams)=={'head','left_wrist','right_wrist'}
         assert all(m.body(m.camera(k).bodyid.item()).name==v['parent']for k,v in cams.items())
-        bodies=[dict(type='robot',body=m.body(m.geom_bodyid[i]).name,link=m.mesh(m.geom_dataid[i]).name)for i in range(m.ngeom)
-               if m.geom_group[i]==2 and m.geom_dataid[i]>=0 and m.geom_type[i]==7]
+        from robot_views import ac_shapes
+        bodies = ac_shapes(m, self.dd)
         self.names=sorted({m.body(i).name for i in range(1,m.nbody)})
         self.order=0;self.plug=[[1.,0.,0.,0.],[0.,1.,0.,0.],[0.,0.,1.,0.],[0.,0.,0.,1.]]
         self.spec=dict(scene='usb',shapes=bodies,items={},variation=0,dim=False,width=w,spp=spp,threads=threads,

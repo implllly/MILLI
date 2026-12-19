@@ -3,6 +3,44 @@ AC_VIEWS = ("head", "left_wrist", "right_wrist")
 HANDS = ("auto", "left", "right")
 
 
+def ac_camera_geom(name):
+    """Camera assembly geoms are named separately from the AC-One links and pads."""
+    return name.startswith(("head_", "left_", "right_")) and name.endswith(("_visual", "_collision"))
+
+
+def ac_shapes(model, folder):
+    """Send link-local AC-One meshes in mm to the industrial Cycles workers."""
+    import mujoco as mj
+    import numpy as np
+    from scipy.spatial.transform import Rotation
+
+    shapes = []
+    arrays = {}
+    for i in np.flatnonzero((model.geom_group == 2) & (model.geom_type == mj.mjtGeom.mjGEOM_MESH)):
+        geom = model.geom(i)
+        j = model.geom_dataid[i]
+        source = model.mesh(j).name
+        name = source.removeprefix("hi_")
+        row = dict(type="robot", body=model.body(model.geom_bodyid[i]).name, link=name)
+        # Original recordings use simplified meshes with separate full-resolution CAD.
+        # The assembly already contains full-resolution links and camera hardware.
+        camera = ac_camera_geom(geom.name)
+        if source.startswith("hi_") or camera:
+            v = model.mesh_vertadr[j]
+            f = model.mesh_faceadr[j]
+            vertices = model.mesh_vert[v:v + model.mesh_vertnum[j]]
+            rotation = Rotation.from_quat(np.roll(geom.quat, -1)).as_matrix()
+            arrays[f"v{i}"] = ((vertices @ rotation.T + geom.pos) * 1000).astype(np.float32)
+            arrays[f"f{i}"] = model.mesh_face[f:f + model.mesh_facenum[j]]
+            row["geometry"] = int(i)
+            if camera:
+                row["rgb"] = geom.rgba[:3].tolist()
+        shapes.append(row)
+    if arrays:
+        np.savez(folder / "ac_meshes.npz", **arrays)
+    return shapes
+
+
 def complete_parked_left(root, assets):
     """Attach the original optical frame to a one-chain AC-One XML tree."""
     from xml.etree import ElementTree as ET

@@ -8,8 +8,10 @@ import math
 
 import mujoco as mj
 import numpy as np
+from shapely import MultiPoint
 
 from .canopy import AREA, INTERNODE, LENGTH, ORGANS, WIDTH, surfaces, vines
+from .mounts import RISERS, RISER_HEIGHT
 from .parts import add, body, box, inertia
 from .plant_pot import SOIL_Z, pot
 from .roster import FIXED, HANDS, PART, yaw
@@ -25,6 +27,22 @@ YELLOW = (0.79, 0.447, 0.023)
 # come from ray tests through the rest of the plant (see check_yellow_leaf).
 # Keep the same plant dimensions and collision surfaces for every view.
 PATTERNS = ((0, -28, 21), (15, -43, -23), (17, -42, -26), (21, 16, 37))
+
+
+def _clear_risers(leaves, xy, azimuth):
+    # Only the trailing blade tips descend to the base plates. Use the
+    # same rows and thickness as the convex contact patches below.
+    rotation = yaw(azimuth)[:2, :2]
+    for start, petiole, grid in leaves:
+        origin = start + petiole
+        if SOIL_Z + origin[2] + grid[:, :, 2].min() - 0.34 > RISER_HEIGHT:
+            continue
+        for row in range(0, 24, 6):
+            strip = grid[row : row + 7 : 2, ::3].reshape(-1, 3) + origin
+            if SOIL_Z + strip[:, 2].min() - 0.34 <= RISER_HEIGHT:
+                if RISERS.intersects(MultiPoint(xy + strip[:, :2] @ rotation.T).convex_hull):
+                    return False
+    return True
 
 
 def _bend(node, key, axis, k, d, m):
@@ -58,16 +76,22 @@ class YellowLeaf:
         # view, preserving the span of lateral and depth variation.
         low, high = {17: (442.0, 481.0), 21: (382.0, 439.0)}.get(self.pattern, (424.0, 481.0))
         radius = 54.0 if self.pattern in (15, 17) else 79.0
-        self.xy = rng.uniform((low, -radius), (high, radius))
-        offset = math.radians(rng.uniform(lo, hi))
-        self.side = 1 if rng.random() < 0.5 else -1
-        start, petiole, _ = surfaces(self.side, self.pattern)[0]
-        xy = start + petiole
-        self.azimuth = float(
-            math.atan2(12.0 - self.xy[1], 92.0 - self.xy[0])
-            - math.atan2(xy[1], xy[0])
-            + self.side * offset
-        )
+        for _ in range(128):
+            self.xy = rng.uniform((low, -radius), (high, radius))
+            offset = math.radians(rng.uniform(lo, hi))
+            self.side = 1 if rng.random() < 0.5 else -1
+            leaves = surfaces(self.side, self.pattern)
+            start, petiole, _ = leaves[0]
+            xy = start + petiole
+            self.azimuth = float(
+                math.atan2(12.0 - self.xy[1], 92.0 - self.xy[0])
+                - math.atan2(xy[1], xy[0])
+                + self.side * offset
+            )
+            if _clear_risers(leaves, self.xy, self.azimuth):
+                break
+        else:
+            raise ValueError("Could not place the trailing leaves clear of the base plates")
         self.layout = dict(
             site="balcony-floor",
             pot_xy_mm=self.xy.tolist(),

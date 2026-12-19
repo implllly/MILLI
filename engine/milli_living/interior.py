@@ -1,5 +1,4 @@
 """Shared finishes, registered robot meshes and daylight studio."""
-import math
 from artkit import *
 
 
@@ -39,6 +38,19 @@ def palette():
     paint("pulp", "BEAD92", .72, grain=.022, scale=.32)
 
 
+def _hardware_finish(name, rgb):
+    # Preserve the model's finish on the separate lens, bezel, shell and support meshes.
+    glass = any(token in name for token in ("_lens", "_window", "_bezel"))
+    tone = "".join(f"{c:02X}" for c in np.rint(np.clip(rgb, 0, 1)*255).astype(int))
+    key = ("optical-" if glass else "housing-")+tone
+    if key not in MATS:
+        if glass:
+            paint(key, tone, .12, .35, coat=.85)
+        else:
+            paint(key, tone, .38, .31, grain=.006, scale=.38)
+    return key
+
+
 def attach_robot(cfg, folder):
     k = cfg["platform"]
     with np.load(folder/"geometry.npz", allow_pickle=False) as data:
@@ -57,6 +69,8 @@ def attach_robot(cfg, folder):
             bright = rgb.mean()
             if scan:
                 key = "oxide"
+            elif g.get("name", "").endswith("_visual"):
+                key = _hardware_finish(g["name"], rgb)
             elif "finger" in label or label.startswith(("left_link7", "left_link8", "mv_arm")):
                 key = "jaw"
             elif k == "ac":
@@ -78,8 +92,12 @@ def attach_robot(cfg, folder):
                 calibrated = a*((tint+.055)/1.055)**2.4+(1.-a)*np.asarray(RGB[key])
                 attr = ob.data.color_attributes.new(name="Registered", type="FLOAT_COLOR", domain="POINT")
                 attr.data.foreach_set("color", np.column_stack((calibrated, np.ones(len(v)))).astype("f").ravel())
-    # Hardware for the simulated stand. The dual AC-One and Marvin already
-    # include their own head and mounting geometry.
+    # Older frozen Cycles scenes predate named geoms and have no stand meshes.
+    if not any("name" in g for g in cfg["geometry"]):
+        _legacy_stand(k)
+
+
+def _legacy_stand(k):
     if k == "dual_piper":
         slab(None, "cast", (6, 0, 216), (30, 34, 430), 3., 1.)
         slab(None, "cast", (17, 0, 456), (24, 90, 31), 4., 1.)

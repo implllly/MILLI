@@ -53,7 +53,8 @@ class Rack(RayEyes):
  def __init__(self,w,spp,threads,m=m,cams=CAMERAS,extra=None):
   self.width=w;self.temp=tempfile.TemporaryDirectory(prefix="ethernet-");self.dd=Path(self.temp.name)
   self.site=False;self.s=SimpleNamespace(cameras=cams)
-  bodies=[dict(type='robot',body=m.body(m.geom_bodyid[i]).name,link=m.mesh(m.geom_dataid[i]).name) for i in range(m.ngeom)if m.geom_group[i]==2 and m.geom_type[i]==mj.mjtGeom.mjGEOM_MESH]
+  from robot_views import ac_shapes
+  bodies = ac_shapes(m, self.dd)
   self.names=sorted({q['body']for q in bodies});self.order=0
   self.spec=dict(scene='usb',shapes=bodies,items={},variation=0,dim=False,width=w,spp=spp,threads=threads,
     light=.92,warm=.018,A=A,C=C.tolist(),P=P.tolist())

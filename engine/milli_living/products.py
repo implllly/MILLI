@@ -136,10 +136,10 @@ class Product:
             lid.p = pivot + T @ (lid.p - pivot)
             lid.R = T @ lid.R
             kit.dims["arm_screen_open_deg"] = 72 if name != "mac-mag" else 19
-        bodies = placement(kit, name, seed, SHIFTS[name][0], contents=k.endswith("-stocked"))
+        dx, dy, theta = SHIFTS[name]
+        bodies = placement(kit, name, seed, dx, shift_y=dy, contents=k.endswith("-stocked"))
         if k == "jotter":
             del bodies["spent"]
-        dx, dy, theta = SHIFTS[name]
         R = rot("z", theta)
         for v in bodies.values():
             if "parent" not in v:

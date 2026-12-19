@@ -27,6 +27,8 @@
 
 [All 33 tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
 
+This checkout includes [all six robot models](engine/milli_robots/models/) with camera housings and collision geometry. MILLI loads each model from `engine/milli_robots/models/<id>/robot.h5`. [View the cameras and collision shapes (PDF)](docs/robot-cameras.pdf) · [HDF5 guide (Chinese)](engine/milli_robots/ASSETS.zh-CN.md)
+
 ## Unified MILLI evaluation
 
 [One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. MILLI Evaluation Protocol v2 derives strict success from the applicable physical checks. It reports five task-balanced capability rates and a score out of 100 when all five are covered with complete evidence and full budgets.
@@ -49,7 +51,7 @@ Inspect attraction, spring contact and hinge torque. The 2 kHz log is reproducib
 
 ## Quick start · Industrial tasks
 
-Install [uv](https://docs.astral.sh/uv/), extract the v1.3.0 ZIP for your platform into a writable folder and run the commands there. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
+For the six HDF5 models, install from this checkout. The v1.3.0 ZIPs below use the original assets. Install [uv](https://docs.astral.sh/uv/) and run the commands from a writable project folder. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
 
 ### Linux and macOS
 

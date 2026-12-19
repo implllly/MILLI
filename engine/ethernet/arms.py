@@ -15,6 +15,20 @@ from .mechanics import *
 from bench.robots import REGISTRY,Kinematics
 ROOT=Path('workbench/precisioncell/data').resolve()
 ARMS=['ac','l5','piper','panda']
+BASE = {'panda': (-103., -50., 0.), 'l5': (5., -60., 5.), 'piper': (32., -72., 45.)}
+
+
+def mount_plate(arm):
+    """Single-arm bench support, millimetres. The mat starts at X=112."""
+    x, y, z = BASE[arm]
+    # PiPER's 42 mm riser is part of the robot. Both posts land on the
+    # same plate as the arm, beyond the rear edge of the old square plate.
+    riser, post_edge = {'piper': (42., 140.), 'l5': (0., 170.)}[arm]
+    low = np.array([x - 84.5, y - 84.5, 0.])
+    high = np.array([min(x + 84.5, 111.5), y + post_edge, z - riser])
+    return 'base_mount', ((low + high) / 2).tolist(), (high - low).tolist()
+
+
 A=np.deg2rad(-50)
 H=R.from_euler('z',A).as_matrix()
 U,V,Z=H.T
@@ -43,7 +57,7 @@ def make_root(k,dt,base=None,side="right"):
         spec=replace(REGISTRY[k],bias=0.) if k=='panda' else REGISTRY[k]
         home=np.array(chain.home)
         if base is None:
-            base={'panda':(-103,-50,0),'l5':(5,-60,5),'piper':(32,-72,45)}[k]
+            base=BASE[k]
         root.find('./worldbody/body').set('pos',fmt(mm(base)))
     root.find("option").set("timestep",str(dt))
     return root,spec,home

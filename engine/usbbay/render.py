@@ -131,27 +131,7 @@ for n,p,target,power,sx,sy,c in [
     light(n,p,target,power*cfg['light'],sx,sy,[u*v for u,v in zip(c,(1+t,1,1-t))])
 desk()
 
-def assemble():
-    originals=src.parents[1]/'assets'/'acone'/'meshes'
-    root=Path(os.environ.get('PRECISIONCELL_ROBOT_MESHES',originals if originals.is_dir() else data/'native'))
-    pieces=set();matrices=[]
-    for g in cfg['shapes']:
-        parent=g['body'];typ=g['type'];item=cfg['items'].get(parent,{})
-        if typ=='robot':
-            nm=g['link'];f=nm+'.STL'
-            # Native millimetre conversion. Use the installed original meshes where available.
-            path=root/f if (root/f).is_file() else data/f
-            b.ops.wm.stl_import(filepath=str(path.resolve()),global_scale=1000.)
-            o=b.context.object
-            bake_scale(o)
-            is_finger=nm in ('right_link17','right_link18','left_link7','left_link8')
-            k=jaw if is_finger else pale if nm in ('base_white','right_link13','left_link3')else base
-            apply(o,k)
-            if is_finger:bevel(o,.026,2)
-            link(o,parent,Matrix.Identity(4))
-            continue
-assemble()
-from ray_site import setup
+from ray_site import setup, near_clip_mm
 setup(globals())
 from electronics import collect,flex
 collect(globals())
@@ -173,8 +153,7 @@ def render(x):
     if 'arm'in cfg:replay_model.update(x)
     flex(x)
     cam.matrix_world=Matrix(x['mount'])
-    # The URDF includes the front window of the head sensor itself, 0.21–4.4 mm from its optical centre.
-    optics.clip_start=6. if x['camera']=='head' else (5. if cfg.get('carrier')=='l5' else 1.)
+    optics.clip_start = near_clip_mm(x['camera'], cfg.get('carrier'))
     ww,hh=x.get('reference',(640,480))
     s.render.resolution_y=round(W*hh/ww)
     fx,fy,cx,cy=x['K']

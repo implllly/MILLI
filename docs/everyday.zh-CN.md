@@ -12,7 +12,7 @@
 
 ## 先跑一个任务
 
-使用包含 `tools/life.py` 的[当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip)或 [v1.3.0 发行包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0)。v1.2.0 安装包没有这些命令。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
+使用当前源码可直接加载[六款 HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。[v1.3.0 发行包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) 也支持生活任务命令，使用该版原有的机器人资产。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
 
 **Linux 或 macOS**　按[平台指南](platforms.zh-CN.md)准备编译器。
 
@@ -77,8 +77,8 @@ bash milli life audit runs/miss
 
 **双臂 PiPER**　按列依次是头部、左腕、右腕。上排是复位时的实际观测，下排按保存的 4.78 秒仿真状态重绘。打开预览页后切换「待机」与「操作中」，就能对照同一腕摄在两个时刻的视野和遮挡。
 
-- AC-One 采用已有的 `dual.xml` 与 `dual.json`。PiPER 使用 RoboTwin 的手腕安装位与 67° 垂直视场。Panda 在原光心加固定 −26° 支架与 64° 镜头，L5 腕摄采用原生内参的居中裁剪。
-- `tianji` 仅在选中时下载[厂商夹爪版模型](https://docs.gentorobotics.ai/resources/downloads/)，校验 [SHA-256](../engine/milli_living/marvin.py) 后写入 `~/.cache/milli`。离线运行可将 `MILLI_TIANJI_ZIP` 指向同版本原始 ZIP 的绝对路径。相机中心以 CAD 外壳为参考，头部垂直视场 55°，两腕固定偏转 18°，垂直视场 77°。部分外围件惯量、相机参数和驱动增益为仿真假设。
+- 每份 `robot.h5` 都包含相机外壳和对应的碰撞体。AC-One 两腕安装 D405。单臂和双臂 PiPER 均采用 RoboTwin 的腕部安装位，垂直视场为 67°。Panda 使用固定 −26° 支架，垂直视场为 64°。L5 腕部画面按原生内参居中裁剪。
+- [天机模型](../engine/milli_robots/models/tianji/robot.h5)随源码提供，安装后可离线运行。相机中心以 CAD 外壳为参考，头部垂直视场 55°，两腕相机的光轴固定偏转 18°，垂直视场 77°。部分外围件惯量、相机参数和驱动增益为仿真假设。
 - `env.interface().calibration["cameras"]` 给出图像宽高、`fx fy cx cy`、安装连杆及相机相对连杆的位姿。相机坐标为 X 向右、Y 向上、−Z 向前。安装参数不等于对应实机标定。
 
 ## 接入评测
@@ -124,10 +124,10 @@ bash milli life replay runs/lens runs/wrist.png --view wrist --frame 180
 
 ## 证据与边界
 
-[逐项 JSON](media/everyday/evidence.json) 来自 MuJoCo 3.16.0、Linux x86-64、种子 4。36 个已知位姿参考动作中 30 个完成，其余 6 个保留原判决。AC-One 的 6 个独立反例全部被拒绝。每个组合仅一次，无法据此估计策略成功率。该次物理检查未渲染，`images_checked` 为 `false`。预览页另有 90 张独立渲染的机载首帧和 90 张操作中画面。后一组按记录的物理状态在回合结束后重绘，使用与首帧相同的机载相机和渲染流程。各组 JSON 包含相机参数和文件校验值。
+[历史试验记录](media/everyday/evidence.json)来自 MuJoCo 3.16.0、Linux x86-64、种子 4。36 个已知位姿参考动作中 30 个完成，其余 6 个保留原判决。AC-One 的 6 个独立反例全部被拒绝。每个组合仅一次，无法据此估计策略成功率。该次物理检查未渲染，`images_checked` 为 `false`。预览页另有 90 张独立渲染的机载首帧和 90 张操作中画面。后一组按记录的物理状态在回合结束后重绘，使用与首帧相同的机载相机和渲染流程。各组 JSON 包含相机参数和文件校验值。
 
 ```bash
-bash milli python tools/check_life.py --include-tianji --examples --output runs-check.json
+bash milli python tools/check_life.py --examples --output runs-check.json
 ```
 
 加入 `--images runs/reset` 可另查图像传感器。工程验证没有训练策略。视觉与回放共享场景、材质和物体变换。碰撞使用独立简化形状。镜头是通用卡口，耳机没有电路，活页采用分段铰接，订书钉按一整排模拟，拉链在平放约束下运动，滤网只验证安装。布料、线缝与内部纹理不能用于推断完整材料形变、耐久性或实机性能。见[资产与许可](../THIRD_PARTY.md)。

@@ -1,6 +1,7 @@
-"""Open trusted MILLI camera-assembly HDF5 assets with MuJoCo 3.16.0, h5py and numpy.
-Examples: python check.py ac.h5 panda.h5 --check
-          python check.py l5.h5 --render ./views
+"""Check the registered robots against their HDF5 snapshots.
+
+Run python -m tools.check_robot_assets --check --render views
+or python -m tools.check_robot_assets ac panda --report checks.json.
 """
 
 import argparse
@@ -12,6 +13,9 @@ from pathlib import Path
 import h5py
 import mujoco as mj
 import numpy as np
+
+from engine.milli_robots import available, resolve
+from engine.milli_robots import motion, rig
 
 
 def read(path):
@@ -32,12 +36,27 @@ def read(path):
     return m, d
 
 
-def check(path, m, d):
+def check(robot, path, m, d):
     """Probe every camera contact geom in a separate copy. Sample jaw clearance explicitly, even for pairs filtered by the simulator."""
     baseline = int(d.ncon)
+    snapshot, initial = read(path)
+    np.testing.assert_allclose(initial.qpos, d.qpos, atol=1e-10)
+    for field in (
+        "cam_pos",
+        "cam_quat",
+        "cam_fovy",
+        "geom_group",
+        "geom_contype",
+        "geom_conaffinity",
+        "body_mass",
+        "body_inertia",
+        "jnt_range",
+    ):
+        np.testing.assert_allclose(
+            getattr(m, field), getattr(snapshot, field), atol=1e-10
+        )
+    del initial, snapshot
     with h5py.File(path) as f:
-        root = ET.fromstring(f["source/model.xml"].asstr()[()])
-        assets = {k: g[:].tobytes() for k, g in f["source/assets"].items()}
         cams = {}
         for key, g in f["cameras"].items():
             i = m.cam(key).id
@@ -65,6 +84,7 @@ def check(path, m, d):
             for key, a in f["arms"].items()
         }
         digest = f.attrs["model_sha256"]
+    root, assets, _, _ = rig.base(robot)
     b = ET.SubElement(root.find("worldbody"), "body", name="check_object", pos="0 0 5")
     ET.SubElement(b, "freejoint", name="check_object")
     ET.SubElement(
@@ -148,7 +168,7 @@ def check(path, m, d):
             item["min_mm"] > 0.0 for item in scan.values() if isinstance(item, dict)
         ), scan
     return dict(
-        file=path.name,
+        robot=robot,
         model_sha256=digest,
         cameras=cams,
         standby_contacts=baseline,
@@ -158,7 +178,7 @@ def check(path, m, d):
     )
 
 
-def render(path, m, d, directory):
+def render(robot, m, d, directory):
     from PIL import Image
 
     directory.mkdir(parents=True, exist_ok=True)
@@ -171,7 +191,7 @@ def render(path, m, d, directory):
             rd.update_scene(d, camera=name, scene_option=opt)
             pixels = rd.render()
             assert pixels.std() > 0.01
-            Image.fromarray(pixels).save(directory / (path.stem + "-" + name + ".png"))
+            Image.fromarray(pixels).save(directory / (robot + "-" + name + ".png"))
         # Frame all visible parts for a whole-body inspection.
         visible = m.geom_group == 2
         R = d.geom_xmat[visible].reshape(-1, 3, 3)
@@ -186,7 +206,7 @@ def render(path, m, d, directory):
         cam.azimuth = 160 if m.ncam == 3 else 225
         cam.distance = 1.65 * max(hi - lo)
         rd.update_scene(d, camera=cam, scene_option=opt)
-        Image.fromarray(rd.render()).save(directory / (path.stem + "-full.png"))
+        Image.fromarray(rd.render()).save(directory / (robot + "-full.png"))
         # Hide the visible case at each mount, then show the actual collision surfaces.
         # These settings affect only the in-memory diagnostic image.
         opt.geomgroup[3] = 1
@@ -213,9 +233,7 @@ def render(path, m, d, directory):
                     m.geom_matid[i] = -1
                     m.geom_rgba[i, 3] = 0
             rd.update_scene(d, camera=cam, scene_option=opt)
-            Image.fromarray(rd.render()).save(
-                directory / (path.stem + "-collision.png")
-            )
+            Image.fromarray(rd.render()).save(directory / (robot + "-collision.png"))
         finally:
             m.geom_rgba[:] = rgba
             m.geom_matid[:] = mat
@@ -223,19 +241,25 @@ def render(path, m, d, directory):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("files", type=Path, nargs="*")
+    ap.add_argument(
+        "robots", nargs="*", help="Registered robot IDs (default: all assemblies)"
+    )
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--report", type=Path)
     ap.add_argument("--render", type=Path)
     a = ap.parse_args()
     reports = []
-    for path in a.files or sorted(Path(__file__).resolve().parent.glob("*.h5")):
-        m, d = read(path)
-        print(path.name, m.ncam, "cameras, standby contacts", d.ncon, flush=True)
+    for key in a.robots or [k for k in available() if "assembly" in resolve(k).options]:
+        robot = resolve(key)
+        path = robot.folder / robot.options["assembly"]
+        m, chains, _ = rig.compile_model(key)
+        d = mj.MjData(m)
+        motion.standby(m, d, key, [motion.Arm(m, chain) for chain in chains])
+        print(key, m.ncam, "cameras, standby contacts", d.ncon, flush=True)
         if a.render:
-            render(path, m, d, a.render)
+            render(key, m, d, a.render)
         if a.check or a.report:
-            run = check(path, m, d)
+            run = check(key, path, m, d)
             reports.append(run)
             print(
                 "Probe tests passed:",

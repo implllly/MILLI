@@ -185,7 +185,7 @@ def main():
     p.add_argument("--arm", action="append", help="One platform. Repeat to select more.")
     p.add_argument("--include-expansion", action="store_true",
                    help="Also check the opt-in tasks (reference examples remain limited to the six)")
-    p.add_argument("--include-tianji", action="store_true", help="Include the optional vendor model")
+    p.add_argument("--include-tianji", action="store_true", help="Include Tianji (already enabled by default)")
     p.add_argument("--seed", type=int, default=4)
     p.add_argument("--examples", action="store_true", help="Execute one reference and AC-One negatives")
     p.add_argument("--images", type=Path, help="Render and validate the mounted reset images")

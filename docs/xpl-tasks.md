@@ -10,14 +10,14 @@ bash milli xpl tasks --domain industrial --env_cfg_type milli_single6
 bash milli xpl tasks --tasks 4,life/lens,ffc
 ```
 
-任务表来自 MILLI 原生评分注册表、工业工位和生活场景。当前有 33 个工业任务、30 个生活任务，合计 225 种任务和机器人组合。每条记录含中英文名称、原生 ID、评分维度、时间上限和机器人对应的 `env_cfg_type`。查看 `compatible_robots` 可确认当前模型能控制哪些机器人。目录中的兼容性表示控制接口匹配，模型权重、训练数据和外部资产需另备。
+任务表来自 MILLI 原生评分注册表、工业工位和生活场景。当前有 33 个工业任务、30 个生活任务，合计 225 种任务和机器人组合。每条记录含中英文名称、原生 ID、评分维度、时间上限和机器人对应的 `env_cfg_type`。查看 `compatible_robots` 可确认当前模型能控制哪些机器人。目录中的兼容性表示控制接口匹配。MILLI 源码包含六款机器人资产，策略权重和训练数据需另备。
 
 | `env_cfg_type` | 工业任务 | 生活任务 | 默认机器人 |
 | --- | ---: | ---: | --- |
 | `milli_single6` | 9 | 30 | 工业 AC-One 单臂，生活 PiPER |
 | `milli_single7` | 4 | 30 | Panda |
 | `milli_dual6` | 24 | 30 | AC-One 双臂 |
-| `milli_dual7` | 0 | 30 | Tianji，需[厂商资源](everyday.md#robots-and-cameras) |
+| `milli_dual7` | 0 | 30 | [天机 Marvin Pro](everyday.zh-CN.md#机器人与相机) |
 
 `--tasks all` 选择当前配置兼容的所有任务，每项取一个机器人。`--arm` 可固定机器人，`--domain industrial` 或 `--domain everyday` 可缩小范围。指定任务列表时若有任一任务与配置不兼容，计划会报错。要在 AC-One 上覆盖全部 63 项，分别用单臂和双臂配置生成计划。
 

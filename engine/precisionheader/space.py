@@ -5,6 +5,7 @@ import numpy as np
 import mujoco as mj
 from throughhole.model import TOOL, HOUSE, BUSH, PADS, TOP, LAND, R3
 from openports.audit import Guard
+from robot_views import ac_camera_geom
 from workpose.kinematics import SIDES, extension
 from openports.sensors import built_in as camera, sight
 
@@ -33,7 +34,9 @@ class Space(Guard):
             prefix = SIDES[s.side] + '_link'
             other = [i for i in carriers if not m.body(m.geom_bodyid[i]).name.startswith(prefix)]
             carriers = [i for i in carriers if i not in other]
-            assert len(carriers) == len(other) == 16
+            assert len(carriers) == len(other)
+            for arm in (carriers, other):
+                assert sum(not ac_camera_geom(m.geom(i).name) for i in arm) == 16
         fingers = [i for i in carriers if m.geom_bodyid[i] in s.finger_ids]
         links = [i for i in carriers if i not in fingers]
         assert len(links) >= 4 and len(fingers) >= 2

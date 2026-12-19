@@ -2,6 +2,7 @@
 All geoms are SI, TCP assembly helpers and exported traces use mm.
 """
 from .arms import *
+from engine.milli_robots.rig import FIXED
 from dataclasses import dataclass
 from .spec import DEFAULT
 import time
@@ -47,7 +48,9 @@ class Setup:
 def guard_robot(k,doc,spec):
     if k!='ac':
         for i,g in enumerate(doc.findall('.//worldbody//geom')):
-            if g.get('class','').startswith(('collision','fingertip_pad_collision')):
+            if g.get('group') == '3' and g.get('contype') == str(FIXED):
+                g.attrib.update(contype=str(FIX), conaffinity=str(MASK))
+            elif g.get('group') == '3' or g.get('class','').startswith(('collision','fingertip_pad_collision')):
                 g.attrib.update(contype=str(FINGER|1024),conaffinity=str(JACK|PLUG|BLADE|TAB|CORD|FIX|NEAR|1024))
                 if g.get('name')is None:g.set('name','robot_guard_%03d'%i)
 def surroundings(a,c):
@@ -88,6 +91,10 @@ def surroundings(a,c):
         for side in (-1,1):
             block('cradle_%d_%d'%(j,side),[x,(b+1.56)*side,z+1.17],[5.4 if j==0 or c.cord else 3.,3.12,2.62],p=feed)
     a.box(a.w,'table',(-600,-750,-25),(1050,750,0),FIX,MASK,.45)
+    if c.k in ('piper', 'l5'):
+        name, center, size = mount_plate(c.k)
+        half = np.asarray(size) / 2
+        a.box(a.w, name, center - half, center + half, FIX, MASK, .45)
 
 class Cell:
  def __init__(self,setup=Setup(),spec=DEFAULT):

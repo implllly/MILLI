@@ -51,6 +51,16 @@
         7.8
       ]
     ],
-    "intrinsics": "ac"
+    "intrinsics": "ac",
+    "assembly": "robot.h5",
+    "home": [
+      0.0,
+      1.8,
+      1.25,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "coupled": false
   }
 }

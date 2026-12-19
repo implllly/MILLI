@@ -9,6 +9,7 @@ from precision.cell import HEAD,LENGTH
 from precision.thread import PITCH
 from precision.half import Half
 from precision.arm import KP,KV
+from robot_views import ac_camera_geom
 from front_confirm import initialize
 from front_layout import fixture,CFG
 from collections import defaultdict
@@ -52,8 +53,14 @@ def new_cell(z):
     for j in range(nc.ngeom):assert m.geom(j).name==nc.geom(j).name
     for name in ('geom_solref','geom_solimp','geom_condim'):
         getattr(m,name)[:nc.ngeom]=getattr(nc,name)
-    assert z['friction'].shape==nc.geom_friction.shape
-    m.geom_friction[:nc.ngeom]=z['friction']
+    # Archived H177 starts predate the camera assemblies. Map only the original
+    # rows so the newly inserted camera geoms retain their own contact material.
+    rows = np.arange(nc.ngeom)
+    if z['friction'].shape != nc.geom_friction.shape:
+        rows = [i for i in rows if not ac_camera_geom(nc.geom(i).name)]
+    if z['friction'].shape != (len(rows), 3):
+        raise ValueError("unrecognized H177 friction table")
+    m.geom_friction[rows] = z['friction']
     for name in ('geom_pos','geom_quat','geom_solref','geom_solimp','geom_condim','geom_size','geom_type'):
         np.testing.assert_allclose(getattr(m,name)[:nc.ngeom],getattr(nc,name),atol=1.e-11,rtol=0.)
     for name in ('body_mass','body_inertia','body_ipos','body_iquat'):

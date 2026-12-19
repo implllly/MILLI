@@ -5,6 +5,7 @@ def attach(G,hw):
     global wire
     wire=None
     assets=np.load(folder/'shape.npz')
+    cfg = G['cfg']
     arm=cfg['arm'];coats={}
     def exterior(g):
         key=g['mat']+str(g['rgba'])
@@ -87,7 +88,9 @@ def attach(G,hw):
     if arm!='ac':
         x,y,z=np.array(cfg['base'])*1000.
         if z>0:
-            hw.box(hw.I,'Interface plate',(x,y,z*.5),(169.,169.,z),plate,.79)
+            center, size = cfg.get('mount_plate', ((x, y, z * .5), (169., 169., z)))
+            hw.box(hw.I,'Interface plate',center,size,plate,.79)
+            z = size[2]
             for i in [-1,1]:
                 for j in [-1,1]:hw.torx(hw.I,(x+72*i,y+72*j,z+.15),3.,True,.314*j)
     assets.close()

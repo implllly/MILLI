@@ -1,1 +1,1 @@
-from ...menagerie import build
+from ...assembly import build as build

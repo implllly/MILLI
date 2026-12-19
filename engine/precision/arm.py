@@ -1,13 +1,13 @@
 """AC-One assembly for the vertical manipulation benchmark (metres, radians).
 
 The left arm is parked. The right arm retains its URDF mass tensors, six
-driven revolutes and two driven slides. Only pad and finger geometry couples
-to the task. The arm links are unmodified visual meshes. Consequently this
-workcell is for local unobstructed motions, not obstacle avoidance.
+driven revolutes and two driven slides. The fixture couples to the fingertips
+and camera assemblies. The other arm links remain visual only.
 """
 
 from engine.milli_robots.models.ac.adapter import mounted
 from engine.milli_robots.rig import drive_gains
+from robot_views import ac_camera_geom
 from math import acos, atan2, cos, hypot, pi, sin, sqrt
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -61,11 +61,11 @@ def add_arm(root, *, visual=False, fingers="stl"):
     for body in world.iter("body"):
         name = body.get("name")
         for g in body.findall("geom"):
-            if g.get("group") == "2" and visual:
+            camera = ac_camera_geom(g.get("name", ""))
+            if g.get("group") == "2" and (visual or camera):
                 continue
-            # The metrology fixture only collides with the two fingers.
-            if (fingers == "stl" and g.get("group") == "3"
-                    and name in ("right_link17", "right_link18")):
+            fingertip = fingers == "stl" and name in ("right_link17", "right_link18")
+            if g.get("group") == "3" and (camera or fingertip):
                 g.attrib.update(contype="2", conaffinity="1")
             else:
                 body.remove(g)

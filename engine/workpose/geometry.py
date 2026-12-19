@@ -1,15 +1,14 @@
 """Independent clearance audit on the real fixture collision shapes and dual-arm hulls."""
 
-from model_paths import model_path
+from engine.milli_robots.models.ac.adapter import mounted
 from runtime_paths import native_name
+from robot_views import ac_camera_geom
 import ctypes as ct
 import itertools
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from scipy.spatial.transform import Rotation
-
-from usbbay.bimanual import DATA
 
 from .kinematics import SIDES, mj, np
 
@@ -21,34 +20,19 @@ def nums(v):
 def scene(v):
     d = mj.MjData(v)
     mj.mj_forward(v, d)
-    src = DATA / 'dual.xml'
-    xml = ET.parse(src)
+    xml = mounted()
     wr = xml.find('worldbody')
     asset = xml.find('asset')
-    for elem in asset.iter('mesh'):
-        if 'file' in elem.attrib:
-            elem.set('file', model_path((DATA / elem.get('file')).resolve()))
-    for elem in wr.iter('body'):
-        name = elem.get('name')
-        if 'link' in name and name != 'base_link':
-            idx = int(name.split('link')[-1]) % 10
-            if 1 <= idx <= 6:
-                ET.SubElement(
-                    elem,
-                    'geom',
-                    type='mesh',
-                    mesh=name,
-                    name='guard_' + name,
-                    mass='0',
-                    contype='1',
-                    conaffinity='1',
-                )
     ids = np.where((v.body_weldid[v.geom_bodyid] == 0) & ((v.geom_contype | v.geom_conaffinity) > 0))[0]
     pose = []
-    original = {}
+    original = {
+        g.get('name'): g.get('name')
+        for g in wr.findall("body[@name='base_link']/geom[@group='3']")
+        if g.get('name') and g.get('contype') != '0'
+    }
     for k in ids:
         body = v.body(int(v.geom_bodyid[k])).name
-        if body.startswith(('left_link', 'right_link')):
+        if body == 'base_link' or body.startswith(('left_link', 'right_link')):
             continue
         name = 's%d' % k
         original[name] = v.geom(k).name or name
@@ -70,7 +54,7 @@ def scene(v):
             g.set('type', {0: 'plane', 2: 'sphere', 3: 'capsule', 5: 'cylinder', 6: 'box'}[typ])
             g.set('size', nums(v.geom_size[k]))
         pose.append((k, name, x, R))
-    new = mj.MjModel.from_xml_string(ET.tostring(xml.getroot(), encoding='unicode'))
+    new = mj.MjModel.from_xml_string(ET.tostring(xml, encoding='unicode'))
     assert new.nq == 16
     u = mj.MjData(new)
     mj.mj_forward(new, u)
@@ -103,7 +87,7 @@ def joint_groups(v):
             for j in range(v.ngeom)
             if v.body(v.geom_bodyid[j]).name.startswith(SIDES[side] + '_link') and v.geom_contype[j]
         ]
-        assert len(a) == 16, len(a)
+        assert sum(not ac_camera_geom(names[j]) for j in a) == 16, len(a)
         groups[side] = a
     return names, groups
 
@@ -111,15 +95,15 @@ def joint_groups(v):
 def candidates(v, names, groups, side, scene):
     active = groups[side]
     other = groups['R' if side == 'L' else 'L']
-    links = active[:6]
-    jaws = active[6:]
-    assert all(names[j].startswith('guard_') for j in links)
-    # Ignore adjacent links and parts of the same jaw. Include remote links vs the wrist and fingers.
-    body = [int(v.body(v.geom_bodyid[j]).name.split('link')[-1]) % 10 for j in active]
+    # Camera shapes live on link 6. Only links 7 and 8 are jaw segments.
+    segment = {j: int(v.body(v.geom_bodyid[j]).name.split('link')[-1]) % 10 for j in active}
+    links = [j for j in active if segment[j] <= 6]
+    jaws = [j for j in active if segment[j] >= 7]
+    assert len(jaws) == 10 and sum(names[j].startswith('guard_') for j in links) == 6
     selfpairs = [
         (a, b)
         for a, b in itertools.combinations(active, 2)
-        if abs(min(body[active.index(a)], 7) - min(body[active.index(b)], 7)) >= 3
+        if abs(min(segment[a], 7) - min(segment[b], 7)) >= 3
     ]
     fixed = [v.geom(k).id for k in scene]
     return {

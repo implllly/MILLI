@@ -112,6 +112,11 @@ opt = bpy.data.cameras.new("Calibrated sensor")
 opt.sensor_width = 36.
 opt.sensor_fit = "HORIZONTAL"
 opt.clip_end = 6.
+# L5's glass reaches 3.6 mm in front of the optical center. AC's D405 lenses
+# reach 4.17 mm. Clip the cover in its own view without moving the sensor.
+wrist_near = .005 if cfg["platform"] == "l5" else .003
+if cfg["platform"] == "ac" and any(g.get("name") for g in cfg["geometry"]):
+    wrist_near = .005
 cam = put(bpy.data.objects.new("Sensor", opt), None)
 s.camera = cam
 
@@ -142,10 +147,7 @@ def render(req):
     if film and not cfg["film"]:
         raise ValueError("review disabled")
     cam.matrix_world = Matrix.Translation(a["xyz"]) @ Matrix(a["R"]).to_4x4()
-    # The registered L5 optical center is ~3.6 mm behind the CAD front glass.
-    # Match the industrial L5 near plane and leave the lens transform untouched.
-    opt.clip_start = (.006 if a["name"] == "head" else
-                      .005 if cfg["platform"] == "l5" and a["name"] == "wrist" else .003)
+    opt.clip_start = .006 if a["name"] == "head" else .003 if film else wrist_near
     fx, fy, cx, cy = a["K"]
     ratio = fx/fy
     s.render.pixel_aspect_x = max(1., 1./ratio)

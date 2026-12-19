@@ -8,8 +8,8 @@ from dataclasses import replace
 import numpy as np
 import mujoco as mj
 
-from ethernet.arms import Robot, make_root, compile_root
-from engine.milli_robots.rig import onboard_for
+from ethernet.arms import BASE, Robot, make_root, compile_root, mount_plate
+from engine.milli_robots.rig import FIXED, onboard_for
 from ethernet.mechanics import body, mm, node
 from usbbay.components import (
     Build,
@@ -35,8 +35,6 @@ from workpose.design import fixture, Placement, valid_seed
 ARMS = ('l5', 'piper', 'panda')
 LINKS = {key: 'wrist' for key in ARMS}
 USBS = ('usb_c', 'usb_a')
-# Same base datums and optical mounts as the network workstation.
-BASE = {'l5': (5.0, -60.0, 5.0), 'piper': (32.0, -72.0, 45.0), 'panda': (-103.0, -50.0, 0.0)}
 ARM_MASK = BOARD | OTHER | WIRE | LATCH | RIDGE | MALE | LEAF | INSERT | PLASTIC | OUTER | LAND | GROUND
 
 
@@ -71,20 +69,23 @@ def config(name, placement, seed, precision='full'):
 
 def flange(k):
     # Rigid, bolted support below each base, also handed to the renderer.
-    x, y, z = BASE[k]
     if k == 'panda':
         # The larger pedestal extends past the rear edge of the A/C worktop.
-        return [('extension', [-174.5, y, -12.5], [161.0, 306.0, 25.0])]
-    return [('base_mount', [x, y, z / 2.0], [169.0, 169.0, z])]
+        return [('extension', [-174.5, BASE[k][1], -12.5], [161.0, 306.0, 25.0])]
+    return [mount_plate(k)]
 
 
 def carrier(k, dt):
     doc, spec, home = make_root(k, dt, base=BASE[k])
     for i, g in enumerate(doc.findall('.//worldbody//geom')):
-        kind = g.get('class')
-        if kind == 'visual':
+        kind = g.get('class', '')
+        if kind == 'visual' or g.get('group') == '2':
             continue
-        if kind != 'collision' and not kind.startswith('fingertip_pad_collision'):
+        if g.get('group') == '3' and g.get('contype') == str(FIXED):
+            # A fixed mast and riser are obstacles even though the base is welded.
+            g.attrib.update(contype=str(BOARD), conaffinity=str(ROBOT | WIRE | MALE))
+            continue
+        if g.get('group') != '3' and not kind.startswith(('collision', 'fingertip_pad_collision')):
             raise ValueError('unrecognized collision class ' + str(kind))
         g.attrib.update(contype=str(ROBOT), conaffinity=str(ARM_MASK | ROBOT))
         if not g.get('name'):

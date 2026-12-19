@@ -12,7 +12,7 @@ This preview replaces the earbud task with AirPods Pro 2 (USB-C). Its scores are
 
 ## Run one task
 
-Use a [current checkout](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) with `tools/life.py` or the [v1.3.0 package](https://github.com/milli-project/MILLI/releases/tag/v1.3.0). The v1.2.0 archives predate these commands. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
+Use this source checkout for the six bundled [HDF5 models](../engine/milli_robots/models/). The [v1.3.0 package](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) supports the Everyday commands with its original robot assets. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
 
 **Linux and macOS** · See the [platform guide](platforms.md) for compiler requirements.
 
@@ -77,8 +77,8 @@ Dual-arm actions concatenate the left and right blocks. Both wrist images remain
 
 **Dual PiPER** · From left to right, head, left wrist and right wrist. The top row is the reset observation. The bottom row is rendered from the recorded simulator state at 4.78 s. Switch between **Home** and **In motion** in the gallery to compare the same camera at both instants. Occlusions remain visible.
 
-- AC-One reads the existing `dual.xml` and `dual.json`. PiPER uses the RoboTwin wrist transform with a 67° vertical field of view. Panda adds a fixed −26° bracket and a 64° lens at the original camera center. L5 uses a center crop of its native wrist intrinsics.
-- Only `tianji` needs a separate [vendor archive](https://docs.gentorobotics.ai/resources/downloads/). MILLI checks the [pinned SHA-256](../engine/milli_living/marvin.py) and caches the download in `~/.cache/milli`. To work offline, set `MILLI_TIANJI_ZIP` to the absolute filename of the matching ZIP. Camera centers follow CAD housings. The simulated head has a 55° vertical field of view. Each wrist uses a fixed 18° wedge and a 77° vertical field. Some peripheral inertias, optical settings and servo gains are estimates.
+- Each `robot.h5` includes the camera housings and their collision shapes. AC-One uses D405 wrist cameras. PiPER and Dual PiPER use the RoboTwin wrist transform with a 67° vertical field of view. Panda uses a fixed −26° bracket and a 64° vertical field of view. L5 uses a center crop of its native wrist image.
+- The [Tianji model](../engine/milli_robots/models/tianji/robot.h5) runs offline after installation. Camera centers follow the CAD housings. The simulated head has a 55° vertical field of view. Each wrist camera has a fixed 18° optical offset and a 77° vertical field of view. Some peripheral inertias, optical settings and servo gains are estimates.
 - `env.interface().calibration["cameras"]` lists dimensions, `fx fy cx cy`, parent links and camera-to-link transforms. Camera axes are X right, Y up and −Z forward. These are simulation parameters. Measure the actual installation before comparing to a physical robot.
 
 ## Evaluate a policy
@@ -124,10 +124,10 @@ The default `review` camera uses the completed trace to find one fixed angle wit
 
 ## Evidence and limits
 
-The [trial log](media/everyday/evidence.json) uses MuJoCo 3.16.0 on Linux x86-64, seed 4. Of 36 reference motions using known poses, 30 completed and six missed a condition. All six separate AC-One negative controls failed the task. There is one example per pair, insufficient to estimate a policy success rate. The physics check ran without rendering, so `images_checked` is `false` there. The gallery contains 90 independently rendered reset images plus 90 views of the saved states during manipulation. The accompanying JSON files report the camera parameters and image hashes. The second set uses the same robot-mounted optics and rendering path as the first. It was generated after the trials.
+The [archived trial log](media/everyday/evidence.json) uses MuJoCo 3.16.0 on Linux x86-64, seed 4. Of 36 reference motions using known poses, 30 completed and six missed a condition. All six separate AC-One negative controls failed the task. There is one example per pair, insufficient to estimate a policy success rate. The physics check ran without rendering, so `images_checked` is `false` there. The gallery contains 90 independently rendered reset images plus 90 views of the saved states during manipulation. The accompanying JSON files report the camera parameters and image hashes. The second set uses the same robot-mounted optics and rendering path as the first. It was generated after the trials.
 
 ```bash
-bash milli python tools/check_life.py --include-tianji --examples --output runs-check.json
+bash milli python tools/check_life.py --examples --output runs-check.json
 ```
 
 Add `--images runs/reset` to check image delivery. No policy was trained. Observations and replays share geometry, materials and body transforms. Contact uses simplified shapes. The lens mount is generic. The buds have no circuit. The divider has articulated sections. Staples move as a bonded strip. The supported zipper has constrained tapes. The filter checks seating only. The model does not predict textile failure, material life or hardware performance. See [asset provenance and licenses](../THIRD_PARTY.md).

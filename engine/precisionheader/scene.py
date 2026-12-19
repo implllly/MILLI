@@ -23,7 +23,9 @@ def pieces(doc, c, arm):
         iterations='70', impratio=str(c.ratio), ccd_tolerance='3.e-11', tolerance='1.e-10'
     )
     for g in doc.findall('.//worldbody//geom'):
-        if g.get('contype') == str(TOOL):
+        if g.get('group') == '3' and (g.get('contype') == str(BOARD) or g.get('name') == 'head_housing_collision'):
+            g.attrib.update(contype=str(BOARD), conaffinity=str(ALL))
+        elif g.get('contype') == str(TOOL):
             g.set('conaffinity', str(MASK | (TOOL if arm != 'ac' else 0)))
     # Exactly the same board and carrier shapes for every embodiment.
     target(a, c, body(a.w, 'board', c.at, (0.0, 0.0, np.deg2rad(c.angle))))
@@ -85,7 +87,8 @@ class Header:
             self.local_point = self.stock - self.C.T[:, 2] * self.depth * 0.001
         else:
             doc, spec, home = carrier(arm, c.step * 1e-6)
-            orient(doc, arm)
+            if doc.find(".//geom[@name='head_housing_collision']") is None:
+                orient(doc, arm)
             self.profile = p = mount_open(doc, arm, c)
             self.a = 0
             self.active = slice(0, spec.n + 2)
@@ -115,7 +118,8 @@ class Header:
             assert m.neq == 0 and m.nu == 16
         self.names = [m.geom(i).name for i in range(m.ngeom)]
         # A separate ray mask for the real board, the loose part and the supply nest.
-        m.geom_group[(m.geom_contype != 0) & (m.geom_contype != TOOL) & (m.geom_group != 2)] = 4
+        fixture = (m.geom_contype != 0) & (m.geom_contype != TOOL) & (m.geom_group != 2)
+        m.geom_group[fixture & (m.geom_bodyid != m.cam_bodyid[m.camera('head').id])] = 4
         self.j = m.joint('component').qposadr.item()
         assert self.j + 7 == m.nq and m.body_gravcomp[m.body('header').id] == 0.0
         assert self.j == (16 if self.dbl else self.n + 2)

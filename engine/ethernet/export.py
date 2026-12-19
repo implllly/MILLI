@@ -2,6 +2,7 @@
 No future action, critic or reward buffer is passed to the image renderer.
 """
 from runtime_paths import RGB_PYTHON
+from robot_views import ac_shapes
 from .roll import *
 from .cord import segments
 import sys,os,subprocess,tempfile,shutil,hashlib
@@ -10,12 +11,12 @@ def matrix(x,r):
     M=np.eye(4);M[:3,:3]=r.reshape(3,3);M[:3,3]=np.asarray(x)*1e3
     return M.tolist()
 def extract(a,folder):
-    m=a.m;c=a.c;items=[];data={}
-    bodies=[]
+    m=a.m;c=a.c;data={}
+    items = ac_shapes(m, folder) if c.k == 'ac' else []
     for i in range(m.ngeom):
         g=m.geom(i);j=m.geom_bodyid[i];b=m.body(j).name
         if m.geom_group[i]==2 and c.k=='ac' and m.geom_type[i]==7:
-            items.append(dict(type='robot',body=b,link=m.mesh(m.geom_dataid[i]).name));continue
+            continue
         if m.geom_group[i]==2:typ='open'
         elif b in ('plug','release_tab'):typ='connector'
         elif b=='socket':typ='inside'
@@ -54,6 +55,9 @@ class Frame:
     self.spec=dict(scene='ethernet',shapes=sh,items={},variation=0,dim=False,width=w,spp=spp,threads=threads,
        light=.92,warm=.018,A=c.A,C=c.center().tolist(),P=c.origin().tolist(),slot=c.slot,cord=c.cord,arm=c.k,
        leads=c.neighbors,base=m.body_pos[1].tolist(),model='rc1')
+    if c.k in ('piper', 'l5') and mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, 'base_mount') >= 0:
+        plate = m.geom('base_mount')
+        self.spec['mount_plate'] = [(plate.pos * 1000).tolist(), (plate.size * 2000).tolist()]
     if c.cord:
         self.end=np.linalg.norm(np.diff(segments(c.z0,c.cord,c.reach),axis=0)[-1])
         self.bodies.append('utp%d'%(c.cord-1))
