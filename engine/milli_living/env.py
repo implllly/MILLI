@@ -12,6 +12,7 @@ from engine.milli_robots.signals import plain
 from milli_layouts.sampling import check_seed, fresh_seed
 from . import VERSION
 from .collision import CollisionMonitor
+from .mesh_audit import audit_meshes
 from .roster import compile_rig, DT
 
 
@@ -34,7 +35,8 @@ def physics_id(m):
         for key in ("pair_dim", "pair_solref", "pair_solreffriction", "pair_solimp",
                     "pair_friction", "pair_margin", "pair_gap", "pair_adhesion"):
             h.update(np.ascontiguousarray(getattr(m, key)).tobytes())
-    for k in ("timestep", "integrator", "cone", "solver", "iterations", "gravity"):
+    for k in ("timestep", "integrator", "cone", "solver", "iterations", "gravity",
+              "ccd_tolerance", "ccd_iterations", "disableflags"):
         h.update(np.asarray(getattr(m.opt, k)).tobytes())
     return h.hexdigest()
 
@@ -87,6 +89,13 @@ class Everyday:
         self.collision.boundary(m, d)
         self._metrics = self.scene.measure(m, d, 0.)
         self._states, self._actions = [d.qpos.copy()], []
+        # Slow policies must not create long blind intervals. Keep actual
+        # solver states on a clock that also includes all command endpoints.
+        hz = self.protocol.hz
+        self._mesh_hz = {5: 50, 10: 50, 20: 100, 25: 50, 40: 80}.get(hz, hz)
+        self._mesh_frames = self._states if self._mesh_hz == hz else [self._states[0]]
+        self._mesh_result = None
+        self._mesh_failed = False
         self._bounds = signals.bounds(self.arms, self.protocol.command)
         self._exposure, self.cache = None, {}
         self.manifest = plain(dict(sampler=VERSION, seed=seed, task=self.task.task,
@@ -184,6 +193,19 @@ class Everyday:
         self._pending = False
         return obs, {}
 
+    def _substep(self, m, d):
+        self.collision.substep(m, d)
+        if self.collision.steps % round(1 / (DT * self._mesh_hz)) == 0:
+            self._mesh_frames.append(d.qpos.copy())
+
+    def _mesh_report(self):
+        if self._mesh_result is None:
+            self._mesh_result = audit_meshes(
+                self.m, self.scene, self.arms, self._mesh_frames, self._mesh_hz
+            )
+            self._mesh_failed = not self._mesh_result["valid"]
+        return self._mesh_result
+
     def step(self, action):
         self._require(reset=True)
         if self._done:
@@ -201,15 +223,19 @@ class Everyday:
                 self.m, self.d, self.arms, commands, round(1./(proto.hz*DT)),
                 observe=None if sampled else self.scene.measure,
                 physics=self.magnet if self.magnet is not None else self.physics,
-                on_contact=self.collision.substep)
+                on_contact=(self.collision.substep if self._mesh_frames is self._states
+                            else self._substep))
             if sampled:
                 self._metrics = self.scene.measure(self.m, self.d, 1./proto.hz)
             self._validate()
             self.ticks += 1
             self.collision.boundary(self.m, self.d)
         self._states.append(self.d.qpos.copy())
+        self._mesh_result = None
         self._actions.append(u.copy())
         success = bool(self._metrics["success"]) and self.collision.valid
+        if success:
+            success = not self._mesh_failed and self._mesh_report()["valid"]
         terminated = success or bool(self.fault)
         timeout = self.ticks >= proto.horizon and not terminated
         self._done = terminated or timeout
@@ -218,8 +244,13 @@ class Everyday:
     def report(self):
         self._require(reset=True)
         completed = bool(self._metrics["success"])
-        success = completed and self.collision.valid
-        return plain(dict(self._metrics, task_complete=completed, geometry=self.collision.report(),
+        geometry = self.collision.report()
+        mesh = geometry["mesh"] = self._mesh_report()
+        if not mesh["valid"] and geometry["valid"]:
+            geometry["valid"] = False
+            geometry["first_violation"] = dict(mesh["violation"], reason="visual_intersection")
+        success = completed and geometry["valid"]
+        return plain(dict(self._metrics, task_complete=completed, geometry=geometry,
                           success=success, strict=success, fault=self.fault,
                           elapsed_s=self.ticks/self.protocol.hz, dt=DT,
                           ticks=self.ticks*round(1./(self.protocol.hz*DT))))

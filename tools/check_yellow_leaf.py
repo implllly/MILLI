@@ -117,7 +117,9 @@ def probe_fingers(gap_mm, seed=4):
     # actual velocity so static friction can transfer a tangential grasp.
     ref, _, snap = reset(seed)
     axis = snap.xpos[ref.blades[0]] - snap.xpos[ref.roots[0]]
-    center = snap.xpos[ref.roots[0]] + 0.57 * axis
+    # Place the test pads clear of the neighbouring petiole on cutting 21.
+    # The former 57% station clips it before the slides start moving.
+    center = snap.xpos[ref.roots[0]] + 0.81 * axis
     axis /= np.linalg.norm(axis)
     normal = np.cross([0, 0, 1], axis)
     normal /= np.linalg.norm(normal)
@@ -150,6 +152,8 @@ def probe_fingers(gap_mm, seed=4):
     pos = np.array([m.joint(f"test{i}/{j}").qposadr[0] for i in range(2) for j in range(2)])
     dof = np.array([m.joint(f"test{i}/{j}").dofadr[0] for i in range(2) for j in range(2)])
     d.qpos[pos] = [0.0, -0.0055, 0.0, 0.0055]
+    mj.mj_forward(m, d)
+    assert not d.ncon, (seed, d.contact.geom)
     for tick in range(402):
         for sub in range(4):
             time = (tick * 4 + sub) * 0.0005

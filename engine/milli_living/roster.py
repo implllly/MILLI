@@ -5,15 +5,23 @@ from engine.milli_robots.rig import (
     Chain, add, attach, base, configure, fmt, quat, yaw, compile_model,
 )
 
+from .mounts import station_contacts
 from .self_collision import enable_self_collision
 
 PLATFORMS = available("everyday")
+
+__all__ = [
+    "AC_PATH", "DT", "DETAIL", "FIXED", "GUIDE", "HANDS", "LEFT", "PART", "RIGHT",
+    "Chain", "add", "attach", "base", "configure", "fmt", "quat", "yaw", "compile_model",
+    "PLATFORMS", "compile_rig",
+]
 
 
 def compile_rig(platform, scene=None):
     def populate(root):
         enable_self_collision(root, platform)
         if scene is None:
+            station_contacts(root, platform)
             return
         from .domestic import SCENES, assemble
         from .products import Product
@@ -23,4 +31,5 @@ def compile_rig(platform, scene=None):
             assemble(scene, root)
         else:
             scene.assemble(root)
+        station_contacts(root, platform)
     return compile_model(platform, populate)

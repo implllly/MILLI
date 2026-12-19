@@ -39,7 +39,7 @@ class SupportCheck:
     def __init__(self, m, d, pads):
         self.planes = []
         for i in np.flatnonzero(m.geom_bodyid == 0):
-            if m.geom(i).name not in SUPPORTS:
+            if m.geom(i).name.partition("/panel")[0] not in SUPPORTS:
                 continue
             R = d.geom_xmat[i].reshape(3, 3)
             if m.geom_type[i] != mj.mjtGeom.mjGEOM_BOX or not np.allclose(

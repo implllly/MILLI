@@ -18,6 +18,7 @@ import bpy
 bpy.ops.wm.read_factory_settings(use_empty=True)
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Matrix, Quaternion, Vector
+import artkit
 from artkit import ROOTS, SCENE as s, put, DIR
 from interior import palette, attach_robot, interior
 
@@ -71,6 +72,7 @@ else:
 s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.view_settings.exposure = -.3
+artkit.MAST_CUTOUT = cfg["platform"] == "tianji"
 palette()
 if cfg["category"] == "yellow_leaf":
     from balcony_art import build as balcony

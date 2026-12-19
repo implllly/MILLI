@@ -28,7 +28,7 @@ bash milli render runs/usb --key base/02-ac-n00
 bash milli record-info runs/usb
 ```
 
-The first install downloads dependencies. It builds 28 CPU libraries, checks the MuJoCo 3.16.0 ABI, and records two stationary RJ45 steps. The expected installation result includes `strict: false` and `Physics and capture OK`. For physics and scoring only, use `bash install.sh --physics-only`. Run the full installer later to enable camera observations. Each demo or recording needs an unused output directory.
+The first install downloads dependencies. It builds 29 CPU libraries, checks the MuJoCo 3.16.0 ABI, and records two stationary RJ45 steps. The expected installation result includes `strict: false` and `Physics and capture OK`. For physics and scoring only, use `bash install.sh --physics-only`. Run the full installer later to enable camera observations. Each demo or recording needs an unused output directory.
 
 - `runs/first/verdict.json` shows the local outcome for 1,963 fixed commands. The bridge lift should pass all 11 checks. Run `bash milli demo runs/cable --number 1` to inspect a contrasting RJ45 example. The plug stays in the port and the terminal reward is 1, but the grasp loses controlled contact. Inspect `strict` and `failed`.
 - `runs/usb/observations.h5` stores two synchronized exposures for each mounted camera, before and after a hold. Open `runs/usb/frames/` to see the head, left wrist and right wrist images. A hold is a capture test.

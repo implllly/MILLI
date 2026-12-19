@@ -1,4 +1,4 @@
-"""Build the 28 observer libraries on macOS or Linux ARM64.
+"""Build the observer libraries on macOS or Linux ARM64.
 
 The API loads ".so" files via ctypes on both systems. On macOS those files
 are Mach-O dynamic libraries, built for the current Python process.

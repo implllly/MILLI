@@ -28,7 +28,7 @@ bash milli render runs/usb --key base/02-ac-n00
 bash milli record-info runs/usb
 ```
 
-首次安装需要联网。安装器会编译 28 个原生库，校验 MuJoCo 3.16.0 的二进制接口，再让夹爪在网线工位保持两步。此时出现 `strict: false` 和 `Physics and capture OK` 符合预期。只运行物理和计分时可用 `bash install.sh --physics-only`，以后重新完整安装即可启用相机。每次运行请指定新的输出目录。
+首次安装需要联网。安装器会编译 29 个原生库，校验 MuJoCo 3.16.0 的二进制接口，再让夹爪在网线工位保持两步。此时出现 `strict: false` 和 `Physics and capture OK` 符合预期。只运行物理和计分时可用 `bash install.sh --physics-only`，以后重新完整安装即可启用相机。每次运行请指定新的输出目录。
 
 - 打开 `runs/first/verdict.json` 查看双销检具桥板提起的判决。示例执行 1,963 条固定动作，预期通过 11 项检查。运行 `bash milli demo runs/cable --number 1` 可查看网线反例。插头仍留在端口，终局奖励为 1，但推进时失去有效夹持。请查看 `strict` 和 `failed`。
 - `runs/usb/observations.h5` 保存一次保持动作前后同步采集的两组画面。打开 `runs/usb/frames/` 可看到头部、左腕和右腕的相机原图。这里的保持动作只检查采集。

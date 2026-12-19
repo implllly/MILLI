@@ -93,12 +93,22 @@ class EverydaySelfCollision(unittest.TestCase):
                 self.assertFalse(d.warning.number.any())
 
     def test_normal_control_stops_before_camera_enters_shoulder(self):
+        # The original sweep now reaches the newly modelled plinth first.
+        # Also approach from outside it to exercise same-arm contact directly.
+        self._check_sweep(
+            [0.11824, 2.0325299, 0.36472735, -1.566, -0.16253168, 0.69671738],
+            ("plinth/1", "right_pad2"),
+        )
+        self._check_sweep(
+            [-0.12664, 1.6561, 0.005, -1.438, 0.09798, 0.5452],
+            ("guard_right_link12", "guard_right_link16"),
+        )
+
+    def _check_sweep(self, target, pair):
         with environment(task_id="lens", robot="ac", observation="proprio") as (_, env):
             obs, _ = env.reset(seed=0)
             start = obs["target_q"][-6:]
-            target = np.array(
-                [0.11824, 2.0325299, 0.36472735, -1.566, -0.16253168, 0.69671738]
-            )
+            target = np.asarray(target)
             action = np.column_stack(
                 (obs["target_q"].reshape(2, 6), obs["target_gripper"])
             ).ravel()
@@ -106,13 +116,12 @@ class EverydaySelfCollision(unittest.TestCase):
             camera = m.geom("right_housing_collision").id
             shoulder = m.geom("guard_right_link11").id
             blocked = False
+            wanted = {m.geom(i).id for i in pair}
             for frame in range(1, 51):
                 x = min(1.0, frame / 40)
                 action[-7:-1] = start + x * x * (3 - 2 * x) * (target - start)
                 env.step(action)
-                blocked |= any(
-                    np.all(m.geom_contype[c.geom] == rig.RIGHT) for c in d.contact
-                )
+                blocked |= any(set(c.geom) == wanted for c in d.contact)
                 self.assertGreater(
                     mj.mj_geomDistance(m, d, camera, shoulder, 1.0, None), 0.0
                 )

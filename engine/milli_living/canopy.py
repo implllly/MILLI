@@ -145,3 +145,21 @@ def surfaces(side=1, pattern=0):
             grid = grid[:, ::-1] * np.array([1.0, -1.0, 1.0])
         out.append((start, stalk, grid))
     return out
+
+
+def blade_surface(grid):
+    """Evaluate one uniform cubic B-spline sheet for both lamina and veins."""
+    for _ in range(2):
+        end = 2 * (grid.shape[0] - 1)
+        x = np.arange(end + 1) * 0.5
+        j = np.minimum(x.astype(int), grid.shape[0] - 2)
+        u = (x - j)[:, None, None]
+        p = np.concatenate((2 * grid[:1] - grid[1:2], grid, 2 * grid[-1:] - grid[-2:-1]))
+        smoothed = (
+            (1 - u) ** 3 * p[j]
+            + (4 - 6 * u**2 + 3 * u**3) * p[j + 1]
+            + (1 + 3 * u + 3 * u**2 - 3 * u**3) * p[j + 2]
+            + u**3 * p[j + 3]
+        ) / 6.0
+        grid = smoothed.swapaxes(0, 1)
+    return grid

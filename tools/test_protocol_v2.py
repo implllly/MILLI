@@ -18,7 +18,9 @@ from scorecard import unified
 from scorecard.schedule import DEFAULTS, write, table as write_csv
 
 SAFE = dict(ticks=40, geometry=dict(valid=True, steps=40, limit_mm=1.0, self_contact_steps=0,
-                                  max_depth_mm=.14, max_visual_mm=.18, first_violation=None))
+                                  max_depth_mm=.14, max_visual_mm=.18, first_violation=None,
+                                  mesh=dict(valid=True, violation=None, frames=2, hz=50, limit_mm=1.,
+                                            max_depth_mm=0., open_crossings=0, hits=[], robot_parts=8, scene_parts=3)))
 LENS = dict(SAFE, lifted=True, lateral_mm=.3, height_mm=.1, tilt_deg=.1,
             inserted=True, latched=True, released=True, stable_s=.2)
 KEYCAP = dict(SAFE, lifted=True, seated=True, pressed=True, released=True, returned=True,

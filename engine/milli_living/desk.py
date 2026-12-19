@@ -7,8 +7,8 @@ import math
 
 import numpy as np
 
-from .parts import add, body, box, cylinder, inertia, relative, shape, table, azimuth
-from .roster import DETAIL, FIXED, HANDS, PART, GUIDE, yaw
+from .parts import add, body, box, cylinder, inertia, relative, table
+from .roster import FIXED, HANDS, PART, GUIDE, yaw
 
 CENTERS = (-54., -35., -16., 16., 35., 54.)
 PIN_Y = -10.0
@@ -63,6 +63,10 @@ class Desk:
         self.dwell = 0.
 
     def assemble(self, root):
+        # Near tangency at a post and a die-cut edge, a micron-scale
+        # ambiguity can put the manifold on the opposite box face. Resolve
+        # the contact normal before computing multiple contact points.
+        root.find("option").set("ccd_tolerance", "1e-9")
         w = root.find("worldbody")
         table(w)
         # Flat leather cover and its desk surround.
