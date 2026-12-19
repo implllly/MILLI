@@ -1,5 +1,5 @@
 """Small CAD and surface library used only inside Blender. Drawing units are mm."""
-from math import pi, cos, sin, radians, sqrt
+from math import pi, cos, sin, radians
 from pathlib import Path
 
 import bpy
@@ -12,6 +12,7 @@ RGB = {}
 MATS = {}
 ROOTS = {}
 FONT = None
+MAST_CUTOUT = False
 
 
 def linear(colour):
@@ -197,6 +198,18 @@ def extrude(parent, k, path, z, p=(0, 0, 0), edge=0., rot=(0, 0, 0)):
 def slab(parent, k, p, size, r=0., edge=0., rot=(0, 0, 0), n=6):
     x, y, z = size
     a, b = x*.5, y*.5
+    # Only the fixed horizontal finish and substrate at the support plane.
+    # Workpieces and robot links are attached to named frames.
+    if (MAST_CUTOUT and parent is None and -1.0 <= p[2]+z*.5 <= .01
+            and p[2] < 0 and not np.any(rot)):
+        from bench_panels import panels
+        bounds = (p[0]-a, p[1]-b, p[0]+a, p[1]+b)
+        pieces = panels(*bounds)
+        if pieces != [bounds]:
+            station = group(None, "Station panel")
+            for u,v,w,h in pieces:
+                slab(station, k, ((u+w)*.5, (v+h)*.5, p[2]), (w-u, h-v, z))
+            return station
     if not r:
         path = [(-a, -b), (a, -b), (a, b), (-a, b)]
     else:

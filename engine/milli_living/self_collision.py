@@ -1,6 +1,10 @@
 """Everyday contact policy for the installed robot, before scene assembly."""
 
-from engine.milli_robots.rig import LEFT, RIGHT, add
+from pathlib import Path
+
+import numpy as np
+
+from engine.milli_robots.rig import LEFT, RIGHT, add, fmt
 
 
 def _enable_links(parent, include_jaws):
@@ -22,6 +26,57 @@ def _enable_links(parent, include_jaws):
         _enable_links(body, include_jaws)
 
 
+def _cover_links(root, platform):
+    # The imported collision class defaults to a fitted capsule, even
+    # with a mesh reference. Retain the supplied transforms and materials.
+    if platform not in ("piper", "dual_piper", "l5"):
+        return
+    profile = "l5" if platform == "l5" else "piper"
+    with np.load(Path(__file__).with_name("palm_sections.npz")) as sections:
+        names = [name for name in sections if name.startswith(profile + "_")]
+        for name in names:
+            add(
+                root.find("asset"),
+                "mesh",
+                name="palm_" + name,
+                vertex=fmt(sections[name].ravel()),
+                inertia="convex",
+            )
+    for body in root.iter("body"):
+        link = body.get("name", "").split("/")[-1]
+        if link != "link6" and (platform == "l5" or link not in ("link2", "link3")):
+            continue
+        geom = body.find(f"geom[@mesh='{link}'][@class='collision']")
+        if link != "link6":
+            geom.set("type", "mesh")
+            continue
+        # Sections are in wrist coordinates. One convex hull would bridge
+        # the recess behind the rails, catching lids that clear the housing.
+        body.remove(geom)
+        material = {
+            key: geom.attrib[key]
+            for key in (
+                "contype",
+                "conaffinity",
+                "condim",
+                "friction",
+                "solref",
+                "solimp",
+            )
+        }
+        for i, name in enumerate(names):
+            add(
+                body,
+                "geom",
+                type="mesh",
+                mesh="palm_" + name,
+                name=f"{body.get('name')}/palm_{i}",
+                group="3",
+                mass="0",
+                **material,
+            )
+
+
 def enable_self_collision(root, platform):
     """Let non-adjacent links collide using MuJoCo's native broad phase.
 
@@ -32,6 +87,7 @@ def enable_self_collision(root, platform):
     # arm bit. Enabling it on both sides admits only the opposing jaw:
     # other links already accept the bit, same-jaw parts are welded.
     include_jaws = platform in ("piper", "dual_piper", "l5", "tianji")
+    _cover_links(root, platform)
     _enable_links(root.find("worldbody"), include_jaws)
     if platform == "ac":
         # The finger rack hulls overlap by design. The two tip meshes

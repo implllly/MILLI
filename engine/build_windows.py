@@ -1,4 +1,4 @@
-"""Build the 28 native CPU observers from the same sources as build_cpu.sh.
+"""Build the native CPU observers from the same sources as build_cpu.sh.
 
 The PyPI Windows wheel supplies mujoco.dll plus headers. It does not ship
 an MSVC import library. Generate just the imports used by these observers.
@@ -98,8 +98,9 @@ def compile_all(tmp):
     (tmp / 'mujoco.def').write_text(
         'LIBRARY mujoco.dll\nEXPORTS\n' + '\n'.join(IMPORTS) + '\n', encoding='ascii')
     run('lib.exe', '/machine:x64', '/def:mujoco.def', '/out:mujoco.lib')
-    for i, (src, dst, symbols, opts) in enumerate(targets(), 1):
-        print(f'[{i}/28] {dst.as_posix()}', flush=True)
+    specs = targets()
+    for i, (src, dst, symbols, opts) in enumerate(specs, 1):
+        print(f'[{i}/{len(specs)}] {dst.as_posix()}', flush=True)
         src = (HERE if src.parent != Path('.') else tmp) / src
         flags = ['/TP', '/std:c++17', '/EHsc'] if src.suffix == '.cpp' else [
             '/TC', '/std:c11', '/D_Thread_local=__declspec(thread)']
@@ -109,7 +110,7 @@ def compile_all(tmp):
             '/I' + str(inc), '/I' + str(HERE / 'pistongland'), *flags,
             *('/D' + name for name in opts), src, '/link', 'mujoco.lib', '/machine:x64', '/incremental:no',
             '/Brepro', f'/out:{i}.dll', *('/export:' + s for s in symbols))
-    for i, (_, dst, _, _) in enumerate(targets(), 1):
+    for i, (_, dst, _, _) in enumerate(specs, 1):
         dst.parent.mkdir(parents=True, exist_ok=True)
         (tmp / f'{i}.dll').replace(dst)
 
@@ -147,7 +148,7 @@ def main():
         if dst.name == 'sensors.dll':
             if library.sensor_header() != library.sensor_version() or library.sensor_header() != mj.mj_version():
                 raise SystemExit('MuJoCo library and headers do not match.')
-    print('28 Windows DLLs loaded. MuJoCo ABI and exported symbols verified.')
+    print(f'{len(targets())} Windows DLLs loaded. MuJoCo ABI and exported symbols verified.')
 
 
 if __name__ == '__main__':

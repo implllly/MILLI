@@ -10,7 +10,7 @@ import mujoco as mj
 import numpy as np
 from shapely import MultiPoint
 
-from .canopy import AREA, INTERNODE, LENGTH, ORGANS, WIDTH, surfaces, vines
+from .canopy import AREA, INTERNODE, LENGTH, ORGANS, WIDTH, blade_surface, surfaces, vines
 from .mounts import RISERS, RISER_HEIGHT
 from .parts import add, body, box, inertia
 from .plant_pot import SOIL_Z, pot
@@ -29,6 +29,15 @@ YELLOW = (0.79, 0.447, 0.023)
 PATTERNS = ((0, -28, 21), (15, -43, -23), (17, -42, -26), (21, 16, 37))
 
 
+def _shell(grid):
+    """Bound the actual rendered surface on both sides of each local normal."""
+    sheet = blade_surface(grid)
+    tangent, transverse = np.gradient(sheet, axis=(0, 1))
+    normal = np.cross(tangent, transverse)
+    normal *= 0.34 / np.maximum(np.linalg.norm(normal, axis=2, keepdims=True), 1e-12)
+    return np.stack([sheet - normal, sheet + normal], axis=2)
+
+
 def _clear_risers(leaves, xy, azimuth):
     # Only the trailing blade tips descend to the base plates. Use the
     # same rows and thickness as the convex contact patches below.
@@ -37,9 +46,10 @@ def _clear_risers(leaves, xy, azimuth):
         origin = start + petiole
         if SOIL_Z + origin[2] + grid[:, :, 2].min() - 0.34 > RISER_HEIGHT:
             continue
-        for row in range(0, 24, 6):
-            strip = grid[row : row + 7 : 2, ::3].reshape(-1, 3) + origin
-            if SOIL_Z + strip[:, 2].min() - 0.34 <= RISER_HEIGHT:
+        shell = _shell(grid)
+        for row in range(0, 48, 12):
+            strip = shell[row : row + 13].reshape(-1, 3) + origin
+            if SOIL_Z + strip[:, 2].min() <= RISER_HEIGHT:
                 if RISERS.intersects(MultiPoint(xy + strip[:, :2] @ rotation.T).convex_hull):
                     return False
     return True
@@ -102,7 +112,7 @@ class YellowLeaf:
             blade_max_mm=[LENGTH, WIDTH],
             area_reference_mm2=AREA,
             internode_mm=INTERNODE,
-            revision="pothos-3",
+            revision="pothos-4",
             side=self.side,
             pattern=self.pattern,
             separation_N=BREAK_N.tolist(),
@@ -157,6 +167,11 @@ class YellowLeaf:
                 group=3,
                 contype=PART,
                 conaffinity=FIXED | PART | HANDS,
+                # Bending lives in the joints. The thin petiole surface
+                # itself must resolve on the same timescale as the blade
+                # instead of using MuJoCo's 20 ms bulk contact default.
+                solref=(0.0015, 1.0),
+                solimp=(0.95, 0.995, 0.0002),
                 rgba=(0.12, 0.23, 0.032, 1),
             )
             add(exclude, "exclude", body1="sapling/stem", body2=label + "/stem")
@@ -176,11 +191,11 @@ class YellowLeaf:
             inertia(blade, 0.00063, grid.mean(axis=(0, 1)), (27.0, 31.0, 37.0))
             # Eight small convex collision patches per curved blade preserve
             # curvature and leave space behind a curled margin.
+            shell = _shell(grid)
             for j in range(4):
                 for k in range(2):
                     key = label + f"/patch{j}{k}"
-                    v = grid[6 * j : 6 * j + 7 : 2, 6 * k : 6 * k + 7 : 3].reshape(-1, 3)
-                    v = np.vstack([v + [0, 0, 0.34], v - [0, 0, 0.34]])
+                    v = shell[12 * j : 12 * j + 13, 12 * k : 12 * k + 13].reshape(-1, 3)
                     add(asset, "mesh", name=key, vertex=v.ravel() * 0.001)
                     rgb = GREEN[i % len(GREEN)] if i else YELLOW
                     add(

@@ -1,6 +1,7 @@
 {
   "无求解器异常或无效的预置交接": "No solver error or invalid preset handoff",
-  "指令可达、无受力自碰撞，机器人接触穿透与夹指穿入支撑面均 ≤ 1 mm": "Commands reachable, no load-bearing robot self-contact, robot contact penetration and finger penetration into supports both ≤ 1 mm",
+  "指令可达、无受力自碰撞、非相邻网格自交及开放面横穿，机器人接触、夹指穿入支撑面和场景实体网格穿入均 ≤ 1 mm": "Commands reachable, no load-bearing robot self-contact, no non-adjacent mesh self-intersection or open-surface crossing, and at most 1 mm penetration at robot contacts, finger supports and solid scene meshes",
+  "逐物理步监测接触，至少 50 Hz 核查网格": "Every physics step for contacts, at least 50 Hz for mesh checks",
   "全程逐物理步": "Every physics step over the full episode",
   "无不可达指令、碰撞或超限停机": "No stops due to unreachable commands, collisions, or limit violations",
   "夹持镜头并抬高至相对机身高度 > 7 mm": "The gripper lifted the lens to a height > 7 mm relative to the camera body",

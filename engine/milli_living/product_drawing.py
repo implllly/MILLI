@@ -12,7 +12,7 @@ from shapely import LineString
 
 from .magsafe import pin_contact
 from .modelkit import UP, I, logtube, rot
-from .mounts import TABLE_MOUNTS, clear_hands
+from .mounts import TABLE_MOUNTS, clear_hands, clear_lead
 
 CONNECTORS = ("mac-mag", "mac-usb", "p52", "x230")
 ELEMENT = ET.SubElement
@@ -198,6 +198,9 @@ def placement(kit, key, seed, shift_x, *, shift_y=0.0, contents=False):
             path = (lead + points @ plug.T) @ yaw.T
             if LineString(position[:2] + path[:, :2]).distance(TABLE_MOUNTS) <= radius:
                 continue
+            routed = clear_lead(points, yaw @ plug, position + yaw @ lead, radius)
+            if routed is None:
+                continue
         else:
             break
         if clear_hands(position + yaw @ panel, yaw @ panel_rotation, panel_size):
@@ -232,9 +235,9 @@ def placement(kit, key, seed, shift_x, *, shift_y=0.0, contents=False):
         free("plug", lead, plug, 0.014 if pc else 0.0087)
         # The initial slack is authored as a curve. It becomes a chain of
         # freely moving links, and only the first end belongs to the plug.
-        for i, (a, b) in enumerate(zip(points, points[1:])):
+        for i, (a, b) in enumerate(zip(routed, routed[1:])):
             name = f"cord{i:02d}"
-            p = a if i == 0 else a - points[i - 1]
+            p = a if i == 0 else a - routed[i - 1]
             length = np.linalg.norm(b - a)
             j = dict(
                 type="ball",

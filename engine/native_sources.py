@@ -32,7 +32,9 @@ def targets(suffix):
     job('ports.c', 'openports/native/shell', 'formed_witness', 'FORMED')
     job('range.cpp', 'openports/native/range', 'sweep')
     job('readout.c', 'precisionheader/native/readout', 'trace')
-    assert len(specs) == len({dst for _, dst, _, _ in specs}) == 28
+    job('milli_living/mesh_audit.cpp', 'results/native/mesh_audit',
+        'mesh_create mesh_free mesh_add mesh_check')
+    assert len(specs) == len({dst for _, dst, _, _ in specs}) == 29
     return specs
 
 

@@ -28,6 +28,48 @@ def _motion_ok(metrics):
     return (not fault or _solver_fault(fault)) if isinstance(fault, str) else None
 
 
+def _mesh_ok(mesh, ticks):
+    """Reject incomplete evidence, even when a producer supplied valid=True."""
+    if not isinstance(mesh, dict):
+        return None
+    if mesh.get("valid") is False or mesh.get("violation") is not None:
+        return False
+    depth, hz = mesh.get("max_depth_mm"), mesh.get("hz")
+    if type(depth) not in (int, float) or not isfinite(depth) or depth < 0:
+        return None
+    if depth > 1.0:
+        return False
+    if (mesh.get("valid") is not True or "violation" not in mesh or
+            type(mesh.get("limit_mm")) not in (int, float) or mesh["limit_mm"] != 1.0 or
+            type(hz) not in (int, float) or not isfinite(hz) or not 50 <= hz <= 2000 or
+            type(mesh.get("frames")) is not int or (mesh["frames"] - 1) * 2000 != ticks * hz or
+            not isinstance(mesh.get("hits"), list)):
+        return None
+    for key in ("robot_parts", "scene_parts"):
+        if type(mesh.get(key)) is not int or mesh[key] <= 0:
+            return None
+    crossings = mesh.get("open_crossings")
+    if type(crossings) is not int or crossings < 0:
+        return None
+    if crossings:
+        return False
+    for hit in mesh["hits"]:
+        if not isinstance(hit, dict):
+            return None
+        if (hit.get("violation") is True or hit.get("kind") in ("self", "excluded") or
+                hit.get("crossing") is True):
+            return False
+        value = hit.get("depth_mm")
+        if (hit.get("kind") not in ("scene", "jaw") or hit.get("violation") is not False or
+                type(value) not in (int, float) or not isfinite(value) or value < 0):
+            return None
+        if value > 1.0:
+            return False
+        if value > depth:
+            return None
+    return True
+
+
 def _everyday_motion_ok(metrics):
     ok = _motion_ok(metrics)
     if ok is not True:
@@ -52,7 +94,7 @@ def _everyday_motion_ok(metrics):
             type(g.get("steps")) is not int or type(metrics.get("ticks")) is not int or
             g["steps"] <= 0 or g["steps"] != metrics["ticks"]):
         return None
-    return True
+    return _mesh_ok(g.get("mesh"), g["steps"])
 
 
 @lru_cache(maxsize=None)
@@ -63,8 +105,8 @@ def rules(task):
     base = [
         Rule("runtime_valid", "validity", "fault", "无求解器异常或无效的预置交接", "bool", "全程", _runtime_ok),
         Rule("motion_safe", "quality", "fault,geometry,ticks",
-             "指令可达、无受力自碰撞，机器人接触穿透与夹指穿入支撑面均 ≤ 1 mm",
-             "bool", "全程逐物理步", _everyday_motion_ok) if isinstance(key, str) else
+             "指令可达、无受力自碰撞、非相邻网格自交及开放面横穿，机器人接触、夹指穿入支撑面和场景实体网格穿入均 ≤ 1 mm",
+             "bool", "逐物理步监测接触，至少 50 Hz 核查网格", _everyday_motion_ok) if isinstance(key, str) else
         Rule("motion_safe", "quality", "fault", "无不可达指令、碰撞或超限停机", "bool", "全程", _motion_ok),
     ]
     return validate([*base, *source.rules(key)])
