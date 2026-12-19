@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, body, box, cylinder, inertia, relative, table
 from .remote_keys import KEYS, REST
 from .roster import DETAIL, FIXED, HANDS, PART
@@ -196,7 +197,7 @@ class Remote:
 
     def bind(self, m, d, arms):
         self.hands = [set(arm.pads) for arm in arms]
-        self.pads = set().union(*self.hands)
+        self.finger_bodies = finger_bodies(m, arms)
         self.cells = [m.body("aa" + str(i)).id for i in (1, 2)]
         self.ids = {m.geom(i).name: i for i in range(m.ngeom)}
         self.springs = [int(m.joint("deflect" + str(k)).qposadr[0]) for k in (-1, 1)]
@@ -239,7 +240,7 @@ class Remote:
                 if aligned and plus and minus and 0.48 < travel[n] < 2.35:
                     found = i + 1
             slots.append(found)
-        released = not any(self.pads & t for t in touched.values())
+        released = all(self.finger_bodies.isdisjoint(t) for t in touched.values())
         stable = all(
             np.linalg.norm(d.cvel[k, 3:]) < 0.004 and np.linalg.norm(d.cvel[k, :3]) < 0.2
             for k in self.members

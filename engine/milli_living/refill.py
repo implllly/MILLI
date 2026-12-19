@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, body, cylinder, inertia, relative, table
 from .roster import DETAIL, FIXED, HANDS, PART, yaw
 
@@ -141,6 +142,7 @@ class Refill:
             ).set("rgba", color)
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.ids = {m.body(k).id for k in ("barrel", "cartridge")}
         self.cartridge = m.body("cartridge").id
         self.pads = [set(a.pads) for a in arms]
@@ -183,7 +185,7 @@ class Refill:
             self.started = True
         if self.started and 35.0 < depth < LENGTH and skew < 0.62 and tilt < 2.0:
             self.fed = True
-        release = not any(hand & other for hand in self.pads)
+        release = self.finger_bodies.isdisjoint(other)
         still = all(
             np.linalg.norm(d.qvel[i : i + 3]) < 0.005
             and np.linalg.norm(d.qvel[i + 3 : i + 6]) < 0.2
@@ -264,7 +266,7 @@ class ChangeRefill(Refill):
             or np.any(contacts[ids[:, 1] == self.old, 0] == self.floor)
         )
         grip = any(hand <= others for hand in self.pads)
-        released = not any(hand & others for hand in self.pads)
+        released = self.finger_bodies.isdisjoint(others)
         p, Q = relative(d, "barrel", "spent")
         tail = p - HALF * Q[:, 0]
         # A pinch while pulling the shaft along the bore must precede

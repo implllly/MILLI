@@ -17,6 +17,7 @@ import numpy as np
 from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 
+from .magsafe import MagSafe3, pin_contact
 from .modelkit import UP, I, joined, logtube, rot
 from .product_lab import ELEMENT, NAMES, add_contact, frame, kit_for, scene_root, vector
 from .product_palette import MATERIALS
@@ -409,7 +410,7 @@ def _tree(kit, bodies, seed):
             name=name,
             **frame(row["p"], row["R"]),
         )
-        if not "parent" in row:
+        if "parent" not in row:
             ELEMENT(obj, "freejoint", name="free/" + name)
         elif row["joint"]:
             ELEMENT(obj, "joint", name="joint/" + name, **row["joint"])
@@ -439,6 +440,8 @@ def _tree(kit, bodies, seed):
         collider = add_contact(
             asset, nodes[solid.body], solid, i, bearing=4 if line else 1, mask=1 if line else 5
         )
+        if kit.product == "mac-mag":
+            pin_contact(collider, solid)
         if solid.zone in ("stop", "strike"):
             # The stop and keeper are hard metal edges rather than the
             # silicone, wood and cable materials elsewhere on this bench.
@@ -498,8 +501,12 @@ def tabletop(model, seed=17, *, seconds=3.00, with_visuals=False, contents=False
             incident.append([a, b, float(hit.dist * 1.0e3)])
     peak = 0.0
     steps = round(seconds / m.opt.timestep)
+    magnet = MagSafe3(m) if model == "mac-mag" else None
     for _ in range(steps):
-        mj.mj_step(m, d)
+        if magnet is None:
+            mj.mj_step(m, d)
+        else:
+            magnet.step(m, d, 1)
         if d.ncon:
             peak = max(peak, float(-d.contact.dist.min() * 1.0e3))
     mj.mj_forward(m, d)

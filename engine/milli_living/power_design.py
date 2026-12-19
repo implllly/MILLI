@@ -1,8 +1,8 @@
 """Notebook mating parts, mm. See the product source and uncertainty ledger.
 
 The receptacle mouth is x=0. The free end of a plug is x=0 in its own
-frame. A positive translation of the latter inserts the plug. No magnetic
-centering, constraint, invisible socket or dock is included.
+frame. A positive translation of the latter inserts the plug. The MagSafe
+field is applied at runtime by magsafe.MagSafe3, outside the static drawing.
 """
 
 import numpy as np
@@ -505,13 +505,13 @@ def cable_path(k):
     radius = k.dims["cord_radius"]
     x0 = k.dims["cable_exit"]
     rise = k.dims["rest_height"] - radius
-    l = np.linspace(0, 328, 171)
-    u = np.minimum(l / (52.0 + rise * 3.0), 1.0)
+    distance = np.linspace(0, 328, 171)
+    u = np.minimum(distance / (52.0 + rise * 3.0), 1.0)
     # Rolling the cord gently away from the computer leaves the port exposed.
     return np.column_stack(
         [
-            x0 - 92 * np.sin(l / 134) - 21 * np.sin(l / 103) - 0.27 * l,
-            -107 * (1 - np.cos(l / 106)) + 0.14 * l * np.sin(l / 100),
+            x0 - 92 * np.sin(distance / 134) - 21 * np.sin(distance / 103) - 0.27 * distance,
+            -107 * (1 - np.cos(distance / 106)) + 0.14 * distance * np.sin(distance / 100),
             -rise * u * u * (3.0 - 2.0 * u),
         ]
     )

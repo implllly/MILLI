@@ -10,6 +10,7 @@ from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 from shapely import LineString
 
+from .magsafe import pin_contact
 from .modelkit import UP, I, logtube, rot
 from .mounts import TABLE_MOUNTS, clear_hands
 
@@ -407,6 +408,8 @@ def drawing(kit, bodies):
         collider = add_contact(
             asset, nodes[solid.body], solid, i, bearing=4 if line else 1, mask=1 if line else 5
         )
+        if kit.product == "mac-mag":
+            pin_contact(collider, solid)
         if solid.zone in ("stop", "strike"):
             # The stop and keeper are hard metal edges rather than the
             # silicone, wood and cable materials elsewhere on this bench.

@@ -18,7 +18,7 @@ bash milli python tools/check_life.py --include-expansion --arm piper --seed 0
 
 ## 任务范围
 
-- `mac-usb`、`mac-mag`、`p52`、`x230` 分别考查四种接头。完成要求包括夹持抬起、深度与轴线误差达到阈值、松手后持续就位 0.24 秒。`mac-mag` 不提供磁吸，松手后不能保持时会失败。
+- `mac-usb`、`mac-mag`、`p52`、`x230` 分别考查四种接头。完成要求包括夹持抬起、深度与轴线误差达到阈值、松手后持续就位 0.24 秒。`mac-mag` 对插头和机身施加双向磁力与力矩，松手后仍须通过相同的位置、角度和保持检查。
 - `jotter` 从空笔杆开始。`jotter-change` 额外要求夹持并抽出旧芯，移开和释放后再使新芯就位。这两项都从已旋开的笔杆开始。
 - `cabinet`、`chest` 要求拿起钥匙、插入、将锁芯旋转至少 80°，然后开门或掀盖到至少 40° 并连续保持 0.30 秒。允许扶住或抽出钥匙。`cabinet-stocked`、`chest-stocked` 还要求每件物品全程至少部分留在内腔且不碰桌面。
 - `pods` 要求耳套就位、卡齿回弹，用双指夹住耳机，使耳套提高超过 6 毫米，保持连接且不接触耳机以外的物体，连续满 0.24 秒。
@@ -53,7 +53,7 @@ bash milli python tools/check_life.py --include-expansion --arm piper --seed 0
 
 | 模型 | 可核对的尺寸与资料 | 重建与假设 |
 | --- | --- | --- |
-| `mac-mag` | [Apple · 14 英寸机身图](https://developer.apple.com/download/files/accessories/dimensional-drawings/macbook-pro-14-inch.pdf#page=4)与[Apple · 接口说明](https://support.apple.com/en-us/108928)给出 14 英寸 MacBook Pro 的外形和接口位置。机身 310.84 × 216.30，左侧 MagSafe 3 中心距机身中线 81.23。 | 按机身图的标注比例估读入口。五触点间距约 1.90，唇口约 16.54 × 3.31。握持包胶和 1.22 插入量为假设。无磁吸或通电逻辑。 |
+| `mac-mag` | [Apple · 14 英寸机身图](https://developer.apple.com/download/files/accessories/dimensional-drawings/macbook-pro-14-inch.pdf#page=4)与[Apple · 接口说明](https://support.apple.com/en-us/108928)给出 14 英寸 MacBook Pro 的外形和接口位置。机身 310.84 × 216.30，左侧 MagSafe 3 中心距机身中线 81.23。 | 按机身图的标注比例估读入口。五触点间距约 1.90，唇口约 16.54 × 3.31。握持包胶和 1.22 插入量为假设。运行时使用[磁吸等效模型](magsafe.md)，未模拟通电。 |
 | `mac-usb` | 同一机身两个 USB-C 中心距中线 62.73 和 47.86，使用前者。[Adafruit 5978 · STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5978%20USB-C%20Plug%20Breakout/5978%20USB-C%20Plug%20Breakout.step) 的鼻端约 8.25 × 2.40。[MNT Reform · J12](https://source.mnt.re/reform/reform/-/blob/73c561875a542665881ee8266c7242f327388084/reform2-motherboard30-pcb/reform2-motherboard30.kicad_pcb) 所引用母座约 8.34 × 2.56。[USB-IF 检验表](https://www.usb.org/sites/default/files/USB_Type-C_Compliance_Document_rev_1_2.pdf#page=48)用于比对公头。 | 跨厂商公开零件用于确定兼容接口，未取得 Apple 母座原始 CAD。6.50 为检查深度。触片刚度、包胶过渡与接触电阻未校准。适用的 CAD 来源与开放许可见[接口来源记录](../engine/milli_living/power_assets/SOURCE.md)。 |
 | `p52` | 按[联想 P52 规格](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_P52/ThinkPad_P52_Spec.PDF)的非触控 ThinkPad P52 外形 377.4 × 252.3 及[P52 后视图 · 24 页](https://download.lenovo.com/pccbbs/mobiles_pdf/p52_ug_20m9_20ma_ug_en.pdf#page=24)定位。[联想方口外形尺寸](https://www.delock.de/produkt/87970/pdf.html?sprache=it#page=1)约 11 × 4.5。 | 端口横向坐标来自后视图估读。[同型 Slim Tip 长度](https://www.sparepartworld.com/lenovo/notebook/thinkpad-serie/t/thinkpad-t440-20b7-20b6/adapter-8547235)给出另一款同型件 11.5 的伸出长度，未核实 170 W 原装线的内部尺寸。中心针、弹片和防折套独立补建。 |
 | `x230` | [X230 规格 · 2 页](https://psref.lenovo.com/syspool/Sys/PDF/withdrawnbook/ThinkPad_X230.pdf#page=2)给出机身 305 × 206.5。[X230 后视图 · 24 页](https://download.lenovo.com/ibmdl/pub/pc/pccbbs/mobiles_pdf/x230_x230i_ug_en.pdf#page=24)用于定位，[联想圆头规格](https://www.sparepartworld.com/laptop-spare-parts/ac-adapters/adapter-adlx65nct2a-144664615)给出同型适配器外径 7.9、内径 5.5、伸出量 11。 | 圆筒、绝缘环、细针及针座分层。轴向检查长度 10.71。接触弹片及其刚度有待复测。 |

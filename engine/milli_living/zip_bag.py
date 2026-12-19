@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, body, box, inertia, table
 from .roster import DETAIL, FIXED, HANDS, PART
 from .zip_section import (
@@ -199,6 +200,7 @@ class ZipBag:
             _segment(pouch, i, self.gap[i], self.shift[i])
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.pads = {i for a in arms for i in a.pads}
         self.index = {m.body(f"seam/{i}").id: i for i in range(COUNT)}
         self.pos = np.array(
@@ -224,16 +226,19 @@ class ZipBag:
         gap = gap + self.gap
         offset = shear + self.shift
         active = np.zeros(COUNT, bool)
+        pressing = np.zeros(COUNT, bool)
         contact = np.zeros((COUNT, 2), bool)
         for (a, b), (u, v) in zip(m.geom_bodyid[d.contact.geom], d.contact.geom):
-            if a in self.pads and b in self.index:
+            if a in self.finger_bodies and b in self.index:
                 active[self.index[b]] = True
-            if b in self.pads and a in self.index:
+                pressing[self.index[b]] |= a in self.pads
+            if b in self.finger_bodies and a in self.index:
                 active[self.index[a]] = True
+                pressing[self.index[a]] |= b in self.pads
             if u in self.geoms or v in self.geoms:
                 i, j = self.geoms.get(u, self.geoms.get(v))
                 contact[i, j] |= self.ribs[j] in (u, v)
-        self.pressed |= active & (gap < 2.99)
+        self.pressed |= pressing & (gap < 2.99)
         self.flexed |= (
             contact
             & (np.column_stack((inside, outside)) > 0.012)
@@ -252,7 +257,7 @@ class ZipBag:
         reopened = gap > 2.59
         self.captured[reopened] = False
         self.flexed[reopened] = False
-        self.pressed[reopened & ~active] = False
+        self.pressed[reopened & ~pressing] = False
         return active, engaged, gap
 
     def measure(self, m, d, elapsed):

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from .finger_contact import finger_bodies
 from .modelkit import rot
 from .product_drawing import CONNECTORS, kit_for, placement, drawing
 from .roster import HANDS
@@ -184,6 +185,11 @@ class Product:
             root.find("equality").append(constraint)
 
     def bind(self, m, d, arms):
+        if self.category == "mac-mag":
+            from .magsafe import MagSafe3
+
+            self.magnet = MagSafe3(m)
+        self.guards = finger_bodies(m, arms, guards_only=True)
         self.padset = np.array([pad for arm in arms for pad in arm.pads])
         for c in d.contact:
             if c.dist < -0.0001:
@@ -255,11 +261,19 @@ class Product:
         def fingers(n):
             return self._fingers(contact, m.body(n).id)
 
+        def clear(name, pads):
+            if pads.any():
+                return False
+            if not self.guards:
+                return True
+            bodies = contact[np.any(contact == m.body(name).id, axis=1)]
+            return self.guards.isdisjoint(bodies.ravel())
+
         pads = fingers(o)
         h = self.counters
         h["gripped"] |= bool(np.any(pads.all(1)))
         h["lifted"] |= bool(np.any(pads.all(1)) and dz >= 6.0)
-        released = not np.any(pads)
+        released = clear(o, pads)
         gate = False
         metrics = dict(
             target=o,
@@ -313,7 +327,7 @@ class Product:
                         self.spent_pinched = True
                     if self.spent_pinched and q[0] > 77.3:
                         self.spent_free = True
-                old = self.spent_free and dist >= 85.0 and not touch_old.any()
+                old = self.spent_free and dist >= 85.0 and clear("spent", touch_old)
                 metrics.update(old_pinched=self.spent_pinched, old_pulled=self.spent_free)
                 h["old_removed"] |= bool(old)
                 metrics.update(old_xyz_mm=q, old_distance_mm=dist)

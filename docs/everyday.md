@@ -10,6 +10,16 @@ All 30 Everyday tasks use the same robot interface and [evaluation](evaluation.m
 
 This preview replaces the earbud task with AirPods Pro 2 (USB-C). Its scores are not directly comparable to the previous drawing. See [bidirectional curves, CSV templates and fitting](airpods-pro.md). Default contact loads are simulated estimates.
 
+## Collision evidence and strict success
+
+All 30 Everyday tasks check the settled initial state, every 0.5 ms physics step and each command endpoint. The report records task completion in `task_complete`. Both `success` and `strict` require task completion and `geometry.valid`. Violations persist until reset even if the episode continues for diagnosis.
+
+- Non-adjacent links and same-arm cameras can make contact. Welded parts, adjacent joints, Tianji's Link5–Link7 bearing envelopes and AC's interleaved finger racks have structural exclusions. Opposing pads may close against each other. A normal force above 10⁻⁶ N in any other active internal robot contact fails the geometry check.
+- Robot contact penetration and visible fingertip vertex penetration into finite horizontal supports each have a 1 mm simulation tolerance. The mesh check covers named support surfaces. Scene rules still handle part-to-part contact during assembly.
+- `geometry` records substep counts, peak depths and loads, part pairs and the first violation. The v2 `motion_safe` check requires complete evidence. A missing legacy geometry record leaves this check `UNKNOWN`. Peak normal loads are diagnostic measurements and carry no hardware safety certification.
+
+Replay joint commands and recapture states after a contact model update. The player verifies the model digest. Historical recordings and illustrations retain their original model versions.
+
 ## Run one task
 
 Use this source checkout for the six bundled [HDF5 models](../engine/milli_robots/models/). The [v1.3.0 package](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) supports the Everyday commands with its original robot assets. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.

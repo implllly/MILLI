@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import (add, arc, azimuth, body, box, cylinder, inertia, offset, relative,
                     table, wrap)
 from .roster import DETAIL, FIXED, HANDS, PART
@@ -106,7 +107,7 @@ class Photo:
 
     def bind(self, m, d, arms):
         self.lens_id = m.body("lens").id
-        self.pads = {i for a in arms for i in a.pads}
+        self.finger_bodies = finger_bodies(m, arms)
         self.hands = [set(a.pads) for a in arms]
         self.tips = [a.tcp for a in arms]
         self.pin = int(m.joint("pin/slide").qposadr[0])
@@ -134,7 +135,7 @@ class Photo:
                       abs(wrap(deg-TURN)) < 3.5 and pin_height > .82)
         self.locked |= locked
         near = min(np.linalg.norm(d.site_xpos[s]-d.xpos[self.lens_id]) for s in self.tips)
-        free = not (self.pads & touched) and near > .068
+        free = self.finger_bodies.isdisjoint(touched) and near > .068
         still = (np.linalg.norm(d.qvel[self.vel:self.vel+3]) < .004 and
                  np.linalg.norm(d.qvel[self.vel+3:self.vel+6]) < .1)
         self.dwell = self.dwell+elapsed if locked and free and still else 0.

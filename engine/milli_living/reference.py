@@ -291,7 +291,8 @@ def stapler_path(scene, d, arms, hz=50, fault="", grip=.0121):
     take = scene.src*.001+[0., 0., .00367]
     target = scene.dst*.001+[0., 0., .00771]
     if fault == "edge":
-        target += yaw(scene.angle) @ [.0035, 0., 0.]
+        # Miss the channel on the side away from the raised hood.
+        target += yaw(scene.angle) @ [-.0035, 0., 0.]
     # The projecting wrist and the raised cover can compete for the same space.
     # Test both rotations against this episode's actual cover before choosing.
     import mujoco as mj
@@ -300,7 +301,8 @@ def stapler_path(scene, d, arms, hz=50, fault="", grip=.0121):
     test = mj.MjData(model)
     base = model.body(arm.chain.wrist).id
     ids = [i for i in range(model.ngeom)
-           if model.geom_bodyid[i] in (base, *arm.pads) and model.geom_contype[i] != 0]
+           if model.body_weldid[model.geom_bodyid[i]] in (model.body_weldid[base], *arm.pads)
+           and model.geom_contype[i] != 0]
     lid = model.geom("cover/hood").id
     for hand in (-1., 1.):
         path = Path(d, arms, hz)

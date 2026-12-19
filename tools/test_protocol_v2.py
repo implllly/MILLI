@@ -17,11 +17,13 @@ from milli_eval.v2_rules import Rule, validate, PASS, FAIL, BLOCKED, INVALID, UN
 from scorecard import unified
 from scorecard.schedule import DEFAULTS, write, table as write_csv
 
-LENS = dict(lifted=True, lateral_mm=.3, height_mm=.1, tilt_deg=.1,
+SAFE = dict(ticks=40, geometry=dict(valid=True, steps=40, limit_mm=1.0, self_contact_steps=0,
+                                  max_depth_mm=.14, max_visual_mm=.18, first_violation=None))
+LENS = dict(SAFE, lifted=True, lateral_mm=.3, height_mm=.1, tilt_deg=.1,
             inserted=True, latched=True, released=True, stable_s=.2)
-KEYCAP = dict(lifted=True, seated=True, pressed=True, released=True, returned=True,
+KEYCAP = dict(SAFE, lifted=True, seated=True, pressed=True, released=True, returned=True,
               grounded=True, stable_s=.2)
-LEAF = dict(detached=True, grasped_at_rupture=True, root_gap_mm=45., damaged=False, held_s=.2)
+LEAF = dict(SAFE, detached=True, grasped_at_rupture=True, root_gap_mm=45., damaged=False, held_s=.2)
 
 
 def episode(task, metrics, seed=0, budget="full-budget"):

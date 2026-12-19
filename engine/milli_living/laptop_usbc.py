@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .laptop_power import CYL, FOOT, SILVER, LaptopPower, _contact
 from .parts import DETAIL, HANDS, PART, add, body, box, cylinder, inertia, relative, yaw
 
@@ -184,6 +185,7 @@ class LaptopUSB(LaptopPower):
     )
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.plug = m.body("lead").id
         self.tongue = m.geom("J12/tongue").id
         self.contacts = [m.geom(f"plug/beam{s}").id for s in SIGNS]
@@ -202,10 +204,11 @@ class LaptopUSB(LaptopPower):
         compression = d.qpos[self.sensors] * 1000.0
         touched = set()
         conducting = set()
-        resting = False
+        held = resting = False
         for (a, b), (u, v) in zip(m.geom_bodyid[d.contact.geom], d.contact.geom):
             if self.plug in (a, b):
                 other = a if b == self.plug else b
+                held |= other in self.finger_bodies
                 if other in self.pads:
                     touched.add(other)
                 resting |= self.table in (u, v)
@@ -237,7 +240,7 @@ class LaptopUSB(LaptopPower):
             and np.linalg.norm(d.qvel[k + 3 : k + 6]) < 0.55
             for k in m.jnt_dofadr[self.dofs]
         )
-        ok = self.loaded and seated and not touched and not resting and not self.damaged and settled
+        ok = self.loaded and seated and not held and not resting and not self.damaged and settled
         self.hold = self.hold + elapsed if ok else 0.0
         return dict(
             success=bool(self.hold >= 0.25),
@@ -245,7 +248,7 @@ class LaptopUSB(LaptopPower):
             entered=self.entered,
             loaded=self.loaded,
             seated=seated,
-            released=not touched,
+            released=not held,
             depth_mm=float(tip[0]),
             axis_error_mm=miss,
             tilt_deg=tilt,

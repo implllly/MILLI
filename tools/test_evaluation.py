@@ -77,7 +77,8 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(e["checks"]["inserted"]["blocked_by"], ["lifted"])
         self.assertEqual(e["checks"]["inserted"]["status"], "NOT_REACHED")
         self.assertNotIn("inserted", e["failure_reasons"])
-        self.assertEqual(e["checks"]["motion_safe"]["actual"], {"fault_recorded": False})
+        self.assertEqual(e["checks"]["motion_safe"]["actual"], {"fault_recorded": False,
+                         "geometry": LENS["geometry"], "ticks": LENS["ticks"]})
         self.assertEqual(e["measurements"]["lateral_mm"], 1.1)
 
     def test_rj45_meter_and_native_contacts(self):

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from .finger_contact import finger_bodies
 from .parts import add, body, box, cylinder, inertia, relative, table
 from .roster import DETAIL, FIXED, HANDS, PART, yaw
 
@@ -322,6 +323,7 @@ class LaptopPower:
         _lead(self.build_plug(w, self), self)
 
     def bind(self, m, d, arms):
+        self.finger_bodies = finger_bodies(m, arms)
         self.plug = m.body("lead").id
         self.jack = m.body("jack/leaf").id
         self.pads = {i for arm in arms for i in arm.pads}
@@ -335,12 +337,13 @@ class LaptopPower:
         tilt = math.degrees(math.acos(float(np.clip(R[0, 0], -1.0, 1.0))))
         miss = float(np.linalg.norm(tip[1:]))
         compression = 1000.0 * float(d.qpos[self.sensor])
-        touch = spring = resting = False
+        touch = held = spring = resting = False
         for (a, b), (u, v) in zip(m.geom_bodyid[d.contact.geom], d.contact.geom):
             if a != self.plug and b != self.plug:
                 continue
             other = a if b == self.plug else b
             touch |= other in self.pads
+            held |= other in self.finger_bodies
             spring |= other == self.jack
             resting |= self.table in (u, v)
         self.lifted |= bool(touch and not resting and d.xpos[self.plug, 2] > 0.007)
@@ -360,7 +363,7 @@ class LaptopPower:
             and np.linalg.norm(d.qvel[k + 3 : k + 6]) < 0.55
             for k in m.jnt_dofadr[self.dofs]
         )
-        ok = self.loaded and seated and not touch and not resting and not self.damaged and settled
+        ok = self.loaded and seated and not held and not resting and not self.damaged and settled
         self.hold = self.hold + elapsed if ok else 0.0
         return dict(
             success=bool(self.hold >= 0.25),
@@ -368,7 +371,7 @@ class LaptopPower:
             entered=self.entered,
             loaded=self.loaded,
             seated=seated,
-            released=not touch,
+            released=not held,
             depth_mm=float(tip[0]),
             axis_error_mm=miss,
             tilt_deg=tilt,

@@ -183,7 +183,9 @@ def main():
     args = parser.parse_args()
     check_dimensions()
     profiles = set()
-    for seed in (0, 1, 3, 4, 5, 6, 11, 14):
+    # Rejection sampling can change the selected side. Keep all previous seeds
+    # and exercise pattern 0 on the opposite side as well.
+    for seed in (0, 1, 3, 4, 5, 6, 11, 14, 23):
         s = YellowLeaf(seed)
         profiles.add((s.pattern, s.side))
         pinched = probe_fingers(1.87, seed)

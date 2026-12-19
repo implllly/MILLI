@@ -3,6 +3,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from statistics import mean
+from math import isfinite
 
 from . import dimensions as v1
 from .common import fingerprint, require
@@ -27,6 +28,33 @@ def _motion_ok(metrics):
     return (not fault or _solver_fault(fault)) if isinstance(fault, str) else None
 
 
+def _everyday_motion_ok(metrics):
+    ok = _motion_ok(metrics)
+    if ok is not True:
+        return ok
+    g = metrics.get("geometry")
+    if not isinstance(g, dict):
+        return None
+    if g.get("valid") is False or g.get("first_violation") is not None:
+        return False
+    if type(g.get("self_contact_steps")) is int and g["self_contact_steps"] > 0:
+        return False
+    for key in ("max_depth_mm", "max_visual_mm"):
+        value = g.get(key)
+        if type(value) not in (int, float) or not isfinite(value) or value < 0:
+            return None
+        if value > 1.0:
+            return False
+    # Legacy records without complete substep evidence cannot certify safe motion.
+    if (g.get("valid") is not True or "first_violation" not in g or
+            type(g.get("limit_mm")) not in (int, float) or g["limit_mm"] != 1.0 or
+            type(g.get("self_contact_steps")) is not int or g["self_contact_steps"] != 0 or
+            type(g.get("steps")) is not int or type(metrics.get("ticks")) is not int or
+            g["steps"] <= 0 or g["steps"] != metrics["ticks"]):
+        return None
+    return True
+
+
 @lru_cache(maxsize=None)
 def rules(task):
     from . import v2_assembly, v2_everyday, v2_precision
@@ -34,6 +62,9 @@ def rules(task):
     source = v2_everyday if isinstance(key, str) else v2_precision if key < 10 else v2_assembly
     base = [
         Rule("runtime_valid", "validity", "fault", "无求解器异常或无效的预置交接", "bool", "全程", _runtime_ok),
+        Rule("motion_safe", "quality", "fault,geometry,ticks",
+             "指令可达、无受力自碰撞，机器人接触穿透与夹指穿入支撑面均 ≤ 1 mm",
+             "bool", "全程逐物理步", _everyday_motion_ok) if isinstance(key, str) else
         Rule("motion_safe", "quality", "fault", "无不可达指令、碰撞或超限停机", "bool", "全程", _motion_ok),
     ]
     return validate([*base, *source.rules(key)])
