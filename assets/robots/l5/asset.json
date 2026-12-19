@@ -1,0 +1,37 @@
+{
+  "id": "l5",
+  "category": "robots",
+  "source": "engine/milli_robots/models/l5/robot.h5",
+  "arms": {
+    "right": {
+      "wrist": "link6",
+      "gap_max": 0.088,
+      "sign": -1,
+      "reverse": false,
+      "joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "joint7",
+        "joint8"
+      ],
+      "pads": [
+        "link7",
+        "link8"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "base_link",
+      "MILLI base mast"
+    ],
+    "wrist": [
+      "link6",
+      "Menagerie L5"
+    ]
+  }
+}

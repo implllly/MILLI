@@ -1,0 +1,67 @@
+<mujoco model="panda_wrist">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" timestep="0.0005" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="panda">
+      <material specular="0.5" shininess="0.25" />
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973" />
+      <general dyntype="none" biastype="affine" ctrlrange="-2.8973 2.8973" forcerange="-87 87" />
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" />
+        <default class="fingertip_pad_collision_1">
+          <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445" />
+        </default>
+        <default class="fingertip_pad_collision_2">
+          <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_3">
+          <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_4">
+          <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395" />
+        </default>
+        <default class="fingertip_pad_collision_5">
+          <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material class="panda" name="white" rgba="1 1 1 1" />
+    <material class="panda" name="off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material class="panda" name="black" rgba="0.25 0.25 0.25 1" />
+    <material class="panda" name="green" rgba="0 1 0 1" />
+    <material class="panda" name="light_blue" rgba="0.039216 0.541176 0.780392 1" />
+    <mesh name="right_housing0" file="right_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_housing1" file="right_housing1.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_bracket0" file="right_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_wedge0" file="right_wedge0.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="hand">
+      <camera name="wrist" pos="0.045 2.399963561217075e-14 0.042" quat="0.159064415959907 0.688983680195134 0.688983680194497 0.159064415963314" resolution="320 240" fovy="64" mode="fixed" />
+      <geom type="mesh" mesh="right_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.23 0.29 0.345 1" name="right_housing0_visual" />
+      <geom type="mesh" mesh="right_housing1" mass="0" contype="0" conaffinity="0" group="2" rgba="0.23 0.29 0.345 1" name="right_housing1_visual" />
+      <geom name="right_housing_collision" type="box" size="0.044957123696804 0.0125273447483778 0.0124999796971679" pos="0.0504916264835065 0.0329570548534583 0.0307404971243556" quat="-0.374709505221641 -0.599660559563144 0.599660559564121 0.374709505222665" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="right_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.135 0.16 0.195 1" name="right_bracket0_visual" />
+      <geom name="right_bracket_collision" type="box" size="0.0025 0.05 0.012005" pos="0.0215 0.022 0.020005" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket1_collision" type="box" size="0.0075 0.05 0.0027" pos="0.0315 0.022 0.0107" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket2_collision" type="box" size="0.003 0.05 0.002695" pos="0.042 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket3_collision" type="box" size="0.002 0.04885 0.002695" pos="0.047 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket4_collision" type="box" size="0.0015 0.04625 0.002695" pos="0.0505 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket5_collision" type="box" size="0.000999999999999997 0.0426 0.002695" pos="0.053 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket6_collision" type="box" size="0.0048 0.0048 0.0015" pos="0.026 0 0.0065" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="right_wedge0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.36 0.41 0.47 1" name="right_wedge0_visual" />
+      <geom name="right_wedge_collision" type="box" size="0.0018125 0.032 0.00161686668225343" pos="0.0483125 0.033 0.0150168666822534" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_wedge1_collision" type="box" size="0.0018125 0.032 0.00250088199901806" pos="0.0519375 0.033 0.0159008819990181" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_wedge2_collision" type="box" size="0.0018125 0.032 0.0033848973157827" pos="0.0555625 0.033 0.0167848973157827" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_wedge3_collision" type="box" size="0.0018125 0.032 0.00426891263254734" pos="0.0591875 0.033 0.0176689126325473" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+    </body>
+  </worldbody>
+</mujoco>

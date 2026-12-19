@@ -1,0 +1,9 @@
+<mujoco model="piston_bench">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="9.999999999999999e-06" integrator="implicitfast" cone="elliptic" impratio="4" iterations="35" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0.0 0.0 -9.81" solver="Newton" jacobian="sparse" />
+  <worldbody>
+    <body name="bench">
+      <geom name="bench" type="box" contype="16384" conaffinity="14273" condim="3" priority="2" friction="0.334 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" size="0.492 0.643 0.013000000000000001" />
+    </body>
+  </worldbody>
+</mujoco>

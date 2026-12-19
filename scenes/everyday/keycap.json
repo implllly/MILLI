@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "tasks": [
+    "keycap"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "42",
+    "tolerance": "1e-10",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.648991342389797e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.7671920514424325e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "workbench",
+      "name": "workbench",
+      "position": [
+        0.481,
+        0.0,
+        -0.015
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "keycap_keyboard",
+      "name": "keycap_keyboard",
+      "position": [
+        0.473114253948514,
+        0.0123286653858218,
+        1.5e-05
+      ],
+      "quat": [
+        -0.495246383191817,
+        0.0,
+        0.0,
+        0.868752565426672
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "keycap_keycap",
+      "name": "keycap_keycap",
+      "position": [
+        0.407795569514524,
+        0.156156553000274,
+        1.5e-05
+      ],
+      "quat": [
+        0.5492218174784832,
+        0.0,
+        0.0,
+        0.8356766092249034
+      ],
+      "fixed": false
+    }
+  ]
+}

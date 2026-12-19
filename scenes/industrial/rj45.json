@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "tasks": [
+    "rj45"
+  ],
+  "timestep": 2.4999999999999998e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "8",
+    "iterations": "58",
+    "tolerance": "1e-11",
+    "ccd_iterations": "75",
+    "ccd_tolerance": "1e-10",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton"
+  },
+  "mount": {
+    "asset": "ac_rj45",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.013
+      ],
+      "left_finger2": [
+        0.013
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.013,
+      "target/left_finger2": 0.013
+    }
+  },
+  "instances": [
+    {
+      "asset": "rj45_socket",
+      "name": "rj45_socket",
+      "position": [
+        0.41621300000000006,
+        0.026213999999999998,
+        0.1005
+      ],
+      "quat": [
+        0.899923397450747,
+        0.0,
+        0.0,
+        -0.43604802341107446
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "rj45_switch",
+      "name": "rj45_switch",
+      "position": [
+        0.41621300000000006,
+        0.026213999999999998,
+        0.068
+      ],
+      "quat": [
+        0.899923397450747,
+        0.0,
+        0.0,
+        -0.43604802341107446
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "rj45_feed",
+      "name": "rj45_feed",
+      "position": [
+        0.3358077916578063,
+        0.12110069704151591,
+        0.054
+      ],
+      "quat": [
+        0.899923397450747,
+        0.0,
+        0.0,
+        -0.43604802341107446
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "rj45_table",
+      "name": "rj45_table",
+      "position": [
+        0.22500000000000003,
+        0.0,
+        -0.0125
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "rj45_patch_cord",
+      "name": "rj45_plug",
+      "position": [
+        0.352633304843272,
+        0.09979284388720401,
+        0.054002
+      ],
+      "quat": [
+        0.899923397450747,
+        0.0,
+        0.0,
+        -0.43604802341107446
+      ],
+      "fixed": false
+    }
+  ]
+}

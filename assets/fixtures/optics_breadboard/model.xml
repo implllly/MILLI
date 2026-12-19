@@ -1,0 +1,11 @@
+<mujoco model="optics_breadboard">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="4" iterations="36" tolerance="1e-11" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" solver="Newton" jacobian="sparse">
+    <flag multiccd="disable" />
+  </option>
+  <worldbody>
+    <body name="breadboard">
+      <geom name="breadboard" type="box" contype="64" conaffinity="32305" condim="3" priority="1" friction="0.291 0.00021 9e-06" solref="0.000128 1.0" solimp="0.942 0.998 2.1e-05 0.47 2" size="0.34500000000000003 0.445 0.009000000000000001" />
+    </body>
+  </worldbody>
+</mujoco>

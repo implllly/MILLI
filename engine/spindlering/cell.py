@@ -3,6 +3,7 @@ A free outer race carries a passive inner race. The reserved internal rolling sp
 is guarded by an annular cage envelope. There is no solid cylinder through the bore.
 """
 from .layout import *
+from engine.catalog import part
 from usbbay.station import robot,ROBOT as STOCK
 from edgekey.dynamics import inertial
 def segment_points(a,b,tiers):
@@ -41,7 +42,16 @@ class Workbench(Die):
     def bearing(self):
         c=self.c;h=c.width_b*.5
         p=body(self.w,'bearing',c.world(c.pickup+[0.,0.,c.drop]))
-        addrot(p,c.R);node(p,'freejoint',name='outer_race')
+        addrot(p,c.R)
+        # Retain the parametric path for off-nominal widths and clearance studies.
+        if (c.width_b,c.radius_b,c.outside,c.relief,c.mass)==(12.,10.,21.,.624,.069):
+            source=part('industrial','bearing')
+            self.assets.extend(source.findall('asset/*'))
+            for geom in source.iter('geom'):
+                geom.set('solref',f'{self.tau} 1.0')
+            p.extend(source.find('worldbody/body'))
+            return
+        node(p,'freejoint',name='outer_race')
         annular(p,c.mass-.0182,15.08,c.outside,c.width_b)
         tube=body(p,'bush')
         node(tube,'joint',type='hinge',axis=[0.,0.,1.],name='inner_race',damping=2.1e-5)

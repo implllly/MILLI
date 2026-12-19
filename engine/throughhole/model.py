@@ -150,6 +150,14 @@ def feed(a,c,t):
     box('block',[0.,0.,-23.5],[26,28,7.0])
     box('tab',[0.,0.,-29.],[47,41,4.])
 def part(a,c,t):
+    if not c.bend and not c.miss and c.pitch==PITCH and c.width==WIDTH:
+        from engine.catalog import part as component
+        source=component('electronics','icsp_header')
+        a.assets.extend(source.findall('asset/*'))
+        for geom in source.iter('geom'):
+            geom.set('solref',f'{a.tau} 1.0')
+        t.extend(n for n in source.find('worldbody/body') if n.tag!='freejoint')
+        return
     # Rigid posts, chamfered entry, passive housing. Use exact end faces on the gripped sides.
     sizes=[];points=[];mass=[]
     def slab(p,d,m):sizes.append(mm(d));points.append(mm(p));mass.append(m)

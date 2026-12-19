@@ -27,7 +27,7 @@
 
 [All 33 tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
 
-This checkout includes [all six robot models](engine/milli_robots/models/) with camera housings and collision geometry. MILLI loads each model from `engine/milli_robots/models/<id>/robot.h5`. [View the cameras and collision shapes (PDF)](docs/robot-cameras.pdf) · [HDF5 guide (Chinese)](engine/milli_robots/ASSETS.zh-CN.md)
+This checkout includes [all six robot models](assets/robots/) with camera housings and collision geometry. MILLI loads each robot from `assets/robots/<id>/model.xml`. Use `python -m tools.scene --list` to browse the [asset catalog](assets/) and [editable layouts](scenes/). All 45 layouts include a calibrated reference rig. Use `--unmounted` to load fixtures alone, or run `python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1` to exercise the native controller and scoring. See the [Python example](examples/scene.py) and [scene guide (Chinese)](docs/scenes.zh-CN.md). [View the cameras and collision shapes (PDF)](docs/robot-cameras.pdf) · [HDF5 guide (Chinese)](engine/milli_robots/ASSETS.zh-CN.md)
 
 ## Unified MILLI evaluation
 
@@ -51,7 +51,7 @@ Inspect attraction, spring contact and hinge torque. The 2 kHz log is reproducib
 
 ## Quick start · Industrial tasks
 
-For the six HDF5 models, install from this checkout. The v1.3.0 ZIPs below use the original assets. Install [uv](https://docs.astral.sh/uv/) and run the commands from a writable project folder. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
+For the standalone MJCF assets, install from this checkout. The v1.3.0 ZIPs below use the original assets. Install [uv](https://docs.astral.sh/uv/) and run the commands from a writable project folder. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
 
 ### Linux and macOS
 

@@ -1,0 +1,9 @@
+<mujoco model="din_desk">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="8" iterations="58" tolerance="1e-10" ccd_iterations="75" ccd_tolerance="2e-11" gravity="0 0 -9.81" solver="Newton" jacobian="dense" />
+  <worldbody>
+    <body name="desk">
+      <geom name="desk" type="box" contype="16" conaffinity="8078" condim="3" friction="0.42 2e-05 1e-06" mass="0" solref="0.000194 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" size="0.4925 0.6930000000000001 0.0125" />
+    </body>
+  </worldbody>
+</mujoco>

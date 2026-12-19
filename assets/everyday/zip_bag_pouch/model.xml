@@ -1,0 +1,328 @@
+<mujoco model="zip_bag_pouch">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="zip/rib-1" vertex="-0.07855 -0.00062 0.001 -0.07855 -0.0009824 0.001 -0.07855 -0.0009824 0.001075 -0.07855 -0.000773 0.00135 -0.07855 -0.00062 0.00128 0.07855 -0.00062 0.001 0.07855 -0.0009824 0.001 0.07855 -0.0009824 0.001075 0.07855 -0.000773 0.00135 0.07855 -0.00062 0.00128" />
+    <mesh name="zip/rib1" vertex="-0.07855 0.00062 0.001 -0.07855 0.000957 0.001 -0.07855 0.000957 0.001075 -0.07855 0.000773 0.00135 -0.07855 0.00062 0.00128 0.07855 0.00062 0.001 0.07855 0.000957 0.001 0.07855 0.000957 0.001075 0.07855 0.000773 0.00135 0.07855 0.00062 0.00128" />
+    <mesh name="zip/hook-1" vertex="-0.00461058823529412 -0.0008676 -0.00093 -0.00461058823529412 -0.0008676 -0.00101 -0.00461058823529412 -0.0011 -0.00126 -0.00461058823529412 -0.00127 -0.0012 -0.00461058823529412 -0.00127 -0.00093 0.00461058823529412 -0.0008676 -0.00093 0.00461058823529412 -0.0008676 -0.00101 0.00461058823529412 -0.0011 -0.00126 0.00461058823529412 -0.00127 -0.0012 0.00461058823529412 -0.00127 -0.00093" />
+    <mesh name="zip/hook1" vertex="-0.00461058823529412 0.000893 -0.00093 -0.00461058823529412 0.000893 -0.00101 -0.00461058823529412 0.0011 -0.00126 -0.00461058823529412 0.00127 -0.0012 -0.00461058823529412 0.00127 -0.00093 0.00461058823529412 0.000893 -0.00093 0.00461058823529412 0.000893 -0.00101 0.00461058823529412 0.0011 -0.00126 0.00461058823529412 0.00127 -0.0012 0.00461058823529412 0.00127 -0.00093" />
+  </asset>
+  <worldbody>
+    <body name="pouch">
+      <freejoint name="pouch/free" />
+      <inertial mass="0.00219" pos="0 0.01 0.00026" diaginertia="4.43475e-06 5.04576e-06 8.97024e-06" />
+      <geom name="pouch/film" type="box" size="0.08255 0.0746125 3e-05" pos="0 0 3e-05" quat="1 0 0 0" contype="2" conaffinity="49" group="0" mass="0" condim="3" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.51 0.00035 2e-05" />
+      <geom name="pouch/strip" type="box" size="0.07855 0.001397 0.00012" pos="0 0.0609125 0.00012" quat="1 0 0 0" contype="2" conaffinity="49" group="0" mass="0" condim="3" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.33 0.00035 2e-05" />
+      <geom name="pouch/stem-1" type="box" size="0.07855 0.000105 0.000405" pos="0 0.0601875 0.00062" quat="1 0 0 0" contype="2" conaffinity="4" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <geom name="zip/rib-1" type="mesh" mesh="zip/rib-1" group="0" mass="0" pos="0 0.0609125 0" contype="2" conaffinity="4" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+      <geom name="pouch/stem1" type="box" size="0.07855 0.000105 0.000405" pos="0 0.0616375 0.00062" quat="1 0 0 0" contype="2" conaffinity="4" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <geom name="zip/rib1" type="mesh" mesh="zip/rib1" group="0" mass="0" pos="0 0.0609125 0" contype="2" conaffinity="4" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+      <body name="seam/0" pos="-0.0739294117647059 0.0609019932153258 0.00317401389948862" quat="1 0 0 0">
+        <joint name="seam/0/gap" type="slide" axis="0 0 1" range="-0.00142801389948862 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/0/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/0/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/0/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/0/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/0/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/0" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/0/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/0/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/0/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/0" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/1" pos="-0.0646882352941176 0.0609105068969869 0.00314731365815555" quat="1 0 0 0">
+        <joint name="seam/1/gap" type="slide" axis="0 0 1" range="-0.00140131365815555 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/1/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/1/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/1/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/1/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/1/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/1" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/1/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/1/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/1/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/1" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/2" pos="-0.0554470588235294 0.0609222140630515 0.00319443370882979" quat="1 0 0 0">
+        <joint name="seam/2/gap" type="slide" axis="0 0 1" range="-0.00144843370882979 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/2/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/2/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/2/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/2/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/2/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/2" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/2/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/2/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/2/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/2" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/3" pos="-0.0462058823529412 0.0609255470209782 0.00330060470796034" quat="1 0 0 0">
+        <joint name="seam/3/gap" type="slide" axis="0 0 1" range="-0.00155460470796034 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/3/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/3/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/3/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/3/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/3/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/3" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/3/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/3/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/3/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/3" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/4" pos="-0.0369647058823529 0.060919809702725 0.00339788622961488" quat="1 0 0 0">
+        <joint name="seam/4/gap" type="slide" axis="0 0 1" range="-0.00165188622961488 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/4/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/4/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/4/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/4/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/4/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/4" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/4/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/4/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/4/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/4" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/5" pos="-0.0277235294117647 0.0609440592189779 0.0033868041511822" quat="1 0 0 0">
+        <joint name="seam/5/gap" type="slide" axis="0 0 1" range="-0.0016408041511822 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/5/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/5/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/5/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/5/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/5/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/5" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/5/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/5/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/5/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/5" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/6" pos="-0.0184823529411765 0.0609235258380444 0.00356053701194543" quat="1 0 0 0">
+        <joint name="seam/6/gap" type="slide" axis="0 0 1" range="-0.00181453701194543 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/6/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/6/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/6/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/6/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/6/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/6" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/6/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/6/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/6/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/6" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/7" pos="-0.00924117647058824 0.0609221938817334 0.00344431065948602" quat="1 0 0 0">
+        <joint name="seam/7/gap" type="slide" axis="0 0 1" range="-0.00169831065948602 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/7/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/7/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/7/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/7/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/7/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/7" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/7/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/7/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/7/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/7" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/8" pos="0 0.060922337261778 0.00355735187530178" quat="1 0 0 0">
+        <joint name="seam/8/gap" type="slide" axis="0 0 1" range="-0.00181135187530178 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/8/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/8/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/8/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/8/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/8/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/8" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/8/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/8/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/8/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/8" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/9" pos="0.00924117647058824 0.0609259764327191 0.00343062513773164" quat="1 0 0 0">
+        <joint name="seam/9/gap" type="slide" axis="0 0 1" range="-0.00168462513773164 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/9/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/9/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/9/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/9/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/9/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/9" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/9/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/9/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/9/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/9" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/10" pos="0.0184823529411765 0.0609254619039089 0.00329782250495685" quat="1 0 0 0">
+        <joint name="seam/10/gap" type="slide" axis="0 0 1" range="-0.00155182250495685 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/10/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/10/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/10/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/10/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/10/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/10" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/10/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/10/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/10/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/10" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/11" pos="0.0277235294117647 0.0609082214926854 0.00328859952630174" quat="1 0 0 0">
+        <joint name="seam/11/gap" type="slide" axis="0 0 1" range="-0.00154259952630174 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/11/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/11/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/11/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/11/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/11/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/11" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/11/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/11/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/11/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/11" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/12" pos="0.0369647058823529 0.0609006815428902 0.00318306883414054" quat="1 0 0 0">
+        <joint name="seam/12/gap" type="slide" axis="0 0 1" range="-0.00143706883414054 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/12/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/12/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/12/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/12/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/12/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/12" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/12/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/12/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/12/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/12" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/13" pos="0.0462058823529412 0.0608977676519033 0.00319971524635622" quat="1 0 0 0">
+        <joint name="seam/13/gap" type="slide" axis="0 0 1" range="-0.00145371524635622 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/13/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/13/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/13/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/13/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/13/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/13" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/13/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/13/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/13/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/13" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/14" pos="0.0554470588235294 0.0608909430568092 0.0032112602276505" quat="1 0 0 0">
+        <joint name="seam/14/gap" type="slide" axis="0 0 1" range="-0.0014652602276505 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/14/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/14/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/14/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/14/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/14/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/14" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/14/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/14/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/14/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/14" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/15" pos="0.0646882352941176 0.060891113736502 0.00332195528224143" quat="1 0 0 0">
+        <joint name="seam/15/gap" type="slide" axis="0 0 1" range="-0.00157595528224143 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/15/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/15/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/15/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/15/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/15/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/15" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/15/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/15/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/15/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/15" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+      <body name="seam/16" pos="0.0739294117647059 0.060885187186628 0.00340992271247795" quat="1 0 0 0">
+        <joint name="seam/16/gap" type="slide" axis="0 0 1" range="-0.00166392271247795 0.001" stiffness="6.8" damping="0.09" armature="0.00018" solreflimit="0.001 1" solimplimit="0.988 0.999 3e-05" />
+        <joint name="seam/16/shear" type="slide" axis="0 1 0" range="-0.0004 0.0004" stiffness="245.0" damping="0.19" armature="0.00018" solreflimit="0.001 1" />
+        <inertial mass="4.6e-05" pos="0 0 -8.3e-05" diaginertia="1.6606e-10 3.279294e-10 4.7104e-10" />
+        <geom name="seam/16/film" type="box" size="0.00461308823529412 0.001397 7.2e-05" pos="0 0 -7.2e-05" quat="1 0 0 0" contype="4" conaffinity="49" group="0" mass="0" condim="3" solref="0.0013 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" />
+        <body name="seam/16/leaf-1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/16/spread-1" type="slide" axis="0 -1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 -0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/16/rail-1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 -0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook-1/16" type="mesh" mesh="zip/hook-1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+        <body name="seam/16/leaf1" pos="0 0 0" quat="1 0 0 0">
+          <joint name="seam/16/spread1" type="slide" axis="0 1 0" range="-1.2e-05 0.00044" stiffness="390.0" damping="0.265" armature="0.00018" solreflimit="0.001 1" />
+          <inertial mass="6e-06" pos="0 0.001115 -0.00072" diaginertia="1.3824e-12 4.30944e-11 4.374e-11" />
+          <geom name="seam/16/rail1" type="box" size="0.00461058823529412 0.000125 0.000425" pos="0 0.001145 -0.00054" quat="1 0 0 0" contype="4" conaffinity="2" group="0" mass="0" condim="3" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+          <geom name="zip/hook1/16" type="mesh" mesh="zip/hook1" group="0" mass="0" pos="0 0 0" contype="4" conaffinity="2" condim="3" friction="0.105 1e-05 1e-05" solref="0.001 1" solimp="0.992 0.9999 2.5e-05" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

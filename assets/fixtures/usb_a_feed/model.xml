@@ -1,0 +1,13 @@
+<mujoco model="usb_a_feed">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="5" iterations="80" tolerance="1e-10" ccd_iterations="75" ccd_tolerance="1e-10" gravity="0 0 -9.81" solver="Newton" />
+  <worldbody>
+    <body name="feed">
+      <geom name="baseplate" type="box" contype="128" conaffinity="20598" condim="3" friction="0.44 2e-05 1e-06" mass="0" solref="0.000125 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.022000000000000002 0.0 -0.0435" size="0.030000000000000002 0.028 0.0024999999999999988" />
+      <geom name="riser" type="box" contype="128" conaffinity="20598" condim="3" friction="0.44 2e-05 1e-06" mass="0" solref="0.000125 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.02 0.0 -0.029" size="0.018 0.014 0.012" />
+      <geom name="locator" type="box" contype="128" conaffinity="20598" condim="3" friction="0.44 2e-05 1e-06" mass="0" solref="0.000125 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.02 0.0 -0.010375" size="0.007550000000000001 0.005 0.006625000000000001" />
+      <geom name="boot_rail-1" type="box" contype="128" conaffinity="20598" condim="3" friction="0.44 2e-05 1e-06" mass="0" solref="0.000125 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.03265 -0.00456 -0.008700000000000001" size="0.001850000000000001 0.0011600000000000004 0.0083" />
+      <geom name="boot_rail1" type="box" contype="128" conaffinity="20598" condim="3" friction="0.44 2e-05 1e-06" mass="0" solref="0.000125 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.03265 0.00456 -0.008700000000000001" size="0.001850000000000001 0.0011600000000000004 0.0083" />
+    </body>
+  </worldbody>
+</mujoco>

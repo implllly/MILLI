@@ -1,0 +1,58 @@
+<mujoco model="panda_head">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" timestep="0.0005" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="panda">
+      <material specular="0.5" shininess="0.25" />
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973" />
+      <general dyntype="none" biastype="affine" ctrlrange="-2.8973 2.8973" forcerange="-87 87" />
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" />
+        <default class="fingertip_pad_collision_1">
+          <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445" />
+        </default>
+        <default class="fingertip_pad_collision_2">
+          <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_3">
+          <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_4">
+          <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395" />
+        </default>
+        <default class="fingertip_pad_collision_5">
+          <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material class="panda" name="white" rgba="1 1 1 1" />
+    <material class="panda" name="off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material class="panda" name="black" rgba="0.25 0.25 0.25 1" />
+    <material class="panda" name="green" rgba="0 1 0 1" />
+    <material class="panda" name="light_blue" rgba="0.039216 0.541176 0.780392 1" />
+    <mesh name="head_bracket0" file="head_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_housing0" file="head_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_bezel0" file="head_bezel0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_lens0" file="head_lens0.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="link0">
+      <camera name="head" pos="0.198 0.14100000000000001 0.435" xyaxes="-0.19823355760216757 -0.9801548125884951 0.0 0.8114103469707119 -0.16410546343227883 0.5609658150908535" fovy="53" mode="fixed" />
+      <geom type="mesh" mesh="head_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.18 0.21 0.24 1" name="head_bracket0_visual" />
+      <geom name="head_bracket_collision" type="box" size="0.0125 0.012 0.216" pos="0.128 0.141 0.216" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="head_bracket1_collision" type="box" size="0.033 0.0125 0.015" pos="0.146 0.141 0.447" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.48 0.53 0.57 1" name="head_housing0_visual" />
+      <geom name="head_housing_collision" type="box" size="0.045 0.0155 0.012" pos="0.191292033211021 0.142356667440468 0.445099635390148" quat="-0.605289175801767 -0.185763922374969 0.227095314661219 0.739962496928058" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_bezel0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.05 0.06 0.075 1" name="head_bezel0_visual" />
+      <geom type="mesh" mesh="head_lens0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.07 0.3 0.37 1" name="head_lens0_visual" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,286 @@
+<mujoco model="zipper_garment">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="garment">
+      <geom name="denim/far" type="box" size="0.11 0.159 0.00091" pos="0.115 0.092 0.00091" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      <geom name="denim/near" type="box" size="0.087 0.159 0.00087" pos="-0.098 0.092 0.00087" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      <geom name="denim/cuff" type="box" size="0.033 0.084 0.007" pos="0.188 0.098 0.009" quat="0.995952733011994 0 0 0.089878549198011" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      <geom name="box/floor" type="box" size="0.00482 0.003 0.00031" pos="-0.00031 -0.00885 0.00219" quat="1 0 0 0" contype="512" conaffinity="304" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.26 0.00035 2e-05" />
+      <geom name="box/end" type="box" size="0.00482 0.00072 0.001835" pos="-0.00031 -0.01112 0.00372" quat="1 0 0 0" contype="512" conaffinity="304" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.26 0.00035 2e-05" />
+      <geom name="box/outer" type="box" size="0.000755 0.00231 0.00135" pos="-0.00406 -0.00837 0.00433" quat="1 0 0 0" contype="512" conaffinity="304" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.26 0.00035 2e-05" />
+      <geom name="box/inner" type="box" size="0.0025 0.00231 0.001955" pos="0.00152 -0.00837 0.00385" quat="1 0 0 0" contype="512" conaffinity="304" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.26 0.00035 2e-05" />
+      <geom name="box/roof" type="box" size="0.00482 0.00274 0.00035" pos="-0.00031 -0.00849 0.00589" quat="1 0 0 0" contype="512" conaffinity="304" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.26 0.00035 2e-05" />
+      <body name="loose_end" pos="0 0 0" quat="1 0 0 0">
+        <joint name="tape/across" type="slide" axis="1 0 0" range="-0.038 0.009" damping=".57" frictionloss=".115" armature=".0005" solreflimit=".0015 1" />
+        <joint name="tape/along" type="slide" axis="0 1 0" range="-0.003 0.032" damping=".57" frictionloss=".115" armature=".0005" solreflimit=".0015 1" />
+        <inertial mass="0.011" pos="-0.015 -0.002 0.004" diaginertia="5.39e-07 1.859e-06 2.156e-06" />
+        <geom name="pin/blade" type="box" size="0.00086 0.00825 0.001175" pos="-0.00218 -0.00205 0.00398" quat="1 0 0 0" contype="256" conaffinity="1584" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.22 0.00035 2e-05" />
+        <geom name="pin/fold-1" type="box" size="0.00578 0.00105 0.004225" pos="-0.0255 -0.007 0.00794" quat="1 0 0 0" contype="256" conaffinity="1584" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.65 0.00035 2e-05" />
+        <geom name="pin/fold1" type="box" size="0.00578 0.00105 0.004225" pos="-0.0255 0.003 0.00794" quat="1 0 0 0" contype="256" conaffinity="1584" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.65 0.00035 2e-05" />
+        <geom name="pin/fold/roof" type="box" size="0.00578 0.00465 0.00117" pos="-0.0255 -0.002 0.01326" quat="1 0 0 0" contype="256" conaffinity="1584" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.65 0.00035 2e-05" />
+        <geom name="pin/tape" type="box" size="0.012 0.0035 0.00027" pos="-0.014 -0.0019 0.00253" quat="1 0 0 0" contype="0" conaffinity="48" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      </body>
+      <body name="slider" pos="0 0 0" quat="1 0 0 0">
+        <joint name="slider/travel" type="slide" axis="0 1 0" range="0 0.1304" damping="1.68" frictionloss=".125" solreflimit=".0016 1" />
+        <inertial mass="0.012" pos="-0.001 0.0005 0.006" diaginertia="7.68e-07 4.32e-07 5.88e-07" />
+        <geom name="slider/guide0" type="box" size="0.00045 0.001985 0.00114" pos="-0.00407 -0.0059 0.00432" quat="1 0 0 0" contype="1024" conaffinity="368" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.15 0.00035 2e-05" />
+        <geom name="slider/guide1" type="box" size="0.00045 0.007552978451685 0.00114" pos="-0.00714941857173189 0.00270324766903458 0.00432" quat="0.977194721714431 0 0 0.212345180904713" contype="1024" conaffinity="368" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.15 0.00035 2e-05" />
+        <geom name="slider/inner" type="box" size="0.000195 0.002125 0.00121" pos="-0.00089 0.00716 0.00431" quat="1 0 0 0" contype="1024" conaffinity="304" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.16 0.00035 2e-05" />
+        <geom name="slider/top" type="box" size="0.0075 0.0079 0.00068" pos="-0.001 0.00115 0.00637" quat="1 0 0 0" contype="1024" conaffinity="368" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.15 0.00035 2e-05" />
+        <geom name="slider/pull" type="box" size="0.0057 0.00655 0.0038" pos="0 0.0008 0.01085" quat="1 0 0 0" contype="1024" conaffinity="368" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.15 0.00035 2e-05" />
+        <body name="pendant" pos="0 0.00617 0.01089" quat="1 0 0 0">
+          <joint name="slider/pivot" type="hinge" axis="1 0 0" range="-.112 1.35" damping=".00016" armature=".0000002" solreflimit=".0015 1" />
+          <inertial mass="0.0025" pos="0 0.013 0" diaginertia="1.764e-07 2.56e-08 1.9053225e-07" />
+          <geom name="pendant/lever" type="box" size="0.00408 0.0124 0.000965" pos="0 0.0143 0" quat="1 0 0 0" contype="1024" conaffinity="368" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.32 0.00035 2e-05" />
+        </body>
+      </body>
+      <geom name="static/0" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0274 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/1" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0326 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/2" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0378 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/3" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.043 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/4" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0482 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/5" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0534 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/6" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0586 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/7" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0638 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/8" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.069 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/9" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0742 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/10" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0794 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/11" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0846 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/12" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.0898 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/13" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.095 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/14" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.1002 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/15" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.1054 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/16" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.1106 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/17" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.1158 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="static/18" type="box" size="0.00243 0.000985 0.00107" pos="0.00177 0.121 0.00373" quat="1 0 0 0" contype="128" conaffinity="112" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.18 0.00035 2e-05" />
+      <geom name="keeper/0" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.03 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth0" pos="-0.0074 0.03 0.00357" quat="1 0 0 0">
+        <joint name="link/0" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/0" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/0" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/0" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/0" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/1" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0352 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth1" pos="-0.0074 0.0352 0.00357" quat="1 0 0 0">
+        <joint name="link/1" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/1" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/1" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/1" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/1" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/2" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0404 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth2" pos="-0.0074 0.0404 0.00357" quat="1 0 0 0">
+        <joint name="link/2" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/2" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/2" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/2" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/2" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/3" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0456 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth3" pos="-0.0074 0.0456 0.00357" quat="1 0 0 0">
+        <joint name="link/3" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/3" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/3" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/3" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/3" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/4" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0508 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth4" pos="-0.0074 0.0508 0.00357" quat="1 0 0 0">
+        <joint name="link/4" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/4" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/4" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/4" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/4" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/5" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.056 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth5" pos="-0.0074 0.056 0.00357" quat="1 0 0 0">
+        <joint name="link/5" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/5" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/5" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/5" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/5" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/6" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0612 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth6" pos="-0.0074 0.0612 0.00357" quat="1 0 0 0">
+        <joint name="link/6" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/6" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/6" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/6" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/6" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/7" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0664 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth7" pos="-0.0074 0.0664 0.00357" quat="1 0 0 0">
+        <joint name="link/7" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/7" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/7" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/7" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/7" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/8" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0716 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth8" pos="-0.0074 0.0716 0.00357" quat="1 0 0 0">
+        <joint name="link/8" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/8" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/8" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/8" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/8" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/9" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0768 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth9" pos="-0.0074 0.0768 0.00357" quat="1 0 0 0">
+        <joint name="link/9" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/9" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/9" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/9" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/9" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/10" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.082 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth10" pos="-0.0074 0.082 0.00357" quat="1 0 0 0">
+        <joint name="link/10" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/10" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/10" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/10" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/10" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/11" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0872 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth11" pos="-0.0074 0.0872 0.00357" quat="1 0 0 0">
+        <joint name="link/11" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/11" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/11" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/11" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/11" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/12" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0924 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth12" pos="-0.0074 0.0924 0.00357" quat="1 0 0 0">
+        <joint name="link/12" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/12" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/12" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/12" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/12" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/13" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.0976 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth13" pos="-0.0074 0.0976 0.00357" quat="1 0 0 0">
+        <joint name="link/13" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/13" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/13" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/13" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/13" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/14" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.1028 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth14" pos="-0.0074 0.1028 0.00357" quat="1 0 0 0">
+        <joint name="link/14" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/14" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/14" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/14" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/14" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/15" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.108 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth15" pos="-0.0074 0.108 0.00357" quat="1 0 0 0">
+        <joint name="link/15" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/15" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/15" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/15" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/15" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/16" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.1132 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth16" pos="-0.0074 0.1132 0.00357" quat="1 0 0 0">
+        <joint name="link/16" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/16" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/16" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/16" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/16" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+      <geom name="keeper/17" type="capsule" size="0.00068 0.00092" pos="-0.00078 0.1184 0.0024" quat="0.707106781186547 0.707106781186547 0 0" contype="128" conaffinity="64" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.11 0.00035 2e-05" />
+      <body name="tooth17" pos="-0.0074 0.1184 0.00357" quat="1 0 0 0">
+        <joint name="link/17" type="slide" axis="1 0 0" range="-.035 .0053" damping=".08" armature=".00021" solreflimit=".0015 1" />
+        <joint name="spring/17" type="slide" axis="0 0 1" range="-.00011 .0010" stiffness="188" damping=".15" armature=".00022" solreflimit=".0015 1" />
+        <inertial mass="0.00037" pos="0.0013 0 0" diaginertia="3.55348e-10 1.3357e-09 1.450548e-09" />
+        <geom name="root/17" type="box" size="0.00096 0.00166 0.001115" pos="0 0 0.00031" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="neck/17" type="box" size="0.00128 0.00064 0.00045" pos="0.00183 0 0.00036" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+        <geom name="head/17" type="sphere" size="0.000935" pos="0.00342 0 0" quat="1 0 0 0" contype="64" conaffinity="1200" group="0" mass="0" condim="4" solref="0.00142 1" solimp="0.96 0.999 0.00012" friction="0.14 0.00035 2e-05" />
+      </body>
+    </body>
+  </worldbody>
+  <tendon>
+    <fixed name="cloth/0" stiffness="1.43" springlength="0">
+      <joint joint="link/0" coef="1.0" />
+      <joint joint="tape/across" coef="-1.0" />
+    </fixed>
+    <fixed name="cloth/1" stiffness="1.43" springlength="0">
+      <joint joint="link/1" coef="1.0" />
+      <joint joint="tape/across" coef="-0.8888888888888888" />
+    </fixed>
+    <fixed name="cloth/2" stiffness="1.43" springlength="0">
+      <joint joint="link/2" coef="1.0" />
+      <joint joint="tape/across" coef="-0.7777777777777778" />
+    </fixed>
+    <fixed name="cloth/3" stiffness="1.43" springlength="0">
+      <joint joint="link/3" coef="1.0" />
+      <joint joint="tape/across" coef="-0.6666666666666667" />
+    </fixed>
+    <fixed name="cloth/4" stiffness="1.43" springlength="0">
+      <joint joint="link/4" coef="1.0" />
+      <joint joint="tape/across" coef="-0.5555555555555556" />
+    </fixed>
+    <fixed name="cloth/5" stiffness="1.43" springlength="0">
+      <joint joint="link/5" coef="1.0" />
+      <joint joint="tape/across" coef="-0.4444444444444444" />
+    </fixed>
+    <fixed name="cloth/6" stiffness="1.43" springlength="0">
+      <joint joint="link/6" coef="1.0" />
+      <joint joint="tape/across" coef="-0.33333333333333337" />
+    </fixed>
+    <fixed name="cloth/7" stiffness="1.43" springlength="0">
+      <joint joint="link/7" coef="1.0" />
+      <joint joint="tape/across" coef="-0.2222222222222222" />
+    </fixed>
+    <fixed name="cloth/8" stiffness="1.43" springlength="0">
+      <joint joint="link/8" coef="1.0" />
+      <joint joint="tape/across" coef="-0.11111111111111116" />
+    </fixed>
+    <fixed name="cloth/9" stiffness="1.43" springlength="0">
+      <joint joint="link/9" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/10" stiffness="1.43" springlength="0">
+      <joint joint="link/10" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/11" stiffness="1.43" springlength="0">
+      <joint joint="link/11" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/12" stiffness="1.43" springlength="0">
+      <joint joint="link/12" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/13" stiffness="1.43" springlength="0">
+      <joint joint="link/13" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/14" stiffness="1.43" springlength="0">
+      <joint joint="link/14" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/15" stiffness="1.43" springlength="0">
+      <joint joint="link/15" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/16" stiffness="1.43" springlength="0">
+      <joint joint="link/16" coef="1.0" />
+    </fixed>
+    <fixed name="cloth/17" stiffness="1.43" springlength="0">
+      <joint joint="link/17" coef="1.0" />
+    </fixed>
+  </tendon>
+</mujoco>

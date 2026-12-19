@@ -1,0 +1,47 @@
+<mujoco model="dual_piper_head">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" cone="elliptic" impratio="12" timestep="0.0005" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="piper">
+      <joint frictionloss="0.3" armature="0.005" />
+      <position inheritrange="1" forcerange="-100 100" />
+      <default class="finger">
+        <joint frictionloss="0" type="slide" />
+        <position forcerange="-10 10" />
+      </default>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="gray_mat" rgba="0.59 0.59 0.59 1" />
+    <material name="light_gray_mat" rgba="0.98 0.98 0.98 1" />
+    <material name="light_medium_gray_mat" rgba="0.85 0.85 0.85 1" />
+    <material name="dark_gray_mat" rgba="0.086 0.086 0.086 1" />
+    <material name="darker_gray_mat" rgba="0.14 0.14 0.14 1" />
+    <material name="white_mat" rgba="1 1 1 1" />
+    <material name="red_mat" rgba="0.82 0.15 0.15 1" />
+    <material name="black_mat" rgba="0 0 0 1" />
+    <material name="light_blue" rgba="0.79 0.82 0.93 1" />
+    <mesh name="head_bracket0" file="head_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_housing0" file="head_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_bezel0" file="head_bezel0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_lens0" file="head_lens0.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="bridge">
+      <camera name="head" pos="0 0 0.456" fovy="53" xyaxes="0 -1 0 0.794784291970057 0 0.606892024364842" />
+      <geom type="mesh" mesh="head_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.18 0.21 0.24 1" name="head_bracket0_visual" />
+      <geom name="head_bracket_collision" type="box" size="0.015 0.017 0.2155" pos="-0.024 0 0.2155" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="head_bracket1_collision" type="box" size="0.009 0.017 0.0145" pos="-0.025 0 0.4455" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.48 0.53 0.57 1" name="head_housing0_visual" />
+      <geom name="head_housing_collision" type="box" size="0.045 0.0155 0.012" pos="-0.00740408269725107 0 0.465696368362035" quat="-0.669847798378493 -0.226503701973027 0.226503701973027 0.669847798378493" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_bezel0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.05 0.06 0.075 1" name="head_bezel0_visual" />
+      <geom type="mesh" mesh="head_lens0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.07 0.3 0.37 1" name="head_lens0_visual" />
+    </body>
+  </worldbody>
+</mujoco>

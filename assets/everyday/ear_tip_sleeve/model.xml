@@ -1,0 +1,53 @@
+<mujoco model="ear_tip_sleeve">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="skirt/ridge-1" vertex="-0.00396 -0.00108 2e-05 -0.00399 -0.00108 0.00198 -0.003365 -0.00108 0.00198 -0.003365 -0.00108 0.00066 -0.00383 -0.00108 2e-05 -0.00396 0.00108 2e-05 -0.00399 0.00108 0.00198 -0.003365 0.00108 0.00198 -0.003365 0.00108 0.00066 -0.00383 0.00108 2e-05" />
+    <mesh name="skirt/ridge1" vertex="0.00396 -0.00108 2e-05 0.00399 -0.00108 0.00198 0.003365 -0.00108 0.00198 0.003365 -0.00108 0.00066 0.00383 -0.00108 2e-05 0.00396 0.00108 2e-05 0.00399 0.00108 0.00198 0.003365 0.00108 0.00198 0.003365 0.00108 0.00066 0.00383 0.00108 2e-05" />
+  </asset>
+  <worldbody>
+    <body name="sleeve">
+      <freejoint name="sleeve/free" />
+      <inertial mass="0.00038" pos="0 0 0.00397" diaginertia="5.06255e-09 5.06255e-09 6.325632e-09" />
+      <geom name="sleeve/wall0" type="box" size="0.000295 0.000615 0.00248" pos="0.0044 0 0.00248" quat="1 0 0 0" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall1" type="box" size="0.000295 0.000615 0.00248" pos="0.0042500736356719 0.00113880379845109 0.00248" quat="0.99144486137381 0 0 0.130526192220052" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall2" type="box" size="0.000295 0.000615 0.00248" pos="0.00381051177665153 0.0022 0.00248" quat="0.965925826289068 0 0 0.258819045102521" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall3" type="box" size="0.000295 0.000615 0.00248" pos="0.00311126983722081 0.00311126983722081 0.00248" quat="0.923879532511287 0 0 0.38268343236509" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall4" type="box" size="0.000295 0.000615 0.00248" pos="0.0022 0.00381051177665153 0.00248" quat="0.866025403784439 0 0 0.5" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall5" type="box" size="0.000295 0.000615 0.00248" pos="0.00113880379845109 0.0042500736356719 0.00248" quat="0.793353340291235 0 0 0.608761429008721" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall6" type="box" size="0.000295 0.000615 0.00248" pos="9.76996261670138e-19 0.0044 0.00248" quat="0.707106781186548 0 0 0.707106781186547" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall7" type="box" size="0.000295 0.000615 0.00248" pos="-0.00113880379845109 0.0042500736356719 0.00248" quat="0.608761429008721 0 0 0.793353340291235" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall8" type="box" size="0.000295 0.000615 0.00248" pos="-0.0022 0.00381051177665153 0.00248" quat="0.5 0 0 0.866025403784439" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall9" type="box" size="0.000295 0.000615 0.00248" pos="-0.00311126983722081 0.00311126983722081 0.00248" quat="0.38268343236509 0 0 0.923879532511287" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall10" type="box" size="0.000295 0.000615 0.00248" pos="-0.00381051177665153 0.0022 0.00248" quat="0.258819045102521 0 0 0.965925826289068" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall11" type="box" size="0.000295 0.000615 0.00248" pos="-0.0042500736356719 0.00113880379845109 0.00248" quat="0.130526192220052 0 0 0.99144486137381" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall12" type="box" size="0.000295 0.000615 0.00248" pos="-0.0044 5.38826795681846e-19 0.00248" quat="6.12303176911189e-17 0 0 1" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall13" type="box" size="0.000295 0.000615 0.00248" pos="-0.0042500736356719 -0.00113880379845109 0.00248" quat="-0.130526192220052 0 0 0.99144486137381" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall14" type="box" size="0.000295 0.000615 0.00248" pos="-0.00381051177665153 -0.0022 0.00248" quat="-0.258819045102521 0 0 0.965925826289068" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall15" type="box" size="0.000295 0.000615 0.00248" pos="-0.00311126983722081 -0.00311126983722081 0.00248" quat="-0.38268343236509 0 0 0.923879532511287" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall16" type="box" size="0.000295 0.000615 0.00248" pos="-0.0022 -0.00381051177665153 0.00248" quat="-0.5 0 0 0.866025403784439" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall17" type="box" size="0.000295 0.000615 0.00248" pos="-0.00113880379845109 -0.0042500736356719 0.00248" quat="-0.608761429008721 0 0 0.793353340291235" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall18" type="box" size="0.000295 0.000615 0.00248" pos="-9.76996261670138e-19 -0.0044 0.00248" quat="-0.707106781186547 0 0 0.707106781186548" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall19" type="box" size="0.000295 0.000615 0.00248" pos="0.00113880379845109 -0.0042500736356719 0.00248" quat="0.793353340291235 0 0 -0.608761429008721" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall20" type="box" size="0.000295 0.000615 0.00248" pos="0.0022 -0.00381051177665153 0.00248" quat="0.866025403784439 0 0 -0.5" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall21" type="box" size="0.000295 0.000615 0.00248" pos="0.00311126983722081 -0.00311126983722081 0.00248" quat="0.923879532511287 0 0 -0.38268343236509" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall22" type="box" size="0.000295 0.000615 0.00248" pos="0.00381051177665153 -0.0022 0.00248" quat="0.965925826289068 0 0 -0.258819045102521" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/wall23" type="box" size="0.000295 0.000615 0.00248" pos="0.0042500736356719 -0.00113880379845109 0.00248" quat="0.99144486137381 0 0 -0.130526192220052" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/flank-1" type="box" size="0.00213 0.000755 0.00192" pos="0 -0.00319 0.00193" quat="1 0 0 0" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <body name="skirt/-1" pos="0 0 0" quat="1 0 0 0">
+        <joint name="skirt/travel-1" type="slide" axis="-1 0 0" range="-4.5e-05 0.00075" stiffness="196.0" damping="0.15" armature="9.2e-05" solreflimit="0.001 1" solimplimit="0.988 0.999 5e-05" />
+        <inertial mass="1.4e-05" pos="-0.00364 0 0.00115" diaginertia="9.4136e-12 4.5486e-12 7.4606e-12" />
+        <geom type="mesh" name="skirt/ridge-1" mesh="skirt/ridge-1" group="0" mass="0" contype="2" conaffinity="53" friction="0.265 8e-05 3e-06" solref="0.001 1" solimp="0.982 0.999 5e-05" condim="4" />
+      </body>
+      <geom name="sleeve/flank1" type="box" size="0.00213 0.000755 0.00192" pos="0 0.00319 0.00193" quat="1 0 0 0" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <body name="skirt/1" pos="0 0 0" quat="1 0 0 0">
+        <joint name="skirt/travel1" type="slide" axis="1 0 0" range="-4.5e-05 0.00075" stiffness="196.0" damping="0.15" armature="9.2e-05" solreflimit="0.001 1" solimplimit="0.988 0.999 5e-05" />
+        <inertial mass="1.4e-05" pos="0.00364 0 0.00115" diaginertia="9.4136e-12 4.5486e-12 7.4606e-12" />
+        <geom type="mesh" name="skirt/ridge1" mesh="skirt/ridge1" group="0" mass="0" contype="2" conaffinity="53" friction="0.265 8e-05 3e-06" solref="0.001 1" solimp="0.982 0.999 5e-05" condim="4" />
+      </body>
+      <geom name="sleeve/end" type="cylinder" size="0.00447 0.000815" pos="0 0 0.00494" quat="1 0 0 0" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/round" type="cylinder" size="0.00403 0.00074" pos="0 0 0.00624" quat="1 0 0 0" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+      <geom name="sleeve/crown" type="cylinder" size="0.00318 0.0008" pos="0 0 0.00742" quat="1 0 0 0" contype="2" conaffinity="53" group="0" mass="0" condim="4" solref="0.001 1" solimp="0.96 0.999 0.00012" friction="0.32 9e-05 4e-06" />
+    </body>
+  </worldbody>
+</mujoco>

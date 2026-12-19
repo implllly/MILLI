@@ -1,0 +1,9 @@
+<mujoco model="lint_filter_towel">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="towel">
+      <geom name="towel" type="box" size="0.1185 0.128 0.001125" quat="0.999887502109359 0 0 0.0149994375063281" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.8 0.00035 2e-05" />
+    </body>
+  </worldbody>
+</mujoco>

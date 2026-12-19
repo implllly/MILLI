@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "tasks": [
+    "din-rail"
+  ],
+  "timestep": 2.4999999999999998e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "8",
+    "iterations": "58",
+    "tolerance": "1e-10",
+    "ccd_iterations": "75",
+    "ccd_tolerance": "2e-11",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton",
+    "jacobian": "dense"
+  },
+  "mount": {
+    "asset": "ac_din",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.013
+      ],
+      "left_finger2": [
+        0.013
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.013
+      ],
+      "right_finger2": [
+        0.013
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.013,
+      "target/left_finger2": 0.013,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.013,
+      "target/right_finger2": 0.013
+    }
+  },
+  "instances": [
+    {
+      "asset": "din_fixture",
+      "name": "din_fixture",
+      "position": [
+        0.42050124068093486,
+        0.03466114917528869,
+        0.021
+      ],
+      "quat": [
+        0.9472679100635906,
+        0.0,
+        0.0,
+        -0.32044267281958144
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "din_mat",
+      "name": "din_mat",
+      "position": [
+        0.404,
+        0.0,
+        0.001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "din_desk",
+      "name": "din_desk",
+      "position": [
+        0.3985,
+        0.01699999999999996,
+        -0.0125
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "din_base_relay",
+      "name": "din_base_relay",
+      "position": [
+        0.3017709618356765,
+        0.1229163999753953,
+        0.02456
+      ],
+      "quat": [
+        0.9472679100635905,
+        0.0,
+        0.0,
+        -0.3204426728195814
+      ],
+      "fixed": false
+    }
+  ]
+}

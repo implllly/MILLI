@@ -2,7 +2,7 @@
 
 在仓库根目录工作。每台机器人一个 `engine/milli_robots/models/<id>/` 目录。目录名就是评测 ID，使用小写英文字母开头，后续允许小写字母、数字和下划线。注册表在进程启动时读取。修改后重新启动评测进程，已运行的进程不会热切换。
 
-六款内置本体的模型存放在各自目录的 `robot.h5` 中。注册表构建任务时使用其中的 `/source/model.xml` 和 `/source/assets`，工位再添加夹具、工具和场景。`/model` 保存单独编译的本体。模型结构与查看方法见 [HDF5 使用指南](ASSETS.zh-CN.md)。
+六款内置本体从 `assets/robots/<id>/model.xml` 及配套的 `asset.json` 和 `meshes/` 读取。工位再添加夹具、工具和场景。`robot.h5` 保留历史源文件和编译快照，见 [HDF5 使用指南](ASSETS.zh-CN.md)。
 
 ## 接入一台双指夹爪机械臂
 

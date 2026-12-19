@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "tasks": [
+    "terminal",
+    "terminal-release"
+  ],
+  "timestep": 1.9999999999999998e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "10",
+    "iterations": "62",
+    "tolerance": "2e-11",
+    "ccd_iterations": "75",
+    "ccd_tolerance": "1.2e-11",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton",
+    "jacobian": "dense"
+  },
+  "mount": {
+    "asset": "ac_spring",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.0085
+      ],
+      "left_finger2": [
+        0.0085
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.011
+      ],
+      "right_finger2": [
+        0.011
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.0085,
+      "target/left_finger2": 0.0085,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.011,
+      "target/right_finger2": 0.011
+    }
+  },
+  "instances": [
+    {
+      "asset": "spring_cabinet",
+      "name": "spring_cabinet",
+      "position": [
+        0.36169440782984963,
+        -0.033627812973688324,
+        0.058
+      ],
+      "quat": [
+        0.7603661061913737,
+        0.0,
+        0.0,
+        0.6494947148017209
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "spring_mat",
+      "name": "spring_mat",
+      "position": [
+        0.4175,
+        -0.0020000000000000018,
+        0.001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "spring_desk",
+      "name": "spring_desk",
+      "position": [
+        0.3985,
+        0.01699999999999996,
+        -0.0125
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "spring_ferrule",
+      "name": "spring_ferrule",
+      "position": [
+        0.41526360702106757,
+        0.06318764842456118,
+        0.05729956312315724
+      ],
+      "quat": [
+        0.7603661061913737,
+        0.0,
+        0.0,
+        0.6494947148017209
+      ],
+      "fixed": false
+    }
+  ]
+}

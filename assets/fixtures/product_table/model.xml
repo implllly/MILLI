@@ -1,0 +1,9 @@
+<mujoco model="product_table">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="60" tolerance="1e-10" ccd_iterations="120" ccd_tolerance="1e-10" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="desk">
+      <geom name="desk" type="box" size=".748 .635 .017" rgba=".54 .42 .336 1" condim="6" friction=".72 .000052 .000028" conaffinity="53" contype="1" solref=".0016 1" solimp=".95 .999 .00006" />
+    </body>
+  </worldbody>
+</mujoco>

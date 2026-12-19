@@ -1,0 +1,20 @@
+<mujoco model="lint_filter_filter">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="filter">
+      <freejoint name="filter/free" />
+      <inertial mass="0.048" pos="0 -0.001 0.00553" diaginertia="3.926208e-05 9.14112e-06 4.672512e-05" />
+      <geom name="frame/strip-1" type="box" size="0.00187 0.043 0.00441" pos="-0.0179 0 0.00441" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/end-1" type="box" size="0.0165 0.00151 0.00441" pos="0 -0.04149 0.00441" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/strip1" type="box" size="0.00187 0.043 0.00441" pos="0.0179 0 0.00441" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/end1" type="box" size="0.0165 0.00151 0.00441" pos="0 0.04149 0.00441" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/grate" type="box" size="0.01625 0.04 0.001995" pos="0 0 0.00456" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/bridge" type="box" size="0.017 0.007 0.001605" pos="0 0 0.00814" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/pinch" type="box" size="0.0125 0.0059 0.005075" pos="0 0 0.01482" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/lock" type="box" size="0.0072 0.00157 0.00185" pos="0 0.04399 0.00701" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/toe0" type="box" size="0.003275 0.00389 0.001455" pos="-0.0125 -0.046 0.00351" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+      <geom name="frame/toe1" type="box" size="0.003275 0.00389 0.001455" pos="0.0125 -0.046 0.00351" quat="1 0 0 0" contype="2" conaffinity="113" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.29 0.00035 2e-05" />
+    </body>
+  </worldbody>
+</mujoco>

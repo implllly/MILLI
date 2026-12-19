@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "tasks": [
+    "lens"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "42",
+    "tolerance": "1e-10",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.648991342389797e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.7671920514424325e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "workbench",
+      "name": "workbench",
+      "position": [
+        0.481,
+        0.0,
+        -0.0178
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_pad",
+      "name": "lens_pad",
+      "position": [
+        0.337,
+        0.0,
+        -0.0014
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_shelf",
+      "name": "lens_shelf",
+      "position": [
+        0.749,
+        0.049,
+        0.019
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_books",
+      "name": "lens_books",
+      "position": [
+        0.605,
+        -0.214,
+        0.0292
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_pot",
+      "name": "lens_pot",
+      "position": [
+        0.664,
+        0.327,
+        0.035
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_spare",
+      "name": "lens_spare",
+      "position": [
+        0.612,
+        0.186,
+        0.052
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_cap",
+      "name": "lens_cap",
+      "position": [
+        0.485,
+        -0.177,
+        0.0043
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_blower_bulb",
+      "name": "lens_blower_bulb",
+      "position": [
+        0.483,
+        0.196,
+        0.0224
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lens_blower_pipe",
+      "name": "lens_blower_pipe",
+      "position": [
+        0.468,
+        0.138,
+        0.0224
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "camera",
+      "name": "camera",
+      "position": [
+        0.346219461823382,
+        -0.00501970092629123,
+        0.046
+      ],
+      "quat": [
+        0.7409566849138539,
+        0.0,
+        0.0,
+        0.6715528207680109
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "camera_lens",
+      "name": "camera_lens",
+      "position": [
+        0.381570078483271,
+        0.118728723198359,
+        0.007225
+      ],
+      "quat": [
+        0.7613436970199814,
+        0.0,
+        0.0,
+        0.6483484981149773
+      ],
+      "fixed": false
+    }
+  ]
+}

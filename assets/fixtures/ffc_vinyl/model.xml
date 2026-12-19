@@ -1,0 +1,9 @@
+<mujoco model="ffc_vinyl">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="9.999999999999999e-06" integrator="implicitfast" cone="elliptic" impratio="6" iterations="70" tolerance="1e-11" ccd_iterations="75" ccd_tolerance="1e-11" gravity="0 0 -9.81" solver="Newton" />
+  <worldbody>
+    <body name="vinyl">
+      <geom name="vinyl" type="box" contype="1" conaffinity="1016" condim="3" friction="0.45 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" size="0.29200000000000004 0.4385 0.001" />
+    </body>
+  </worldbody>
+</mujoco>
