@@ -6,7 +6,7 @@ Did the lock pin extend after the lens turned? Did both earbuds sit straight, ev
 
 [![Six simulated assemblies. Clockwise from top left, camera lens, earbuds, six-ring binder, lint filter, zipper and stapler.](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
 
-All 30 Everyday tasks use the same robot interface and [evaluation](evaluation.md#unified-five-capability-evaluation) as the [33 industrial tasks](tasks.md). The six Everyday embodiments support 180 task and robot combinations.
+All 30 Everyday tasks use the same robot interface and [evaluation](evaluation.md#unified-five-capability-evaluation) as the [33 industrial tasks](tasks.md). The 13 Everyday embodiments support 390 task and robot combinations.
 
 This preview replaces the earbud task with AirPods Pro 2 (USB-C). Its scores are not directly comparable to the previous drawing. See [bidirectional curves, CSV templates and fitting](airpods-pro.md). Default contact loads are simulated estimates.
 
@@ -24,7 +24,7 @@ Replay joint commands and recapture states after a contact model update. The pla
 
 ## Run one task
 
-Use this source checkout for the six bundled [HDF5 models](../engine/milli_robots/models/). The [v1.3.0 package](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) supports the Everyday commands with its original robot assets. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
+Use this source checkout for the 13 bundled [HDF5 models](../engine/milli_robots/models/). The [v1.3.0 package](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) supports the Everyday commands with its original robot assets. Install [uv](https://docs.astral.sh/uv/), extract to a writable location and start in the folder containing the installer. Use a fresh output directory for each run.
 
 **Linux and macOS** · See the [platform guide](platforms.md) for compiler requirements.
 
@@ -82,6 +82,15 @@ Expect `physics: true` and `success: false`. The replay agrees with the recordin
 | `ac` | ARX AC-One | 14 | `head`, `left_wrist`, `right_wrist` |
 | `dual_piper` | Two AgileX PiPER arms sharing a head mast | 14 | `head`, `left_wrist`, `right_wrist` |
 | `tianji` | Tianji Marvin Pro M6-696, gripper version | 16 | `head`, `left_wrist`, `right_wrist` |
+| `ur5e` | UR5e + Robotiq 2F-85 | 7 | `head`, `wrist` |
+| `widowx` | WidowX 250S | 7 | `head`, `wrist` |
+| `kinova_gen3` | Kinova Gen3 + Robotiq 2F-85 | 8 | `head`, `wrist` |
+| `aloha2` | ALOHA 2 | 14 | `head`, `left_wrist`, `right_wrist` |
+| `dual_ur5e` | Dual UR5e + Robotiq 2F-85 | 14 | `head`, `left_wrist`, `right_wrist` |
+| `yumi` | ABB YuMi IRB 14000 | 16 | `head`, `left_wrist`, `right_wrist` |
+| `dual_panda` | Dual Franka Panda | 16 | `head`, `left_wrist`, `right_wrist` |
+
+The seven entries after `tianji` use Everyday mounts. ALOHA 2 exposes the overhead camera and both wrists. The three Robotiq configurations approximate the linkage with parallel slides driven by the jaw opening command. See the [model notes](../engine/milli_robots/ASSETS.zh-CN.md) for the geometry and camera assumptions.
 
 Dual-arm actions concatenate the left and right blocks. Both wrist images remain available when only one arm moves. All images correspond to the same simulation time. The head is fixed to the base or a mast and each wrist camera moves with its own link. A wrist may face away from the object at home. Only `life replay` can use an external viewpoint, after the episode.
 

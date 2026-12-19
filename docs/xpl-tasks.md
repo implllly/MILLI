@@ -10,7 +10,7 @@ bash milli xpl tasks --domain industrial --env_cfg_type milli_single6
 bash milli xpl tasks --tasks 4,life/lens,ffc
 ```
 
-任务表来自 MILLI 原生评分注册表、工业工位和生活场景。当前有 33 个工业任务、30 个生活任务，合计 225 种任务和机器人组合。每条记录含中英文名称、原生 ID、评分维度、时间上限和机器人对应的 `env_cfg_type`。查看 `compatible_robots` 可确认当前模型能控制哪些机器人。目录中的兼容性表示控制接口匹配。MILLI 源码包含六款机器人资产，策略权重和训练数据需另备。
+任务表来自 MILLI 原生评分注册表、工业工位和生活场景。当前有 33 个工业任务、30 个生活任务，合计 435 种任务和机器人组合。每条记录含中英文名称、原生 ID、评分维度、时间上限和机器人对应的 `env_cfg_type`。查看 `compatible_robots` 可确认当前模型能控制哪些机器人。目录中的兼容性表示控制接口匹配。MILLI 源码包含 13 款机器人资产，策略权重和训练数据需另备。
 
 | `env_cfg_type` | 工业任务 | 生活任务 | 默认机器人 |
 | --- | ---: | ---: | --- |

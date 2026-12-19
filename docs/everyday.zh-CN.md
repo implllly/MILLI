@@ -6,7 +6,7 @@
 
 [![仿真回放。上排从左至右为安装镜头、放回耳机、装活页，下排为补订书钉、拉合拉链、装回滤网。](media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head)
 
-全部 30 项 Everyday 任务和 [33 项 Industrial 任务](tasks.md) 使用[同一套机器人接口](robot-interface.zh-CN.md)及[统一五维评测](evaluation.zh-CN.md#63-项任务的统一五维评测)。Everyday 的 6 款本体共支持 180 个任务与机器人组合。
+全部 30 项 Everyday 任务和 [33 项 Industrial 任务](tasks.md) 使用[同一套机器人接口](robot-interface.zh-CN.md)及[统一五维评测](evaluation.zh-CN.md#63-项任务的统一五维评测)。Everyday 的 13 款本体共支持 390 个任务与机器人组合。
 
 本版将耳机任务更新为第二代 AirPods Pro（USB-C），评分和旧记录不可直接比较。[查看双向力曲线、CSV 模板和拟合方法](airpods-pro.zh-CN.md)。默认力学参数为仿真假设。
 
@@ -24,7 +24,7 @@
 
 ## 先跑一个任务
 
-使用当前源码可直接加载[六款 HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。[v1.3.0 发行包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) 也支持生活任务命令，使用该版原有的机器人资产。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
+使用当前源码可直接加载[13 款 HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。[v1.3.0 发行包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) 也支持生活任务命令，使用该版原有的机器人资产。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
 
 **Linux 或 macOS**　按[平台指南](platforms.zh-CN.md)准备编译器。
 
@@ -82,6 +82,15 @@ bash milli life audit runs/miss
 | `ac` | ARX AC-One | 14 | `head`、`left_wrist`、`right_wrist` |
 | `dual_piper` | 两台 AgileX PiPER 共用头部支架 | 14 | 同上 |
 | `tianji` | 天机 Marvin Pro M6-696 夹爪版 | 16 | 同上 |
+| `ur5e` | UR5e + Robotiq 2F-85 | 7 | `head`、`wrist` |
+| `widowx` | WidowX 250S | 7 | `head`、`wrist` |
+| `kinova_gen3` | Kinova Gen3 + Robotiq 2F-85 | 8 | `head`、`wrist` |
+| `aloha2` | ALOHA 2 | 14 | `head`、`left_wrist`、`right_wrist` |
+| `dual_ur5e` | Dual UR5e + Robotiq 2F-85 | 14 | `head`、`left_wrist`、`right_wrist` |
+| `yumi` | ABB YuMi IRB 14000 | 16 | `head`、`left_wrist`、`right_wrist` |
+| `dual_panda` | Dual Franka Panda | 16 | `head`、`left_wrist`、`right_wrist` |
+
+表中天机之后的七款使用 Everyday 工位。ALOHA 2 输出顶部和双腕三路。三款搭载 Robotiq 的模型将夹爪连杆等效为随开度指令运动的平行滑块。详细的几何近似和相机约定见[模型说明](../engine/milli_robots/ASSETS.zh-CN.md)。
 
 双臂的命令按左、右排列，即使只动一臂，两路腕摄均保留。所有图像来自同一仿真时刻。每条腕摄随对应连杆运动，头部固定在机器人基座或支架。视野不会追踪物体，待机时腕摄可能看不到目标。外部机位只能在结束后的 `life replay` 使用。
 

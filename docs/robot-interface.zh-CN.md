@@ -1,6 +1,6 @@
 # Industrial 和 Everyday 机器人接口
 
-`milli.robot/1` 适用于两个任务域。每台机器人只注册一个模型、关节链、驱动器、夹爪和相机配置。六款内置机器人各有一份 [HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。同目录的 `robot.json` 声明支持范围和模型参数。任务负责摆位、接触工具、初始物体、动作预算及判分。新计划绑定机器人摘要，修改模型后应重新生成评测计划、动作数据和策略匹配配置。
+`milli.robot/1` 适用于两个任务域。每台机器人只注册一个模型、关节链、驱动器、夹爪和相机配置。13 款内置机器人各有一份 [HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。同目录的 `robot.json` 声明支持范围和模型参数。任务负责摆位、接触工具、初始物体、动作预算及判分。新计划绑定机器人摘要，修改模型后应重新生成评测计划、动作数据和策略匹配配置。
 
 ## 接入策略
 
@@ -23,7 +23,7 @@ for name in ("rj45", "lens"):
         print(env.report()["strict"])
 ```
 
-`task_id` 使用 [统一目录](../milli_eval/dimensions.py)中的短名。可用 `from milli_eval.protocol_v2 import catalog` 查询 `catalog()[name]["robots"]`。Industrial 支持 45 个已标定组合，Everyday 支持 180 个组合。在已有工位上添加机器人仍需验证夹具、可达范围与碰撞。开发流程见[接入新本体](../engine/milli_robots/DEVELOPING.zh-CN.md)。
+`task_id` 使用 [统一目录](../milli_eval/dimensions.py)中的短名。可用 `from milli_eval.protocol_v2 import catalog` 查询 `catalog()[name]["robots"]`。Industrial 支持 45 个已标定组合，Everyday 支持 390 个组合。在已有工位上添加机器人仍需验证夹具、可达范围与碰撞。开发流程见[接入新本体](../engine/milli_robots/DEVELOPING.zh-CN.md)。
 
 ## 复位与选臂
 
@@ -56,7 +56,7 @@ for name in ("rj45", "lens"):
 
 两个任务域的 `env.report()` 都返回由 Python 原生标量、列表和字典组成的数据。直接评测和保存为 JSON 后再评测应得到相同结论。
 
-在仓库安装的 Python 环境中运行以下检查。全量检查使用原生物理模块和源码中自带的六款机器人资产。
+在仓库安装的 Python 环境中运行以下检查。全量检查使用原生物理模块和源码中自带的 13 款机器人资产。
 
 ```bash
 python -m tools.check_grippers

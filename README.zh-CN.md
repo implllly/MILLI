@@ -28,7 +28,7 @@
 
 AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能操作 RJ45、USB-C、USB-A 和 ICSP 排针，合计 [45 种任务与本体组合](runner/data/MILLI-v1.0-robots.csv)。物理仿真使用 MuJoCo，机载相机画面由 Blender 渲染。
 
-当前源码包含[六款机器人模型](engine/milli_robots/models/)，均带相机外壳和碰撞体。MILLI 默认从 `engine/milli_robots/models/<id>/robot.h5` 加载对应机型。[查看相机与碰撞体图册（PDF）](docs/robot-cameras.pdf) · [HDF5 使用指南](engine/milli_robots/ASSETS.zh-CN.md)
+当前源码包含[13 款机器人模型](engine/milli_robots/models/)，均带相机外壳和碰撞体。MILLI 默认从 `engine/milli_robots/models/<id>/robot.h5` 加载对应机型。[原六款相机与碰撞体图册（PDF）](docs/robot-cameras.pdf) · [HDF5 使用指南](engine/milli_robots/ASSETS.zh-CN.md)
 
 ## MILLI 统一五维评测
 
@@ -52,7 +52,7 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 ## 快速开始 · 工业任务
 
-使用六款 HDF5 模型时，请从当前源码安装。下方的 v1.3.0 压缩包保留该版原有资产。先安装 [uv](https://docs.astral.sh/uv/)，再在可写的项目根目录执行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
+使用 13 款 HDF5 模型时，请从当前源码安装。下方的 v1.3.0 压缩包保留该版原有资产。先安装 [uv](https://docs.astral.sh/uv/)，再在可写的项目根目录执行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
 
 ### Linux 和 macOS
 

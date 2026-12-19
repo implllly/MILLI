@@ -10,7 +10,7 @@ import mujoco as mj
 import numpy as np
 
 import milli_sim
-from engine.milli_robots import resolve, rig
+from engine.milli_robots import available, resolve, rig
 
 
 class CameraAssemblies(unittest.TestCase):
@@ -44,7 +44,7 @@ class CameraAssemblies(unittest.TestCase):
                             )
 
     def test_everyday(self):
-        for key in ("ac", "piper", "dual_piper", "l5", "panda", "tianji"):
+        for key in available("everyday", "life/lens"):
             with (
                 self.subTest(key=key),
                 milli_sim.environment(
@@ -61,6 +61,34 @@ class CameraAssemblies(unittest.TestCase):
                 geom = env.m.geom("head_housing_collision").id
                 self.assertEqual(env.m.geom_contype[geom], rig.FIXED)
                 self.assertTrue(env.m.geom_conaffinity[geom] & rig.PART)
+
+    def test_new_wrist_cameras_are_rigid_and_independent(self):
+        for key in (
+            "ur5e", "widowx", "kinova_gen3", "aloha2", "dual_ur5e", "yumi", "dual_panda",
+        ):
+            with self.subTest(key=key):
+                robot = resolve(key, "everyday", "life/lens")
+                model, chains, onboard = rig.compile_model(key)
+                self.assertEqual(model.nu, (robot.dof + 2) * len(chains))
+                self.assertEqual(onboard.keys, robot.cameras)
+                self.assertEqual(model.body_weldid[model.cam("head").bodyid[0]], 0)
+                for chain in chains:
+                    name = chain.side + "_wrist" if robot.dual else "wrist"
+                    body = model.cam(name).bodyid[0]
+                    wrist = model.body(chain.wrist).id
+                    last_joint = model.joint(chain.joints[-3]).id
+                    # A camera on a fixed child of the wrist is valid. A camera
+                    # on a moving finger or on the other arm is not.
+                    weld = model.body_weldid
+                    self.assertEqual(weld[body], weld[wrist])
+                    self.assertEqual(weld[body], model.jnt_bodyid[last_joint])
+                    bit = rig.LEFT if chain.side == "left" else rig.RIGHT
+                    with h5py.File(robot.folder / "robot.h5") as h:
+                        proxies = h["cameras"][name]["collision_geoms"].asstr()[:]
+                    self.assertTrue(any("housing" in g for g in proxies))
+                    for geom in proxies:
+                        self.assertEqual(model.geom(geom).contype[0], bit)
+                        self.assertTrue(model.geom(geom).conaffinity[0] & rig.PART)
 
     def test_industrial(self):
         for task, key in (

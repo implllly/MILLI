@@ -1,4 +1,5 @@
 """Original parametric reconstruction, not a product scan or a photo texture."""
+from math import sqrt
 from artkit import *
 from buds_shape import (CASE_W, CASE_D, CASE_H, DECK, HINGE, WELL, PITCH, STEM_X, SIDES,
                         FOOT, STEM, SKIRT, CUP, SOCKET, HEAD, EAR_RADII, mirror,
