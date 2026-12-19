@@ -45,7 +45,7 @@ _ICSP = {
 }
 _RJ45 = {
     "pins": "pin_min",
-    "control": "min_grip",
+    "control": "min_grip grip_samples grip_recovered grip_longest_ms grip_loss_ms",
     "released": "airgap_mm",
     "free": "bad",
     "quality": "peak_um mate_um pair",

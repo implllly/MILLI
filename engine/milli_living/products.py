@@ -102,11 +102,18 @@ def deg(R):
     return np.linalg.norm(Rotation.from_matrix(R).as_rotvec()) * 180 / np.pi
 
 
-class Product:
-    # Score at the end of a control interval using the same forward state
-    # as the observation. Retention is measured in SI seconds.
-    control_sampled = True
+def _tip_fit(d, u, R):
+    clips = [d.joint("joint/" + n).qpos[0] * 1000 for n in ("tab_A", "tab_B")]
+    aligned = (
+        abs(u[0]) < 0.32
+        and np.linalg.norm(u[1:]) < 0.30
+        and min(deg(R), deg(R @ rot("x", 180))) < 6.0
+        and max(map(abs, clips)) < 0.10
+    )
+    return aligned, clips
 
+
+class Product:
     def __init__(self, spec, seed):
         self.instruction = spec.instruction
         self.seed = seed
@@ -117,6 +124,9 @@ class Product:
             if name in CONNECTORS
             else {"chest": "key", "cabinet": "key", "pods": "tip", "jotter": "cartridge"}[name]
         )
+        # Sample opening and suspended fit on the 2 ms actuator grid. Other
+        # products retain their original end-of-control-interval clock.
+        self.control_sampled = self.part not in ("key", "tip")
         self.mate = {"plug": "computer", "key": "lock", "cartridge": "barrel", "tip": "bud"}[
             self.part
         ]
@@ -187,6 +197,49 @@ class Product:
             gripped=False, lifted=False, old_removed=False, mated=False, turned=False
         )
         self.spent_pinched = self.spent_free = False
+        self.hold_since = None
+        self.contents = None
+        if self.part == "key":
+            cabinet = self.category == "cabinet"
+            self.hinge = m.joint("joint/lock" if cabinet else "joint/lid").qposadr[0]
+            if self.key.endswith("-stocked"):
+                from .furniture_contents import ContentsGuard
+
+                self.contents = ContentsGuard(m, cabinet, self.dim["interior_mm"])
+            self.on_contact = self._check_opening
+        elif self.part == "tip":
+            self.tip_parts = np.zeros(m.nbody, bool)
+            self.tip_parts[[m.body(n).id for n in ("tip", "tab_A", "tab_B")]] = True
+            self.external = ~self.tip_parts
+            self.external[m.body("bud").id] = False
+            self.on_contact = self._check_tip
+
+    def _check_opening(self, m, d):
+        # An interruption shorter than an actuator sample still breaks a hold.
+        if d.qpos[self.hinge] < np.deg2rad(40.0):
+            self.hold_since = None
+        if self.contents is not None:
+            self.contents.observe(m, d)
+
+    def _fingers(self, contact, bid):
+        tags = contact[np.any(contact == bid, axis=1)].reshape(-1)
+        return np.isin(self.padset, tags).reshape(-1, 2)
+
+    def _tip_free(self, contact):
+        a, b = contact.T
+        return not np.any((self.tip_parts[a] & self.external[b]) | (self.tip_parts[b] & self.external[a]))
+
+    def _check_tip(self, m, d):
+        if self.hold_since is None:
+            return
+        # After mj_step, contacts and poses belong to the start of the
+        # integration step, slide positions to the end. Either can break a hold.
+        contact = m.geom_bodyid[d.contact.geom]
+        if (not self._tip_free(contact)
+                or not self._fingers(contact, m.body("bud").id).all(1).any()
+                or pose(d, "tip")[0][2] - self.starts["tip"][2] <= 6.0
+                or not _tip_fit(d, *sep(d, "tip", "bud"))[0]):
+            self.hold_since = None
 
     def measure(self, m, d, dt):
         if self.starts is None:
@@ -200,9 +253,7 @@ class Product:
         contact = m.geom_bodyid[d.contact.geom]
 
         def fingers(n):
-            bid = m.body(n).id
-            tags = contact[np.any(contact == bid, axis=1)].reshape(-1)
-            return np.isin(self.padset, tags).reshape(-1, 2)
+            return self._fingers(contact, m.body(n).id)
 
         pads = fingers(o)
         h = self.counters
@@ -224,7 +275,7 @@ class Product:
         if o == "key":
             r = np.rad2deg(d.joint("joint/rotor").qpos[0])
             cab = self.category == "cabinet"
-            opened = np.rad2deg(d.joint("joint/" + ("lock" if cab else "lid")).qpos[0])
+            opened = np.rad2deg(d.qpos[self.hinge])
             depth = self.dim["shoulder"]
             ok = h["lifted"] and depth - 0.9 < u[0] < depth + 0.35 and off < 0.50 and axis < 3.0
             h["mated"] |= bool(ok)
@@ -233,6 +284,12 @@ class Product:
             if cab:
                 metrics["bolt_mm"] = -1000.0 * d.joint("joint/bolt").qpos[0]
             gate = h["turned"] and opened >= 40.0
+            if self.contents is not None:
+                self.contents.observe(m, d)
+                metrics.update(
+                    contents_retained=self.contents.retained.tolist(),
+                    contents_off_desk=self.contents.off_desk.tolist(),
+                )
         elif o == "plug":
             depth = self.dim["usable_depth"]
             angle = axis if self.category == "x230" else min(ang, deg(R @ rot("x", 180)))
@@ -272,27 +329,38 @@ class Product:
         else:
             # With the mouth of the tip facing up, the bud is the held part. A
             # loose skirt lying on the desk can never earn retention credit.
-            bud_grip = bool(np.any(fingers("bud").all(1)))
+            no_external_contact = self._tip_free(contact)
+            holding_bud = fingers("bud").sum(1)
+            bud_grip = bool(np.any(holding_bud == 2))
             h["gripped"] |= bud_grip
             h["lifted"] |= bool(bud_grip and pose(d, "bud")[0][2] - self.starts["bud"][2] > 6.0)
-            clips = [d.joint("joint/" + n).qpos[0] * 1000 for n in ("tab_A", "tab_B")]
-            ok = (
-                h["gripped"]
-                and abs(u[0]) < 0.32
-                and off < 0.30
-                and min(ang, deg(R @ rot("x", 180))) < 6.0
-                and max(map(abs, clips)) < 0.10
-            )
+            aligned, clips = _tip_fit(d, u, R)
+            ok = h["gripped"] and aligned
             h["mated"] |= bool(ok)
             metrics.update(
+                no_external_contact=no_external_contact,
                 clip_mm=clips,
                 depth_mm=2.77 - u[0],
                 goal_mm=2.77,
                 bud_lift_mm=pose(d, a)[0][2] - self.starts[a][2],
-                holding_bud=fingers(a).sum(1),
+                holding_bud=holding_bud,
             )
-            gate = ok and h["lifted"] and released and bud_grip and dz > 6.0
+            gate = ok and h["lifted"] and released and bud_grip and dz > 6.0 and no_external_contact
 
-        self.hold = self.hold + dt if gate else 0.0
-        success = gate and (o == "key" or self.hold >= 0.24 - 1e-10)
+        if o in ("key", "tip"):
+            # The first qualifying sample establishes time zero. Round away only
+            # sub-nanosecond clock drift on the 0.5 ms integration grid.
+            if not gate:
+                self.hold_since = None
+            elif self.hold_since is None:
+                self.hold_since = d.time
+            self.hold = round(d.time - self.hold_since, 9) if gate else 0.0
+            if o == "key":
+                metrics["open_hold_s"] = self.hold
+            success = self.hold >= (0.30 if o == "key" else 0.24)
+            if self.contents is not None:
+                success = success and self.contents.retained.all() and self.contents.off_desk.all()
+        else:
+            self.hold = self.hold + dt if gate else 0.0
+            success = gate and self.hold >= 0.24 - 1e-10
         return dict(**metrics, **h, hold_s=self.hold, success=bool(success))

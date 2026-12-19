@@ -142,5 +142,6 @@
   "非预期碰撞峰值 < 0.001": "Peak force from unintended collisions < 0.001",
   "针脚穿透 ≤ 12": "Pin penetration ≤ 12",
   "全局穿透 < 45": "Overall penetration < 45",
-  "六根针法向力合计峰值 < 0.8": "Peak total normal force on all six pins < 0.8"
+  "六根针法向力合计峰值 < 0.8": "Peak total normal force on all six pins < 0.8",
+  "有样本且双指各 > 0.01，允许单指短时失力，单次 ≤ 0.025、累计 ≤ 0.25，前后一步均在窗内双指夹持且插深不回退": "Require samples with both fingers >0.01 N. A single finger may dip for ≤0.025 ms per event and ≤0.25 ms total. Both fingers must grip at the preceding and following in-window steps and insertion depth must never decrease across the dip."
 }

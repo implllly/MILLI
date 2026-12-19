@@ -58,7 +58,7 @@ class EverydayMeasurements(unittest.TestCase):
                         self.assertLessEqual(set(rule.source.split(", ")), fields.keys())
                     self.assertEqual(measurements(task, rule, {"strict": True, "success": True}), {})
             self.assertEqual(metrics, original)
-        self.assertEqual(len(seen), 170)
+        self.assertEqual(len(seen), 177)
 
     def test_dual_buds(self):
         left = dict(lifted=True, xy_mm=.1, z_mm=-.1, yaw_deg=358., tilt_deg=2.,

@@ -155,8 +155,8 @@ _add("lint-filter",
      _dwell(.15, "底脚、四角和卡扣在位并撤手", ("pressed",)))
 
 
-# products.py samples at control boundaries. Its mated/turned latches survive
-# withdrawal. For plugs, cartridges and tips reconstruct the final fit as well.
+# In products.py the mated/turned latches survive withdrawal. For plugs,
+# cartridges and tips reconstruct the final fit as well.
 def _orientation(m, limit):
     # trace(R @ Rx(pi)) = 2 * R[0,0] - trace(R). Thus both orientations
     # can be tested from error_deg and axis_deg without a rotation matrix.
@@ -226,11 +226,21 @@ for _exchange in (False, True):
          _release("夹指不接触新芯"),
          _product_hold("新芯入座且已松手" + ("，旧芯保持分离且未接触夹指" if _exchange else "")))
 
-_add("cabinet cabinet-stocked chest chest-stocked",
-     _bit("mated", INSERT, "提起钥匙后曾插到位，插深偏差在 (−0.9, 0.35) mm，横向 < 0.50 mm，轴偏 < 3°",
-          "插钥匙时"),
-     _bit("turned", REMOVE, "钥匙到位期间锁芯曾转至 ≥ 80°", "转锁时", ("mated",)),
-     _num("open_deg", REMOVE, "门或盖的开角 ≥ 40°", "°", lambda x: x >= 40, ("turned",)))
+_OPENING = (
+    _bit("mated", INSERT, "提起钥匙后曾插到位，插深偏差在 (−0.9, 0.35) mm，横向 < 0.50 mm，轴偏 < 3°",
+         "插钥匙时"),
+    _bit("turned", REMOVE, "钥匙到位期间锁芯曾转至 ≥ 80°", "转锁时", ("mated",)),
+    _num("open_deg", REMOVE, "门或盖的开角 ≥ 40°", "°", lambda x: x >= 40, ("turned",)),
+    _dwell(.30, "有效转锁后开角保持 ≥ 40°，允许扶住或抽出钥匙", ("open_deg",), field="open_hold_s"),
+)
+
+_add("cabinet chest", *_OPENING)
+for _stocked, _items in (("cabinet-stocked", ("书", "青罐", "白罐")), ("chest-stocked", ("手镯", "戒指"))):
+    _add(_stocked, *_OPENING,
+         Rule("contents_safe", QUALITY, "contents_retained, contents_off_desk",
+              "、".join(_items) + "均未完全离开内腔，也未接触桌面", "布尔", THROUGHOUT,
+              lambda m, size=len(_items): _and(_all_flags(m, "contents_retained", size),
+                                               _all_flags(m, "contents_off_desk", size))))
 
 
 def _bud_gripped(m):
@@ -255,8 +265,11 @@ _add("pods",
      Rule("bud_grip", INSPECT, "holding_bud", "至少一臂的两指同时夹持耳机本体", "指", FINAL,
           _bud_gripped, ("mated",)),
      _num("lift_mm", INSPECT, "耳套随耳机抬高 > 6 mm", "mm", lambda x: x > 6, ("mated",)),
-     _num("hold_s", INSPECT, "提起耳机，耳套无支撑且保持扣合 ≥ 0.24 s（原生容差 1e−10 s）",
-          "s", lambda t: t >= .24 - 1e-10, ("mated", "released", "bud_grip"), "主动提起后连续保持"))
+     _bit("no_external_contact", INSPECT, "耳套及两侧卡齿均未接触耳机以外的物体",
+          FINAL, ("mated", "released")),
+     _num("hold_s", INSPECT, "自首个合格点起，悬提且无外物接触连续 ≥ 0.24 s",
+          "s", lambda t: t >= .24, ("mated", "released", "bud_grip", "no_external_contact"),
+          "主动提起后连续保持"))
 
 
 # The thirteen domestic.py scenes. Several latches here reset on withdrawal,

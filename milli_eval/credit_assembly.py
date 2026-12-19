@@ -152,6 +152,12 @@ def _credit(task, key, actual):
         if key == "pull":
             return dwell("端子拉验", 40)
         if key == "hold" and ordered("events.lift", "events.end_pull"):
+            if "detail.hold_rule" in actual or "hold_rule" in actual:
+                if raw("hold_rule") != "single_face_v1" or raw("carry_single_face") is not True:
+                    return None
+                return _minimum(_high("搬运单次失夹 ms", num("carry_drop_ms"), .60),
+                                _high("搬运累计失夹 ms", num("carry_drop_total_ms"), 1.20),
+                                _high("跨界及入孔后最大失夹 ms", num("strict_drop_ms"), .41))
             return _minimum(_high("夹持中断时长 ms", num("drop_ms"), .41))
         if task == "terminal-release" and key == "unlock":
             if ordered("events.regrasp", "events.unlock", "events.escape", "events.clear"):
@@ -169,6 +175,11 @@ def _credit(task, key, actual):
             return _minimum(_high("运抵轴肩最大失夹时长 ms", num("drop_ms"), .45))
         if task != "bearing-seat" and key == "transport":
             return _minimum(_high("挡圈最大失撑时长 ms", num("ring_gap_ms"), .42))
+        if task != "bearing-seat" and key == "uninterrupted_support" and raw("support_rule") == "single_pad_v1":
+            if raw("support_protected") is not True:
+                return None
+            return _minimum(_high("单次失撑 ms", num("support_drop_ms"), .10),
+                            _high("累计失撑 ms", num("support_drop_total_ms"), .20))
         if task == "bearing-lock" and key == "proof":
             return dwell("挡圈上拉复查", 50)
 
@@ -291,9 +302,14 @@ def _credit(task, key, actual):
             count, visits = raw("gauge.count"), raw("gauge.sequence")
             if (type(count) is int and isinstance(visits, (tuple, list)) and len(visits) == count
                     and all(type(i) is int and i in (0, 1, 2) for i in visits)
-                    and len(set(visits)) == count and type(raw("gauge.mistarget")) is int
-                    and num("gauge.mistarget") == 0):
-                return _minimum(_low("不同且准确的测点数", count, 3))
+                    and type(raw("gauge.mistarget")) is int and num("gauge.mistarget") == 0):
+                distinct = len(set(visits))
+                if distinct != count:
+                    limit = raw("gauge.recheck_limit")
+                    if (type(limit) is not int or limit != 1 or count - distinct != 1
+                            or not any(a == b for a, b in zip(visits, visits[1:]))):
+                        return None
+                return _minimum(_low("不同且准确的测点数", distinct, 3))
     return None
 
 

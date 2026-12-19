@@ -10,16 +10,19 @@ import unittest
 import h5py
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from engine.ethernet.grip import insertion_grip
 from milli_eval import STATE_FORMAT
 from milli_eval.capture import terminal_meter
 from milli_eval.common import dumps, sha
 from milli_eval.evidence import evidence_files, v2_metrics
 from milli_eval.v2_precision import rules
 from milli_eval.v2_rules import BLOCKED, FAIL, INVALID, NA, PASS, UNKNOWN, evaluate, validate
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def score(number, metrics):
@@ -52,8 +55,13 @@ class Precision(unittest.TestCase):
                 m["detail"].update(passed=m["strict"])
                 before = deepcopy(m)
                 v = score(number, m)
-                self.assertEqual(v["strict"], expected)
-                self.assertFalse(v["unknown"])
+                if number == 1:
+                    # Pre-window archive, strict contact failed without a duration.
+                    self.assertEqual(v["strict"], UNKNOWN)
+                    self.assertEqual(v["unknown"], ["control"])
+                else:
+                    self.assertEqual(v["strict"], expected)
+                    self.assertFalse(v["unknown"])
                 self.assertEqual(set(m["detail"]["checks"]) - v["checks"].keys(),
                                  {"lock"} if number == 1 else set())
                 self.assertEqual(m, before)
@@ -71,8 +79,45 @@ class Precision(unittest.TestCase):
                     self.assertEqual(score(n, m)["strict"], UNKNOWN)
                     checks[key] = True
 
+    def test_rj45_grip_window(self):
+        dt = .000025
+        trace = np.zeros((26, 17))
+        trace[:, 0] = np.arange(len(trace))*dt
+        trace[:, 1] = np.linspace(0., 11.64, len(trace))
+        trace[:, 15:17] = .02
+        self.assertTrue(insertion_grip(trace, dt)[0])
+        trace[1:21:2, 15] = .01
+        ok, fields = insertion_grip(trace, dt)
+        self.assertTrue(ok)
+        self.assertAlmostEqual(fields["grip_loss_ms"], .25)
+        self.assertAlmostEqual(fields["grip_longest_ms"], .025)
+        for i, col, v in ((21, 15, .01), (2, 16, 0.), (1, 16, .01), (0, 1, -.01),
+                          (2, 1, 11.65), (2, 1, .20), (1, 1, .1), (2, 0, 3*dt),
+                          (2, 15, np.nan), (0, 15, 0.), (-1, 15, 0.)):
+            with self.subTest(i=i, col=col, v=v):
+                z = trace.copy()
+                z[i, col] = v
+                if (i, col) == (1, 1):
+                    z[0, 1] = .2
+                self.assertFalse(insertion_grip(z, dt)[0])
+        self.assertFalse(insertion_grip(trace[:0], dt)[0])
+
+    def test_rj45_archived_trace(self):
+        with np.load(ROOT / "diagnostics/rj45/witness.npz", allow_pickle=False) as data:
+            ok, fields = insertion_grip(data["raw"], .000025)
+        self.assertTrue(ok)
+        self.assertEqual(fields["grip_samples"], 31824)
+        self.assertAlmostEqual(fields["grip_loss_ms"], .225)
+        self.assertAlmostEqual(fields["grip_longest_ms"], .025)
+        self.assertTrue(fields["grip_recovered"])
+        m = cable()
+        m["detail"].update(fields)
+        self.assertEqual(score(1, m)["strict"], PASS)
+
     def test_rj45_ownership(self):
         m = original(1)
+        m["detail"].update(grip_samples=20, grip_recovered=False,
+                           grip_longest_ms=.05, grip_loss_ms=.05)
         self.assertEqual(score(1, m)["groups"], dict(
             mounting=NA, insertion=PASS, locking=PASS, loosening=NA, inspection=NA,
             quality=FAIL, verification=PASS, validity=PASS))

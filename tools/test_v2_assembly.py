@@ -27,6 +27,10 @@ CONTRACT = {number: validate(rules(number)) for number in range(10, 34)}
 def score(number, changed=None, **detail):
     checks = dict.fromkeys(WITNESSES[number], True)
     checks.update(changed or {})
+    if number in (13, 14):
+        detail.setdefault("hold_rule", "single_face_v1")
+    if number in (15, 17):
+        detail.setdefault("support_rule", "single_pad_v1")
     return evaluate(CONTRACT[number], {"strict": False, "detail": dict(checks=checks, **detail)})
 
 
@@ -79,6 +83,25 @@ class AssemblyRules(unittest.TestCase):
         self.assertEqual(score(28, {"held_free": False})["groups"]["locking"], FAIL)
         self.assertEqual(score(30, {"stylus_force": False})["groups"]["quality"], FAIL)
         self.assertEqual(score(30, {"stylus_force": False})["groups"]["inspection"], PASS)
+
+    def test_contact_history_needs_new_evidence(self):
+        for n in (13, 14):
+            checks = dict.fromkeys(WITNESSES[n], True)
+            self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks, drop_ms=0))["strict"], PASS)
+            for drop in (None, 0.02, False, "0", float("nan")):
+                self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks, drop_ms=drop))["strict"], UNKNOWN)
+            checks["hold"] = False
+            self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks, drop_ms=0))["strict"], UNKNOWN)
+            self.assertEqual(score(n, hold_rule="other", drop_ms=0)["strict"], UNKNOWN)
+            self.assertEqual(score(n, {"pull": False}, hold_rule=None)["strict"], FAIL)
+        for n in (15, 17):
+            checks = dict.fromkeys(WITNESSES[n], True)
+            for value in (False, True):
+                checks["uninterrupted_support"] = value
+                self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks))["strict"], UNKNOWN)
+            self.assertEqual(score(n, support_rule="other")["strict"], UNKNOWN)
+            self.assertEqual(score(n, {"seat": False}, support_rule=None)["checks"]["uninterrupted_support"], BLOCKED)
+        self.assertNotIn("uninterrupted_support", CONTRACT[16])
 
     def test_physical_prerequisites(self):
         for n, first, later in [(15, "regrasp", "proof"), (18, "press", "snap"),

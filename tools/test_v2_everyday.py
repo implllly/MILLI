@@ -28,14 +28,18 @@ def expansion():
         yield name, dict(mated=True, depth_mm=5., goal_mm=5., lateral_mm=0., axis_deg=1.,
                          error_deg=179., released=True, hold_s=.24)
     for name in ("cabinet", "cabinet-stocked", "chest", "chest-stocked"):
-        yield name, dict(mated=True, turned=True, open_deg=40., depth_mm=0.)
+        fields = dict(mated=True, turned=True, open_deg=40., open_hold_s=.30, depth_mm=0.)
+        if name.endswith("-stocked"):
+            count = 3 if name.startswith("cabinet") else 2
+            fields.update(contents_retained=[True] * count, contents_off_desk=[True] * count)
+        yield name, fields
     jotter = dict(mated=True, xyz_in_mate_mm=[0., 0., 0.], lateral_mm=.3, axis_deg=1.,
                   released=True, hold_s=.24)
     yield "jotter", jotter
     yield "jotter-change", dict(jotter, old_pulled=True, old_removed=True, old_distance_mm=85.)
     yield "pods", dict(mated=True, xyz_in_mate_mm=[0., 0., 0.], lateral_mm=.05, axis_deg=1.,
                        error_deg=1., clip_mm=[.01, -.09], released=True, holding_bud=[0, 2],
-                       lift_mm=7., hold_s=.24)
+                       lift_mm=7., no_external_contact=True, hold_s=.24)
     for name in ("laptop-usbc", "laptop-power"):
         yield name, dict(loaded=True, seated=True, damaged=False, released=True, stable_s=.25)
     yield "keycap", dict(lifted=True, seated=True, pressed=True, released=True, returned=True,
@@ -174,6 +178,9 @@ class EverydayV2(unittest.TestCase):
             m = self.cases[name]
             self.assertEqual(score(name, m, depth_mm=0.)["strict"], PASS)
             self.assertEqual(score(name, m, open_deg=39.999)["groups"]["loosening"], FAIL)
+            self.assertEqual(score(name, m, open_hold_s=.299999)["groups"]["quality"], FAIL)
+            old = dict(mated=True, turned=True, open_deg=42., hold_s=.60)
+            self.assertEqual(score(name, old)["strict"], UNKNOWN)
             self.assertEqual(score(name, m, turned=False)["checks"]["open_deg"], BLOCKED)
             self.assertEqual(score(name, m, mated=None)["groups"]["insertion"], UNKNOWN)
         for name, angle, threshold, override in (("door-key", "swing_deg", .128, "forced"),
@@ -182,6 +189,18 @@ class EverydayV2(unittest.TestCase):
             self.assertEqual(score(name, m, **{angle: degrees(threshold)})["groups"]["loosening"], FAIL)
             self.assertEqual(score(name, m, **{override: True})["groups"]["quality"], FAIL)
             self.assertEqual(score(name, m, stable_s=.12)["strict"], FAIL if name == "lockbox" else PASS)
+
+    def test_each_stocked_item_is_protected(self):
+        for name, count in (("cabinet-stocked", 3), ("chest-stocked", 2)):
+            for key in ("contents_retained", "contents_off_desk"):
+                m = deepcopy(self.cases[name])
+                for i in range(count):
+                    flags = [j != i for j in range(count)]
+                    self.assertEqual(score(name, m, **{key: flags})["checks"]["contents_safe"], FAIL)
+                for bad in ([True], [1] * count, None):
+                    self.assertEqual(score(name, m, **{key: bad})["strict"], UNKNOWN)
+                del m[key]
+                self.assertEqual(score(name, m)["strict"], UNKNOWN)
 
     def test_replacements(self):
         for name in ("jotter", "jotter-change"):
@@ -199,7 +218,11 @@ class EverydayV2(unittest.TestCase):
 
     def test_active_inspection(self):
         pods = self.cases["pods"]
-        for fields in (dict(lift_mm=6.), dict(holding_bud=[1, 1]), dict(hold_s=.23)):
+        old = dict(pods)
+        del old["no_external_contact"]
+        self.assertEqual(score("pods", old)["strict"], UNKNOWN)
+        for fields in (dict(lift_mm=6.), dict(holding_bud=[1, 1]), dict(hold_s=.24 - 1e-11),
+                       dict(no_external_contact=False)):
             v = score("pods", pods, **fields)
             self.assertEqual(v["groups"]["locking"], PASS)
             self.assertEqual(v["groups"]["inspection"], FAIL)

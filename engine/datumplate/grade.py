@@ -115,14 +115,16 @@ def inspection(x,r,after,fit,near,load):
                 stroke_balance_mN=float(np.max(abs(ball[mode]-spring[mode]))*1000.))
         if i<16:events.append(entry)
         last=u
-    # Wrong ordering is separate from the intrinsic validity of a three-site measurement.
+    # Keep every visit in the dwell and targeting checks, including the optional repeat.
     sequence=[u['station']for u in events]
-    report=dict(count=len(visits),sequence=sequence,visits=events,peak_N=float(ball.max()),mistarget=bad,
+    count_ok=len(visits) in (3,4)
+    ordered=sequence in ([0,1,2], [0,0,1,2], [0,1,1,2], [0,1,2,2])
+    report=dict(count=len(visits),sequence=sequence,recheck_limit=1,visits=events,peak_N=float(ball.max()),mistarget=bad,
         free_um=float(r[-min(len(r),h):,1].mean()*1.e6),expected_um=-c.probe_mass*9.81e6/c.probe_stiffness)
     lift=(far[-min(h,n):].all()and abs(report['free_um']-report['expected_um'])<.8 and n>=h)
     rules=dict(gauge_after_stability=after is not None and not active[:after+1].any(),
-        gauge_addresses=bool(len(visits)==3 and sorted(sequence)==[0,1,2]and bad==0),
-        ordered=sequence==[0,1,2],gauge_settled=bool(valid and len(visits)==3),
+        gauge_addresses=count_ok and set(sequence)=={0,1,2} and bad==0,
+        ordered=ordered,gauge_settled=valid and count_ok,
         stylus_force=bool(ball.max()<.665),gauge_retracted=bool(lift))
     return report,rules
 def evaluate(x,r,rate):

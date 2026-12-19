@@ -155,6 +155,16 @@ def _relay():
     ]
 
 
+def _terminal_hold(metrics):
+    detail = _detail(metrics)
+    held = _flag(detail, "hold")
+    if "hold_rule" in detail:
+        return held if detail["hold_rule"] == "single_face_v1" else None
+    # Only a zero-length loss proves every face was loaded in an old recording.
+    drop = detail.get("drop_ms")
+    return True if held and type(drop) in (int, float) and drop == 0 else None
+
+
 def _terminal(service):
     # springwire/grade.py:judge. 'hold' measures continuity of the robot grip.
     # Only 'withdraw' verifies the unsupported lead is carried by the terminal.
@@ -165,7 +175,9 @@ def _terminal(service):
         _check("correct_port", INSERT, "非目标端口峰值力 <0.01 N，邻孔动作位移 <0.076 mm", "N、mm"),
         _check("withdraw", LOCK, "撤手后夹面力各 >0.32 N，端子独立承重，重力误差 <0.0035 N，持续 ≥120 ms", "N、ms", installed),
         _check("pull", INSPECT, "保持夹持回拉 ≥0.8 N，金属夹面反力 ≥0.71 N，受力平衡连续 ≥40 ms", "N、ms", "夹紧后"),
-        _check("hold", QUALITY, "四接触面夹持力 >0.13 N，最长失夹 <0.41 ms", "N、ms", "抬升至回拉结束"),
+        Rule("hold", QUALITY, "detail.checks.hold (detail.hold_rule, detail.drop_ms)",
+             "四面各 >0.13 N。首次插深 >4 mm 前只允许单面降力，前后恢复，每次 ≤0.60 ms、累计 ≤1.20 ms。"
+             "跨界及此后每次失夹 <0.41 ms", "N、mm、ms", "抬升至回拉结束", _terminal_hold),
         _check("released", QUALITY, "回拉后先卸载，夹持和按钮接触力 <0.002 N，再撤离", "N", "回拉后至独立承重前"),
         _check("settled", QUALITY, "端头位置波动 <0.025 mm，倾角波动 <0.07°", "mm、°", installed),
         _check("no_insulation_pinch", QUALITY, "绝缘层受夹力 <0.006 N", "N"),
@@ -186,6 +198,14 @@ def _terminal(service):
             _check("return_still", QUALITY, "归还后静置 ≥120 ms，位置波动 <0.025 mm，倾角波动 <0.07°", "ms、mm、°", "归还后及末段 120 ms"),
         ]
     return tests
+
+
+def _bearing_support(metrics):
+    detail = _detail(metrics)
+    # The historical support fraction cannot bound individual gaps or prove clearance.
+    if detail.get("support_rule") == "single_pad_v1":
+        return _flag(detail, "uninterrupted_support")
+    return None
 
 
 def _bearing(number):
@@ -216,7 +236,10 @@ def _bearing(number):
             _check("settled", QUALITY, "挡圈位置波动 <0.020 mm，倾角波动 <0.046°", "mm、°", END),
             _check("ring_load", QUALITY, "工具销、辅助工具、槽、挡肩与接触面峰值分别 <149、15、365、32、16 N", "N"),
             _check("equal_pins", QUALITY, "销载荷绝对值 <146 N，张距 <11.76 mm", "N、mm"),
-            _check("uninterrupted_support", QUALITY, "轴承独立支承占比 >99.998%", "%", "轴承松手至挡圈工具撤离", "seat"),
+            Rule("uninterrupted_support", QUALITY, "detail.checks.uninterrupted_support (detail.support_rule)",
+                 "三点各 >0.075 N，首 105 ms 后只允许单点降力，前后恢复，每次 ≤0.10 ms、累计 ≤0.20 ms。"
+                 "全段合力偏差 <0.048 N、轴向误差 <20 µm、偏心 <38 µm、倾角 <0.111°，保持夹具避让、料架与轴卸载",
+                 "N、ms、µm、°", "轴承松手至挡圈工具撤离", _bearing_support, ("seat",)),
         ]
     if number == 15:
         tests += [
@@ -446,11 +469,31 @@ def _bridge(number):
         _check("datum", MOUNT, "各支点高差 <25 µm，高度误差 <17 µm，平面误差 <0.12 mm，偏航 <0.106°、倾斜 <0.052°", "µm、mm、°", END),
     ]
     if number == 30:
+        def probe_check(name, condition, unit, window):
+            def test(metrics):
+                detail = _detail(metrics)
+                gauge = detail.get("gauge", {})
+                if not isinstance(gauge, Mapping):
+                    return None
+                # Old four-visit checks failed on count alone. Neither peak force nor
+                # a sequence proves every visit met the simultaneous dwell conditions.
+                if "recheck_limit" in gauge:
+                    if type(gauge["recheck_limit"]) is not int or gauge["recheck_limit"] != 1:
+                        return None
+                elif gauge.get("count") == 4 or any(
+                        isinstance(value, (tuple, list)) and len(value) == 4
+                        for value in (gauge.get("sequence"), gauge.get("visits"))):
+                    return None
+                return _flag(detail, name)
+
+            return Rule(name, INSPECT, f"detail.checks.{name} (detail.gauge.recheck_limit)",
+                        condition, unit, window, test)
+
         tests += [
             _check("gauge_after_stability", INSPECT, "先独立静置满 150 ms，此前不得有 >0.018 N 的测头接触", "ms、N", "开始至首次稳定"),
-            _check("gauge_addresses", INSPECT, "主动触测恰好三个不同测点，径向误差 ≤0.25 mm，升离 >4.5 mm 才分次", "点、mm", "全部测头接触"),
-            _check("ordered", INSPECT, "按 0、1、2 顺序触测，先长销侧两点再短销侧一点", "事件顺序", "三次接触"),
-            _check("gauge_settled", INSPECT, "各点力在 (0.30,0.56) N、弹簧平衡误差 <0.006 N、对应支点承重 >28% 自重，稳定 ≥80 ms", "N、ms、自重比", "每点连续触测"),
+            probe_check("gauge_addresses", "触测 3 或 4 次，覆盖全部三点，每次径向误差 ≤0.25 mm，升离 >4.5 mm 才分次", "点、mm", "全部测头接触"),
+            probe_check("ordered", "按 0、1、2 顺序触测，全程允许立即复测同一点一次，仅接受 012、0012、0112、0122", "事件顺序", "全部触测"),
+            probe_check("gauge_settled", "含复测在内，每次触测力均在 (0.30,0.56) N、弹簧平衡误差 <0.006 N、对应支点承重 >28% 自重，稳定 ≥80 ms", "N、ms、自重比", "每次连续触测"),
             _check("stylus_force", QUALITY, "测头力峰值 <0.665 N", "N"),
             _check("gauge_retracted", INSPECT, "抬起测头 >4.5 mm，保持无接触 ≥80 ms，自由位置均值误差 <0.8 µm", "mm、ms、µm", "末段 80 ms"),
         ]

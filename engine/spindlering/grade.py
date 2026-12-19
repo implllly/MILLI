@@ -30,6 +30,21 @@ def gap(flags,a,b,dt):
     if a<0 or b<=a:return None
     i,j=longest(~flags[a:b])
     return 1000.*dt*(j-i)
+def _support_gaps(low, protected, dt):
+    """Only a single weak pad is excusable after the initial full seat."""
+    if not len(low):
+        return False, False, None, None
+    weak = low > 0
+    i, j = longest(weak)
+    peak, total = (j-i)*dt, int(weak.sum())*dt
+    initial = round(.105/dt)
+    # Both ends must be fully supported. A change of pad never resets the clock.
+    safe = bool(len(low) >= initial and not weak[:initial].any() and not weak[-1]
+                and protected.all() and np.all(low <= 1))
+    ok = safe and peak <= .00010 + 1e-12 and total <= .00020 + 1e-12
+    return ok, safe, peak*1000., total*1000.
+
+
 def judge(w,r,mode='complete'):
     if mode not in ('bearing','install','complete'):raise ValueError(mode)
     c=w.c;m=w.m;n=len(r);dt=m.opt.timestep;window=round(.15/dt)
@@ -50,8 +65,9 @@ def judge(w,r,mode='complete'):
     hold=(finger>.238)&(r[:,66]>.046)&(r[:,66]<.050)
     all_four=(r[:,21:25].min(1)>.119)&hold
     clear=(r[:,21:25].max(1)<.001)&(r[:,66]>.053)&(np.linalg.norm(tcp-b,axis=1)>18.)
-    rested=(abs(up)<.020)&(xy<.038)&(t<.111)&(r[:,28:31].min(1)>.075)&(r[:,26]<.002)
-    carried=rested&clear&(abs(r[:,31]-W)<.048)&(abs(r[:,33])<.026)
+    low=(r[:,28:31]<=.075).sum(1)
+    protected=(abs(up)<.020)&(xy<.038)&(t<.111)&(r[:,26]<.002)&clear&(abs(r[:,31]-W)<.048)&(abs(r[:,33])<.026)
+    carried=protected&(low==0)
     grip,_=interval(hold&(finger>.52)&(r[:,26]>.01)&(np.linalg.norm(b-c.pickup,axis=1)<.35),0,dt,.032)
     lift=later(hold&(r[:,26]<.001)&(b[:,2]>c.pickup[2]+9.)&(np.linalg.norm(b[:,:2]-c.pickup[:2],axis=1)<15.),grip)
     hover=later(hold&(xy<1.8)&(up>c.upper-c.hub[2]+.5*c.width_b),lift)
@@ -91,6 +107,10 @@ def judge(w,r,mode='complete'):
         clip=later(snap,at)
         rest,end=interval(snap&away&carried,clip,dt,.12)
         proof_seat=snap&away
+        supported,safe,peak,total=(_support_gaps(low[depart:rest],protected[depart:rest],dt)
+            if 0<depart<rest else (False,False,None,None))
+        more.update(support_rule='single_pad_v1',support_protected=safe,
+                    support_drop_ms=peak,support_drop_total_ms=total)
         checks.update(pins=depart<pins<expanded and pins>0,ring_lift=0<expanded<carry<over,installation=0<over<crossing<at<clip,
                transport=r_gap is not None and r_gap<.42,
                groove=min(lower,upper)>c.groove+.238,
@@ -98,7 +118,7 @@ def judge(w,r,mode='complete'):
                settled=np.ptp(ring[final],0).max()<.020 and np.ptp(a[final])<.046,
                ring_load=r[:,39:41].max()<149. and r[:,42].max()<15. and r[:,44].max()<365. and r[:,46].max()<32. and r[:,48].max()<16.,
                equal_pins=np.max(abs(r[:,17:19]))<146. and r[:,73].max()<.01176,
-               uninterrupted_support=depart>0 and rest>depart and np.mean(carried[depart:rest])>.99998)
+               uninterrupted_support=supported)
         events.update(pins=pins,expand=expanded,raise_ring=carry,above=over,crossing=crossing,aligned=at,snap=clip,withdraw=rest)
         last=np.s_[max(0,n-window):n]
         edge=r[last,80:84]

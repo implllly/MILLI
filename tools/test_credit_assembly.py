@@ -37,6 +37,23 @@ class AssemblyCredit(unittest.TestCase):
         self.assertLess(value, 1)
         self.assertRegex(formula, "[一-龥]")
 
+    def test_contact_window_evidence(self):
+        terminal = dict(hold_rule="single_face_v1", carry_drop_ms=.72, carry_drop_total_ms=1.5,
+                        strict_drop_ms=.16, events=dict(lift=1, end_pull=2), drop_ms=.72)
+        bearing = dict(support_rule="single_pad_v1", support_drop_ms=.12, support_drop_total_ms=.16)
+        for n, key, fields, expected in [(13, "hold", terminal, .75), (14, "hold", terminal, .75),
+                                         (15, "uninterrupted_support", bearing, .8),
+                                         (17, "uninterrupted_support", bearing, .8)]:
+            r = next(r for r in rules(n) if r.key == key)
+            m = {"detail": dict(fields, checks={key: False})}
+            guard = "carry_single_face" if n in (13, 14) else "support_protected"
+            self.assertIsNone(partial(TASKS[n], key, measurements(TASKS[n], r, m)))
+            for value in (False, None, 1, "true"):
+                m["detail"][guard] = value
+                self.assertIsNone(partial(TASKS[n], key, measurements(TASKS[n], r, m)))
+            m["detail"][guard] = True
+            self.score(TASKS[n], key, measurements(TASKS[n], r, m), expected)
+
     def test_each_station_and_task(self):
         cases = [
             (10, "locked", data(closed_deg=3.6, cam_min_N=.003), .6),

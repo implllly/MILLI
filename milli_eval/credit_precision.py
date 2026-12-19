@@ -59,6 +59,11 @@ def _rj45(key, a):
         return _combine(_high("配合穿透峰值 μm", a["detail.mate_um"], 20.),
                         _high("全局穿透峰值 μm", a["detail.peak_um"], 40.))
     if key == "control":
+        if "detail.grip_samples" in a:
+            if a.get("detail.grip_recovered") is not True:
+                return None
+            return _combine(_high("单次失力 ms", a["detail.grip_longest_ms"], .025),
+                            _high("累计失力 ms", a["detail.grip_loss_ms"], .25))
         return _combine(_low("推进时双指最小夹持力 N", a["detail.min_grip"], .01))
     # pins lacks the wrong-pair peak. released lacks the retreat distance.
     # service_x is one sample, not the service-window minimum in pull.

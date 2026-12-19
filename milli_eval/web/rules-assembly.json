@@ -390,5 +390,12 @@
   "事件": "event",
   "自重比、N、ms": "weight ratio, N, ms",
   "点、mm": "points, mm",
-  "N、ms、自重比": "N, ms, weight ratio"
+  "N、ms、自重比": "N, ms, weight ratio",
+  "四面各 >0.13 N。首次插深 >4 mm 前只允许单面降力，前后恢复，每次 ≤0.60 ms、累计 ≤1.20 ms。跨界及此后每次失夹 <0.41 ms": "Each face >0.13 N. Before depth first exceeds 4 mm, one face may lose force for ≤0.60 ms at a time and ≤1.20 ms total, with full grip on both sides of each loss. Every loss spanning or following entry must be <0.41 ms.",
+  "三点各 >0.075 N，首 105 ms 后只允许单点降力，前后恢复，每次 ≤0.10 ms、累计 ≤0.20 ms。全段合力偏差 <0.048 N、轴向误差 <20 µm、偏心 <38 µm、倾角 <0.111°，保持夹具避让、料架与轴卸载": "Each pad >0.075 N. After 105 ms, a single pad may dip for ≤0.10 ms per event and ≤0.20 ms total with full recovery. Throughout, keep load error <0.048 N, axial error <20 µm, eccentricity <38 µm and tilt <0.111°. Maintain gripper clearance and unload the rack and shaft.",
+  "触测 3 或 4 次，覆盖全部三点，每次径向误差 ≤0.25 mm，升离 >4.5 mm 才分次": "Visit all three sites in 3 or 4 touches with radial error ≤0.25 mm each. Separate visits by lifting >4.5 mm.",
+  "按 0、1、2 顺序触测，全程允许立即复测同一点一次，仅接受 012、0012、0112、0122": "Probe in order with at most one immediate repeat. Accept only 012, 0012, 0112 or 0122.",
+  "全部触测": "All probe visits",
+  "含复测在内，每次触测力均在 (0.30,0.56) N、弹簧平衡误差 <0.006 N、对应支点承重 >28% 自重，稳定 ≥80 ms": "Every visit, including any repeat, must sustain force in (0.30, 0.56) N, spring balance error <0.006 N and local support >28% of weight for ≥80 ms.",
+  "每次连续触测": "Continuous contact during each visit"
 }

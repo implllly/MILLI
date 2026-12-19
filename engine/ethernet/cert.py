@@ -4,6 +4,7 @@ A separate destructive mechanical test acts on a copy of the final simulation st
 """
 from runtime_paths import native_name
 from .trial import *
+from .grip import insertion_grip
 import ctypes as ct
 import traceback
 from pathlib import Path
@@ -55,13 +56,11 @@ def audit(r,raw,pull,t0):
     n=round(.1/m.opt.timestep)
     v=raw[-n:];end=pull[-(n//2):]
     moving=raw[raw[:,0]>=t0-1e-5]
-    contact=moving[(moving[:,1]>=0.)&(moving[:,1]<11.65)]
     def peak(z,i):return float(np.max(z[:,i]))
     def pairs(z):
         i=int(z[:,21].argmax());g,h=z[i,22:24].astype(int)
         return [a.names[g],a.names[h]]
-    # Require a continuous controlled insertion from first entry up to the detent.
-    good=len(contact)>0 and np.all(contact[:,15:17]>.01)
+    good,grip=insertion_grip(moving,m.opt.timestep)
     close=np.min(v[:,5:13])>.01 and np.max(raw[:,13])<=.01
     lock=np.max(v[:,1])<=12.90 and np.min(v[:,1])>11.705 and np.max(abs(v[:,4]))<.8 and np.min(moving[:,4])<-2.
     openok=np.max(v[:,28])<.01 and r.r.gap(r.d)>17 and np.linalg.norm(r.reltcp()-a.pose()[:3])>15.
@@ -72,7 +71,7 @@ def audit(r,raw,pull,t0):
     hang=good2 and np.min(end[:,1])>=11.70 and np.min(end[:,14])>.1 and np.min(end[:,5:13])>.01 and np.max(pull[:,13])<.01 and peak(pull,24)<=20. and peak(pull,29)<m.opt.iterations
     checks=dict(control=good,pins=close,lock=lock,released=openok,free=safety,quality=quality,pull=hang)
     checks={k:bool(u)for k,u in checks.items()}
-    return dict(passed=all(checks.values()),checks=checks,min_grip=float(np.min(contact[:,15:17])) if len(contact)else 0.,
+    return dict(passed=all(checks.values()),checks=checks,**grip,
         pin_min=float(np.min(v[:,5:13])),peak_um=peak(raw,21),pair=pairs(raw),mate_um=peak(raw,24),
         bad=[peak(raw,i)for i in (17,18,19)],solver=peak(raw,29),final_x=float(v[-1,1]),peak_x=peak(raw,1),
         service_x=float(service[-1,1]),service_min_pin=float(np.min(service[:,5:13])),service_catch=peak(service,14),

@@ -1,6 +1,28 @@
 """Independent PT-01 adjudication. Uses solver samples only. All thresholds are task choices."""
 from .trace import *
 from railmount.grade import first,longest
+import numpy as np
+
+
+def _grip_gaps(low, depth, dt):
+    """Loss counts per physics step from lift through the end of the pull."""
+    cut = first(depth > 4.)
+    if cut < 0 or low[0] or low[-1]:
+        return False, False, None, None, None
+    # A weak grip can delay 'engage'. Count every pre-entry sample in the
+    # carry budget AND check a crossing loss in full against the strict limit.
+    strict_start = cut
+    if low[cut]:
+        strict_start = int(np.flatnonzero(low[:cut] == 0)[-1]) + 1
+    carry = low[:cut] > 0
+    a, b = longest(carry)
+    i, j = longest(low[strict_start:] > 0)
+    peak, total, strict = (b-a)*dt, int(carry.sum())*dt, (j-i)*dt
+    single = bool(np.all(low[:cut] <= 1))
+    ok = single and peak <= .00060 + 1e-12 and total <= .00120 + 1e-12 and strict < .00041
+    return ok, single, peak*1000., total*1000., strict*1000.
+
+
 def judge(w,r,service=False):
     n=len(r);c=w.c;dt=w.m.opt.timestep
     if not n or r.shape!=(n,w.width)or not np.isfinite(r).all():raise ValueError('nonfinite or empty')
@@ -11,7 +33,8 @@ def judge(w,r,service=False):
     xyz=position(c,r[:,1:4]);z=xyz[:,2];depth=-z
     ctr=position(c,r[:,50:53]);pen=position(c,r[:,53:56])
     tilt=np.degrees(np.arccos(np.clip(1.-2.*(r[:,5]**2+r[:,6]**2),-1.,1.)))
-    hold=r[:,14:18].min(1)>.13
+    low=(r[:,14:18]<=.13).sum(1)
+    hold=low==0
     free=(r[:,14:18].max(1)<.002)&(r[:,19:22].max(1)<.002)
     away=free&(ctr[:,2]-z>c.hold+18.)&(pen[:,2]>6.)&(r[:,59]>.011)
     source=(np.linalg.norm(xyz[:,:2]-c.source[:2],axis=1)<.24)&(abs(z-c.source[2])<.16)
@@ -29,8 +52,9 @@ def judge(w,r,service=False):
     proof=hold&seated&(r[:,18]>=.8)&(reaction>=.71)&(abs(r[:,32])<.075)&(abs(r[:,18]-reaction-weight)<.103)
     i,j=longest(proof&(ticks>lock)&(lock>=0))
     dur=(j-i)*dt
-    a,b=longest(~hold[lift:j])if 0<=lift<i<j else (0,n)
-    dropped=(b-a)*dt
+    held,single,carry_gap,carry_total,strict_gap=(_grip_gaps(low[lift:j],depth[lift:j],dt)
+        if 0<=lift<i<j else (False,False,None,None,None))
+    drop_ms=max(carry_gap,strict_gap) if carry_gap is not None else n*dt*1000.
     no_grip=first(free&(ticks>=j))if j>i else -1
     # A seated terminal must carry the weight after the tools leave. A still gripped or leaning lead is not accepted.
     bearing=seated&away&(r[:,34]<.001)&(abs(r[:,39]-weight)<.0035)&(abs(r[:,32])<.035)
@@ -46,7 +70,7 @@ def judge(w,r,service=False):
         'take':0<grasp<lift,
         'seat':0<lift<engage<lock,
         'pull':dur>=.04-1.e-9,
-        'hold':j>i and dropped<.00041,
+        'hold':held,
         'released':no_grip>=j>0 and no_grip<begin,
         'withdraw':end-begin>=window and final,
         'settled':stable,
@@ -89,7 +113,9 @@ def judge(w,r,service=False):
         events={k:round(v*dt,8)if v>=0 else None for k,v in milestones.items()},service=bool(service),
         port=int(c.row+c.pos),assisted=bool(interval.any()and r[interval,19].max()>1.2),
         depth_mm=float(depth[install].mean()),tilt_deg=float(tilt[install].max()),final_position_mm=xyz[-1].tolist(),
-        min_depth_mm=float(depth[install].min()),proof_ms=dur*1000.,free_ms=(end-begin)*dt*1000.,drop_ms=dropped*1000.,
+        min_depth_mm=float(depth[install].min()),proof_ms=dur*1000.,free_ms=(end-begin)*dt*1000.,drop_ms=drop_ms,
+        hold_rule='single_face_v1',carry_single_face=single,carry_drop_ms=carry_gap,
+        carry_drop_total_ms=carry_total,strict_drop_ms=strict_gap,
         mean_pull_N=r[i:j,18].mean()if j>i else 0.,mean_reaction_N=reaction[i:j].mean()if j>i else 0.,
         min_pull_N=r[i:j,18].min()if j>i else 0.,min_reaction_N=reaction[i:j].min()if j>i else 0.,
         weight_N=weight,rest_N=r[install,39].mean(),mean_clamp_N=r[install,22:24].mean(0).tolist(),

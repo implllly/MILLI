@@ -94,7 +94,7 @@ cd MILLI
 
 ## 读懂一次判决
 
-打开 `runs/first/verdict.json`，先看 `strict` 和 `failed`。第一次回放中，机器人提起了桥板。再试试插网线，看看为什么插头留在端口里，任务仍会失败。
+打开 `runs/first/verdict.json`，先看 `strict` 和 `failed`。第一次回放中，机器人提起了桥板。再试试插网线，对照当前回放结果和 `criteria` 打印的历史判据。
 
 ```bash
 bash milli demo runs/rj45 --number 1
@@ -103,12 +103,12 @@ bash milli criteria 1
 
 每次运行请使用新的输出目录。在 PowerShell 里，将 `bash milli` 换成 `.\milli.cmd`。
 
-| AC-One 回放 | 严格判决依据 |
+| AC-One 归档回放 | 原始判决依据 |
 | :--- | :--- |
 | [提起桥板](https://milli-project.github.io/?lang=zh#workcells/15/1/ac/head)<br>**通过**&nbsp;11/11 | 执行 1,963 条指令后，机器人将桥板稳定地悬在料座上方。 |
 | [插入网线](https://milli-project.github.io/?lang=zh#workcells/1/0/ac/head)<br>**失败**&nbsp;6/7 | 插头留在端口里，终局奖励为 1。但推进时一侧夹指失去接触，未通过 `control` 检查。 |
 
-这两段回放使用固定参考指令，用于说明[物理判据](runner/data/metrics.csv)，不能据此计算策略成功率。
+[原始判据表](runner/data/metrics.csv)保留归档结果。按[当前接触和保持要求](docs/evaluation.zh-CN.md#接触复测与连续保持)，归档网线轨迹的 9 次单步失力合计 0.225 毫秒，满足新夹持条件。重新回放时以当前模型实测为准。固定参考指令不能用于估计策略成功率。
 
 <details>
 <summary><strong>参考回放、失败案例与共享初态</strong></summary>

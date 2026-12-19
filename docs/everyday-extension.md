@@ -45,8 +45,8 @@ with milli_sim.environment("life/keycap", arm="piper", observation="proprio",
 | --- | --- |
 | `mac-mag`, `mac-usb`, `p52`, `x230` | Grip and lift the loose plug. Align and seat the connector, then leave it unsupported. |
 | `jotter`, `jotter-change` | Seat a refill in an already open barrel. The exchange also requires withdrawing and setting aside the spent refill. |
-| `cabinet`, `cabinet-stocked`, `chest`, `chest-stocked` | Lift and seat the key. Turn the cylinder at least 80° and open the door or lid at least 40°. Stocked variants add free contents. |
-| `pods` | Engage both ear-tip tabs. Lift the earbud without touching the attached tip. |
+| `cabinet`, `cabinet-stocked`, `chest`, `chest-stocked` | Lift and seat the key. Turn the cylinder at least 80° and hold the door or lid at ≥40° for 0.30 s. Each loose item must stay at least partly inside and clear of the desk throughout. |
+| `pods` | Engage both ear-tip tabs. Hold the bud, lifting the attached tip >6 mm without external contact for 0.24 s. |
 | `laptop-usbc`, `laptop-power` | Plug in the two MNT Reform revisions with their respective connectors. |
 | `keycap`, `remote`, `ear-tip` | Fit a keycap and check rebound, install two AA cells, or attach a tip to an OpenEarable enclosure. |
 | `refill`, `change-refill` | Insert or exchange the straight refill in a second barrel design. |
@@ -58,7 +58,7 @@ with milli_sim.environment("life/keycap", arm="piper", observation="proprio",
 
 Every manipulated assembly has a free root. The planter stands on a balcony floor, and the twin-bolt cupboard stands in an entryway. Cables settle under gravity. The tall tabletop cabinet sampler excludes starting positions within the shared wrist envelope. Internal hinges, springs, latches and plant joints stay inside each object. Background furniture is decorative.
 
-Physics runs at 2 kHz. In the first four rows above, the evaluator samples the state at control boundaries. Use 50 Hz for comparable timing. After release the plugs and refills must remain seated for 0.24 s. The ear tip must remain attached for the same duration while lifted. The simulated MagSafe port has no magnetic attraction. Electrical and charging behavior are outside the task.
+Physics runs at 2 kHz. Plugs and refills must remain seated for 0.24 s after release, measured at control boundaries. For key and ear-tip tasks the first qualifying measurement starts the timer at zero. The evaluator measures at 2 ms actuator intervals and at control boundaries, checks interruptions every 0.5 ms and terminates on a control boundary. See the [acceptance windows](evaluation.md#contact-repeat-visits-and-dwell-times). The simulated MagSafe port has no magnetic attraction. Electrical and charging behavior are outside the task.
 
 Mounted RGB and `life views` require the renderer. Cycles uses the visual meshes. The MuJoCo fallback for product tasks displays contact solids. For full visual output after a nonvisual run, use `--video-renderer cycles` with the rendering environment installed. Evaluate with `proprio`, `rgb` or `rgb_proprio` for nonprivileged observations. The `state` mode includes ground truth.
 

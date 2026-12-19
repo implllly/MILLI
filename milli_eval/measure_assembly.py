@@ -95,7 +95,8 @@ _TERMINAL = {
     "correct_port": "port other_N",
     "withdraw": "events.installed events.free_end free_ms mean_clamp_N weight_N rest_N",
     "pull": "events.pull events.end_pull proof_ms min_pull_N min_reaction_N mean_pull_N mean_reaction_N",
-    "hold": "drop_ms events.lift events.end_pull",
+    "hold": ("drop_ms events.lift events.end_pull hold_rule carry_single_face carry_drop_ms "
+             "carry_drop_total_ms strict_drop_ms"),
     "released": "events.end_pull events.open events.installed",
     "settled": "events.installed events.free_end free_ms",
     "no_insulation_pinch": "",
@@ -139,7 +140,8 @@ _BEARING = {
     "settled": "",
     "ring_load": "pin_N peak_channel_N peak_lip_N peak_land_N",
     "equal_pins": "tension_N max_span_mm",
-    "uninterrupted_support": "events.released events.withdraw",
+    "uninterrupted_support": ("events.released events.withdraw support_rule support_protected "
+                              "support_drop_ms support_drop_total_ms"),
     "regrasp": "events.withdraw events.regrasp",
     "proof": ("events.test events.end_test proof_ms mean_lift_N mean_clip_N mean_rise_mm "
               "mean_groove_z_N mean_lip_z_N"),
@@ -317,9 +319,9 @@ _BRIDGE = {
     "three_rests": "support_N total_mount_force_N weight_N",
     "datum": "support_max_height_um final_error_um end_yaw_deg end_tilt_deg",
     "gauge_after_stability": "events_s.seated gauge.visits[].first_s",
-    "gauge_addresses": "gauge.count gauge.sequence gauge.mistarget gauge.visits[].max_error_mm",
-    "ordered": "gauge.sequence",
-    "gauge_settled": ("gauge.count gauge.sequence gauge.visits[].stable_s gauge.visits[].longest_ms "
+    "gauge_addresses": "gauge.recheck_limit gauge.count gauge.sequence gauge.mistarget gauge.visits[].max_error_mm",
+    "ordered": "gauge.recheck_limit gauge.sequence",
+    "gauge_settled": ("gauge.recheck_limit gauge.count gauge.sequence gauge.visits[].stable_s gauge.visits[].longest_ms "
                       "gauge.visits[].mean_N gauge.visits[].mean_stroke_mm gauge.visits[].mean_dz_um "
                       "gauge.visits[].mean_reaction_N gauge.visits[].stroke_balance_mN"),
     "stylus_force": "gauge.peak_N gauge.visits[].peak_N",
@@ -376,14 +378,14 @@ def _read(out, obj, prefix, path):
         _read(out, value, name + ".", rest)
     elif prefix.endswith("checks.") or key in {
             "solver_ok", "overlap_ok", "order", "joint_support", "continuous",
-            "valid", "held", "located", "contained", "assisted"}:
+            "valid", "held", "located", "contained", "assisted", "carry_single_face", "support_protected"}:
         if type(value) is bool or value is None:
             out[name] = value
     elif isinstance(value, (list, tuple)):
         labels = key.endswith("pair") or key == "joint_names"
         if all(_scalar(v) or (labels and isinstance(v, str)) for v in value):
             out[name] = list(value)
-    elif _scalar(value) or (key in {"bad", "other", "worst", "serial"} and isinstance(value, str)):
+    elif _scalar(value) or (key in {"bad", "other", "worst", "serial", "hold_rule", "support_rule"} and isinstance(value, str)):
         out[name] = value
 
 

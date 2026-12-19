@@ -166,5 +166,10 @@
   "处": "positions",
   "指": "fingers",
   "节": "cells",
-  "节, mm": "cells, mm"
+  "节, mm": "cells, mm",
+  "有效转锁后开角保持 ≥ 40°，允许扶住或抽出钥匙，连续 ≥ 0.3 s": "After a valid turn, hold the door or lid at ≥40° continuously for ≥0.30 s. Supporting it or withdrawing the key is allowed.",
+  "书、青罐、白罐均未完全离开内腔，也未接触桌面": "The book and both jars must each stay at least partly inside and never touch the desk.",
+  "手镯、戒指均未完全离开内腔，也未接触桌面": "The bangle and ring must each stay at least partly inside and never touch the desk.",
+  "耳套及两侧卡齿均未接触耳机以外的物体": "The ear tip and both tabs must be clear of everything except the earbud.",
+  "自首个合格点起，悬提且无外物接触连续 ≥ 0.24 s": "Maintain suspended engagement without external contact for ≥0.24 s from the first qualifying sample."
 }
