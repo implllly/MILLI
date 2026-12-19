@@ -5,9 +5,66 @@ not additional fixtures or calibrated interaction targets. They have no
 attachments to the case. Nothing is added to the key or the latch.
 """
 
+import mujoco as mj
 import numpy as np
 
 from .modelkit import UP, I, rot, slab, turn
+
+
+class ContentsGuard:
+    """Latch complete exits and desk contact, even if an item subsequently returns."""
+
+    def __init__(self, m, cabinet, interior_mm):
+        self.frame = m.body("cabinet" if cabinet else "lock").id
+        self.desk = m.geom("desk").id
+        items = ("journal", "jade", "cream") if cabinet else ("bangle", "band")
+        self.bodies = np.array([m.body(name).id for name in items])
+        self.retained = np.ones(len(items), bool)
+        self.off_desk = np.ones(len(items), bool)
+        lo, hi = np.asarray(interior_mm) * 0.001
+        self.center = (lo + hi) / 2
+        self.half = (hi - lo) / 2
+
+        # Query the moving interior against the actual collision pieces without
+        # adding a fictitious body, contact or constraint to the simulated scene.
+        spec = mj.MjSpec()
+        spec.worldbody.add_geom(type=mj.mjtGeom.mjGEOM_BOX, size=self.half)
+        self.pieces = []
+        for body in self.bodies:
+            ids = np.flatnonzero((m.geom_bodyid == body) & (m.geom_contype != 0))
+            if not len(ids):
+                raise ValueError("missing collision geometry for stocked item")
+            for g in ids:
+                spec.worldbody.add_geom(type=m.geom_type[g], size=m.geom_size[g])
+            self.pieces.append(ids)
+        self.model = spec.compile()
+        self.data = mj.MjData(self.model)
+        self.data.geom_xmat[0] = np.eye(3).ravel()
+
+    def observe(self, m, d):
+        pairs = d.contact.geom
+        if self.desk in pairs:
+            hits = m.geom_bodyid[pairs[np.any(pairs == self.desk, axis=1)]]
+            self.off_desk &= ~np.isin(self.bodies, hits)
+
+        R = d.xmat[self.frame].reshape(3, 3)
+        start = 1
+        for i, ids in enumerate(self.pieces):
+            if self.retained[i]:
+                centers = (d.geom_xpos[ids] - d.xpos[self.frame]) @ R - self.center
+                # A center inside proves partial overlap. Otherwise check the
+                # full solids, including rotated edges and hollow ring segments.
+                if not np.any(np.all(abs(centers) <= self.half, axis=1)):
+                    indexes = slice(start, start + len(ids))
+                    self.data.geom_xpos[indexes] = centers
+                    self.data.geom_xmat[indexes] = (
+                        R.T @ d.geom_xmat[ids].reshape(-1, 3, 3)
+                    ).reshape(-1, 9)
+                    self.retained[i] = any(
+                        mj.mj_geomDistance(self.model, self.data, 0, j, 0.001, None) <= 0
+                        for j in range(start, start + len(ids))
+                    )
+            start += len(ids)
 
 
 def _journal(k, body, cloth, size):

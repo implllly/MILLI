@@ -28,7 +28,9 @@ _COUNTS = {
 # The hold_s tolerance is from products.measure.
 _LOW = {
     **{(t, "stable_s"): s for t, s in _DWELL.items()},
-    **{(t, "hold_s"): .24 - 1e-10 for t in (*_PLUGS, *_JOTTERS, "pods")},
+    **{(t, "hold_s"): .24 - 1e-10 for t in (*_PLUGS, *_JOTTERS)},
+    ("pods", "hold_s"): .24,
+    **{(t, "open_hold_s"): .30 for t in _KEYS},
     **{(t, "open_deg"): 40. for t in _KEYS},
     ("zipper", "slider_mm"): 129.,
     ("jotter-change", "old_distance_mm"): 85.,
@@ -244,7 +246,8 @@ def partial(task: str, key: str, actual: dict) -> tuple[float, str] | None:
             return _count(key, actual[key], total)
         if pair in _LOW:
             x = _number(actual[key])
-            if x < 0 and key in ("stable_s", "hold_s", "held_s", "spent_stable_s", "old_distance_mm", "root_gap_mm"):
+            if x < 0 and key in ("stable_s", "hold_s", "open_hold_s", "held_s", "spent_stable_s",
+                                 "old_distance_mm", "root_gap_mm"):
                 return None
             return _low(key, x, _LOW[pair])
         if pair in _HIGH:

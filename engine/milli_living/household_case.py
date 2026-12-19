@@ -351,6 +351,7 @@ def furnish(k):
     _sides(k, D, mid, ylo, base, head)
     _door(k, mid, ylo, base, head)
     k.dims.update(
+        interior_mm=([keeper.DOOR_INNER, ylo + 14.166, base], [D - 8.0, keeper.SIDE_Y, head]),
         lock_height=-zlo,
         lock_offset=-mid,
         furniture=(D, W, H),

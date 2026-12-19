@@ -258,6 +258,7 @@ def furnish(k):
             side * 61,
         )
     k.dims.update(
+        interior_mm=([fx + thick, thick - width, base_top + 4.56 + 3.78], [D - thick, width - thick, rim]),
         lock_height=h,
         lock_offset=0.0,
         furniture=(D, W, H),

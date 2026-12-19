@@ -93,7 +93,7 @@ Both installers accept `--physics-only`. Rerun the full installer to enable RGB.
 
 ## Read a verdict
 
-Open `runs/first/verdict.json` and look for `strict` and `failed`. The first demo lifts a bridge plate. Next, replay the RJ45 insertion. The plug stays in place, so why does the run fail?
+Open `runs/first/verdict.json` and look for `strict` and `failed`. The first demo lifts a bridge plate. Next, replay the RJ45 insertion. Compare the current verdict with the archived checks printed by `criteria`.
 
 ```bash
 bash milli demo runs/rj45 --number 1
@@ -102,12 +102,12 @@ bash milli criteria 1
 
 Use a fresh output folder for each run. In PowerShell, replace `bash milli` with `.\milli.cmd`.
 
-| AC-One replay | What determines the verdict |
+| Archived AC-One replay | Original verdict |
 | :--- | :--- |
 | [Bridge lift](https://milli-project.github.io/?lang=en#workcells/15/1/ac/head)<br>**Pass**&nbsp;11/11 | After 1,963 commands, the robot holds the plate steady above the feeder. |
 | [RJ45 insertion](https://milli-project.github.io/?lang=en#workcells/1/0/ac/head)<br>**Fail**&nbsp;6/7 | The plug stays seated and earns a terminal reward of 1. One finger loses contact during insertion, failing the `control` check. |
 
-These are fixed reference commands. They illustrate the [physical checks](runner/data/metrics.csv) and do not measure policy success.
+The original [check list](runner/data/metrics.csv) records the archived verdict. Current runs use [bounded contact losses and dwell times](docs/evaluation.md#contact-repeat-visits-and-dwell-times). The archived RJ45 trace has nine isolated dips totaling 0.225 ms and meets the current grip rule. A new replay uses the installed model. Reference commands do not measure policy success.
 
 <details>
 <summary><strong>Reference runs, failure cases and shared starts</strong></summary>

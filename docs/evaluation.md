@@ -85,6 +85,21 @@ The episode's `measurements` include extra raw fields. Some fields may retain in
 
 A `NOT_REACHED` stage may still have partial readings. `N/A` means inapplicable, `UNKNOWN` means insufficient evidence and `INVALID` indicates an invalid result. Incomplete evidence withholds affected scores. Diagnostic runs show preview scores. For groups differing only in image stride, `summary.scorecard.mixed_preview` provides a separate diagnostic view.
 
+### Contact, repeat visits and dwell times
+
+| Task | Strict acceptance window |
+|---|---|
+| 01 · RJ45 | At depths in [0, 11.65) mm both fingers must exceed 0.01 N. One finger may dip for ≤0.025 ms per event and ≤0.25 ms total. Both fingers must grip on the immediately preceding and following in-window samples. Depth must never decrease across those steps. All eight pins, latch and 2→5 N pull remain independent checks. |
+| 13, 14 · Spring terminals | From lift until depth first exceeds 4 mm, at most one face may fall to ≤0.13 N for ≤0.60 ms per event and ≤1.20 ms total, with recovery. Losses crossing entry count in full against the <0.41 ms limit that also applies after entry. Pre-entry samples still count toward the carry budget. Withdrawal requires continuous grip from regrasp to return. |
+| 15, 17 · Bearing and circlip | Require three-pad support for the first 105 ms after release. Until tool withdrawal, one pad may then dip to ≤0.075 N for ≤0.10 ms per event and ≤0.20 ms total, with recovery. Load balance, pose, clearance and final independent support remain mandatory. |
+| 30 · Gauge inspection | Accept only 012, 0012, 0112 or 0122. A lift >4.5 mm separates visits. Each visit must satisfy targeting and 80 ms of stable contact, including the repeat. Peak force must stay <0.665 N. |
+| E13–E16 · Cabinet and chest | After a valid key turn, keep the door or lid at ≥40° for 0.30 s continuously. Supporting it or removing the key is allowed. Each loose item must stay at least partly inside and clear of the desk throughout the episode. |
+| E17 · Ear tip | Hold the bud with both fingers and lift the engaged tip >6 mm clear of all external contacts for 0.24 s. The first qualifying sample starts the clock at zero. An interruption resets it. |
+
+RJ45 uses grip recovery and insertion depth to detect loss of control. There is no separate lateral slip threshold. The official time limit for task 26 remains 15 s.
+
+Generate plans with the current `rules_sha256`. When an old summary cannot establish a revised condition, its check is `UNKNOWN`. For example, minimum grip force cannot determine the duration of a dip. Replay with the corresponding physics model or collect a new episode for missing measurements. Archived results retain their original meaning.
+
 ### Process points
 
 The scorecard opens first in `report.html`. Choose a group and task, then select a bar to inspect a rollout or watch replay. The `milli.points/1` scoring layer preserves the v2 strict verdict and success rate.

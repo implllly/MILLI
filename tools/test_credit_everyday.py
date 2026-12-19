@@ -28,10 +28,12 @@ def numeric_failures():
     ):
         for task in tasks.split():
             yield task, "stable_s", {"stable_s": target / 2}
-    for task in ("mac-usb", "mac-mag", "p52", "x230", "jotter", "jotter-change", "pods"):
+    yield "pods", "hold_s", {"hold_s": .12}
+    for task in ("mac-usb", "mac-mag", "p52", "x230", "jotter", "jotter-change"):
         yield task, "hold_s", {"hold_s": (.24 - 1e-10) / 2}
     for task in ("cabinet", "cabinet-stocked", "chest", "chest-stocked"):
         yield task, "open_deg", {"open_deg": 20.}
+        yield task, "open_hold_s", {"open_hold_s": .15}
     for task, key, value in (
         ("lens", "lateral_mm", 1.32), ("lens", "height_mm", -.63), ("lens", "tilt_deg", 1.8),
         ("binder", "n_holes", 3), ("binder", "open_deg", -1.875), ("stapler", "open_deg", 1.8),
@@ -91,7 +93,7 @@ class EverydayCredit(unittest.TestCase):
                 self.assertIn("/", formula)
                 self.assertEqual(actual, original)
                 supported.add((task, key))
-        self.assertEqual(len(supported), 84)
+        self.assertEqual(len(supported), 88)
         self.assertEqual({"life/" + t for t, _ in supported}, set(TASKS))
 
     def test_published_panda_zipper(self):

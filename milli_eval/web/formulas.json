@@ -161,5 +161,12 @@
   "短销": "Short pin",
   "）": ")",
   "（": "(",
-  "，": ", "
+  "，": ", ",
+  "单次失力": "Longest single-finger loss",
+  "累计失力": "Total single-finger loss",
+  "搬运单次失夹": "Longest grip loss in transit",
+  "搬运累计失夹": "Total grip loss in transit",
+  "跨界及入孔后最大失夹": "Longest grip loss at or after insertion",
+  "单次失撑": "Longest support loss",
+  "累计失撑": "Total support loss"
 }

@@ -42,6 +42,13 @@ class PrecisionCredit(unittest.TestCase):
         self.assertIsNone(partial("rj45", "depth", {"detail.final_x": 9., "detail.checks.lock": False}))
         self.assertIsNone(partial("rj45", "latch", {"detail.pull_min_tab": -1.}))
 
+    def test_rj45_grip_credit_uses_window(self):
+        a = {"detail.grip_samples": 100, "detail.grip_loss_ms": .30, "detail.grip_longest_ms": .025,
+             "detail.grip_recovered": True, "detail.min_grip": 0.}
+        self.expect("rj45", "control", a, .8)
+        a["detail.grip_recovered"] = False
+        self.assertIsNone(partial("rj45", "control", a))
+
     def test_rj45_quality_requires_both_measurements(self):
         self.expect("rj45", "quality", {"detail.mate_um": 26., "detail.peak_um": 48.}, .7)
         self.expect("rj45", "quality", {"detail.mate_um": 10., "detail.peak_um": 88.}, 0.)

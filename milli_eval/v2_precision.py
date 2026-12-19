@@ -108,6 +108,16 @@ def _physical(m, pull):
     return None
 
 
+def _control(m):
+    detail = m["detail"]
+    result = _flag(m, "control")
+    if "grip_samples" in detail:
+        return result
+    # A legacy pass proves uninterrupted contact. Its minimum force alone
+    # cannot distinguish a recoverable single step from a sustained loss.
+    return True if result is True else None
+
+
 def _rj45():
     gate = ("audit_depth",)
     return [
@@ -124,6 +134,9 @@ def _rj45():
              "迭代峰值 < 模型上限且无求解警告", "次", "全程", lambda m: _solver(m, False), gate),
         Rule("pull_solver", "validity", "detail.{pull_solver,solver_limit} / legacy detail.checks.pull",
              "迭代峰值 < 模型上限", "次", "外部回拉全程", lambda m: _solver(m, True), gate),
+        Rule("control", "quality", "detail.{checks.control,grip_samples,grip_recovered,grip_longest_ms,grip_loss_ms}",
+             "有样本且双指各 > 0.01，允许单指短时失力，单次 ≤ 0.025、累计 ≤ 0.25，"
+             "前后一步均在窗内双指夹持且插深不回退", "N, ms", "推进深度 [0, 11.65) mm", _control, gate),
         Rule("quality", "quality", "detail.{peak_um,mate_um,checks.quality}",
              "配合穿透 ≤ 20，全局穿透 ≤ 40", "μm", "全程", lambda m: _physical(m, False), gate),
         Rule("pull", "verification", "detail.{checks.pull,service_x,service_min_pin,pull_x,pull_min_pin,"
@@ -132,7 +145,6 @@ def _rj45():
              "策略结束后模拟器施加 2→5 N，前 160 ms 和末 50 ms", lambda m: _physical(m, True), gate),
     ] + _checks([
         ("pins", "insertion", "8 路触点各 > 0.01，错接 ≤ 0.01", "N", "末 100 ms，错接查全程"),
-        ("control", "quality", "双指各 > 0.01 且有接触样本", "N", "推进深度 [0, 11.65) mm"),
         ("released", "quality", "残余接触 < 0.01，指距 > 17，工具离件 > 15", "N, mm", "末 100 ms 与终位"),
         ("free", "quality", "臂与环境、自碰、邻件及夹具接触峰值各 < 0.05", "N", "全程，夹具仅查推进期"),
     ], requires=gate)
