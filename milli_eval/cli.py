@@ -345,7 +345,7 @@ def main():
     p = argparse.ArgumentParser(prog="milli")
     subs = p.add_subparsers(dest="command", required=True)
     a = subs.add_parser("eval", help="evaluate a declared suite and write a self-contained report",
-                        description="Write evaluation.json (Protocol v2), report.html and videos under --out.")
+                        description="Write evaluation.json (Protocol v3), report.html and videos under --out.")
     a.add_argument("--plan", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
     policy = a.add_mutually_exclusive_group()

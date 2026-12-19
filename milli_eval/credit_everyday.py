@@ -132,8 +132,6 @@ def _buds(a, contact):
             pins = _vector(a, side + "pins_mm", 2)
             parts.append(_low(side + "pins_mm 最小压入量", min(pins), .025))
         else:
-            if a[side + "lifted"] is not True:
-                return None
             yaw = abs((_number(a[side + "yaw_deg"]) + 180) % 360 - 180)
             parts.extend((
                 _high(side + "xy_mm", _number(a[side + "xy_mm"]), .65),

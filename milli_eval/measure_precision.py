@@ -13,6 +13,7 @@ from .v2_rules import Rule
 # Native USB-A/C and ICSP checks correspond to different physical observers,
 # even when they share a check name. See usbbay/qualify and throughhole/audit.
 _USB = {
+    "pickup": "pick_tick stop_tick duration_carried_s vertical_lift_mm unsupported_ticks dt",
     "carry": "duration_carried_s vertical_lift_mm unsupported_ticks dt",
     "depth": "depth_range_mm depth_target_mm",
     "alignment": "max_lateral_mm rotation_deg",
@@ -29,6 +30,7 @@ _USB = {
     "backed": "rear_spring_N",
 }
 _ICSP = {
+    "pickup": "duration_gripped_s vertical_lift_mm dt",
     "carry": "duration_gripped_s vertical_lift_mm unsupported_ticks dt",
     "complete": "present",
     "through_all": "through emergence_mm radial_clearance_um pin_to_hole",
@@ -131,6 +133,7 @@ _M3 = {
     "withdrawn": "tcp_distance_mm",
 }
 _TRANSPORT = {
+    "pickup": "pickup gripped raised", "engaged": "engaged",
     "pocket": "source", "cap_clamp": "gripped", "airlift": "raised", "arrived": "arrival",
     # entrance marks reaching the guide, not the first measured engagement.
     "held_across": "raised entrance max_air_gap_ticks",
@@ -142,6 +145,7 @@ _HALF = {
     "part_still": "end_range_um",
 }
 _ROTARY = {
+    "tool_drive": "tool_motion tool_quarters",
     "angle": "turns", "pitch": "pitch_mm", "tool_engaged": "first_engagement",
     "grasp_motion": "gripped_motion", "driven": "loaded_motion quarter_turns_with_contact",
     "depth": "depth_mm", "tilt": "tilt_deg", "drift": "end_range_um",
@@ -207,4 +211,17 @@ def measurements(task, rule, metrics):
             _take(out, detail, fields[key])
     elif task in TASKS[4:9]:
         _fastener(out, metrics, detail, checks, key)
+    if rule.group == "diagnostic" and "diagnostics" in detail:
+        out.pop("detail.checks." + key, None)
+        value = _mapping(detail["diagnostics"]).get(key)
+        if type(value) is bool:
+            out["detail.diagnostics." + key] = value
+    if key not in checks and "diagnostics" not in detail:
+        if key == "pickup":
+            _flag(out, checks, "carry")
+        elif key == "transport.pickup":
+            for original in ("transport.cap_clamp", "transport.airlift"):
+                _flag(out, checks, original)
+        elif key in ("drive.tool_drive", "undo.tool_drive"):
+            _flag(out, checks, key.replace("tool_drive", "driven"))
     return out

@@ -79,6 +79,12 @@ class PrecisionCredit(unittest.TestCase):
         self.assertIsNone(partial("m3-loosen", "undo.bearing", {"detail.detail.undo.load_average_N": .002}))
         self.assertIsNone(partial("icsp", "through_all", {"detail.through": [True]*5 + [False]}))
 
+    def test_icsp_credits_pins_with_a_verified_one_to_one_mapping(self):
+        readings = {"detail.through": [True]*5 + [False], "detail.pin_to_hole": [6, 5, 4, 3, 2, 1]}
+        self.expect("icsp", "through_all", readings, 5/6)
+        readings["detail.pin_to_hole"] = [1, 1, 3, 4, 5, 6]
+        self.assertIsNone(partial("icsp", "through_all", readings))
+
     def test_icsp_seating(self):
         self.expect("icsp", "flush", {"detail.lower_face_mm": [.015, .09]}, .75)
         self.expect("icsp", "supported", {"detail.load_min_N": .0009}, .6)

@@ -1,4 +1,4 @@
-"""A self-contained, read-only projection of Protocol v2 scores and evidence.
+"""A self-contained, read-only projection of Protocol v3 scores and evidence.
 
 The ledger owns every verdict and denominator. Evidence adapters only select
 observations, including boolean witnesses for events measured by the engine.
@@ -13,7 +13,7 @@ from .common import local, require
 from .v2_rules import BLOCKED, FAIL, GATES, INVALID, NA, PASS, UNKNOWN
 
 LEGACY = "milli.evaluation/1"
-FORMAT = "milli.evaluation/2"
+FORMAT = "milli.evaluation/3"
 FILENAME = "evaluation.json"
 STATES = {
     PASS: "通过", FAIL: "未满足要求", BLOCKED: "未到达，计入端到端失败",
@@ -116,7 +116,8 @@ def episode(row, metrics):
     return dict(task=task, task_zh=spec["zh"], task_en=spec["en"], domain=spec["domain"],
                 **identity, method=method,
                 protocol=protocol, config_sha256=config, score_status=row["score_status"],
-                strict=result["strict"], outcome_reason=_outcome(row), native_strict=row.get("native_strict"),
+                strict=result["strict"], functional=result["functional"], diagnostics=result["diagnostics"],
+                outcome_reason=_outcome(row), native_strict=row.get("native_strict"),
                 dimensions={k: result["groups"][k] for k in dimensions.AXES},
                 gates={k: result["groups"][k] for k in GATES},
                 failure_reasons={k: checks[k]["reason"] for k in result["failed"]},
@@ -140,7 +141,7 @@ def build(root, rows, summary, *, legacy=False):
     digests = {r.get("rules_sha256", protocol_v2.digest()) for r in rows}
     require(digests == {protocol_v2.digest()}, "incompatible evaluation rules")
     report = summary["milli"]
-    require(report["version"] == protocol_v2.VERSION, "expected Protocol v2")
+    require(report["version"] == protocol_v2.VERSION, "expected Protocol v3")
     episodes = {row["episode_id"]: episode(row, _metrics(root, row)) for row in rows}
     states = Counter(e["strict"] for e in episodes.values())
     totals = dict(tasks=len({r["task"] for r in rows}), planned=summary["planned"],

@@ -10,7 +10,7 @@ from math import isfinite
 from .v2_rules import BLOCKED, Rule
 
 
-def _flag(metrics, name):
+def _flag(metrics, name, diagnostic=False):
     # M3 stage names are literal keys containing dots, not nested dictionaries.
     checks = metrics["detail"]["checks"]
     if not isinstance(checks, Mapping):
@@ -18,15 +18,62 @@ def _flag(metrics, name):
     if name.startswith("store.") and checks.get("store") is False:
         # A cycle can run out of time exactly at the end of the undo stage.
         return BLOCKED
+    detail = metrics["detail"]
+    if diagnostic:
+        checks = detail.get("diagnostics", checks)
+        if not isinstance(checks, Mapping):
+            return None
     value = checks.get(name)
+    if not diagnostic and name not in checks and "diagnostics" not in detail:
+        return _legacy_lift_or_drive(detail, checks, name)
     return value if type(value) is bool else None
+
+
+def _legacy_lift_or_drive(detail, checks, name):
+    # Older conjunctions are sufficient, never necessary, for these checks.
+    if name == "pickup":
+        if checks.get("carry") is True:
+            return True
+        height = detail.get("vertical_lift_mm")
+        if not _number(height):
+            return None
+        if "duration_gripped_s" in detail:
+            elapsed = detail["duration_gripped_s"]
+            if _number(elapsed) and elapsed >= 0:
+                return elapsed > 0 and height > 4.
+        else:
+            elapsed = detail.get("duration_carried_s")
+            missing = detail.get("unsupported_ticks")
+            if _number(elapsed) and elapsed >= 0:
+                if height <= 9. or elapsed == 0:
+                    return False
+                # Only a nonempty start:stop interval can have missing samples.
+                if type(missing) is int and missing > 0:
+                    return True
+    if name == "transport.pickup":
+        if checks.get("transport.cap_clamp") is True and checks.get("transport.airlift") is True:
+            return True
+    if name in ("drive.tool_drive", "undo.tool_drive"):
+        if checks.get(name.replace("tool_drive", "driven")) is True:
+            return True
+    return None
 
 
 def _checks(items, *, prefix="", requires=()):
     def make(name, group, threshold, unit, window):
         key = prefix + name
-        return Rule(key, group, "detail.checks." + key, threshold, unit, window,
-                    lambda m: _flag(m, key), requires)
+        diagnostic = group == "diagnostic"
+        source = "detail.checks." + key
+        if diagnostic:
+            source = "detail.diagnostics." + key + " / legacy " + source
+        elif key == "pickup":
+            source += " / legacy carry, vertical_lift_mm, duration, unsupported_ticks"
+        elif key == "transport.pickup":
+            source += " / legacy cap_clamp, airlift"
+        elif name == "tool_drive":
+            source += " / legacy " + prefix + "driven"
+        return Rule(key, group, source, threshold, unit, window,
+                    lambda m: _flag(m, key, diagnostic), requires)
     return [make(*row) for row in items]
 
 
@@ -110,7 +157,7 @@ def _physical(m, pull):
 
 def _control(m):
     detail = m["detail"]
-    result = _flag(m, "control")
+    result = _flag(m, "control", diagnostic=True)
     if "grip_samples" in detail:
         return result
     # A legacy pass proves uninterrupted contact. Its minimum force alone
@@ -134,10 +181,10 @@ def _rj45():
              "迭代峰值 < 模型上限且无求解警告", "次", "全程", lambda m: _solver(m, False), gate),
         Rule("pull_solver", "validity", "detail.{pull_solver,solver_limit} / legacy detail.checks.pull",
              "迭代峰值 < 模型上限", "次", "外部回拉全程", lambda m: _solver(m, True), gate),
-        Rule("control", "quality", "detail.{checks.control,grip_samples,grip_recovered,grip_longest_ms,grip_loss_ms}",
+        Rule("control", "diagnostic", "detail.{diagnostics.control,grip_samples,grip_recovered,grip_longest_ms,grip_loss_ms}",
              "有样本且双指各 > 0.01，允许单指短时失力，单次 ≤ 0.025、累计 ≤ 0.25，"
              "前后一步均在窗内双指夹持且插深不回退", "N, ms", "推进深度 [0, 11.65) mm", _control, gate),
-        Rule("quality", "quality", "detail.{peak_um,mate_um,checks.quality}",
+        Rule("quality", "safety", "detail.{peak_um,mate_um,checks.quality}",
              "配合穿透 ≤ 20，全局穿透 ≤ 40", "μm", "全程", lambda m: _physical(m, False), gate),
         Rule("pull", "verification", "detail.{checks.pull,service_x,service_min_pin,pull_x,pull_min_pin,"
              "pull_catch,pull_peak_um}", "初段插深 > 11.70，末段 ≥ 11.70 且卡耳 > 0.1，两段各触点 > 0.01，"
@@ -146,61 +193,63 @@ def _rj45():
     ] + _checks([
         ("pins", "insertion", "8 路触点各 > 0.01，错接 ≤ 0.01", "N", "末 100 ms，错接查全程"),
         ("released", "quality", "残余接触 < 0.01，指距 > 17，工具离件 > 15", "N, mm", "末 100 ms 与终位"),
-        ("free", "quality", "臂与环境、自碰、邻件及夹具接触峰值各 < 0.05", "N", "全程，夹具仅查推进期"),
+        ("free", "safety", "臂与环境、自碰、邻件及夹具接触峰值各 < 0.05", "N", "全程，夹具仅查推进期"),
     ], requires=gate)
 
 
 def _usb(type_c):
     return _checks([
-        ("carry", "quality", "双指各 > 0.005，抬高 > 9，夹持累计 ≥ 250，入位前无脱手", "N, mm, ms", "自供料至止挡"),
+        ("pickup", "quality", "首次足深且压止挡前双指夹起离座，最大抬高 >9", "mm", "取料至入位"),
+        ("carry", "diagnostic", "双指各 > 0.005，抬高 > 9，夹持累计 ≥ 250，入位前无脱手", "N, mm, ms", "自供料至止挡"),
         ("depth", "insertion", "扣除背托位移后的深度绝对误差 < 0.040", "mm", "末 200 ms"),
         ("alignment", "insertion", "横向误差 < 0.18，姿态差 < 1.5", "mm, deg", "末 200 ms"),
         ("contacts", "insertion", "每路接触 > 0.005，错接峰值 < 0.0005", "N", "末 200 ms，错接查全程"),
         ("retained", "locking", "止挡受力 > 0.02，两侧卡点各 > 0.01", "N", "末 200 ms"),
         ("stationary", "locking", "保持窗完整且各轴位移极差 < 20", "μm", "末 200 ms"),
         ("released", "quality", "工具离件 > 20，夹爪残力 < 0.0001", "mm, N", "终位与末 200 ms"),
-        ("no_strike", "quality", "非预期机械臂及夹具接触力 < 0.001", "N", "全程"),
-        ("force", "quality", f"止挡峰值 < {20 if type_c else 35}，夹爪峰值 < 60", "N", "全程"),
-        ("travel", "quality", "背托行程绝对值 < 0.19", "mm", "全程"),
-        ("resolution", "quality", "内部穿透 ≤ 40，触点穿透 < 25，全局穿透 < 100", "μm", "全程"),
+        ("no_strike", "safety", "非预期机械臂及夹具接触力 < 0.001", "N", "全程"),
+        ("force", "safety", f"止挡峰值 < {20 if type_c else 35}，夹爪峰值 < 60", "N", "全程"),
+        ("travel", "safety", "背托行程绝对值 < 0.19", "mm", "全程"),
+        ("resolution", "safety", "内部穿透 ≤ 40，触点穿透 < 25，全局穿透 < 100", "μm", "全程"),
         ("solver", "validity", "求解器迭代次数低于模型上限", "次", "全程"),
     ] + ([
-        ("isolated", "quality", "屏蔽壳与导电区接触 < 0.0001", "N", "全程"),
+        ("isolated", "safety", "屏蔽壳与导电区接触 < 0.0001", "N", "全程"),
         ("backed", "locking", "后排四处支承弹片受力各 > 0.005", "N", "末 200 ms"),
     ] if type_c else []))
 
 
 def _header():
     return _checks([
-        ("carry", "quality", "抬高 > 4，夹持 > 0.25 且无脱手", "mm, s", "供料至入位"),
-        ("complete", "insertion", "六根针全部存在", "根", "模型几何"),
+        ("pickup", "quality", "双指夹起离座，最大抬高 >4", "mm", "取料至入位"),
+        ("carry", "diagnostic", "抬高 > 4，夹持 > 0.25 且无脱手", "mm, s", "供料至入位"),
+        ("complete", "quality", "六根针全部存在", "根", "模型几何"),
         ("through_all", "insertion", "六针截面均通过各自孔位且每针穿出 0.80–1.02", "mm", "末 200 ms"),
         ("tilt", "mounting", "最大倾角 < 1.5", "deg", "末 200 ms"),
         ("flush", "mounting", "底座下表面相对焊盘高度在 [−0.015, 0.040]", "mm", "末 200 ms"),
         ("stable", "mounting", "保持窗完整且各轴位移极差 < 12", "μm", "末 200 ms"),
         ("supported", "mounting", "支承力 > 0.0015", "N", "末 200 ms"),
         ("release", "quality", "夹爪残余力 < 0.00001 且工具撤离 > 10", "N, mm", "末 200 ms 与终位"),
-        ("no_incident", "quality", "非预期碰撞峰值 < 0.001", "N", "全程"),
-        ("peak_pin", "quality", "针脚穿透 ≤ 12", "μm", "全程"),
-        ("all_contacts", "quality", "全局穿透 < 45", "μm", "全程"),
-        ("load", "quality", "六根针法向力合计峰值 < 0.8", "N", "全程"),
+        ("no_incident", "safety", "非预期碰撞峰值 < 0.001", "N", "全程"),
+        ("peak_pin", "safety", "针脚穿透 ≤ 12", "μm", "全程"),
+        ("all_contacts", "safety", "全局穿透 < 45", "μm", "全程"),
+        ("load", "safety", "六根针法向力合计峰值 < 0.8", "N", "全程"),
         ("solver", "validity", "求解器迭代次数低于模型上限", "次", "全程"),
     ])
 
 
 def _safety():
     return _checks([
-        ("no_incident", "quality", "无非预期碰撞事件", "布尔", "全程"),
+        ("no_incident", "safety", "无非预期碰撞事件", "布尔", "全程"),
         ("solver", "validity", "求解器迭代次数低于模型上限", "次", "全程"),
-        ("jaw_penetration", "quality", "夹持区穿透 < 100", "μm", "全程"),
-        ("socket", "quality", "工具与内六角孔穿透 ≤ 20", "μm", "全程"),
-        ("thread", "quality", "螺纹穿透 ≤ 20", "μm", "全程"),
-        ("guide", "quality", "导向区穿透 ≤ 14", "μm", "全程"),
-        ("head", "quality", "螺钉头穿透 ≤ 50", "μm", "全程"),
-        ("feeder", "quality", "供料座穿透 ≤ 50", "μm", "全程"),
-        ("speed", "quality", "最大速度比 ≤ 1", "比值", "全程"),
-        ("effort", "quality", "最大驱动力比 ≤ 1 + 10⁻⁹", "比值", "全程"),
-        ("travel", "quality", "最大关节行程越界量 < 10⁻⁸", "rad, m", "全程"),
+        ("jaw_penetration", "safety", "夹持区穿透 < 100", "μm", "全程"),
+        ("socket", "safety", "工具与内六角孔穿透 ≤ 20", "μm", "全程"),
+        ("thread", "safety", "螺纹穿透 ≤ 20", "μm", "全程"),
+        ("guide", "safety", "导向区穿透 ≤ 14", "μm", "全程"),
+        ("head", "safety", "螺钉头穿透 ≤ 50", "μm", "全程"),
+        ("feeder", "safety", "供料座穿透 ≤ 50", "μm", "全程"),
+        ("speed", "safety", "最大速度比 ≤ 1", "比值", "全程"),
+        ("effort", "safety", "最大驱动力比 ≤ 1 + 10⁻⁹", "比值", "全程"),
+        ("travel", "safety", "最大关节行程越界量 < 10⁻⁸", "rad, m", "全程"),
     ])
 
 
@@ -208,12 +257,13 @@ def _transport():
     return _checks([
         ("pocket", "quality", "未夹持，供料支承 > 0.004，偏心 < 0.8，深度误差 < 0.25",
          "N, mm", "初始连续 60 ms"),
-        ("cap_clamp", "quality", "双指各 > 0.05，供料偏心 < 0.8", "N, mm", "取料连续 38 ms"),
-        ("airlift", "quality", "夹持抬升至相对深度 < −5，供料支承 < 10⁻⁵", "mm, N", "离座连续 180 ms"),
-        ("arrived", "quality", "夹持抵孔，相对深度 < −0.6，偏心 < 5.5", "mm", "抵孔连续 40 ms"),
+        ("pickup", "quality", "在供料位夹住螺帽，随后夹持抬起至相对深度 <−5 并脱离支承", "mm", "供料至入孔"),
+        ("cap_clamp", "diagnostic", "双指各 > 0.05，供料偏心 < 0.8", "N, mm", "取料连续 38 ms"),
+        ("airlift", "diagnostic", "夹持抬升至相对深度 < −5，供料支承 < 10⁻⁵", "mm, N", "离座连续 180 ms"),
+        ("arrived", "diagnostic", "夹持抵孔，相对深度 < −0.6，偏心 < 5.5", "mm", "抵孔连续 40 ms"),
         ("engaged", "insertion", "触及入口且偏心 < 0.35", "mm", "入孔后至少一个物理步"),
-        ("held_across", "quality", "夹持至入孔，空中连续失夹 < 1", "ms", "离座至孔缘"),
-        ("controlled_entry", "quality", "导入连续失夹 < 10，夹持深度 > 4.9，尖端偏心 < 0.22",
+        ("held_across", "diagnostic", "夹持至入孔，空中连续失夹 < 1", "ms", "离座至孔缘"),
+        ("controlled_entry", "diagnostic", "导入连续失夹 < 10，夹持深度 > 4.9，尖端偏心 < 0.22",
          "ms, mm", "孔缘至连续入孔 38 ms"),
         ("unsupported_by_gripper", "insertion", "深度 5.97–6.50，倾角 < 1.5，尖端偏心 < 0.095，"
          "松爪后由孔支承 0.5–1.5 倍自重", "mm, deg", "入孔后连续 200 ms"),
@@ -229,9 +279,11 @@ def _rotary(kind, requires=()):
     return _checks([
         ("angle", axis, ("正转" if drive else "反转") + " 11.6–12.4 圈", "圈", "阶段净转角"),
         ("pitch", axis, "拟合螺距 0.500 ± 0.003，取样 > 100 ms 且跨度 > 1 圈", "mm/圈", "第 1–11.5 圈"),
-        ("tool_engaged", axis, "扳手插深 > 0.45，偏心 < 180，双指各 > 0.05", "mm, μm, N", "连续 20 ms"),
-        ("grasp_motion", "quality", "双指均 > 0.05 N 时的转动量占比 > 90%", "%", "阶段有效方向转动"),
-        ("driven", axis, "夹持且承力的转动量占比 > 80%，覆盖至少 45 个四分之一圈区间", "%, 区间",
+        ("tool_engaged", axis, "扳手插深 > 0.45，偏心 < 180", "mm, μm", "连续 20 ms"),
+        ("grasp_motion", "diagnostic", "双指均 > 0.05 N 时的转动量占比 > 90%", "%", "阶段有效方向转动"),
+        ("tool_drive", axis, "扳手与内六角孔承力的正向转动占比 >80%，覆盖至少 45 个四分之一圈区间", "%, 区间",
+         "阶段目标方向转动"),
+        ("driven", "diagnostic", "夹持且承力的转动量占比 > 80%，覆盖至少 45 个四分之一圈区间", "%, 区间",
          "阶段有效方向转动"),
         ("starts_near_target", axis, f"起始深度目标 {position}，尖端偏心 < 0.18", "mm", "阶段初始"),
         ("depth", axis, f"保持窗完整且深度 {depth}", "mm", "阶段末 200 ms"),
@@ -240,18 +292,18 @@ def _rotary(kind, requires=()):
         ("bearing", axis, bearing, "N", "阶段末 200 ms"),
         ("key_removed", "quality", "扳手退出 ≥ 2 且无内六角接触", "mm", "阶段末 200 ms"),
     ] + ([
-        ("tool_lift", "quality", "扳手先在架 40 ms，再夹持提起 > 4 并保持 140 ms", "mm", "扳手入孔前"),
+        ("tool_lift", "quality", "扳手先在架 40 ms，再夹持提起 > 4", "mm", "扳手入孔前"),
     ] if drive else []), prefix=kind + ".", requires=requires)
 
 
 def _store(requires=()):
     return _checks([
         ("start_on_fixture", "quality", "螺钉偏心 < 0.8，深度距 6 的偏差 < 0.35", "mm", "归还阶段起点"),
-        ("held_key_at_start", "quality", "双指夹持扳手各 > 0.05", "N", "阶段初 20 ms"),
+        ("held_key_at_start", "diagnostic", "双指夹持扳手各 > 0.05", "N", "阶段初 20 ms"),
         ("stored_key", "mounting", "扳手双支承各 > 0.005，指接触 < 10⁻⁶", "N", "先连续 120 ms，末 200 ms 再验"),
         ("pocket_clearance", "quality", "螺钉离孔 > 5，进入供料上方时离孔 > 4 且供料偏心 < 0.75",
-         "mm", "提起及到达各 80 ms"),
-        ("carry", "quality", "夹持中断 < 1", "ms", "持螺钉至放入供料座"),
+         "mm", "提起及到达"),
+        ("carry", "diagnostic", "夹持中断 < 1", "ms", "持螺钉至放入供料座"),
         ("transfer", "mounting", "松爪后支承 > 0.005，偏心 < 0.8", "N, mm", "入座后连续 150 ms"),
         ("location", "mounting", "供料座偏心 < 0.8", "mm", "末 200 ms"),
         ("depth", "mounting", "供料座内深度 12 ± 0.05", "mm", "末 200 ms"),

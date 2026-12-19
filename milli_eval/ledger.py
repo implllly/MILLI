@@ -176,8 +176,7 @@ def table(rows, run_id, *, detail=None):
     writer = csv.writer(buf)
     axes = dimensions.AXES if any("dimensions" in r for r in rows) else ()
     v2 = bool(rows and "v2" in rows[0])
-    more = ["dimensions_version", "native_strict", "strict_status", "quality", "verification",
-            "validity", "not_reached", "unknown_checks", "invalid_checks", "checks"] if v2 else []
+    more = ["dimensions_version", "native_strict", "strict_status", "functional_status", *protocol_v2.GATES, "diagnostics", "not_reached", "unknown_checks", "invalid_checks", "checks"] if v2 else []
     if detail:
         more.extend(["episode_score", "task_score", "milli_score", *[a+"_score" for a in axes]])
     writer.writerow(COLUMNS + (["domain", *axes] if axes else []) + more)
@@ -188,8 +187,8 @@ def table(rows, run_id, *, detail=None):
             if v2:
                 result = row["v2"]
                 values.extend(result["groups"][k] for k in axes)
-                values.extend([row["dimensions_version"], _cell(row.get("native_strict")), result["strict"],
-                               *(result["groups"][k] for k in protocol_v2.GATES), _cell(result["not_reached"]),
+                values.extend([row["dimensions_version"], _cell(row.get("native_strict")), result["strict"], result["functional"],
+                               *(result["groups"][k] for k in protocol_v2.GATES), _cell(result["diagnostics"]), _cell(result["not_reached"]),
                                _cell(result["unknown"]), _cell(result["invalid"]), _cell(result["checks"])])
             else:
                 flags = row["dimensions"]

@@ -16,7 +16,7 @@ bash milli verify-export runs/check
 ```text
 runs/check/
   report.html        离线播放器与回合列表
-  evaluation.json    v2 五维成绩、逐项通过条件、实测值与失败原因
+  evaluation.json    v3 五维成绩、逐项通过条件、实测值与失败原因
   summary.json       覆盖率、失败数和严格成功率
   episodes.csv       每个计划回合一行，含相对路径
   videos/
@@ -34,14 +34,14 @@ runs/check/
 
 ## 读懂 evaluation.json
 
-用 `--out` 指定输出目录。Protocol v2 的 `milli eval` 在处理完计划后自动写入该目录的 `evaluation.json`，同时在终端输出 `evaluation` 路径。打开离线报告也可以点击“评测明细 JSON”。文件覆盖本轮计划中的任务，包含执行中断的回合。评测过程中可先看 `summary.json`。
+用 `--out` 指定输出目录。Protocol v3 的 `milli eval` 在处理完计划后自动写入该目录的 `evaluation.json`，同时在终端输出 `evaluation` 路径。打开离线报告也可以点击“评测明细 JSON”。文件覆盖本轮计划中的任务，包含执行中断的回合。评测过程中可先看 `summary.json`。
 
 | 要看什么 | JSON 中的位置 |
 |---|---|
-| 版本和覆盖范围 | `schema_version` 为 `milli.evaluation/2`，`protocol` 为 `milli-63-v2`，过程评分版本为 `milli.points/1`。`summary` 中的 `tasks`、`planned`、`scored` 分别为任务数、计划回合数、严格判定已有结果的回合数 |
+| 版本和覆盖范围 | `schema_version` 为 `milli.evaluation/3`，`protocol` 为 `milli-63-v3`，结果评分版本为 `milli.points/2`。`summary` 中的 `tasks`、`planned`、`scored` 分别为任务数、计划回合数、严格判定已有结果的回合数 |
 | [三级百分制](protocol-v2.zh-CN.md#三级百分制) | 在 `summary.scorecard.groups[]` 查看 `milli_score`、`dimension_scores`、`strict_rate`、`coverage` 和 `by_task[任务名].task_score`。回合中有 `episode_score`，逐项判据有 `points` 和 `formula` |
 | 通过率 | `summary.groups[].overall.rate` 是任务等权严格成功率，`dimensions` 为五维通过率，`gates` 为验收条件。这里的 `milli_score` 保留历史五维通过率均分 |
-| 回合 | 在 `episodes` 中查找回合 ID，如 `rj45/seed-1000`。查看 `strict`、`dimensions`、`gates` 和 `outcome_reason`。`failure_reasons` 只汇总判为失败的判据 |
+| 回合 | 查看 `strict`、`functional`、`gates.safety`、`diagnostics` 和 `outcome_reason`。`failure_reasons` 只汇总会影响资格的失败 |
 | 判据 | 例如 `episodes["rj45/seed-1000"].checks.pins`。`group` 是归属，`requirement` 是通过阈值或事件条件，`unit` 和 `window` 标明单位与测量时段。`actual` 按原始字段名给出读数，`status` 和 `reason` 说明结果，`blocked_by` 列出未满足的前置判据 |
 
 例如 RJ45 的 `pins` 属于 `insertion`，要求 8 路触点各大于 0.01 N 且错接不超过 0.01 N。若进入触点检测且 `actual["detail.pin_min"]` 为 0，最小接触力未达标。若尚未达到检测深度，查看 `blocked_by` 中的 `audit_depth`。
@@ -56,20 +56,20 @@ runs/check/
 
 | 项目 | 严格验收窗口 |
 |---|---|
-| 01 · RJ45 | 插深在 [0, 11.65) mm 时双指各 >0.01 N。只允许单指短时降力，单次 ≤0.025 ms、累计 ≤0.25 ms。前后相邻步必须都在窗口内且双指夹持，跨这几步插深不得回退。8 路触点、锁舌和 2→5 N 回拉仍分别验收。 |
-| 13、14 · 弹簧端子 | 从抬升到插深首次超过 4 mm，四面中只许一面降至 ≤0.13 N，单次 ≤0.60 ms、累计 ≤1.20 ms，前后须恢复。跨界的中断整段以及此后的每次中断均须 <0.41 ms。跨界之前的部分仍计入搬运预算。拆线重抓至归架仍要求连续夹持。 |
-| 15、17 · 轴承与挡圈 | 松手后先保持三点独立支承 105 ms。此后至挡圈工具撤离，允许一个支点降至 ≤0.075 N，单次 ≤0.10 ms、累计 ≤0.20 ms，前后须恢复。受力平衡、姿态、工具避让和末段独立承重仍须达标。 |
+| 01 · RJ45 | 取料、末段插深和八针接触、锁舌、撤手、独立回拉和安全保护。推进中的短暂低力单列诊断。 |
+| 13、14 · 弹簧端子 | 允许重新夹取。必须有足额拉验、撤离或解锁后的实际拔出和归位。 |
+| 15、17 · 轴承与挡圈 | 真实到肩、承重、入槽及最终稳定。瞬态支点低力作诊断，要求拉验的项目仍须验证。 |
 | 30 · 双销检具 | 只接受 012、0012、0112 或 0122。抬升 >4.5 mm 才分次。含复测在内，每次都须满足定位和连续 80 ms 稳定要求，全程峰值 <0.665 N。 |
 | E13–E16 · 钥匙开柜或开箱 | 有效转锁后开角连续 ≥40° 满 0.30 s，跌破即重新计时。允许扶住或抽出钥匙。有物品版本还要求每件物品全程至少部分留在内腔，且不接触外部桌面。 |
 | E17 · 耳套扣合与悬提 | 双指夹住耳机，耳套扣合、抬高 >6 mm 且不接触耳机以外的物体。以首个合格时刻为零，连续保持 0.24 s，中断后重计。 |
 
-01 用相邻步的夹持恢复和插深变化检查失控，未单独设定横向滑移阈值。26 玻片上片与归还的正式时限仍为 15 s。
+允许预算内重抓与复位重试，检验必须对应最终装配。26 玻片上片与归还的时限仍为 15 s。`score_axis` 给出百分制归属，`diagnostic` 不扣分。`functional` 记录功能条件，`strict` 另需安全与有效性通过。
 
-新计划使用当前的 `rules_sha256`。旧汇总值无法判定新条件时，相应判据记为 `UNKNOWN`。例如，旧报告的最小夹持力无法说明单次失力持续了多久。要补齐证据，需在相应物理模型中重放轨迹或重新评测。原始成绩保留。
+新计划绑定规则摘要。旧记录无法证明当前要求时保留待定。若后续证据可得，按模型版本、动作、物理轨迹及终态核对后单独补证。仅缺诊断字段不影响合格资格。
 
 ## 63 项任务的统一五维评测
 
-`milli-63-v2` 在同一份计划和成绩单中纳入 33 项工业任务与 30 项生活任务。两者是场景分类。保留原有任务 ID、仿真时限与原生判定作为对照。v2 从逐项测量独立计算严格成功。AC-One 能运行全部 63 项。PiPER、L5 和 Panda 各覆盖 34 项，双臂 PiPER 与天机各覆盖 30 项。共 225 种任务与本体组合。
+`milli-63-v3` 在同一份计划和成绩单中纳入 33 项工业任务与 30 项生活任务。两者是场景分类。保留原有任务 ID、仿真时限与原生判定作为对照。v2 从逐项测量独立计算严格成功。AC-One 能运行全部 63 项。PiPER、L5 和 Panda 各覆盖 34 项，双臂 PiPER 与天机各覆盖 30 项。共 225 种任务与本体组合。
 
 | 能力 | 适用工业任务 | 适用生活任务 | 合计 |
 |---|---:|---:|---:|
@@ -94,9 +94,9 @@ bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
 
 - 用 `--task 2 --task life/lens` 选择混合子集。可按 `--capability locking` 或 `--domain everyday` 筛选。显式指定不支持的任务与本体组合会报错。使用相同计划和相机输入复测其他策略，再用 `score report ... --compare 第二个评测目录` 对比。保持不同方法使用的输出目录相互独立。
 - `plan.json` 绑定判据实现与规则表摘要，`cases.csv` 列出每个回合的适用能力。`rules.csv` 每个任务只列一次判据，含归属、证据字段、阈值、单位、测量时段和前置条件。验收时核对三份文件。
-- `episodes.csv` 中的 `strict` 为 v2 判定，`native_strict` 为原生结果。`strict_status`、五维和质量条件使用六种状态。查看 `report.html` 回合详情可展开各项依据。原始 `report.json`、奖励和策略输入保留原生语义。
-- 详见 [MILLI Evaluation Protocol v2](protocol-v2.zh-CN.md)。`summary.json` 的 `milli.groups` 按方法、本体和协议分组，`overall.rate` 是任务等权严格成功率，`milli_score` 是五维等权百分制分数。缺陷件、示例和短测不进入正式成绩。用 `score report ... --require-complete` 检查评分完整性，用 `verify-export` 核验视频和证据，用 `audit` 做物理复算。
-- 运行 `bash milli score rescore runs/eval63 runs/compare-v2` 在新目录生成 `comparison.csv` 和 `comparison.json`，对同一批测量值分别应用原生判据、v1 和 v2 评分规则。此命令仅复算已有证据。
+- `episodes.csv` 中的 `strict` 为 v3 判定，`native_strict` 为原生结果。`strict_status`、五维和质量条件使用六种状态。查看 `report.html` 回合详情可展开各项依据。原始 `report.json`、奖励和策略输入保留原生语义。
+- 详见 [MILLI Evaluation Protocol v3](protocol-v2.zh-CN.md)。`summary.json` 的 `milli.groups` 按方法、本体和协议分组，`overall.rate` 是任务等权严格成功率，`milli_score` 是五维等权百分制分数。缺陷件、示例和短测不进入正式成绩。用 `score report ... --require-complete` 检查评分完整性，用 `verify-export` 核验视频和证据，用 `audit` 做物理复算。
+- 运行 `bash milli score rescore runs/eval63 runs/compare-v3` 在新目录生成 `comparison.csv` 和 `comparison.json`，对同一批测量值分别应用原生判据、v1 和 v3 评分规则。此命令仅复算已有证据。
 - 固定 Industrial 的 934 个可运行配置、随机 Industrial 和 Everyday 共用机器人实现，固定测试集单独计分。请用 `milli-2.0.0` 重新生成计划和记录。校验会检查运行器、`milli.robot/1` 接口、本体摘要和评分规则。旧数据应在生成该数据的代码版本中核验。
 
 ## 运行策略

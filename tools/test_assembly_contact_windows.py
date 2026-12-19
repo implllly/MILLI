@@ -106,8 +106,9 @@ class ContactWindows(unittest.TestCase):
                 w, r = terminal()
                 r[start : start + steps, 14] = 0.13
                 g = wire.judge(w, r)
-                self.assertEqual(g["failed"], [] if ok else ["hold"])
-                self.assertEqual(verdict("terminal", g), PASS if ok else FAIL)
+                self.assertEqual(g["failed"], [])
+                self.assertEqual(g["diagnostics"]["hold"], ok)
+                self.assertEqual(verdict("terminal", g), PASS)
                 self.assertAlmostEqual(g["drop_ms"], 0.02 * steps)
                 self.assertAlmostEqual(g["strict_drop_ms"], 0.02 * steps if start + steps > 200 else 0)
 
@@ -121,12 +122,14 @@ class ContactWindows(unittest.TestCase):
         r[190, 15] = 0.13
         g = wire.judge(w, r)
         self.assertFalse(g["carry_single_face"])
-        self.assertEqual(g["failed"], ["hold"])
+        self.assertFalse(g["diagnostics"]["hold"])
+        self.assertEqual(g["failed"], [])
         r[190, 15], r[10:40, 14], r[50:80, 15] = 0.2, 0.13, 0.13
         g = wire.judge(w, r)
         self.assertTrue(g["carry_single_face"])
         self.assertAlmostEqual(g["carry_drop_total_ms"], 1.58)
-        self.assertEqual(verdict("terminal", g), FAIL)
+        self.assertFalse(g["diagnostics"]["hold"])
+        self.assertEqual(verdict("terminal", g), PASS)
 
     def test_carry_budget_and_service(self):
         w, r = terminal(True)
@@ -135,9 +138,11 @@ class ContactWindows(unittest.TestCase):
         self.assertEqual(g["failed"], [])
         self.assertEqual(verdict("terminal-release", g), PASS)
         self.assertAlmostEqual(g["carry_drop_total_ms"], 1.2)
-        for i, column, failure in [(90, 16, "hold"), (20, 15, "hold"), (8860, 16, "extract")]:
+        for i, column, failure in [(90, 16, "hold"), (20, 15, "hold"), (8860, 16, "return_grip")]:
             r[i, column] = 0.13
-            self.assertEqual(wire.judge(w, r, True)["failed"], [failure])
+            g = wire.judge(w, r, True)
+            self.assertFalse(g["diagnostics"][failure])
+            self.assertEqual(verdict("terminal-release", g), PASS)
             r[i, column] = 0.2
         r[241, 18] = 0.79
         self.assertIn("pull", wire.judge(w, r, True)["failed"])
@@ -150,7 +155,7 @@ class ContactWindows(unittest.TestCase):
             with patch.object(ring, "ledge", return_value=(10.0, 10.0)):
                 r[6860:6865, 28:31] = [0.075, 0.25, 0.275]
                 r[6865, 28:31] = [0.25, 0.075, 0.275]  # six consecutive, including a change of pad
-                self.assertEqual(ring.judge(w, r, mode)["failed"], ["uninterrupted_support"])
+                self.assertFalse(ring.judge(w, r, mode)["diagnostics"]["uninterrupted_support"])
                 r[6865, 28:31] = 0.2
                 r[6870:6875, 28:31] = [0.25, 0.075, 0.275]
                 g = ring.judge(w, r, mode)
@@ -174,11 +179,12 @@ class ContactWindows(unittest.TestCase):
                     with self.subTest(mode=mode, tick=i, column=column):
                         old, r[i, column] = r[i, column], value
                         g = ring.judge(w, r, mode)
-                        self.assertIn("uninterrupted_support", g["failed"])
+                        self.assertFalse(g["diagnostics"]["uninterrupted_support"])
+                        self.assertEqual(g["failed"], [])
                         self.assertEqual(g["support_protected"], (i, column) == (6890, 28))
                         r[i, column] = old
                 r[6890, 4:6] = np.cos(0.001), np.sin(0.001)
-                self.assertEqual(ring.judge(w, r, mode)["failed"], ["uninterrupted_support"])
+                self.assertFalse(ring.judge(w, r, mode)["diagnostics"]["uninterrupted_support"])
                 r[6890, 4:6] = 1.0, 0.0
                 if proof:
                     r[14800, 25] = 1.61

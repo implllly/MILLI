@@ -311,7 +311,7 @@ class Keycap:
             and len(stem_contact) >= 2
             and np.max(np.abs(spread)) < 0.15
         )
-        if self.lifted and seated and holding and travel > 2.0:
+        if seated and holding and travel > 2.0:
             self.pressed = True
         stable = (
             np.linalg.norm(d.qvel[self.vel : self.vel + 3]) < 0.005

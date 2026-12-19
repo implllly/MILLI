@@ -56,9 +56,9 @@ class Precision(unittest.TestCase):
                 before = deepcopy(m)
                 v = score(number, m)
                 if number == 1:
-                    # Pre-window archive, strict contact failed without a duration.
-                    self.assertEqual(v["strict"], UNKNOWN)
-                    self.assertEqual(v["unknown"], ["control"])
+                    # A failed legacy grip check does not cancel functional acceptance.
+                    self.assertEqual(v["strict"], PASS)
+                    self.assertEqual(v["diagnostics"]["control"], UNKNOWN)
                 else:
                     self.assertEqual(v["strict"], expected)
                     self.assertFalse(v["unknown"])
@@ -67,11 +67,14 @@ class Precision(unittest.TestCase):
                 self.assertEqual(m, before)
                 self.assertEqual(score(number, dict(strict=True, success=True))["strict"], UNKNOWN)
 
-    def test_all_assembly_checks_are_required(self):
+    def test_functional_witnesses_are_required(self):
         for n in range(2, 10):
             m = original(n)
             checks = m["detail"]["checks"]
-            for key in checks:
+            for rule in rules(n):
+                key = rule.key
+                if rule.group == "diagnostic":
+                    continue
                 with self.subTest(task=n, key=key):
                     checks[key] = False
                     self.assertEqual(score(n, m)["strict"], INVALID if key == "solver" else FAIL)
@@ -120,7 +123,8 @@ class Precision(unittest.TestCase):
                            grip_longest_ms=.05, grip_loss_ms=.05)
         self.assertEqual(score(1, m)["groups"], dict(
             mounting=NA, insertion=PASS, locking=PASS, loosening=NA, inspection=NA,
-            quality=FAIL, verification=PASS, validity=PASS))
+            quality=PASS, verification=PASS, validity=PASS, safety=PASS, diagnostic=FAIL))
+        self.assertEqual(score(1, m)["strict"], PASS)
         m = cable()
         m["detail"].update(solver_limit=80, solver_warning=False, pull_x=11.69)
         m["detail"]["checks"]["pull"] = False

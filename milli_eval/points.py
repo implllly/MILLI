@@ -1,59 +1,23 @@
-"""Versioned process scores for v2. Strict verdicts are read-only inputs."""
+"""Result scores for Protocol v3. Strict verdicts are read-only inputs."""
 from collections import defaultdict
 from math import isfinite
 from statistics import mean
 
 from .common import require
 from .dimensions import AXES, _protocol
+from .outcomes import EVIDENCE, score_axis
 from .v2_rules import BLOCKED, FAIL, INVALID, NA, PASS, UNKNOWN
 
-VERSION = "milli.points/1"
-SKILL_WEIGHT = .8
+VERSION = "milli.points/2"
 MAX_PARTIAL = .95
 IDENTITY = ("variant", "robot", "method", "protocol", "config_sha256")
-
-# Positive action evidence. A correctly oriented part, a quiet solver or open
-# gripper at reset cannot earn progress by themselves. Each line is an OR.
-_START = {
-    "rj45": "feed_lift",
-    "usb-c usb-a icsp": "carry",
-    "m3-insert m3-drive m3-cycle": "transport.airlift transport.engaged",
-    "m3-loosen": "undo.tool_engaged undo.driven",
-    "m3-return": "store.carry store.transfer",
-    "ffc": "open carry",
-    "m2": "carry",
-    "din-rail": "from_rack",
-    "terminal terminal-release": "take seat",
-    "bearing-lock bearing-seat circlip": "take bore",
-    "seal seal-transfer seal-offset": "feed transport transfer",
-    "lens-preload lens-seat": "lift carry",
-    "wire-pull wire-clips wire-ordered": "grip lift",
-    "slide-cycle slide-extract slide-seat slide-guide": "label_at_pick extracted lifted",
-    "gauge-inspect gauge-lift gauge-first gauge-seat": "took lifted",
-    "lens lint-filter keycap remote": "lifted",
-    "earbuds": "bud_fit",
-    "binder": "threaded",
-    "stapler laptop-usbc laptop-power": "loaded",
-    "zipper": "seated_before_pull",
-    "mac-mag mac-usb p52 x230 jotter cabinet cabinet-stocked chest chest-stocked pods": "mated",
-    "jotter-change": "old_pulled",
-    "ear-tip": "entered",
-    "refill": "fed",
-    "change-refill": "withdrawn",
-    "door-key": "seated",
-    "lockbox": "inserted",
-    "shirt-button": "through",
-    "zip-bag": "closed",
-    "bottle": "engaged",
-    "yellow-leaf": "detached grasped_at_rupture",
-}
-MILESTONES = {task: keys.split() for tasks, keys in _START.items() for task in tasks.split()}
 
 
 def _credit(task, check, adapter, key):
     status = check["status"]
-    if check["group"] == "validity" or key == "motion_safe":
-        return None, "gate", None
+    if check["score_axis"] is None:
+        basis = "diagnostic" if check["group"] == "diagnostic" else "gate"
+        return None, basis, None
     if status == PASS:
         return 100., "pass", None
     if status == BLOCKED:
@@ -68,54 +32,55 @@ def _credit(task, check, adapter, key):
     return 100 * min(MAX_PARTIAL, fraction), "measured", formula
 
 
-def _mix(skill, operations):
-    return skill if operations is None else SKILL_WEIGHT * skill + (1 - SKILL_WEIGHT) * operations
-
-
 def assess(e):
-    """Add credit breakdowns without changing any rule status or observation."""
+    """Each directly observed result stands on its own, even on unsafe runs."""
     from . import credit_assembly, credit_everyday, credit_precision, protocol_v2
     task = e["task"]
     native = protocol_v2.catalog()[task]["native_id"]
     adapter = credit_everyday if isinstance(native, str) else credit_precision if native < 10 else credit_assembly
-    buckets = defaultdict(list)
-    for key, check in e["checks"].items():
-        if e["score_status"] != "scored" or e["strict"] == INVALID:
-            value, basis, formula = None, "unavailable", None
-        else:
-            value, basis, formula = _credit(task, check, adapter, key)
+    available = e["score_status"] == "scored" and e["strict"] not in (INVALID, NA)
+    checks = e["checks"]
+    for key, check in checks.items():
+        check["score_axis"] = score_axis(task, key, check["group"])
+        value, basis, formula = (_credit(task, check, adapter, key) if available
+                                 else (None, "unavailable", None))
         check.update(points=value, credit_basis=basis, formula=formula)
-        if value is not None:
-            group = check["group"]
-            buckets[group if group in AXES else "operations"].append(value)
 
-    milestone = max(e["checks"][k]["points"] or 0. for k in MILESTONES[task])
-    reason = None
-    if e["score_status"] != "scored" or e["strict"] in (UNKNOWN, INVALID, NA) or e["unknown"]:
-        reason = "insufficient_evidence"
-    elif e["checks"]["motion_safe"]["status"] == FAIL:
-        reason = "motion_stop"
-    elif milestone == 0:
-        reason = "no_milestone"
-    elif milestone < 100:
-        reason = "partial_milestone"
+    # No passive credit for remaining stationary at reset. Never cap real
+    # insertion, retention, removal or inspection by an earlier attempt.
+    def observed(keys):
+        return any((checks[k]["points"] or 0.) > 0 for k in keys)
 
-    def component(k):
-        if reason == "insufficient_evidence" or not buckets[k]:
-            return None
-        return 0. if reason == "motion_stop" else min(milestone, mean(buckets[k]))
+    def condition(check, keys):
+        if check["points"] and not observed(keys):
+            unknown = any(checks[k]["points"] is None for k in keys)
+            check.update(points=None if unknown else 0.,
+                         credit_basis="unavailable" if unknown else "no_result", formula=None)
 
-    axes = {a: component(a) for a in AXES}
-    applicable = [v for v in axes.values() if v is not None]
-    skill = mean(applicable) if applicable else None
-    operations = component("operations")
-    score = _mix(skill, operations) if skill is not None else None
+    primary = defaultdict(list)
+    for key, check in checks.items():
+        if check["group"] in AXES:
+            primary[check["group"]].append(key)
+            evidence = EVIDENCE.get((task, key))
+            if evidence:
+                condition(check, evidence)
+
+    buckets = defaultdict(list)
+    for key, check in checks.items():
+        axis = check["score_axis"]
+        if axis:
+            if check["group"] != axis:
+                condition(check, primary[axis])
+            buckets[axis].append(check["points"])
+    axes = {axis: _average(buckets[axis]) for axis in AXES}
+    score = _average(axes[axis] for axis in primary)
+    unsafe = any(c["group"] == "safety" and c["status"] == FAIL for c in checks.values())
+    reason = ("insufficient_evidence" if score is None else
+              "motion_stop" if unsafe and not score else "unsafe" if unsafe else None)
     if score is not None:
-        require(0 <= score <= 100 and (score == 100) == (e["strict"] == PASS),
+        require(0 <= score <= 100 and (e["strict"] != PASS or score == 100),
                 "inconsistent episode score for " + task)
-    e.update(episode_score=score, dimension_scores=axes, skill_score=skill,
-             operation_score=operations, score_reason=reason, milestones=MILESTONES[task],
-             milestone_cap=None if reason == "insufficient_evidence" else milestone)
+    e.update(episode_score=score, dimension_scores=axes, skill_score=score, score_reason=reason)
 
 
 def _average(values):
@@ -132,7 +97,8 @@ def _task(items):
             for a in AXES}
     return dict(planned=n, graded=graded, passed=passed, strict_rate=passed/n if known == n else None,
                 task_score=_average(e["episode_score"] for e in items), dimension_scores=axes,
-                operation_score=_average(e["operation_score"] for e in items))
+                functional_rate=_average(1. if e["functional"] == PASS else 0.
+                                         if e["functional"] in (FAIL, BLOCKED) else None for e in items))
 
 
 def _aggregate(items, *, mixed=False, unresolved=False):
@@ -142,23 +108,16 @@ def _aggregate(items, *, mixed=False, unresolved=False):
     by_task = {t: _task(batch) for t, batch in tasks.items()}
     if unresolved:
         for t in by_task.values():
-            t.update(strict_rate=None, task_score=None, operation_score=None, dimension_scores=dict.fromkeys(AXES))
+            t.update(strict_rate=None, task_score=None, functional_rate=None, dimension_scores=dict.fromkeys(AXES))
     # Each applicable task has one vote per dimension, even with unequal seeds.
     axes = {a: _average(by_task[t]["dimension_scores"][a] for t, batch in tasks.items()
                         if batch[0]["dimensions"][a] != NA) for a in AXES}
     graded = sum(t["graded"] for t in by_task.values())
-    complete = bool(items) and graded == len(items) and not unresolved
+    complete = (bool(items) and graded == len(items) and not unresolved
+                and all(e["strict"] in (PASS, FAIL, BLOCKED) and not e["unknown"] for e in items))
     full = all(e["budget"] == "full-budget" for e in items)
     active = [v for v in axes.values() if v is not None]
-    # Use the same 80/20 mix within each applicable dimension. A task with no
-    # operation checks assigns its entire weight to capabilities.
-    composite = []
-    for a in AXES:
-        parts = [_mix(t["dimension_scores"][a], t["operation_score"])
-                 for t in by_task.values() if t["dimension_scores"][a] is not None]
-        if parts:
-            composite.append(mean(parts))
-    score = mean(composite) if complete and active else None
+    score = mean(active) if complete and active else None
     return dict(planned=len(items), graded=graded, passed=sum(t["passed"] for t in by_task.values()),
                 strict_rate=_average(t["strict_rate"] for t in by_task.values()) if not unresolved else None,
                 dimension_scores=axes, milli_score=score, by_task=by_task, tasks=len(tasks),
@@ -167,7 +126,7 @@ def _aggregate(items, *, mixed=False, unresolved=False):
 
 
 def build(rows, episodes, report):
-    """Match the v2 denominator, exposing mixed runs only as a labelled preview."""
+    """Match the strict denominator, exposing mixed runs only as a labelled preview."""
     groups = report["groups"]
     batches = [[] for g in groups]
     lookup = {tuple(g[k] for k in IDENTITY): i for i, g in enumerate(groups)}
@@ -182,8 +141,8 @@ def build(rows, episodes, report):
         e.update(stride=decl.get("stride", row.get("input_protocol", {}).get("stride")),
                  group_index=None)
         if row.get("split") == "fault" or decl.get("split") == "fault" or row.get("budget") == "example":
-            e.update(episode_score=None, score_reason="excluded", skill_score=None, operation_score=None,
-                     dimension_scores=dict.fromkeys(AXES), milestone_cap=None)
+            e.update(episode_score=None, score_reason="excluded", skill_score=None,
+                     dimension_scores=dict.fromkeys(AXES))
             for check in e["checks"].values():
                 check.update(points=None, credit_basis="excluded", formula=None)
             continue
@@ -209,5 +168,5 @@ def build(rows, episodes, report):
     # policy. Never combine distinct policies, robots, checkpoints or budgets.
     preview = _aggregate(included, mixed=True) if len(out)>1 and len(same)==1 and all(
         not g["unresolved_protocol"] for g in out) else None
-    return dict(version=VERSION, weights=dict(capabilities=SKILL_WEIGHT, operations=.2),
+    return dict(version=VERSION, weights=dict(capabilities=1., operations=0.),
                 failed_check_cap=MAX_PARTIAL*100, groups=out, mixed_preview=preview)

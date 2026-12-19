@@ -50,12 +50,17 @@ def grade(w,r,R=None,x=None):
     def peak(j):
         k=r[:,j].argmax()
         return [w.names[int(id)]for id in r[k,j+1:j+3]]if r[k,j]>.00000001 else []
-    lift=np.flatnonzero(lid>75.)
-    entry_idx=np.flatnonzero(entry)
-    pos=np.flatnonzero(pushed)
-    force=np.flatnonzero(ready&proof)
+    # An earlier approach may have been abandoned. Only a pull following the
+    # final insertion can certify the cable that is still in the connector.
+    outside=np.flatnonzero(xyz[:,0]<=.1)
+    start=int(outside[-1]) if len(outside) else 0
+    ticks=np.arange(len(r))
+    lift=np.flatnonzero((lid>75.)&(ticks<=start))
+    entry_idx=np.flatnonzero(entry&(ticks>start))
+    pos=np.flatnonzero(pushed&(ticks>start))
     longest=runlong(proof)*dt
-    total=runlong(ready&proof)*dt
+    loaded=runlong(ready&proof&(ticks>pos[0])) if len(pos) else 0
+    total=loaded*dt
     lo=int(entry_idx[0])if len(entry_idx)else 0
     hi=int(pos[0])+1 if len(pos)else len(r)
     move=(rot[lo:hi,2,0])if hi>lo else np.array([1.])
@@ -82,7 +87,7 @@ def grade(w,r,R=None,x=None):
         depth=len(pos)>0 and abs(tip).max()<.09 and y[-n:].max()<.065 and theta[-n:].max()<1.5,
         locked=closed[-n:].all()and z[:,20].min()>.005,
         correct=ok[-n:].all()and r[:,14].max()<.001 and r[:,15].max()<.001,
-        proof=total>=.020 and len(pos)>0 and force[0]>pos[0],
+        proof=loaded>=int(np.ceil(.020/dt-1.e-7)),
         release=z[:,22:24].max()<.0001 and z[:,19].max()<.0001,
         stable=len(r)>=n and report['stationary_um']<15.,
         tools=r[:,[16,25,26,30,31,44]].max()<.001,

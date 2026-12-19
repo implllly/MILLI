@@ -12,6 +12,15 @@ def span(mask,n,after=-1):
     q=intervals(mask[after+1:])
     b=q[q[:,1]-q[:,0]>=n]
     return int(b[0,0]+after+1)if len(b)else None
+def last_span(mask, length, after):
+    """Start of the last qualifying run after a required event."""
+    if after is None:
+        return None
+    runs = intervals(mask[after+1:])
+    valid = runs[runs[:, 1] - runs[:, 0] >= length]
+    return int(valid[-1, 0] + after + 1) if len(valid) else None
+
+
 def width(mask):
     a=intervals(mask)
     return int(max(a[:,1]-a[:,0],default=0))
@@ -140,7 +149,8 @@ def evaluate(x,r,rate):
     stock=(tray>.65*wt)&(r[:,28:32].min(1)>.01)&(np.linalg.norm((xyz-c.stock)[:,:2],axis=1)<.72)
     air=(tray<.0001)&(xyz[:,2]>c.stock[2]+.5*c.thick+12.)&grip&upright
     start=span(stock&loose,ticks(20))
-    acquired=span((tray>.42*wt)&grip,ticks(25),start)
+    acquired = first((tray > .42*wt) & grip, start)
+    supported_pick = span((tray > .42*wt) & grip, ticks(25), start)
     lift=span(air,ticks(52),acquired)
     v0,v1=centers(c,r)
     d0=c.heights[0]-v0[:,2];d1=c.heights[1]-v1[:,2]
@@ -151,10 +161,12 @@ def evaluate(x,r,rate):
     major=span(leader,ticks(5),lift)
     both=(d0>c.lead+1.)&(d1>1.)&(e0<.16)&(e1<1.48)&upright&grip&known
     entry=span(both,ticks(6),major)
-    release=span(loose,ticks(3),acquired)
+    # Pair the final release with the final shared-support interval.
+    # Regrasping a supported plate must not select an earlier handover.
+    release = last_span(loose, ticks(3), entry)
     load,balanced,near,error=support(x.mass,c,r,p)
     shared=grip&(load>.5*wt)&((r[:,32:35]>.005).sum(1)>=2)&near
-    together=span(shared,ticks(20),entry)
+    together = last_span(shared[:release], ticks(20), entry)
     def gaps(begin,end):
         if begin is None or end is None or begin>=end:return None
         return round(width(~grip[begin:end])*dt*1000.,7)
@@ -173,7 +185,7 @@ def evaluate(x,r,rate):
     idle=(r[:,21]<.00022)&(r[:,22]<.0045)&(r[:,5]*1000.-c.center[2]>22.)&(r[:,8]*1000.-c.center[2]>19.)
     clear=loose&(r[:,35]<1.e-5)&idle
     free=clear&balanced&near&fit
-    resting=span(free,h,release)
+    resting = span(free, h, None if release is None else release-1)
     hand=bool(entry is not None and release is not None and together is not None and together+ticks(20)<=release)
     continuity=bool(hand and no_drop(together+ticks(20))and
          not (~near[together:release]).any()and
@@ -185,7 +197,7 @@ def evaluate(x,r,rate):
     raised=bool(n>=b and air[-b:].all()and (r[-b:,21]<.00036).all()and (r[-b:,22]<.006).all())
     # Common limits apply to the full physical tape, including motion after nominal completion.
     checks=dict(source=start is not None and start*dt<.06,proper_face=bool(upright[0]),
-        took=acquired is not None,lifted=lift is not None,held_out=bool(no_drop(lift)),
+        took=acquired is not None,lifted=lift is not None,
         tool_clear=bool(hi[46:52].max()<.001 and hi[63]<.001),
         joint_limits=bool(all(rate[q]for q in ('speed','effort','travel'))),
         stroke=bool(hi[1]<.00346 and lo[1]>-.00032),
@@ -193,7 +205,7 @@ def evaluate(x,r,rate):
         numerical=bool(hi[59]<x.m.opt.iterations and hi[52]<.000025 and hi[40:42].max()<1.25e-6 and not stop(r)))
     out={}
     ev=dict(stock=start,grasp=acquired,lift=lift,leader=major,dual=entry,shared=together,release=release,seated=resting)
-    witness=dict(events_s={k:clk(v)for k,v in ev.items()},weight_N=wt,
+    witness=dict(outcome_rule='final_attempt_v1',events_s={k:clk(v)for k,v in ev.items()},weight_N=wt,
         grip_lapse_to_transfer_ms=gaps(acquired,together),grip_lapse_to_primary_ms=gaps(acquired,major),
         phase1_held_ms=width(g)*dt*1.e3,sharing_ms=width(shared)*dt*1.e3,
         total_mount_force_N=float(load[late].mean()),support_N=r[late,32:35].mean(0).tolist(),
@@ -206,16 +218,23 @@ def evaluate(x,r,rate):
         contacts=int(hi[58]),solver=int(hi[59]),gauge=report,geometry=spec_limits(c))
     for mode in MODES:
         rules=checks.copy()
-        if mode=='lift':rules.update(held=raised and no_drop(n))
+        diagnostics = dict(held_out=bool(no_drop(lift)), pickup_overlap=supported_pick is not None)
+        if mode=='lift':
+            rules.update(held=raised)
+            diagnostics['continuous_hold'] = bool(no_drop(n))
         else:
-            rules.update(primary=major is not None,carried=bool(no_drop(major)))
-            if mode=='first':rules.update(waiting=ends and no_drop(n))
+            rules.update(primary=major is not None)
+            diagnostics['carried'] = bool(no_drop(major))
+            if mode=='first':
+                rules.update(waiting=ends)
+                diagnostics['continuous_hold'] = bool(no_drop(n))
             else:
-                rules.update(both_locators=bool(known and entry is not None),handover=hand,
-                    supported_to_open=continuity,let_go=release is not None,settled=free_hold,
+                diagnostics.update(handover=hand, supported_to_open=continuity)
+                rules.update(both_locators=bool(known and entry is not None),
+                    let_go=release is not None,settled=free_hold,
                     three_rests=bool(n>=h and balanced[late].all()),datum=bool(n>=h and near[late].all()),
                     in_tolerance=bool(n>=h and fit[late].all()))
                 if mode=='inspect':rules.update(probed)
-        out[mode]=dict(mode=mode,**witness,checks=rules,passed=all(rules.values()),failed=[k for k,v in rules.items()if not v])
+        out[mode]=dict(mode=mode,**witness,checks=rules,diagnostics=diagnostics,passed=all(rules.values()),failed=[k for k,v in rules.items()if not v])
     return out
 def judge(x,r,rate,mode):return evaluate(x,r,rate)[mode]

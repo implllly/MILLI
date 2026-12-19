@@ -209,13 +209,13 @@ class RJ45(gym.Env):
         idx=np.flatnonzero(z[:,1]>-23.)
         if self.protocol.start=='feed':after=float(z[idx[0],0])if len(idx) else z[-1,0]
         raised=(z[:,3]>z[0,3]+8.)&(z[:,3]>-32.)&(z[:,1]<-25.)&(z[:,15]>.01)&(z[:,16]>.01)&(z[:,20]<.05)
-        out['feed_lift']=bool(raised.sum()*s.m.opt.timestep>=.01)
+        out['feed_lift']=bool(raised.sum()>=int(np.ceil(.01/s.m.opt.timestep-1.e-7)))
         out['final_pose_mm_deg']=end.round(7).tolist()
         if not out['feed_lift'] or end[0]<11.69:return out
         test=branch(s)
         r=audit(s,z,test,after)
         out['detail']=r
-        out['inserted_and_retained']=bool(all(val for name,val in r['checks'].items()if name!='control'))
+        out['inserted_and_retained']=r['passed']
         out['strict']=r['passed']
         return out
     def report(self):

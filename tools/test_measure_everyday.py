@@ -58,7 +58,7 @@ class EverydayMeasurements(unittest.TestCase):
                         self.assertLessEqual(set(rule.source.split(", ")), fields.keys())
                     self.assertEqual(measurements(task, rule, {"strict": True, "success": True}), {})
             self.assertEqual(metrics, original)
-        self.assertEqual(len(seen), 177)
+        self.assertEqual(len(seen), 182)
 
     def test_dual_buds(self):
         left = dict(lifted=True, xy_mm=.1, z_mm=-.1, yaw_deg=358., tilt_deg=2.,
@@ -67,7 +67,8 @@ class EverydayMeasurements(unittest.TestCase):
         m = dict(L=left, R=right, lid_closed=False, lid_deg=1.5)
         fit = read("earbuds", "bud_fit", m)
         self.assertEqual(fit, {side + "." + field: m[side][field] for side in ("L", "R")
-                               for field in ("lifted", "xy_mm", "z_mm", "yaw_deg", "tilt_deg")})
+                               for field in ("xy_mm", "z_mm", "yaw_deg", "tilt_deg")})
+        self.assertEqual(read("earbuds", "bud_pickup", m), {"L.lifted": True, "R.lifted": True})
         contacts = read("earbuds", "contacts", m)
         self.assertIs(contacts["L.both_pins_touch"], False)
         self.assertIs(contacts["R.both_pins_touch"], True)

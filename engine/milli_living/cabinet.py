@@ -328,7 +328,6 @@ class DoorKey:
         self.opened |= bool(
             self.seated
             and driven
-            and contact
             and retracted
             and drum > 1.15
             and abs(turn) > 62.0
@@ -337,20 +336,16 @@ class DoorKey:
             and upright
         )
         self.forced |= bool(not upright or (swing > 0.034 and not self.opened))
-        ok = (
-            self.opened
-            and not self.forced
-            and swing > 0.128
-            and (pull or (contact and aligned and depth > 23.0))
-        )
+        ok = self.opened and upright and swing > 0.128
         self.dwell = self.dwell + elapsed if ok else 0.0
         return dict(
-            success=bool(self.dwell >= 0.12),
+            success=bool(self.dwell >= 0.12 and not self.forced),
             lifted=self.picked,
             entered=self.entered,
             seated=self.seated,
             unlocked=self.opened,
             forced=self.forced,
+            door_held=bool(pull or (contact and aligned and depth > 23.0)),
             depth_mm=float(depth),
             axis_error_mm=miss,
             tilt_deg=float(tilt),

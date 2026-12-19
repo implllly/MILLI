@@ -205,5 +205,15 @@
   "Pull solver": ["引張試験のソルバー", "인장 시험 솔버", "Solveur de l’essai de traction", "Solver der Zugprüfung", "Solucionador de la prueba de tracción"],
   "Motion safety": ["動作の安全性", "동작 안전성", "Sécurité du mouvement", "Bewegungssicherheit", "Seguridad del movimiento"],
   "Simulation": ["シミュレーション", "시뮬레이션", "Simulation", "Simulation", "Simulación"],
-  "Verification": ["外部検証", "외부 검증", "Vérification externe", "Externe Prüfung", "Verificación externa"]
+  "Verification": ["外部検証", "외부 검증", "Vérification externe", "Externe Prüfung", "Verificación externa"],
+  "Safety": ["安全性", "안전성", "Sécurité", "Sicherheit", "Seguridad"],
+  "Diagnostics only": ["診断のみ", "진단 전용", "Diagnostic seul", "Nur Diagnose", "Solo diagnóstico"],
+  "Scored under": ["採点対象", "채점 영역", "Compté dans", "Bewertet unter", "Puntuación en"],
+  "Functional SR": ["機能達成率", "기능 달성률", "Taux de réussite fonctionnelle", "Funktionserfolg", "Éxito funcional"],
+  "Functional completion": ["機能達成", "기능 완료", "Réussite fonctionnelle", "Funktion erfüllt", "Función cumplida"],
+  "No supporting result": ["有効な進捗なし", "진행 근거 없음", "Aucun progrès établi", "Kein Fortschritt belegt", "Sin progreso acreditado"],
+  "Safety failed. Functional scores retained.": ["安全性は不合格。機能点は保持。", "안전 미충족. 기능 점수는 유지됩니다.", "Sécurité non respectée. Les scores fonctionnels sont conservés.", "Sicherheit nicht erfüllt. Funktionspunkte bleiben erhalten.", "Seguridad no acreditada. Se mantienen los puntos funcionales."],
+  "Mean of applicable skills. Safety is reported separately.": ["該当する能力の平均。安全性は別途表示。", "해당 역량의 평균입니다. 안전성은 별도 표시됩니다.", "Moyenne des compétences applicables. La sécurité est indiquée à part.", "Mittelwert der relevanten Fähigkeiten. Sicherheit wird separat ausgewiesen.", "Media de las capacidades aplicables. La seguridad se indica por separado."],
+  "Average applicable tasks per skill, then average skills.": ["能力ごとに対象タスクを平均し、次に各能力を平均。", "역량별 과제 평균을 구한 후 역량 간 평균을 구합니다.", "Moyenne par compétence sur les tâches applicables, puis moyenne des compétences.", "Erst passende Aufgaben je Fähigkeit mitteln, dann die Fähigkeiten.", "Promedio de tareas por capacidad y después de capacidades."],
+  "Measured shortfalls earn up to 95. Unreached checks score zero. Diagnostics never cost points.": ["未達の測定値は最大95点。未到達は0点。診断による減点なし。", "측정된 미달은 최대 95점, 미도달은 0점입니다. 진단으로 감점하지 않습니다.", "Écart mesuré limité à 95. Étape non atteinte à zéro. Aucune pénalité de diagnostic.", "Messbare Abweichung bis 95. Nicht erreichte Schritte zählen null. Kein Abzug für Diagnosen.", "Hasta 95 por cumplimiento parcial. Cero si no se alcanza. El diagnóstico no resta puntos."]
 }

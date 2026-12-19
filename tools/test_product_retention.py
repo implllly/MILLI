@@ -42,7 +42,7 @@ class ProductRetention(unittest.TestCase):
         for name in ("mac-usb", "jotter"):
             with self.subTest(name=name), product(name) as (s, m, d):
                 self.assertTrue(s.control_sampled)
-                self.assertFalse(hasattr(s, "on_contact"))
+                self.assertTrue(callable(s.on_contact))
                 s.counters.update(gripped=True, lifted=True)
                 part, mate = d.body(s.part), d.body(s.mate)
                 part.xmat[:] = mate.xmat

@@ -273,7 +273,7 @@ class Buds:
             loads = physics.band_N[i].tolist()
             contact = min(loads) > .005 and set(physics.tabs[i]) <= touched[k]
             tilt = math.degrees(math.acos(float(np.clip(Q[2, 2], -1., 1.))))
-            seated = (self.captured[k] and radial < .65 and abs(z) < .24
+            seated = (radial < .65 and abs(z) < .24
                       and abs(wrap(azimuth(Q))) < 12. and tilt < 4.
                       and min(pins) > .025 and contact)
             u = 9+17*i
@@ -288,9 +288,9 @@ class Buds:
                         for s in self.tips) > .085)
         shut = abs(angle) < 1.5 and abs(d.joint("lid/hinge").qvel[0]) < .04
         loads = physics.envelope()
-        ready = loads["valid"] and all(result[k]["engaged"] for k, _ in SIDES) and away and shut
+        ready = all(result[k]["engaged"] for k, _ in SIDES) and away and shut
         self.dwell = self.dwell+elapsed if ready else 0.
-        result.update(success=bool(self.dwell >= .15), lid_deg=angle, lid_closed=bool(shut),
+        result.update(success=bool(self.dwell >= .15 and loads["valid"]), lid_deg=angle, lid_closed=bool(shut),
                       released=bool(away), stable_s=self.dwell, contact_profile=self.cfg["source"],
                       load_guard=loads)
         return result

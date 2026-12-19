@@ -363,10 +363,10 @@ class LaptopPower:
             and np.linalg.norm(d.qvel[k + 3 : k + 6]) < 0.55
             for k in m.jnt_dofadr[self.dofs]
         )
-        ok = self.loaded and seated and not held and not resting and not self.damaged and settled
+        ok = self.lifted and seated and not held and not resting and settled
         self.hold = self.hold + elapsed if ok else 0.0
         return dict(
-            success=bool(self.hold >= 0.25),
+            success=bool(self.hold >= 0.25 and not self.damaged),
             lifted=self.lifted,
             entered=self.entered,
             loaded=self.loaded,

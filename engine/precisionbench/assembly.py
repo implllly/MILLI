@@ -139,9 +139,9 @@ class Assembly(gym.Env):
              end_state=hash_array(np.r_[d.qpos,d.qvel,d.ctrl]),integrator_trace=hash_array(r))
     if self.fault or not self.cursor:return out
     v=self.grade(s,r);out['detail']=v;ch=v['checks']
-    out['feed_lift']=bool(ch['carry'])
-    if self.task==ICSP:gate=('carry','through_all','complete','tilt','flush','stable','supported','release')
-    else:gate=('carry','retained','contacts','depth','alignment','released','stationary')
+    out['feed_lift']=bool(ch['pickup'])
+    if self.task==ICSP:gate=('pickup','through_all','complete','tilt','flush','stable','supported','release')
+    else:gate=('pickup','retained','contacts','depth','alignment','released','stationary')
     out['inserted_and_retained']=all(ch[k]for k in gate)
     out['strict']=bool(v['pass'])
     return out

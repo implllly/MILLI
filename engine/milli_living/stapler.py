@@ -120,7 +120,7 @@ class Stapler:
             self.loaded = True
         fed = self.pusher in touched and -.1 < forward < .38 and abs(y+13.4) < .46
         free = self.guards.isdisjoint(touched) and all(d.site_xpos[t][2] > .069 for t in self.tips)
-        ok = self.loaded and seated and fed and abs(angle) < 1.2 and free
+        ok = seated and fed and abs(angle) < 1.2 and free
         self.dwell = self.dwell+elapsed if ok else 0.
         return dict(success=bool(self.dwell >= .15), lifted=self.lifted, loaded=self.loaded,
                     in_guide=bool(seated), tip_offsets_mm=errors, delta_z_mm=float(p[2]-DECK),

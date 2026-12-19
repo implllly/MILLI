@@ -31,7 +31,8 @@ def _rule_rows(rows):
         task = protocol_v2.catalog()[name]
         for spec in task["rules"]:
             yield dict(task=name, task_zh=task["zh"], domain=task["domain"],
-                       **{**spec, "requires": ",".join(spec["requires"])})
+                       **{**spec, "requires": ",".join(spec["requires"]),
+                          "credit_evidence": ",".join(spec["credit_evidence"])})
 
 
 def build(selection, protocol, visual_profile=None, *, version=protocol_v2.VERSION):

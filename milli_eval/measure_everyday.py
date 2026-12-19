@@ -15,9 +15,10 @@ def _both(*fields):
     return tuple(f"{side}.{field}" for side in ("L", "R") for field in fields)
 
 
-# Only these two sources use the abbreviated L/R notation in the catalog.
+# Only these sources use the abbreviated L/R notation in the catalog.
 _EARBUD_PATHS = {
-    "bud_fit": _both("lifted", "xy_mm", "z_mm", "yaw_deg", "tilt_deg"),
+    "bud_pickup": _both("lifted"),
+    "bud_fit": _both("xy_mm", "z_mm", "yaw_deg", "tilt_deg"),
     "contacts": _both("both_pins_touch", "pins_mm", "tabs_N", "engaged"),
 }
 

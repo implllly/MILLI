@@ -58,7 +58,22 @@ class Protocol(unittest.TestCase):
                 self.assertNotEqual(v2.assess(task, dict(strict=True, success=True))["strict"], PASS)
         self.assertNotIn("inspection", v2.catalog()["rj45"]["criteria"])
         self.assertEqual(v2.rules("rj45")["pull"].group, "verification")
-        self.assertEqual(v2.rules("rj45")["control"].group, "quality")
+        self.assertEqual(v2.rules("rj45")["control"].group, "diagnostic")
+
+    def test_diagnostic_unavailable_or_failed_never_blocks_a_result(self):
+        def check(key, group, *requires):
+            return Rule(key, group, key, "observed", "bool", "final", lambda m: m.get(key), requires)
+        diag = check("continuity", "diagnostic")
+        with self.assertRaisesRegex(ValueError, "diagnostic"):
+            validate([diag, check("aligned", "insertion", "continuity")])
+        rules = validate([diag, check("aligned", "insertion"), check("no_damage", "safety")])
+        for value in (None, False, True):
+            result = v2.evaluate(rules, dict(aligned=True, continuity=value, no_damage=True))
+            self.assertEqual((result["strict"], result["functional"]), (PASS, PASS))
+            self.assertFalse(result["unknown"] or result["failed"])
+        damaged = v2.evaluate(rules, dict(aligned=True, no_damage=False))
+        self.assertEqual((damaged["strict"], damaged["functional"]), (FAIL, PASS))
+        self.assertEqual(damaged["failed"], ["no_damage"])
 
     def test_invalid_graph(self):
         def check(key, *names):

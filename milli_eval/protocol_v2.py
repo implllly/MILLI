@@ -1,4 +1,4 @@
-"""MILLI Evaluation Protocol v2. A single task contract drives both outcomes and attribution."""
+"""MILLI Evaluation Protocol v3. A single task contract drives both outcomes and attribution."""
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -8,10 +8,11 @@ from math import isfinite
 from . import dimensions as v1
 from .common import fingerprint, require
 from .dimensions import AXES
+from .outcomes import EVIDENCE, score_axis
 from .v2_rules import (Rule, GATES, PASS, FAIL, BLOCKED, INVALID, NA, UNKNOWN,
                        evaluate, flag, validate)
 
-VERSION = "milli-63-v2"
+VERSION = "milli-63-v3"
 
 
 def _solver_fault(fault):
@@ -104,10 +105,10 @@ def rules(task):
     source = v2_everyday if isinstance(key, str) else v2_precision if key < 10 else v2_assembly
     base = [
         Rule("runtime_valid", "validity", "fault", "无求解器异常或无效的预置交接", "bool", "全程", _runtime_ok),
-        Rule("motion_safe", "quality", "fault,geometry,ticks",
+        Rule("motion_safe", "safety", "fault,geometry,ticks",
              "指令可达、无受力自碰撞、非相邻网格自交及开放面横穿，机器人接触、夹指穿入支撑面和场景实体网格穿入均 ≤ 1 mm",
              "bool", "逐物理步监测接触，至少 50 Hz 核查网格", _everyday_motion_ok) if isinstance(key, str) else
-        Rule("motion_safe", "quality", "fault", "无不可达指令、碰撞或超限停机", "bool", "全程", _motion_ok),
+        Rule("motion_safe", "safety", "fault", "无不可达指令、碰撞或超限停机", "bool", "全程", _motion_ok),
     ]
     return validate([*base, *source.rules(key)])
 
@@ -119,7 +120,9 @@ def catalog():
         checks = list(rules(task).values())
         criteria = {g: "、".join(r.key for r in checks if r.group == g)
                     for g in AXES if any(r.group == g for r in checks)}
-        result[task] = dict(prior, criteria=criteria, rules=[r.spec() for r in checks])
+        result[task] = dict(prior, criteria=criteria, rules=[
+            dict(r.spec(), score_axis=score_axis(task, r.key, r.group),
+                 credit_evidence=list(EVIDENCE.get((task, r.key), ()))) for r in checks])
     return result
 
 
@@ -127,7 +130,9 @@ def catalog():
 def digest():
     # Bind executable predicates as well as their descriptions, independent of CRLF.
     files = ("protocol_v2", "v2_rules", "v2_assembly", "v2_everyday", "v2_precision",
-             "life_dimensions", "dimensions", "capture", "evidence")
+             "life_dimensions", "dimensions", "capture", "evidence", "outcomes", "points",
+             "credit_assembly", "credit_everyday", "credit_precision",
+             "measure_assembly", "measure_everyday", "measure_precision")
     sources = {k: Path(__file__).with_name(k+".py").read_text(encoding="utf-8-sig") for k in files}
     return fingerprint([VERSION, catalog(), sources])
 
@@ -199,7 +204,8 @@ def _scores(rows):
     rates = [d["rate"] for d in dims.values()]
     score = 100 * mean(rates) if full and ready and None not in rates else None
     return dict(task_count=len({r["task"] for r in rows}), planned=len(rows), scored=scored,
-                overall=overall, dimensions=dims, gates={g: group(g) for g in GATES},
+                overall=overall, functional=_metric((r["task"], r["v2"]["functional"]) for r in rows),
+                dimensions=dims, gates={g: group(g) for g in GATES},
                 milli_score=score, evidence_complete=ready, native_overall=native,
                 changed_strict=sum(r["strict"] is not None and r.get("native_strict") is not None and
                                    r["native_strict"] != r["strict"] for r in rows))

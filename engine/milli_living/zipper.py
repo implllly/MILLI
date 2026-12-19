@@ -166,7 +166,7 @@ class Wardrobe:
         dz = d.qpos[self.springs]*1000.
         locked = (shifts > 4.05) & (shifts < 5.36) & (np.abs(dz) < .115)
         clean = self.finger_bodies.isdisjoint(grip | pins) and all(d.site_xpos[s][2] > .052 for s in self.tips)
-        good = (self.pulled and engaged and clean and travel >= LIMIT-1.4 and locked.all())
+        good = engaged and clean and travel >= LIMIT-1.4 and locked.all()
         self.dwell = self.dwell+elapsed if good else 0.
         return dict(success=bool(self.dwell >= .18), inserted=bool(engaged),
                     captured_pin=self.gripped, seated_before_pull=self.seated,

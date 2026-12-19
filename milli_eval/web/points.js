@@ -6,8 +6,7 @@ function pointReason(p) {
     excluded:tr("Excluded","不计分"),
     insufficient_evidence:tr("Insufficient evidence","证据不足"),
     motion_stop:tr("Safety stop","安全停机"),
-    no_milestone:tr("No action observed","未观察到有效动作"),
-    partial_milestone:tr("Partial action","动作未完成")
+    unsafe:tr("Safety failed. Functional scores retained.","安全未通过，功能得分保留。")
   })[p.score_reason] || "—";
 }
 function criterionTitle(task, k) {
@@ -71,11 +70,11 @@ function initScorecard() {
   const explain = $("point-explain");
   explain.replaceChildren();
   for (const [k,v] of [
-    [tr("Episode score","回合分"),tr("80% skills + 20% operations. Skills alone if operations do not apply.","能力占 80%，操作占 20%。无操作项时仅计能力。")],
+    [tr("Episode score","回合分"),tr("Mean of applicable skills. Safety is reported separately.","适用能力等权。安全资格另报。")],
     [tr("Task score","任务分"),tr("Mean episode score for one task.","同一任务的回合均分。")],
-    [tr("MILLI score","综合分"),tr("Average applicable tasks per skill, then average skills. Includes operations.","各维度内适用任务等权，再对维度等权，含操作分。")],
+    [tr("MILLI score","综合分"),tr("Average applicable tasks per skill, then average skills.","各维度内适用任务等权，再对维度等权。")],
     [tr("Strict SR","严格成功率"),tr("All required checks must pass. Partial credit never counts as success.","所有必要判据通过才算成功。")],
-    [tr("Partial credit","部分分"),tr("Measured shortfalls earn up to 95. Unreached checks score zero. Action evidence caps each component.","实测未达标最高 95 分，未到达记零分。各分项受动作进度限制。")]
+    [tr("Partial credit","部分分"),tr("Measured shortfalls earn up to 95. Unreached checks score zero. Diagnostics never cost points.","实测未达标最高 95 分，未到达记零分。诊断项不扣分。")]
   ]) {
     const line=addText(explain,"p");
     addText(line,"b",k); addText(line,"span",v);
@@ -113,7 +112,7 @@ function drawScorecard() {
   for (const [k,v,extra] of [
     [tr("MILLI score","综合分"),decimal(g.milli_score),"/ 100"],
     [tr("Task score","任务分"),decimal(t.task_score),"/ 100"],
-    [tr("Operations","操作分"),decimal(t.operation_score),"/ 100"],
+    [tr("Functional SR","功能完成率"),percent(t.functional_rate),tr("Task","任务")],
     [tr("Strict SR","严格成功率"),percent(g.strict_rate),tasks.length>1 ?
       tr("Task average","任务等权") : g.passed+" / "+g.planned]
   ]) {
@@ -228,7 +227,7 @@ function drawCriteria(list) {
       addText(row,"span",n,"seg-n"+i);
     }
     const category = dimensions[r.group] ? label(dimensions[r.group]) : label({
-      quality:"Quality|操作质量",validity:"Validity|有效性",verification:"Verification|外部验收"}[r.group]);
+      diagnostic:"Diagnostics only|仅供诊断",safety:"Safety|安全资格",quality:"Quality|结果条件",validity:"Validity|有效性",verification:"Verification|外部验收"}[r.group]);
     addText(det,"p",[r.key,category,physicalRule(r)].join("  ·  "));
   }
 }

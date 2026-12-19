@@ -1,12 +1,13 @@
-"""Executable evidence contract shared by both domains of MILLI Protocol v2."""
+"""Executable evidence contract shared by both domains of MILLI Protocol v3."""
 from dataclasses import dataclass
 from typing import Callable
 
 from .common import require
 from .dimensions import AXES
 
-GATES = ("quality", "verification", "validity")
-GROUPS = AXES + GATES
+GATES = ("quality", "verification", "validity", "safety")
+FUNCTION = AXES + ("quality", "verification")
+GROUPS = AXES + GATES + ("diagnostic",)
 PASS, FAIL, BLOCKED, NA, UNKNOWN, INVALID = "PASS", "FAIL", "NOT_REACHED", "N/A", "UNKNOWN", "INVALID"
 
 
@@ -41,6 +42,9 @@ def validate(rules):
                     all(isinstance(s, str) and s.strip() for s in
                         (key, rule.source, rule.requirement, rule.unit, rule.window)) and
                     set(rule.requires) <= by_key.keys(), "invalid rule "+str(key))
+            if rule.group != "diagnostic":
+                require(all(by_key[k].group != "diagnostic" for k in rule.requires),
+                        "a diagnostic cannot block acceptance: " + key)
         pending -= ready
     return by_key
 
@@ -89,11 +93,16 @@ def evaluate(by_key, metrics, *, missing=None, skipped=()):
         visit(key)
     groups = {g: conjunction(outcomes[k] for k, r in by_key.items() if r.group == g)
               for g in GROUPS}
-    if groups["validity"] == FAIL or INVALID in groups.values():
+    if groups["validity"] == FAIL or any(groups[g] == INVALID for g in AXES + GATES):
         groups = {g: INVALID if v != NA else NA for g, v in groups.items()}
-    verdict = conjunction(groups.values())
-    return dict(strict=verdict, groups=groups, checks=outcomes,
-                failed=[k for k, v in outcomes.items() if v == FAIL and verdict != INVALID],
-                invalid=[k for k, v in outcomes.items() if v == FAIL and by_key[k].group == "validity"],
-                not_reached=[k for k, v in outcomes.items() if v == BLOCKED],
-                unknown=[k for k, v in outcomes.items() if v == UNKNOWN])
+    # An interrupted attempt is observable but cannot poison a later result.
+    # Keep eligibility separate, so a real collision still bars strict success.
+    functional = conjunction(groups[g] for g in FUNCTION)
+    verdict = conjunction((functional, groups["safety"], groups["validity"]))
+    diagnostics = {k: v for k, v in outcomes.items() if by_key[k].group == "diagnostic"}
+    required = [(k, v) for k, v in outcomes.items() if k not in diagnostics]
+    return dict(strict=verdict, functional=functional, diagnostics=diagnostics, groups=groups, checks=outcomes,
+                failed=[k for k, v in required if v == FAIL and verdict != INVALID],
+                invalid=[k for k, v in required if v == FAIL and by_key[k].group == "validity"],
+                not_reached=[k for k, v in required if v == BLOCKED],
+                unknown=[k for k, v in required if v == UNKNOWN])

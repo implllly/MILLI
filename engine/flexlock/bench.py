@@ -57,7 +57,9 @@ def release_tests(w,r):
     h0=c.table+c.thickness/2
     carry=(mm[:,2]>h0+.64)&(mm[:,0]<-3.)&grip
     first=np.flatnonzero(carry)
-    placing=np.flatnonzero((mm[:,0]>c.travel-.09)&(angle>=75.)&grip)
+    outside=np.flatnonzero(mm[:,0]<=.1)
+    start=int(outside[-1]) if len(outside) else 0
+    placing=np.flatnonzero((mm[:,0]>c.travel-.09)&(angle>=75.)&grip&(np.arange(len(r))>start))
     contact=(angle<3.)&(angle>-3.)&(r[:,20]>.005)&(r[:,32:44].min(1)>.005)
     pull=grip&(-r[:,24]>=.20)
     verified=pull&contact&(np.abs(mm[:,0]-c.travel)<.09)
@@ -75,12 +77,14 @@ def release_tests(w,r):
         time_to_proof_s=t2*dt if len(candidate)else None,gap_until_proof_ms=miss*mult,uninterrupted_load_ms=runlong(verified)*mult,
         measured_pull_ms=runlong(pull)*mult,smallest_hold_N=load[t0:proof].min().item(),jaw_peak_N=load.max().item(),
         max_lift_mm=(mm[:,2].max()-h0).item(),peak_paddle_N=r[:,19].max().item())
-    more=dict(carry=len(first)>0 and len(placing)>0 and t0<t1 and v['carry_ms']>=.12*1000. and v['transport_gap_ms']==0.,
+    more=dict(pickup=len(first)>0 and len(placing)>0 and t0<t1,
+              carry=len(first)>0 and len(placing)>0 and t0<t1 and v['carry_ms']>=.12*1000. and v['transport_gap_ms']==0.,
               continuity=len(candidate)>0 and miss==0,
               loaded_proof=len(candidate)>0,
               paddle=r[angle<75.,19].max(initial=0.)>.005 and v['peak_paddle_N']<3.,
               no_tool_overload=r[:,22:24].max()<8.)
     v['checks'].update({k:bool(a)for k,a in more.items()})
+    v['diagnostics']={k:v['checks'].pop(k) for k in ('carry','continuity','level')}
     v['passed']=all(v['checks'].values())
     v['failed']=[k for k,b in v['checks'].items()if not b]
     return v

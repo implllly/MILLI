@@ -46,7 +46,10 @@ class AssemblyMeasurements(unittest.TestCase):
                     for value in (True, False):
                         data = {"detail": {"checks": {check: value}}}
                         self.assertEqual(read(i, key, data), {"detail.checks." + check: value})
-                    if not rule.source.startswith("detail.checks."):
+                    if rule.group == "diagnostic":
+                        data = {"detail": {"diagnostics": {key: False}}}
+                        self.assertEqual(read(i, key, data), {"detail.diagnostics." + key: False})
+                    elif not rule.source.startswith("detail.checks."):
                         field = rule.source.split()[0].split(".")[1]
                         actual = {"solver_ok": False, "overlap_ok": True,
                                   "pin_depth_um": [0, 0.75]}.get(field, 0)
@@ -55,7 +58,8 @@ class AssemblyMeasurements(unittest.TestCase):
                                          {"detail.checks." + check: False, "detail." + field: actual})
                     self.assertEqual(read(i, key, {"strict": True, "success": True,
                                                   "detail": {"passed": False, "failed": [key]}}), {})
-            self.assertEqual(covered, native[i], i)
+            introduced = {10: {"pickup"}, 11: {"pickup"}, 14: {"return_grip"}, 15: {"proof_grip"}}
+            self.assertEqual(covered, native[i] | introduced.get(i, set()), i)
 
     def test_missing_and_malformed(self):
         rule = CONTRACTS[10]["overlap"]

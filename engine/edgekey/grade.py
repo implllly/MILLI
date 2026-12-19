@@ -46,10 +46,16 @@ def measures(w,r):
     up=first((zlift>2.)&grip)
     enter=first((xyz[:,0]>=-2.81)&(np.abs(xyz[:,1])<2.))
     lower=touches[:,[i for i,(_,y,s)in enumerate(PINS)if s<0]]
-    engaged=first((pitch>=18.)&(xyz[:,0]>=-.765)&((lower>.005).sum(1)>=28))
-    flat=first(bearing&(np.abs(pitch)<.25)&(xyz[:,0]>=-.21)&(touches.min(1)>.010))
-    turn=first(rawturn>4.)
-    locked=first((rawturn>106.)&(r[:,16]>.02)&bearing)
+    # Select the approach that ends in the occupied slot. Early approaches
+    # still contribute to all collision, load and electrical checks.
+    ticks=np.arange(len(r))
+    outside=np.flatnonzero(xyz[:,0]<-2.81)
+    start=max(up,int(outside[-1]) if len(outside) else 0)
+    slot=first((ticks>start)&(xyz[:,0]>=-2.81)&(np.abs(xyz[:,1])<2.))
+    engaged=first((ticks>slot)&(pitch>=18.)&(xyz[:,0]>=-.765)&((lower>.005).sum(1)>=28))
+    flat=first((ticks>engaged)&bearing&(np.abs(pitch)<.25)&(xyz[:,0]>=-.21)&(touches.min(1)>.010))
+    turn=first((ticks>flat)&(rawturn>4.)&(np.r_[0.,rawturn[:-1]]<=4.))
+    locked=first((ticks>turn)&(rawturn>106.)&(r[:,16]>.02)&bearing)
     gend=locked+1 if locked<len(r) else flat+1
     gap=float((~grip[up:gend]).sum()*dt*1000.)if up<len(r)and up<gend else None
     minimum=touches[end].min(0)
@@ -58,7 +64,7 @@ def measures(w,r):
         row=r[r[:,j].argmax()]
         return [w.names[int(g)]for g in row[j+1:j+3]]if row[j]>1.e-8 else []
     time=lambda k:k*dt if k<len(r)else None
-    v=dict(ticks=len(r),dt=dt,pick_time_s=time(up),key_entry_s=time(enter),inclined_s=time(engaged),support_s=time(flat),
+    v=dict(ticks=len(r),dt=dt,pick_time_s=time(up),slot_entry_s=time(slot),key_entry_s=time(enter),inclined_s=time(engaged),support_s=time(flat),
         turn_s=time(turn),lock_s=time(locked),first_pitch_deg=first_pitch,max_pitch_deg=pitch.max(),
         transport_gap_ms=gap,lift_mm=zlift.max(),over_key_mm=xyz[:,0].max(),
         terminal_xyz_mm=xyz[-1].tolist(),trailing_xyz_mm=rear[-1].tolist(),tail_error_mm=err[end].max(),tip_angle_deg=ang.max(0).tolist(),
@@ -73,9 +79,10 @@ def measures(w,r):
         tip_drift_um=np.ptp(xyz[end],axis=0).max()*1000.,tail_drift_um=np.ptp(rear[end],axis=0).max()*1000.)
     ok=dict(
         feed=abs(rawturn[0])<1. and length(xyz[0]-c.source)<.15 and r[:max(1,min(up,len(r))),34].max()>.01,
+        pickup=up<slot<len(r),
         carry=up<enter<len(r)and (enter-up)*dt>=.09 and gap==0.,
         angle=first_pitch is not None and 20.<=first_pitch<=30.,
-        order=enter<engaged<flat<turn<locked<len(r),
+        order=slot<engaged<flat<turn<locked<len(r),
         key=max(v['axle_peak_N'],v['key_peak_N'])<.7,
         alignment=ang.max()<=.25 and abs(xyz[end,1]).max()<=.085 and abs(xyz[end,2]-SLOT).max()<=.085,
         depth=xyz[end,0].min()>=-.21 and xyz[end,0].max()<=.025 and v['tail_error_mm']<=.25,
@@ -86,6 +93,7 @@ def measures(w,r):
         steady=len(r)>=round(.1/dt)and max(v['tip_drift_um'],v['tail_drift_um'])<=15.,
         loads=v['housing_N']<8. and v['peak_pad_N']<9. and v['unintended_N']<.001 and v['maximum_spring_mm']<=.49 and v['minimum_spring_mm']>=-.09,
         numeric=v['overlap_um']<25. and v['signal_um']<12. and v['solver']<m.opt.iterations)
+    v['diagnostics']={k:bool(ok.pop(k)) for k in ('carry','angle')}
     v.update(checks={k:bool(a)for k,a in ok.items()},failed=[k for k,a in ok.items()if not a],passed=all(ok.values()))
     return v
 def length(v):return np.linalg.norm(v)

@@ -246,7 +246,7 @@ class Remote:
             for k in self.members
         )
         on_desk = 0 in touched[self.pack] and d.xmat[self.pack, 8] > 0.97
-        ok = len(self.lifted) == 2 and set(slots) == {1, 2} and released and stable and on_desk
+        ok = set(slots) == {1, 2} and released and stable and on_desk
         self.dwell = self.dwell + elapsed if ok else 0.0
         return dict(
             success=bool(self.dwell >= 0.20),

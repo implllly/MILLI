@@ -317,10 +317,10 @@ class Lockbox:
         )
         self.unlocked |= released
         self.bypass |= bool(lid > 0.082 and not self.unlocked)
-        valid = bool(self.unlocked and not self.bypass and upright and lid > 0.29 and pick_lid)
+        valid = bool(self.unlocked and upright and lid > 0.29)
         self.held = self.held + elapsed if valid else 0.0
         return dict(
-            success=bool(self.held > 0.12),
+            success=bool(self.held > 0.12 and not self.bypass),
             picked=self.picked,
             inserted=self.inserted,
             turn_deg=turn,

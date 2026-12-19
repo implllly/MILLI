@@ -40,7 +40,7 @@ def judge(w,r,service=False):
     source=(np.linalg.norm(xyz[:,:2]-c.source[:2],axis=1)<.24)&(abs(z-c.source[2])<.16)
     rack=(r[:,34]>.006)&source
     grasp=first(hold&rack)
-    lift=first(hold&(r[:,34]<.001)&(z>c.source[2]+16.)&(np.linalg.norm(xyz[:,:2]-c.source[:2],axis=1)<12.))
+    lift=first((ticks>grasp)&hold&(r[:,34]<.001)&(z>c.source[2]+16.)&(np.linalg.norm(xyz[:,:2]-c.source[:2],axis=1)<12.))
     near=np.linalg.norm(xyz[:,:2],axis=1)<.55
     engage=first(hold&near&(depth>4.)&(ticks>lift))
     deep=(depth>=c.crimp+c.well-.10)&(depth<c.crimp+c.well+.39)
@@ -50,6 +50,11 @@ def judge(w,r,service=False):
     # A test pull must be reacted by the two metal faces. Friction in the guides cannot substitute for the clamp.
     reaction=-r[:,28]-r[:,29]
     proof=hold&seated&(r[:,18]>=.8)&(reaction>=.71)&(abs(r[:,32])<.075)&(abs(r[:,18]-reaction-weight)<.103)
+    # Releasing the tool does not undo a clamp. Pull again after an actual
+    # withdrawal or reopening of the installed terminal.
+    if not service:
+        undone=np.flatnonzero(~deep | (r[:,9]>.000552))
+        if len(undone):proof[:undone[-1]+1]=False
     i,j=longest(proof&(ticks>lock)&(lock>=0))
     dur=(j-i)*dt
     held,single,carry_gap,carry_total,strict_gap=(_grip_gaps(low[lift:j],depth[lift:j],dt)
@@ -58,19 +63,16 @@ def judge(w,r,service=False):
     no_grip=first(free&(ticks>=j))if j>i else -1
     # A seated terminal must carry the weight after the tools leave. A still gripped or leaning lead is not accepted.
     bearing=seated&away&(r[:,34]<.001)&(abs(r[:,39]-weight)<.0035)&(abs(r[:,32])<.035)
-    before=first(hold&(ticks>no_grip))if no_grip>=j and j else -1
-    ignore=(ticks<before)if before>0 else True
-    begin,end=longest(bearing&(ticks>no_grip)&(no_grip>=0)&ignore)
+    begin,end=longest(bearing&(ticks>no_grip)&(no_grip>=0))
     install=slice(end-window,end)if service and end-begin>=window else last
     stable=bool(np.ptp(xyz[install],0).max()<.025 and np.ptp(tilt[install])<.07)
-    final=bool(np.all(bearing[install])) and (before<0 or service)
+    final=bool(np.all(bearing[install]))
     # Centre distance and positive contacts disambiguate the open neighbours on either side.
     other=float(max(r[:,20:22].max(),r[:,24:28].max(),r[:,81:83].max()))
     checks={
         'take':0<grasp<lift,
         'seat':0<lift<engage<lock,
         'pull':dur>=.04-1.e-9,
-        'hold':held,
         'released':no_grip>=j>0 and no_grip<begin,
         'withdraw':end-begin>=window and final,
         'settled':stable,
@@ -86,21 +88,29 @@ def judge(w,r,service=False):
     milestones={'grip':grasp,'lift':lift,'enter':engage,'clamp':lock,'pull':i if j else -1,'end_pull':j if j else -1,
          'open':no_grip,'installed':begin if end>begin else -1,'free_end':end if end>begin else -1}
     extra={}
+    diagnostics=dict(hold=bool(held))
     if service:
         regrasp=first(hold&seated&(ticks>=end)&(end>begin))
-        opened=hold&(r[:,19]>1.5)&(r[:,77]>1.35)&(r[:,9]>.000552)&(r[:,23]<.055)&(r[:,8]>.236)
+        opened=(r[:,19]>1.5)&(r[:,77]>1.35)&(r[:,9]>.000552)&(r[:,23]<.055)&(r[:,8]>.236)
         unlock=first(opened&deep&near&(ticks>regrasp)&(regrasp>=0))
         through=first((depth<6.6)&hold&(ticks>regrasp)&(regrasp>=0))
         extracted=first((z>4.2)&hold&(ticks>through)&(through>=0)&(r[:,22:24].max(1)<.001))
         replacement=first(hold&rack&(ticks>extracted)&(extracted>=0))
         done=first(free&(ticks>replacement)&(replacement>=0))
         band=(depth>6.82)&(depth<12.39)&(ticks>regrasp)&(ticks<through)
+        # A button release before the actual stroke can be retried while
+        # fully seated. Never credit travel through a still clamped terminal.
+        closed=np.flatnonzero(band&~opened)
+        if len(closed) and np.all(deep[closed]):
+            unlock=first(opened&deep&near&(ticks>closed[-1])&(ticks<through))
+            band &= ticks>=unlock
         unlocked=(band.sum()*dt>.006 and bool(np.all(opened[band])))
         uninterrupted=bool(0<regrasp<replacement and np.all(hold[regrasp:replacement]))
+        diagnostics["return_grip"]=uninterrupted
         checks.update(
             regrip=begin<end<=regrasp and end-begin>=window,
             unlock=0<=regrasp<unlock<through<extracted and unlocked,
-            extract=uninterrupted and 0<extracted<replacement<done,
+            extract=0<regrasp<through<extracted<replacement<done,
             return_seat=np.all(rack[last]&away[last]&(abs(r[last,35]-weight)<.0035)&(tilt[last]<1.8)&released[last]),
             return_still=done>=0 and n-done>=window and np.ptp(xyz[last],axis=0).max()<.025 and np.ptp(tilt[last])<.07)
         milestones.update(regrasp=regrasp,unlock=unlock,escape=through,clear=extracted,deposit=replacement,release=done)
@@ -109,7 +119,7 @@ def judge(w,r,service=False):
              min_stroke_mm=r[band,9].min()*1000. if band.any()else 0.,final_offset_mm=(xyz[-1]-c.source).tolist())
     checks={k:bool(v)for k,v in checks.items()}
     interval=(ticks>=engage)&(ticks<lock)&(engage>=0)
-    return dict(passed=all(checks.values()),checks=checks,failed=[k for k,v in checks.items()if not v],
+    return dict(passed=all(checks.values()),checks=checks,diagnostics=diagnostics,failed=[k for k,v in checks.items()if not v],
         events={k:round(v*dt,8)if v>=0 else None for k,v in milestones.items()},service=bool(service),
         port=int(c.row+c.pos),assisted=bool(interval.any()and r[interval,19].max()>1.2),
         depth_mm=float(depth[install].mean()),tilt_deg=float(tilt[install].max()),final_position_mm=xyz[-1].tolist(),

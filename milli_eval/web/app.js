@@ -330,15 +330,13 @@ function detail(v) {
   if (v.points) {
     const p = v.points;
     body.prepend(node("p",tr("Episode score ","回合分 ")+decimal(p.episode_score)+" / 100    ·    "+
-      tr("Skills ","能力 ")+decimal(p.skill_score)+"    ·    "+tr("Operations ","操作 ")+decimal(p.operation_score),"point-numbers"));
+      tr("Functional completion ","功能完成 ")+stateName(p.functional),"point-numbers"));
     if (p.score_reason) body.prepend(node("p",pointReason(p),"point-warning"));
-    dl.append(node("dt",tr("Action evidence","动作依据")),node("dd",p.milestones.map(k=>criterionTitle(v.task,k)).join(" / ")));
-    if (p.milestone_cap!=null) dl.append(node("dt",tr("Component cap","分项上限")),node("dd",decimal(p.milestone_cap)));
   }
   if (v.dimensions) body.prepend(skills(v));
   if (v.v2) {
     const gates = {quality:"Quality|操作质量", verification:"External verification|外部验收",
-      validity:"Validity|仿真有效性"};
+      validity:"Validity|仿真有效性", safety:"Safety|安全资格", diagnostic:"Diagnostics only|仅供诊断"};
     dl.append(node("dt",tr("Native pass","原生通过")),node("dd",yes(v.native_strict)));
     for (const [key,title] of Object.entries(gates)) {
       dl.append(node("dt",label(title)),node("dd",stateName(v.v2.groups[key])));
@@ -348,13 +346,15 @@ function detail(v) {
       const status = v.v2.checks[spec.key], item = node("details",null,"criterion");
       const head = node("summary");
       head.append(node("span",label(dimensions[spec.group] || gates[spec.group])+" · "+spec.key+" "),
-        node("b",stateName(status),status === "PASS" ? "good" : status === "FAIL" ? "fail" : "hint"));
-      const prefix=status==="FAIL" ? tr("Requirement not met","未满足要求")+" · " : "";
+        node("b",stateName(status),spec.group === "diagnostic" ? "hint" : status === "PASS" ? "good" : status === "FAIL" ? "fail" : "hint"));
+      const prefix=spec.group!=="diagnostic" && status==="FAIL" ? tr("Requirement not met","未满足要求")+" · " : "";
       item.append(head,node("p",prefix+physicalRule(spec)),node("code",spec.source));
       const c = v.points?.checks[spec.key];
       if (c) {
         if (c.points != null) head.append(node("strong",decimal(c.points)+tr(" pts"," 分"),"point-credit"));
         if (c.actual) item.append(node("pre",JSON.stringify(c.actual,null,2)));
+        if (c.score_axis) item.append(node("p",tr("Scored under ","计入 ")+label(dimensions[c.score_axis])));
+        if (c.credit_basis==="no_result") item.append(node("p",tr("No supporting result","没有相应的任务进展证据")));
         if (c.formula) item.append(node("p",formulaText(c.formula)));
         const reason=checkReason(c,status,v);
         if (reason) item.append(node("p",reason));

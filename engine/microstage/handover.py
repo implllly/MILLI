@@ -19,7 +19,8 @@ def grade(a,r,rate,previous):
         return span(bearing[:end],t(.001),start-1)is None
     # No undetected excursion is permitted once held at the source.
     out=event('lip_exit')
-    acquired=None if out is None else span((grip&near)[:out],t(DWELL),event('grip'))
+    pickup = event('grip')
+    acquired = None if out is None or pickup is None else span((grip & near)[:out], t(DWELL), pickup-1)
     loaded=acquired is not None and test(acquired,out,~grip)
     x=g[:,:3]*1.e3
     def exchange(from_t,release,force,zone):
@@ -52,22 +53,30 @@ def grade(a,r,rate,previous):
     projected=.5*(c.length*np.sin(angle)+c.width*np.cos(angle))
     clear=(abs(u[:,0])<.24)&(abs(u[:,1])+projected<13.+c.tray_clear-.02)&(abs(u[:,2])<.031)
     clear&=(g[:,9]<.002)&(g[:,10]<.022)&(g[:,22]<.0001)&(g[:,20]<.0001)
-    enter=event('keyed');released=first(g[:,11:13].max(1)<.00002,enter)
+    enter = event('keyed')
+    released = None
+    if enter is not None:
+        runs = intervals(g[enter+1:,11:13].max(1) < .00002)
+        if len(runs):
+            released = int(runs[-1,0]) + enter + 1
     src=exchange(event('lift_again'),released,np.minimum(g[:,13],wp-g[:,24]),clear)
     outtable={}
     for mode,old in previous.items():
         b=old['checks'].copy()
-        b['held_together']=bool(loaded and test(acquired,event('raised'),~grip))
+        diagnostics = dict(held_together=bool(loaded and test(acquired,event('raised'),~grip)))
         if mode!='extract':
-            b['transfer']=bool(loaded and test(acquired,event('transport'),~grip))
-            b['stage_overlap']=stage['joint_support']
-            b['gripped_to_seat']=stage['continuous']
+            diagnostics.update(
+                transfer=bool(loaded and test(acquired,event('transport'),~grip)),
+                stage_overlap=stage['joint_support'],
+                gripped_to_seat=stage['continuous'] if stage['first_s'] is not None else None)
         if mode=='cycle':
-            b['rack_overlap']=src['joint_support']
-            b['gripped_to_rack']=src['continuous']
+            diagnostics.update(
+                rack_overlap=src['joint_support'],
+                gripped_to_rack=src['continuous'] if src['first_s'] is not None else None)
         ok=all(b.values())
         outtable[mode]=dict(mode=mode,serial=old['serial'],slot=j,checks=b,passed=ok,failed=[k for k,v in b.items()if not v],
-            events_s=e,acquired_s=secs(acquired),stage=stage,rack=src,original=old['passed'])
+            events_s=e,acquired_s=secs(acquired),stage=stage,rack=src,original=old['passed'],
+            diagnostics=diagnostics,outcome_rule='final_attempt_v1')
     return outtable
 def judge2(a,r,rate,mode):
     return grade(a,r,rate,evaluate(a,r,rate))[mode]

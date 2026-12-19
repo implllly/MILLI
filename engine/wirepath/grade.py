@@ -27,7 +27,10 @@ def passage(m,c,r,j):
     caught=below&(clear<c.diameter-.083)&(abs(y-cy)<.712)&intact
     near=directed&(np.abs(y-cy)<1.03)&(np.abs(z-mid)<.77)
     opened=near&(clear>=c.diameter-.058)&(a.min(1)>math.radians(.19))&(s[:,7:9].min(1)>.0001)&intact
-    over=first(directed&(z>mid+.8)&(abs(y-cy)<2.8))
+    # A cable withdrawn above the lip must cross again. Only the last
+    # approach can establish the order of the clips that remain occupied.
+    approaches = np.flatnonzero(directed & (z > mid + .8) & (abs(y-cy) < 2.8))
+    over = int(approaches[-1]) if len(approaches) else None
     split=first(opened,over)
     through=first(near&(z<=mid)&(clear>=c.diameter-.058),split-1 if split is not None else None)
     lock=dwell(caught,round(.012/c.dt),through)
@@ -67,7 +70,16 @@ def judge(x,r,rate,mode):
     area=(r[:,76]==1.)&(r[:,81]==1.)&(r[:,73]*1.e3>11.+10.55+c.r-.05)&(r[:,78]*1.e3>c.bridge[1]+c.box[1]*.5+c.r-.05)
     near_end=np.linalg.norm(xyz[:,:2]-c.terminal[:2],axis=1)<5.0
     placed=touch&allin&near_end&(abs(lift)<1.0)
-    rest=dwell(placed,round(.021/dt),over)
+    # A broken latch invalidates that proof attempt. A new one must
+    # include a complete placement and pull while all three clips remain shut.
+    unsealed = np.flatnonzero(~sealed)
+    last_unsealed = int(unsealed[-1]) if len(unsealed) else None
+    since = max(over, last_unsealed) if None not in (over, last_unsealed) else over
+    rest = dwell(placed, round(.021/dt), since)
+    if rest is None and since != over:
+        # Retain the earlier placement and proof as evidence. The seal
+        # continuity check below still rejects this unrecovered break.
+        rest = dwell(placed, round(.021/dt), over)
     right_free=r[:,91:93].max(1)<1.e-6
     challenged=touch&right_free&(lift>=12.)&(r[:,95]<1.e-6)&(xyz[:,0]>c.gates[2,0]+54.)
     challenged=challenged&(r[:,14]<.0025)
@@ -76,8 +88,11 @@ def judge(x,r,rate,mode):
     proof=dwell(sample,round(.085/dt),rest)
     loose=(r[:,89:93].max(1)<1.e-6)
     parked=near_end&(np.abs(lift)<.52)&(r[:,95]>.006)&(r[:,10]>.969)&(r[:,13]>.90)
-    stable=dwell(parked&loose&allin,h,over)
-    final_ok=bool(stable is not None and np.all(parked[-h:]))
+    returned = parked & loose & allin
+    final_ok = bool(over is not None and N-h > over and returned[-h:].all())
+    # An earlier release is not the return after a successful proof load.
+    after = proof + round(.085/dt) - 1 if proof is not None else over
+    stable = dwell(returned, h, after)
     # Require a retained terminal board position, not a particular array of gripper coordinates.
     left_clear=np.linalg.norm(t[:,16:19]-t[:,7:10],axis=1)
     right_clear=t[:,21]-t[:,84]
@@ -92,9 +107,10 @@ def judge(x,r,rate,mode):
         q=r[base:base+w]
         probe=dict(start_s=clock(base),mean_lift_mm=q[:,9].mean()*1.e3-c.origin[2],min_lift_mm=q[:,9].min()*1.e3-c.origin[2],
                    retention_N=-q[:,70].mean(),min_N=-q[:,70].max(),height_mm=q[:,62].mean()*1.e3)
-    meters={'start':start,'grip':grip,'raised':taken,'over_module':bridge,'carried':over,'placed':rest,'tested':attempt,'loaded':proof,'free':stable}
+    meters={'start':start,'grip':grip,'raised':taken,'over_module':bridge,'carried':over,'placed':rest,'last_unsealed':last_unsealed,'tested':attempt,'loaded':proof,'free':stable}
     bnd=hi[3];normal=float(hi[97])
-    tests=dict(feed=start is not None and start*dt<.05,grip=grip is not None,lift=taken is not None,transfer=carried,
+    diagnostics = dict(transfer=bool(carried))
+    tests=dict(feed=start is not None and start*dt<.05,grip=grip is not None,lift=taken is not None,
         routed=area[-h:].all(),arc_order=aligned[-h:].all(),all_housed=all(within),locked=all(held),
         retreat=wrist and loose[-h:].all(),terminal=final_ok,
         free_time=N>=h,settled=high[14]<.0012 and high[15]<.04 and high[112]<.00155**2 and np.ptp(t[:,7:10],axis=0).max()<.000083,
@@ -108,9 +124,10 @@ def judge(x,r,rate,mode):
         tests.update(opening=all(z is not None for z in times),passage=order,reclosure=all(z is not None for z in latches))
     if mode=='proof':
         tests.update(placed_before_pull=rest is not None,lift_challenge=attempt is not None,loaded_clip=proof is not None,
-                     return_after_test=proof is not None and stable is not None and proof+w<stable and sealed[rest:].all())
+                     return_after_test=proof is not None and stable is not None and proof+w<=stable and sealed[rest:].all())
     tests={k:bool(t)for k,t in tests.items()};failed=[k for k,v in tests.items()if not v]
-    return dict(mode=mode,checks=tests,passed=not failed,failed=failed,events_s={k:clock(v)for k,v in meters.items()},
+    return dict(mode=mode,checks=tests,diagnostics=diagnostics,outcome_rule='final_attempt_v1',
+        passed=not failed,failed=failed,events_s={k:clock(v)for k,v in meters.items()},
         order=order,clips=details,probe=probe,
         min_radius_mm=1000./max(1.e-9,hi[3]),min_end_radius_mm=1000./max(1.e-9,high[3]),
         min_radius_time_s=clock(r[:,3].argmax()),joint_at_min_radius=int(r[r[:,3].argmax(),6]),
