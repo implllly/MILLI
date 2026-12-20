@@ -46,8 +46,10 @@ def arc(node, key, rin, rout, lo, hi, start=0., end=360., step=12., **kw):
 
 
 def table(world, z=0.):
-    box(world, "desk/top", (481, 0, z-15), (780, 1260, 30), mask=PART | DETAIL | HANDS,
-        mu=.74, ref=.002, spin=.0015)
+    from engine.catalog import part
+    geom = part("fixtures", "workbench").find("worldbody/body/geom")
+    geom.set("pos", f"0.481 0 {(z-15)*.001:.15g}")
+    world.append(geom)
 
 
 def relative(d, parent, target):

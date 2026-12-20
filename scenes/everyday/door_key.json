@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "tasks": [
+    "door-key"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "42",
+    "tolerance": "1e-10",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.648991342389797e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.7671920514424325e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "door_key_entry_floor",
+      "name": "door_key_entry_floor",
+      "position": [
+        0.0,
+        0.0,
+        -0.024
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "door_key_carcase",
+      "name": "door_key_carcase",
+      "position": [
+        0.455726708376117,
+        0.0102785294310932,
+        2.5e-05
+      ],
+      "quat": [
+        0.6476739937311073,
+        0.0,
+        0.0,
+        0.7619175794299523
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "door_key_key",
+      "name": "door_key_key",
+      "position": [
+        0.356517236965458,
+        0.0356178822608641,
+        0.001215
+      ],
+      "quat": [
+        -0.048015403921836584,
+        0.0,
+        0.0,
+        0.9988465953219358
+      ],
+      "fixed": false
+    }
+  ]
+}

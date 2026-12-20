@@ -1,0 +1,35 @@
+<mujoco model="tianji_right_gripper">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="mv_Arm_R9_Link" file="mv_Arm_R9_Link.stl" inertia="shell" maxhullvert="112" />
+    <mesh name="mv_Arm_R10_Link" file="mv_Arm_R10_Link.stl" inertia="shell" maxhullvert="112" />
+    <mesh name="mv_Arm_R11_Link" file="mv_Arm_R11_Link.stl" inertia="shell" maxhullvert="112" />
+  </asset>
+  <worldbody>
+    <body name="Arm_R9_Link" gravcomp="1">
+      <geom mesh="mv_Arm_R9_Link" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" />
+      <geom mesh="mv_Arm_R9_Link" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <body name="Arm_R10_Link" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+        <joint name="Arm_R10_Joint" type="slide" axis="0 0 -1" range="0 0.04" damping="2" armature=".005" frictionloss="0" />
+        <inertial pos="-0.00090072 -0.14322 0.057244" mass=".0277" diaginertia=".000025 .000004 .000025" />
+        <geom mesh="mv_Arm_R10_Link" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" />
+        <geom mesh="mv_Arm_R10_Link" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="32" conaffinity="31" condim="6" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+      </body>
+      <body name="Arm_R11_Link" pos="0.0013483 1.793 0" quat="-3.6732051033466e-06 -0.99999999999325 0 0" gravcomp="1">
+        <joint name="Arm_R11_Joint" type="slide" axis="0 0 -1" range="0 0.04" damping="2" armature=".005" frictionloss="0" />
+        <inertial pos="-0.00044761 1.9362 0.057244" mass=".0277" diaginertia=".000025 .000004 .000025" />
+        <geom mesh="mv_Arm_R11_Link" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" />
+        <geom mesh="mv_Arm_R11_Link" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="32" conaffinity="31" condim="6" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+      </body>
+      <site name="right_tcp" pos="0 -0.1965 0" size=".0002" quat="-0.707106781186547 0.707106781186547 0 0" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="target/Arm_R10_Joint" joint="Arm_R10_Joint" kp="5000" kv="26" forcerange="-28 28" forcelimited="true" />
+    <position name="target/Arm_R11_Joint" joint="Arm_R11_Joint" kp="5000" kv="26" forcerange="-28 28" forcelimited="true" />
+  </actuator>
+  <equality>
+    <joint joint1="Arm_R10_Joint" joint2="Arm_R11_Joint" polycoef="0 1 0 0 0" solref=".0015 1" solimp=".98 .999 .0001" />
+  </equality>
+</mujoco>

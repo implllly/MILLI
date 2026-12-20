@@ -2,6 +2,7 @@
 SI in physics, millimetres in the geometry builders. No equality, welding or latch event trigger.
 """
 from .spec import *
+from engine.catalog import part
 from xml.etree import ElementTree as xml
 import numpy as np, mujoco as mj
 JACK=1;PLUG=2;SPRING=4;BLADE=8;TAB=16;FINGER=32;CORD=64;FIX=128;NEAR=256;PUSH=512
@@ -35,7 +36,17 @@ class Structure:
  def prism(self,p,n,x,*args,**kw):
     node(self.assets,'mesh',name=n,vertex=mm(x).reshape(-1))
     return self.geom(p,n,'mesh',*args,mesh=n,**kw)
+ def _component(self, key, parent):
+    source=part('electronics', key)
+    self.assets.extend(source.findall('asset/*'))
+    for geom in source.iter('geom'):
+        geom.set('solref',fmt((self.tau,1.)))
+    # The test rig supplies either a free joint or a guided carriage.
+    parent.extend(n for n in source.find('worldbody/body') if n.tag!='freejoint')
+    return parent
  def socket(self,b,prefix='',springs=True,catch=True):
+    if type(self) is Structure and self.d==DEFAULT and springs and catch and not prefix:
+        return self._component('rj45_socket',b)
     d=self.d
     for name,l,h in rails(d):
         if name.startswith('catch_')and not catch:continue
@@ -64,6 +75,8 @@ class Structure:
                         fromto=mm([*x,*y]),size=mm([d.spring_radius]))
     return b
  def plug(self,p,prefix='',ears=True,tab=True):
+    if type(self) is Structure and self.d==DEFAULT and ears and tab and not prefix:
+        return self._component('rj45_plug',p)
     d=self.d;t=d.height/2;w=d.width/2
     node(p,'inertial',pos=mm([-20.,0,0]),mass=.00492,diaginertia=[7.6e-8,6.3e-7,6.37e-7])
     # Core behind the recessed row of conductive pads. Tip edge relief has its own convex boundaries.

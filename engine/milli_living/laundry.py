@@ -1,10 +1,8 @@
 """Two-hook lint filter and a sprung retaining nose in a top loader's service recess."""
-import math
 import numpy as np
 
 from .finger_contact import finger_bodies
-from .parts import body, add, box, cylinder, inertia, relative, table, azimuth
-from .roster import PART, FIXED, HANDS, yaw
+from .parts import relative, azimuth
 
 GRIP = (0., 0., 14.82)
 PIVOT = (0., -46., 3.4)
@@ -35,67 +33,11 @@ class Laundry:
         self.peak = 0.
 
     def assemble(self, root):
-        w = root.find("worldbody")
-        # The worktop is to the right of the appliance, with a folded towel.
-        box(w, "worktop", (428., -354., -15.), (850., 598., 30.))
-        box(w, "towel", (373., -184., 1.125), (237., 256., 2.25), mu=.8, a=.03)
-        box(w, "linens", (676., -341., 51.), (247., 231., 102.), a=.11)
-        cylinder(w, "bottle", (555., -128., 84.), 45., 168.)
-        base = body(w, "washer", self.center, self.angle)
-        box(w, "underlay", (74., 177.6, -15.), (398., 464.8, 30.))
-        box(base, "washer/chassis", (178., 99., -187.), (475., 396., 187.))
-        box(base, "washer/cabinet", (-46., 99., -49.), (26., 396., 92.))
-        box(base, "washer/side", (183., -84., -49.), (433., 28., 92.))
-        box(base, "washer/opposite", (183., 282., -49.), (433., 28., 92.))
-        box(base, "washer/lid", (409., 96., 187.), (22., 341., 355.))
-        # Anti-snag chassis around the recessed filter. The tub cutout remains open.
-        X, Y, R = TUB
-        box(base, "washer/bay", (0, -3., -5.5), (46., 124., 11.))
-        box(base, "washer/edge", (-40.4, 99., -1.25), (38.4, 396., 21.5))
-        box(base, "washer/ledge", (39.5, 99., -1.25), (36.6, 396., 21.5))
-        box(base, "washer/front", (0., -75., -1.25), (42.7, 47., 21.5))
-        box(base, "washer/trim", (0., 176., -1.25), (42.7, 242., 21.5))
-        box(base, "washer/right", (238., -78., -1.25), (361., 40., 21.5))
-        box(base, "washer/left", (238., 274., -1.25), (361., 46., 21.5))
-        box(base, "washer/rear", (388., 98., -1.25), (48., 320., 21.5))
-        for j in range(40):
-            a = j*2*math.pi/40
-            box(base, f"washer/rim{j}", (X+159.*math.cos(a), Y+159.*math.sin(a), -41.),
-                (12., 25., 108.), a=a)
-        cylinder(base, "washer/basket", (X,Y,-92.), R, 3.)
-        for i, x in enumerate(HOOKS):
-            # The heel abuts the blind end of each socket. Without this face
-            # the cartridge can slide behind the latch instead of camming it.
-            box(base, f"slot/heel{i}", (x, -50.8, 3.17), (9.5, 1.45, 6.34))
-            box(base, f"slot/lip{i}", (x, -47.3, 8.02), (9.5, 6.15, 3.36))
-            for sign in (-1., 1.):
-                box(base, f"slot/side{i}/{sign}", (x+sign*4.54, -47.3, 3.17),
-                    (1.42, 6.15, 6.34))
-        for sign in (-1., 1.):
-            box(base, f"slot/guide{sign}", (sign*20.88, 1., 3.62), (1.12, 84., 7.24))
-        # The sprung catch moves away as the far lip rides over its radius.
-        latch = body(base, "latch", (0., 45.94, 10.90))
-        add(latch, "joint", name="catch/travel", type="slide", axis="0 1 0",
-            range="0 .0032", stiffness="713", springref="-.00018", damping="2.4",
-            solreflimit=".0015 1", solimplimit=".99 .999 .0001")
-        inertia(latch, .0042, (0., 2., -.42), (2.7, 5.60, 6.1))
-        cylinder(latch, "catch/nose", (0., 0., 0.), 1.66, 15.8,
-                 category=CATCH, mask=PART | HANDS, mu=.19,
-                 Q=np.array([[0.,0.,1.], [0.,1.,0.], [-1.,0.,0.]]))
-        box(latch, "catch/sled", (0., 2.86, -.93), (15.8, 4.26, 4.8),
-            category=CATCH, mask=PART | HANDS, mu=.21)
-        mesh = body(w, "filter", self.src, self.heading, free=True)
-        inertia(mesh, .048, (0., -1., 5.53), (28.6, 13.8, 31.2))
-        kw = dict(category=PART, mask=FIXED | CATCH | HANDS, mu=.29)
-        for sign in (-1, 1):
-            box(mesh, f"frame/strip{sign}", (sign*17.9, 0., 4.41), (3.74, 86., 8.82), **kw)
-            box(mesh, f"frame/end{sign}", (0., sign*41.49, 4.41), (33., 3.02, 8.82), **kw)
-        box(mesh, "frame/grate", (0., 0., 4.56), (32.5, 80., 3.99), **kw)
-        box(mesh, "frame/bridge", (0., 0., 8.14), (34., 14., 3.21), **kw)
-        box(mesh, "frame/pinch", GRIP, (25., 11.8, 10.15), **kw)
-        box(mesh, "frame/lock", (0., 43.99, 7.01), (14.4, 3.14, 3.7), **kw)
-        for i, x in enumerate(HOOKS):
-            box(mesh, f"frame/toe{i}", (x, -46., 3.51), (6.55, 7.78, 2.91), **kw)
+        from .components import assemble_parts
+        assemble_parts(root, "lint_filter", {
+            "washer": (self.center, self.angle),
+            "filter": (self.src, self.heading),
+        })
 
     def bind(self, m, d, arms):
         self.guards = finger_bodies(m, arms, guards_only=True)

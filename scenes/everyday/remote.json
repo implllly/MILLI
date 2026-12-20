@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "tasks": [
+    "remote"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "42",
+    "tolerance": "1e-10",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.648991342389797e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.7671920514424325e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "workbench",
+      "name": "workbench",
+      "position": [
+        0.481,
+        0.0,
+        -0.015
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "remote_pack",
+      "name": "remote_pack",
+      "position": [
+        0.457833564127771,
+        -0.106504195887567,
+        0.006015
+      ],
+      "quat": [
+        0.46772214425686776,
+        0.0,
+        0.0,
+        0.8838755544598785
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "remote_aa1",
+      "name": "remote_aa1",
+      "position": [
+        0.436701466274847,
+        0.0713885328950125,
+        0.007165
+      ],
+      "quat": [
+        -0.48443033744797603,
+        0.0,
+        0.0,
+        0.8748298395459772
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "remote_aa1",
+      "name": "remote_aa12",
+      "position": [
+        0.347293448489507,
+        -0.0742796440346229,
+        0.007165
+      ],
+      "quat": [
+        0.9835903110058017,
+        0.0,
+        0.0,
+        0.18041646292816596
+      ],
+      "fixed": false
+    }
+  ]
+}

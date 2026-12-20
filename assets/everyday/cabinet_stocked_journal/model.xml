@@ -1,0 +1,11 @@
+<mujoco model="cabinet_stocked_journal">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="60" tolerance="1e-10" ccd_iterations="120" ccd_tolerance="1e-10" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="journal">
+      <freejoint name="free/journal" />
+      <inertial mass="0.416" pos="0.00348175 0 0" diaginertia="0.0016332839467 0.00092607796085 0.0025276100142" />
+      <geom type="box" name="c293/journal/clothbound journal" size="0.0775 0.108 0.0107" pos="0 0 0" quat="1 0 0 0" mass="0" friction="0.66 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+    </body>
+  </worldbody>
+</mujoco>

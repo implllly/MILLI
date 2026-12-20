@@ -1,0 +1,11 @@
+<mujoco model="wire_bench">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="3" iterations="40" tolerance="1e-11" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0.0 0.0 -9.81" solver="Newton" jacobian="sparse">
+    <flag multiccd="disable" />
+  </option>
+  <worldbody>
+    <body name="bench">
+      <geom name="bench" type="box" contype="4" conaffinity="16131" priority="1" condim="3" friction="0.25 0.00017 7e-06" solref="0.000272 1.0" solimp="0.81 0.982 0.00011 0.5 2" size="0.495 0.61 0.011" />
+    </body>
+  </worldbody>
+</mujoco>

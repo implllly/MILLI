@@ -1,16 +1,20 @@
-"""Regression tests for mounted HDF5 robots. Run python -m tools.test_robot_assemblies."""
+"""Regression tests for MJCF robots and HDF5 snapshots. Run python -m tools.test_robot_assemblies."""
 
 from dataclasses import replace
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 import h5py
 import mujoco as mj
 import numpy as np
 
 import milli_sim
-from engine.milli_robots import available, resolve, rig
+from engine.catalog import catalog
+from engine.milli_robots import assembly, available, resolve, rig
 
 
 class CameraAssemblies(unittest.TestCase):
@@ -24,6 +28,7 @@ class CameraAssemblies(unittest.TestCase):
                 camera = h["cameras"][name]
                 i = model.camera(name).id
                 body = model.cam_bodyid[i]
+                self.assertAlmostEqual(model.cam_fovy[i], camera["fovy_deg"][()])
                 self.assertEqual(model.body(body).name, camera.attrs["parent"])
                 np.testing.assert_allclose(
                     model.cam_pos[i], camera["pos"][:], atol=1e-10
@@ -42,6 +47,33 @@ class CameraAssemblies(unittest.TestCase):
                             self.assertTrue(
                                 model.geom_contype[j] or model.geom_conaffinity[j], part
                             )
+
+    def test_standalone_mjcf_matches_snapshot(self):
+        assets = catalog()
+        for key in available():
+            with self.subTest(key=key):
+                robot = resolve(key)
+                self.assertEqual(assets[key].category, "robots")
+                model = mj.MjModel.from_xml_path(str(assets[key].path))
+                self.assertEqual(model.nu, (robot.dof + 2) * len(robot.standby))
+                self.assert_installed(model, key)
+
+    def test_editable_mjcf_is_the_runtime_source(self):
+        asset = catalog()["ur5e"]
+        with TemporaryDirectory() as tmp, patch.object(assembly, "ROOT", Path(tmp)):
+            folder = Path(tmp) / "robots" / asset.id
+            folder.mkdir(parents=True)
+            copyfile(asset.path.with_name("asset.json"), folder / "asset.json")
+            # A valid snapshot must not silently replace a missing MJCF.
+            with self.assertRaisesRegex(FileNotFoundError, "model.xml"):
+                rig.base(asset.id)
+
+            # tree() resolves mesh paths so the edit can reuse the original meshes.
+            root = asset.tree()
+            root.find(".//camera[@name='head']").set("fovy", "47")
+            ET.ElementTree(root).write(folder / "model.xml", encoding="utf-8")
+            model, _, _ = rig.compile_model(asset.id)
+            self.assertEqual(model.cam_fovy[model.cam("head").id], 47)
 
     def test_everyday(self):
         for key in available("everyday", "life/lens"):
@@ -64,7 +96,13 @@ class CameraAssemblies(unittest.TestCase):
 
     def test_new_wrist_cameras_are_rigid_and_independent(self):
         for key in (
-            "ur5e", "widowx", "kinova_gen3", "aloha2", "dual_ur5e", "yumi", "dual_panda",
+            "ur5e",
+            "widowx",
+            "kinova_gen3",
+            "aloha2",
+            "dual_ur5e",
+            "yumi",
+            "dual_panda",
         ):
             with self.subTest(key=key):
                 robot = resolve(key, "everyday", "life/lens")

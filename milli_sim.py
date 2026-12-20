@@ -11,6 +11,17 @@ ROOT = Path(__file__).resolve().parent
 WORKCELL = ROOT / "engine"
 
 
+def __getattr__(name):
+    # Keep registry-only commands usable without importing MuJoCo.
+    if name == "Scene":
+        from engine.scene import Scene
+        return Scene
+    if name == "open_task":
+        from engine.task_scene import open_task
+        return open_task
+    raise AttributeError(name)
+
+
 @contextmanager
 def session():
     """Expose workcell.index() and workcell.schedule() under a scoped project cwd.

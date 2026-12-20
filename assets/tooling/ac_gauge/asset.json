@@ -1,0 +1,6 @@
+{
+  "id": "ac_gauge",
+  "category": "tooling",
+  "robot": "ac",
+  "source_name": "base_link"
+}

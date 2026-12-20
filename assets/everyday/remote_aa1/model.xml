@@ -1,0 +1,14 @@
+<mujoco model="remote_aa1">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="aa1">
+      <freejoint name="aa1/free" />
+      <inertial mass="0.023" pos="-0.0004 0 0" diaginertia="5.888828e-07 5.1405575e-06 5.1405575e-06" />
+      <geom name="aa1/minus" type="cylinder" size="0.00475 5e-05" pos="-0.02515 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="55" group="0" mass="0" condim="6" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.33 0.00035 3.5e-05" rgba=".54 .55 .57 1" />
+      <geom name="aa1/jacket" type="cylinder" size="0.00715 0.01995" pos="-0.00515 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="55" group="0" mass="0" condim="6" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.33 0.00035 3.5e-05" rgba=".037 .11 .22 1" />
+      <geom name="aa1/band" type="cylinder" size="0.00715 0.0046" pos="0.0194 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="55" group="0" mass="0" condim="6" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.33 0.00035 3.5e-05" rgba=".88 .34 .06 1" />
+      <geom name="aa1/plus" type="cylinder" size="0.0027 0.000599999999999998" pos="0.0246 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="55" group="0" mass="0" condim="6" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.33 0.00035 3.5e-05" rgba=".54 .55 .57 1" />
+    </body>
+  </worldbody>
+</mujoco>

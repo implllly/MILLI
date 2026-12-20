@@ -1,0 +1,7 @@
+{
+  "id": "door_key_entry_floor",
+  "category": "fixtures",
+  "family": "door_key",
+  "source_name": "entry/floor",
+  "task_geom_group": 3
+}

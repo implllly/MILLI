@@ -24,7 +24,7 @@
 
 ## 先跑一个任务
 
-使用当前源码可直接加载[13 款 HDF5 模型](../engine/milli_robots/ASSETS.zh-CN.md)。[v1.3.0 发行包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) 也支持生活任务命令，使用该版原有的机器人资产。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
+当前源码提供 [13 款独立 MJCF 模型](../assets/robots/)。请保留 [HDF5 参考快照](../engine/milli_robots/models/)供加载时校验。[v1.3.0 发行包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) 也支持生活任务命令，使用该版原有的机器人资产。安装 [uv](https://docs.astral.sh/uv/)，解压到可写目录。在含安装脚本的目录执行。每次运行使用新的输出目录。
 
 **Linux 或 macOS**　按[平台指南](platforms.zh-CN.md)准备编译器。
 
@@ -90,7 +90,7 @@ bash milli life audit runs/miss
 | `yumi` | ABB YuMi IRB 14000 | 16 | `head`、`left_wrist`、`right_wrist` |
 | `dual_panda` | Dual Franka Panda | 16 | `head`、`left_wrist`、`right_wrist` |
 
-表中天机之后的七款使用 Everyday 工位。ALOHA 2 输出顶部和双腕三路。三款搭载 Robotiq 的模型将夹爪连杆等效为随开度指令运动的平行滑块。详细的几何近似和相机约定见[模型说明](../engine/milli_robots/ASSETS.zh-CN.md)。
+表中天机之后的七款仅接入 Everyday。接入测试验证控制接口，实际可达范围和任务完成情况取决于本体、布局和动作。ALOHA 2 输出顶部和双腕三路。三款搭载 Robotiq 的模型将夹爪连杆等效为随开度指令运动的平行滑块。详细的几何近似和相机约定见[模型说明](../engine/milli_robots/ASSETS.zh-CN.md)。
 
 双臂的命令按左、右排列，即使只动一臂，两路腕摄均保留。所有图像来自同一仿真时刻。每条腕摄随对应连杆运动，头部固定在机器人基座或支架。视野不会追踪物体，待机时腕摄可能看不到目标。外部机位只能在结束后的 `life replay` 使用。
 
@@ -98,8 +98,8 @@ bash milli life audit runs/miss
 
 **双臂 PiPER**　按列依次是头部、左腕、右腕。上排是复位时的实际观测，下排按保存的 4.78 秒仿真状态重绘。打开预览页后切换「待机」与「操作中」，就能对照同一腕摄在两个时刻的视野和遮挡。
 
-- 每份 `robot.h5` 都包含相机外壳和对应的碰撞体。AC-One 两腕安装 D405。单臂和双臂 PiPER 均采用 RoboTwin 的腕部安装位，垂直视场为 67°。Panda 使用固定 −26° 支架，垂直视场为 64°。L5 腕部画面按原生内参居中裁剪。
-- [天机模型](../engine/milli_robots/models/tianji/robot.h5)随源码提供，安装后可离线运行。相机中心以 CAD 外壳为参考，头部垂直视场 55°，两腕相机的光轴固定偏转 18°，垂直视场 77°。部分外围件惯量、相机参数和驱动增益为仿真假设。
+- 每款 MJCF 模型都包含相机外壳和对应的碰撞体。AC-One 两腕安装 D405。单臂和双臂 PiPER 均采用 RoboTwin 的腕部安装位，垂直视场为 67°。Panda 使用固定 −26° 支架，垂直视场为 64°。L5 腕部画面按原生内参居中裁剪。
+- [天机模型](../assets/robots/tianji/)随源码提供，安装后可离线运行。相机中心以 CAD 外壳为参考，头部垂直视场 55°，两腕相机的光轴固定偏转 18°，垂直视场 77°。部分外围件惯量、相机参数和驱动增益为仿真假设。
 - `env.interface().calibration["cameras"]` 给出图像宽高、`fx fy cx cy`、安装连杆及相机相对连杆的位姿。相机坐标为 X 向右、Y 向上、−Z 向前。安装参数不等于对应实机标定。
 
 ## 接入评测

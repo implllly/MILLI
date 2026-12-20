@@ -1,0 +1,61 @@
+{
+  "id": "dual_piper",
+  "category": "robots",
+  "source": "engine/milli_robots/models/dual_piper/robot.h5",
+  "arms": {
+    "left": {
+      "wrist": "L/link6",
+      "gap_max": 0.07,
+      "sign": -1,
+      "reverse": false,
+      "joints": [
+        "L/joint1",
+        "L/joint2",
+        "L/joint3",
+        "L/joint4",
+        "L/joint5",
+        "L/joint6",
+        "L/joint7",
+        "L/joint8"
+      ],
+      "pads": [
+        "L/link7",
+        "L/link8"
+      ]
+    },
+    "right": {
+      "wrist": "R/link6",
+      "gap_max": 0.07,
+      "sign": -1,
+      "reverse": false,
+      "joints": [
+        "R/joint1",
+        "R/joint2",
+        "R/joint3",
+        "R/joint4",
+        "R/joint5",
+        "R/joint6",
+        "R/joint7",
+        "R/joint8"
+      ],
+      "pads": [
+        "R/link7",
+        "R/link8"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "bridge",
+      "MILLI base mast"
+    ],
+    "left_wrist": [
+      "L/link6",
+      "RoboTwin wrist / MILLI 67 deg vertical lens"
+    ],
+    "right_wrist": [
+      "R/link6",
+      "RoboTwin wrist / MILLI 67 deg vertical lens"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<mujoco model="bearing_pickup">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="1.9999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="20" iterations="65" tolerance="3e-11" ccd_iterations="80" ccd_tolerance="7.e-12" gravity="0 0 -9.81" solver="Newton" jacobian="dense" />
+  <worldbody>
+    <body name="pickup">
+      <geom name="feed_mount" type="box" contype="16384" conaffinity="634383" condim="3" friction="0.32 2e-05 1e-06" mass="0" solref="7.599999999999999e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0 0.0 -0.04532786175246687" size="0.029 0.033 0.026727861752466865" />
+      <geom name="seat_body" type="cylinder" contype="16384" conaffinity="634383" condim="3" friction="0.24 2e-05 1e-06" mass="0" solref="7.599999999999999e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0 0.0 -0.013736000000000002" size="0.023440000000000003 0.0049180000000000005" />
+      <geom name="pylon0" type="capsule" contype="16384" conaffinity="634383" condim="3" friction="0.213 2e-05 1e-06" mass="0" solref="7.599999999999999e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.01975789211108937 0.0006918087355277266 -0.00755" size="0.00076 0.0007900000000000001" />
+      <geom name="pylon1" type="capsule" contype="16384" conaffinity="634383" condim="3" friction="0.213 2e-05 1e-06" mass="0" solref="7.599999999999999e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.010478069995071686 0.016764932125671685 -0.00755" size="0.00076 0.0007900000000000001" />
+      <geom name="pylon2" type="capsule" contype="16384" conaffinity="634383" condim="3" friction="0.213 2e-05 1e-06" mass="0" solref="7.599999999999999e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.009279822116017689 -0.01745674086119941 -0.00755" size="0.00076 0.0007900000000000001" />
+    </body>
+  </worldbody>
+</mujoco>

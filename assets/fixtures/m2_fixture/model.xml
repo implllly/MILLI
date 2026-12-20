@@ -1,0 +1,415 @@
+<mujoco model="m2_fixture">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="5" iterations="60" tolerance="1e-10" ccd_iterations="75" ccd_tolerance="1e-10" gravity="0 0 -9.81" solver="Newton" jacobian="sparse" />
+  <asset>
+    <mesh name="bed0" vertex="-0.00425 -0.010074999999999999 0.00033 -0.00425 0.010074999999999999 0.00033 -0.00425 -0.010074999999999999 0.00248 -0.00425 0.010074999999999999 0.00248 -0.0017549999999999998 -0.010074999999999999 0.00248 -0.0017549999999999998 0.010074999999999999 0.00248 -0.0017549999999999998 -0.010074999999999999 0.00033 -0.0017549999999999998 0.010074999999999999 0.00033" />
+    <mesh name="bed1" vertex="-0.0017549999999999998 -0.010074999999999999 0.00033 -0.0017549999999999998 0.010074999999999999 0.00033 -0.0017549999999999998 -0.010074999999999999 0.00248 -0.0017549999999999998 0.010074999999999999 0.00248 -0.00175 -0.010074999999999999 0.002375 -0.00175 0.010074999999999999 0.002375 -0.00175 -0.010074999999999999 0.00033 -0.00175 0.010074999999999999 0.00033" />
+    <mesh name="bed2" vertex="-0.00175 -0.010074999999999999 0.00033 -0.00175 0.010074999999999999 0.00033 -0.00175 -0.010074999999999999 0.002375 -0.00175 0.010074999999999999 0.002375 -0.00125 -0.010074999999999999 0.00204 -0.00125 0.010074999999999999 0.00204 -0.00125 -0.010074999999999999 0.00033 -0.00125 0.010074999999999999 0.00033" />
+    <mesh name="bed3" vertex="-0.00125 -0.010074999999999999 0.00033 -0.00125 0.010074999999999999 0.00033 -0.00125 -0.010074999999999999 0.00204 -0.00125 0.010074999999999999 0.00204 -0.0008 -0.010074999999999999 0.00204 -0.0008 0.010074999999999999 0.00204 -0.0008 -0.010074999999999999 0.00033 -0.0008 0.010074999999999999 0.00033" />
+    <mesh name="bed4" vertex="-0.0008 -0.010074999999999999 0.00033 -0.0008 0.010074999999999999 0.00033 -0.0008 -0.010074999999999999 0.00204 -0.0008 0.010074999999999999 0.00204 0.0 -0.010074999999999999 0.00248 0.0 0.010074999999999999 0.00248 0.0 -0.010074999999999999 0.00033 0.0 0.010074999999999999 0.00033" />
+    <mesh name="backwall" vertex="0.0 -0.010074999999999999 0.002952 0.0 0.010074999999999999 0.002952 9.1e-05 -0.010074999999999999 0.00309 9.1e-05 0.010074999999999999 0.00309 9.1e-05 -0.010074999999999999 0.004164 9.1e-05 0.010074999999999999 0.004164 0.0034900000000000005 -0.010074999999999999 0.004164 0.0034900000000000005 0.010074999999999999 0.004164 0.0034900000000000005 -0.010074999999999999 0.002952 0.0034900000000000005 0.010074999999999999 0.002952" />
+    <mesh name="endcap0" vertex="-0.00302 -0.01022 0.00031 -0.00302 -0.01022 0.004164 -0.002758 -0.010074999999999999 0.00031 -0.002758 -0.010074999999999999 0.004164 0.0034900000000000005 -0.010074999999999999 0.00031 0.0034900000000000005 -0.010074999999999999 0.004164 0.0034900000000000005 -0.01095 0.00031 0.0034900000000000005 -0.01095 0.004164 -0.00302 -0.01095 0.00031 -0.00302 -0.01095 0.004164" />
+    <mesh name="endcap1" vertex="-0.00302 0.01022 0.00031 -0.00302 0.01022 0.004164 -0.002758 0.010074999999999999 0.00031 -0.002758 0.010074999999999999 0.004164 0.0034900000000000005 0.010074999999999999 0.00031 0.0034900000000000005 0.010074999999999999 0.004164 0.0034900000000000005 0.01095 0.00031 0.0034900000000000005 0.01095 0.004164 -0.00302 0.01095 0.00031 -0.00302 0.01095 0.004164" />
+    <mesh name="locator" vertex="-0.003 -0.006588 0.002 -0.003 -0.006588 0.004155000000000001 -0.00281 -0.006675 0.002 -0.00281 -0.006675 0.004155000000000001 0.0 -0.006675 0.002 0.0 -0.006675 0.004155000000000001 0.0 -0.005575 0.002 0.0 -0.005575 0.004155000000000001 -0.00281 -0.005575 0.002 -0.00281 -0.005575 0.004155000000000001 -0.003 -0.005662 0.002 -0.003 -0.005662 0.004155000000000001" />
+    <mesh name="canopy" vertex="-0.00199 -0.010074999999999999 0.004164 -0.00199 0.010074999999999999 0.004164 -0.00199 -0.010074999999999999 0.003718 -0.00199 0.010074999999999999 0.003718 -0.001442 -0.010074999999999999 0.0034 -0.001442 0.010074999999999999 0.0034 9.1e-05 -0.010074999999999999 0.0034 9.1e-05 0.010074999999999999 0.0034 9.1e-05 -0.010074999999999999 0.004164 9.1e-05 0.010074999999999999 0.004164" />
+  </asset>
+  <worldbody>
+    <body name="fixture">
+      <geom name="host" type="box" contype="2" conaffinity="7792" condim="3" friction="0.32 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.034999999999999996 0.0 -0.0008" size="0.053 0.019 0.0008" />
+      <geom name="bed0" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="bed0" />
+      <geom name="bed1" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="bed1" />
+      <geom name="bed2" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="bed2" />
+      <geom name="bed3" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="bed3" />
+      <geom name="bed4" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="bed4" />
+      <geom name="stopbase" type="box" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.0017450000000000002 0.0 0.001641" size="0.0017450000000000002 0.010074999999999999 0.001311" />
+      <geom name="backwall" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="backwall" />
+      <geom name="endcap0" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="endcap0" />
+      <geom name="wing0" type="box" contype="1" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.003635 -0.0105025 0.001395" size="0.0006150000000000001 0.0004275000000000008 0.001085" />
+      <geom name="gull0" type="box" contype="1" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.002465 -0.010425 0.000165" size="0.0009650000000000001 0.0005249999999999994 0.000165" />
+      <geom name="endcap1" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="endcap1" />
+      <geom name="wing1" type="box" contype="1" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.003635 0.0105025 0.001395" size="0.0006150000000000001 0.0004275000000000008 0.001085" />
+      <geom name="gull1" type="box" contype="1" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.002465 0.010425 0.000165" size="0.0009650000000000001 0.0005249999999999994 0.000165" />
+      <geom name="locator" type="mesh" contype="4" conaffinity="7792" condim="3" friction="0.22 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="locator" />
+      <body name="blade01" pos="-0.0009360000000000001 0.00925 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf01" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point01" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade02" pos="-0.001892 0.009000000000000001 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf02" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point02" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade03" pos="-0.0009360000000000001 0.00875 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf03" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point03" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade04" pos="-0.001892 0.0085 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf04" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point04" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade05" pos="-0.0009360000000000001 0.00825 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf05" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point05" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade06" pos="-0.001892 0.008 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf06" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point06" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade07" pos="-0.0009360000000000001 0.00775 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf07" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point07" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade08" pos="-0.001892 0.0075 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf08" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point08" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade09" pos="-0.0009360000000000001 0.00725 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf09" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point09" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade10" pos="-0.001892 0.007 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf10" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point10" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade11" pos="-0.0009360000000000001 0.00675 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf11" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point11" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade12" pos="-0.001892 0.006500000000000001 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf12" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point12" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade13" pos="-0.0009360000000000001 0.00625 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf13" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point13" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade14" pos="-0.001892 0.006 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf14" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point14" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade15" pos="-0.0009360000000000001 0.00575 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf15" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point15" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade16" pos="-0.001892 0.0055 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf16" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point16" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade17" pos="-0.0009360000000000001 0.00525 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf17" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point17" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade18" pos="-0.001892 0.005 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf18" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point18" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade19" pos="-0.0009360000000000001 0.00475 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf19" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point19" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade20" pos="-0.001892 0.0045000000000000005 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf20" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point20" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade21" pos="-0.0009360000000000001 0.00425 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf21" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point21" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade22" pos="-0.001892 0.004 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf22" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point22" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade23" pos="-0.0009360000000000001 0.00375 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf23" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point23" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade24" pos="-0.001892 0.0035 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf24" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point24" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade25" pos="-0.0009360000000000001 0.0032500000000000003 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf25" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point25" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade26" pos="-0.001892 0.003 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf26" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point26" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade27" pos="-0.0009360000000000001 0.00275 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf27" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point27" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade28" pos="-0.001892 0.0025 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf28" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point28" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade29" pos="-0.0009360000000000001 0.0022500000000000003 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf29" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point29" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade30" pos="-0.001892 0.002 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf30" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point30" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade31" pos="-0.0009360000000000001 0.00175 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf31" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point31" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade32" pos="-0.001892 0.0015 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf32" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point32" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade33" pos="-0.0009360000000000001 0.00125 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf33" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point33" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade34" pos="-0.001892 0.001 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf34" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point34" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade35" pos="-0.0009360000000000001 0.00075 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf35" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point35" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade36" pos="-0.001892 0.0005 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf36" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point36" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade37" pos="-0.0009360000000000001 0.00025 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf37" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point37" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade38" pos="-0.001892 0.0 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf38" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point38" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade39" pos="-0.0009360000000000001 -0.00025 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf39" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point39" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade40" pos="-0.001892 -0.0005 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf40" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point40" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade41" pos="-0.0009360000000000001 -0.00075 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf41" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point41" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade42" pos="-0.001892 -0.001 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf42" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point42" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade43" pos="-0.0009360000000000001 -0.00125 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf43" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point43" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade44" pos="-0.001892 -0.0015 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf44" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point44" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade45" pos="-0.0009360000000000001 -0.00175 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf45" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point45" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade46" pos="-0.001892 -0.002 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf46" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point46" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade47" pos="-0.0009360000000000001 -0.0022500000000000003 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf47" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point47" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade48" pos="-0.001892 -0.0025 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf48" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point48" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade49" pos="-0.0009360000000000001 -0.00275 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf49" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point49" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade50" pos="-0.001892 -0.003 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf50" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point50" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade51" pos="-0.0009360000000000001 -0.0032500000000000003 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf51" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point51" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade52" pos="-0.001892 -0.0035 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf52" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point52" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade53" pos="-0.0009360000000000001 -0.00375 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf53" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point53" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade54" pos="-0.001892 -0.004 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf54" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point54" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade55" pos="-0.0009360000000000001 -0.00425 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf55" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point55" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade56" pos="-0.001892 -0.0045000000000000005 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf56" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point56" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade57" pos="-0.0009360000000000001 -0.00475 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf57" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point57" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade58" pos="-0.001892 -0.005 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf58" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point58" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade67" pos="-0.0009360000000000001 -0.00725 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf67" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point67" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade68" pos="-0.001892 -0.0075 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf68" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point68" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade69" pos="-0.0009360000000000001 -0.00775 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf69" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point69" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade70" pos="-0.001892 -0.008 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf70" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point70" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade71" pos="-0.0009360000000000001 -0.00825 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf71" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point71" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade72" pos="-0.001892 -0.0085 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf72" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point72" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade73" pos="-0.0009360000000000001 -0.00875 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf73" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point73" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade74" pos="-0.001892 -0.009000000000000001 0.0025900000000000003" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf74" type="slide" axis="0 0 -1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point74" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <body name="blade75" pos="-0.0009360000000000001 -0.00925 0.0033699999999999997" euler="0 0 0">
+        <inertial mass="7.8e-06" pos="0.0 0.0 0.0" diaginertia="1.5665000000000002e-13 2.2945000000000005e-13 1.6756999999999999e-13" />
+        <joint name="leaf75" type="slide" axis="0 0 1" range="-8.999999999999999e-05 0.00049" stiffness="940.0" damping="0.1335782736825117" solreflimit="0.00022 1.0" />
+        <geom name="point75" type="capsule" contype="8" conaffinity="7792" condim="3" friction="0.17 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -4e-05 0.0 0.0 4e-05 0.0" size="0.000151" />
+      </body>
+      <geom name="canopy" type="mesh" contype="1" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" mesh="canopy" />
+      <geom name="boss" type="cylinder" contype="256" conaffinity="7792" condim="3" friction="0.34 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.08005500000000002 0.0 0.0012845" size="0.00266 0.0012635" />
+      <geom name="axle" type="cylinder" contype="256" conaffinity="7792" condim="3" friction="0.26 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.08005500000000002 0.0 0.0034140000000000004" size="0.00133 0.0008660000000000001" />
+      <body name="retainer" pos="-0.08005500000000002 0.0 0.0" euler="0.0 0.0 2.0245819323134224">
+        <inertial mass="0.000315" pos="0.0012 0.0 0.00431" diaginertia="3.430166250000001e-10 1.1551312500000001e-09 1.1350106250000002e-09" />
+        <joint name="turn" type="hinge" axis="0 0 -1" range="0.0 1.9198621771937625" frictionloss="0.00012" damping="8.3e-05" armature="1.6e-08" solreflimit="0.000268 1.0" solreffriction="0.00032 1.0" />
+        <geom name="hub" type="cylinder" contype="128" conaffinity="7792" condim="3" friction="0.22 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.0 0.0 0.004313" size="0.00147 0.0007369999999999999" />
+        <geom name="lever" type="box" contype="128" conaffinity="7792" condim="3" friction="0.23 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.00255 0.0 0.0044975" size="0.0019300000000000003 0.000696 0.0005174999999999997" />
+        <geom name="post" type="cylinder" contype="128" conaffinity="7792" condim="3" friction="0.32 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.0038 0.0 0.005839499999999999" size="0.000764 0.0008275000000000001" />
+        <body name="shoe" pos="0.002326 0.0 0.0036889999999999996" euler="0 0 0">
+          <inertial mass="4.7e-05" pos="0.0 0.0 7.3e-05" diaginertia="7.088308916666665e-12 4.800583916666664e-12 6.3485249999999985e-12" />
+          <joint name="leaf_cam" type="slide" axis="0.0 0.0 1.0" range="-4.4999999999999996e-05 0.00026000000000000003" stiffness="1800.0" damping="0.4246567555096704" solreflimit="0.000235 1.0" />
+          <geom name="shoe_contact" type="capsule" contype="128" conaffinity="7792" condim="3" friction="0.18 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" fromto="0.0 -0.00016 0.0 0.0 0.00016 0.0" size="0.000413" />
+        </body>
+      </body>
+      <geom name="nest00" type="box" contype="2" conaffinity="7792" condim="3" friction="0.45 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.0058947951555476195 0.043825361136689764 0.0015439999999999998" size="0.0034000000000000002 0.0006550000000000028 0.0031439999999999997" />
+      <geom name="rail00" type="box" contype="2" conaffinity="7792" condim="3" friction="0.4 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.0058947951555476195 0.04182036113668976 0.0017890000000000002" size="0.0031999999999999997 0.0007700000000000033 0.003389" />
+      <geom name="nest01" type="box" contype="2" conaffinity="7792" condim="3" friction="0.45 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.0058947951555476195 0.06417536113668976 0.0015439999999999998" size="0.0034000000000000002 0.0006550000000000028 0.0031439999999999997" />
+      <geom name="rail01" type="box" contype="2" conaffinity="7792" condim="3" friction="0.4 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.0058947951555476195 0.06618036113668976 0.0017890000000000002" size="0.0031999999999999997 0.0007700000000000068 0.003389" />
+      <geom name="nest10" type="box" contype="2" conaffinity="7792" condim="3" friction="0.45 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.06429479515554765 0.043825361136689764 0.0015439999999999998" size="0.003400000000000007 0.0006550000000000028 0.0031439999999999997" />
+      <geom name="rail10" type="box" contype="2" conaffinity="7792" condim="3" friction="0.4 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.06429479515554763 0.04182036113668976 0.0017890000000000002" size="0.003200000000000005 0.0007700000000000033 0.003389" />
+      <geom name="nest11" type="box" contype="2" conaffinity="7792" condim="3" friction="0.45 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.06429479515554765 0.06417536113668976 0.0015439999999999998" size="0.003400000000000007 0.0006550000000000028 0.0031439999999999997" />
+      <geom name="rail11" type="box" contype="2" conaffinity="7792" condim="3" friction="0.4 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.06429479515554763 0.06618036113668976 0.0017890000000000002" size="0.003200000000000005 0.0007700000000000068 0.003389" />
+      <geom name="rear_fence" type="box" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.07922479515554762 0.05400036113668976 0.0017490000000000001" size="0.0011699999999999974 0.009000000000000001 0.003349" />
+      <geom name="cassette" type="box" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.03789479515554762 0.05400036113668977 -0.0033" size="0.044500000000000005 0.014000000000000002 0.0017000000000000001" />
+      <geom name="bedplate" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.03900000000000001 0.02 -0.038500000000000006" size="0.063 0.045 0.0045000000000000005" />
+      <geom name="spacer00" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.082 -0.0143 -0.0178" size="0.0029300000000000003 0.0162" />
+      <geom name="bolt00" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.082 -0.0143 0.00075" size="0.00232 0.00075" />
+      <geom name="spacer01" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.082 0.0143 -0.0178" size="0.0029300000000000003 0.0162" />
+      <geom name="bolt01" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.082 0.0143 0.00075" size="0.00232 0.00075" />
+      <geom name="spacer10" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.0135 -0.0143 -0.0178" size="0.0029300000000000003 0.0162" />
+      <geom name="bolt10" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.0135 -0.0143 0.00075" size="0.00232 0.00075" />
+      <geom name="spacer11" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.0135 0.0143 -0.0178" size="0.0029300000000000003 0.0162" />
+      <geom name="bolt11" type="cylinder" contype="2" conaffinity="7792" condim="3" friction="0.25 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.0135 0.0143 0.00075" size="0.00232 0.00075" />
+      <geom name="cradle_mount" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.038894795155547626 0.05400036113668977 -0.0195" size="0.035500000000000004 0.011 0.0145" />
+      <geom name="external" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.013975000000000001 0.0 0.001605" size="0.005125000000000001 0.00455 0.001605" />
+      <geom name="qfn" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.03358 -0.015035 0.000465" size="0.002420000000000002 0.0024349999999999997 0.000465" />
+      <geom name="link0" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.05038 0.015300000000000001 0.0012749999999999999" size="0.007620000000000002 0.0012700000000000012 0.0012749999999999999" />
+      <geom name="link1" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="-0.05038 0.01784 0.0012749999999999999" size="0.007620000000000002 0.0012699999999999986 0.0012749999999999999" />
+      <geom name="pwm0" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.006699999999999999 -0.008625 0.00047" size="0.0016000000000000003 0.0007750000000000005 0.00047" />
+      <geom name="pwm1" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.006699999999999999 -0.005445 0.00047" size="0.0016000000000000003 0.0007750000000000005 0.00047" />
+      <geom name="pwm2" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.006699999999999999 -0.0022649999999999997 0.00047" size="0.0016000000000000003 0.0007750000000000004 0.00047" />
+      <geom name="pwm3" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.006699999999999999 0.000915000000000001 0.00047" size="0.0016000000000000003 0.0007750000000000004 0.00047" />
+      <geom name="pwm4" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.006699999999999999 0.0040950000000000005 0.00047" size="0.0016000000000000003 0.0007750000000000003 0.00047" />
+      <geom name="pwm5" type="box" contype="2" conaffinity="7792" condim="3" friction="0.35 2e-05 1e-06" mass="0" solref="9.8e-05 1.0" solimp=".963 .9993 .000023 .5 2" pos="0.006699999999999999 0.007275000000000001 0.00047" size="0.0016000000000000003 0.0007750000000000005 0.00047" />
+    </body>
+  </worldbody>
+</mujoco>

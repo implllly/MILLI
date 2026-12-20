@@ -1,0 +1,7 @@
+{
+  "id": "rj45_socket",
+  "category": "electronics",
+  "family": "rj45",
+  "source_name": "socket",
+  "task_solimp": "0.959 0.9985 3.4e-05 0.5 2"
+}

@@ -1,0 +1,66 @@
+<mujoco model="ffc_ribbon">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="9.999999999999999e-06" integrator="implicitfast" cone="elliptic" impratio="6" iterations="70" tolerance="1e-11" ccd_iterations="75" ccd_tolerance="1e-11" gravity="0 0 -9.81" solver="Newton" />
+  <worldbody>
+    <body name="ribbon">
+      <freejoint name="freeFFC" />
+      <inertial mass="4.52e-05" pos="-0.005488 0.0 0.0" diaginertia="1.594694608333334e-10 4.728184608333334e-10 6.316323333333333e-10" />
+      <geom name="tab" type="box" contype="8" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0056 0.0 1.7500000000000005e-05" size="0.0056 0.0032500000000000003 0.00013000000000000002" />
+      <geom name="insulation" type="box" contype="8" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.007425 0.0 -0.00013000000000000002" size="0.0037749999999999997 0.0032500000000000003 1.7500000000000005e-05" />
+      <geom name="land00" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 -0.00275 -0.00013000000000000002" size="0.001825 0.00014999999999999974 1.7500000000000005e-05" />
+      <geom name="land01" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 -0.0022500000000000003 -0.00013000000000000002" size="0.001825 0.00014999999999999974 1.7500000000000005e-05" />
+      <geom name="land02" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 -0.00175 -0.00013000000000000002" size="0.001825 0.00014999999999999996 1.7500000000000005e-05" />
+      <geom name="land03" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 -0.00125 -0.00013000000000000002" size="0.001825 0.00014999999999999996 1.7500000000000005e-05" />
+      <geom name="land04" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 -0.00075 -0.00013000000000000002" size="0.001825 0.00015000000000000007 1.7500000000000005e-05" />
+      <geom name="land05" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 -0.00025 -0.00013000000000000002" size="0.001825 0.00015000000000000001 1.7500000000000005e-05" />
+      <geom name="land06" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 0.00025 -0.00013000000000000002" size="0.001825 0.00015000000000000001 1.7500000000000005e-05" />
+      <geom name="land07" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 0.00075 -0.00013000000000000002" size="0.001825 0.00015000000000000007 1.7500000000000005e-05" />
+      <geom name="land08" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 0.00125 -0.00013000000000000002" size="0.001825 0.00014999999999999996 1.7500000000000005e-05" />
+      <geom name="land09" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 0.00175 -0.00013000000000000002" size="0.001825 0.00014999999999999996 1.7500000000000005e-05" />
+      <geom name="land10" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 0.0022500000000000003 -0.00013000000000000002" size="0.001825 0.00014999999999999974 1.7500000000000005e-05" />
+      <geom name="land11" type="box" contype="16" conaffinity="487" condim="3" friction="0.29 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.001825 0.00275 -0.00013000000000000002" size="0.001825 0.00014999999999999974 1.7500000000000005e-05" />
+      <body name="pet00" pos="-0.0112 0.0 -8.2e-05" euler="0 0 0">
+        <inertial mass="1.33e-05" pos="-0.0027 0.0 0.0" diaginertia="4.685038604166667e-11 3.234230270833333e-11 7.914608333333334e-11" />
+        <joint type="hinge" name="bend0" axis="0 1 0" range="-0.91 0.91" stiffness="0.0007407407407407407" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+        <joint type="hinge" name="twist0" axis="1 0 0" range="-0.91 0.91" stiffness="0.0002592592592592592" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+        <geom name="flex00" type="box" contype="64" conaffinity="495" condim="3" friction="0.305 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0027 0.0 0.0" size="0.002678 0.0032500000000000003 7.25e-05" />
+        <body name="pet01" pos="-0.0054 0.0 0.0" euler="0 0 0">
+          <inertial mass="1.33e-05" pos="-0.0027 0.0 0.0" diaginertia="4.685038604166667e-11 3.234230270833333e-11 7.914608333333334e-11" />
+          <joint type="hinge" name="bend1" axis="0 1 0" range="-0.91 0.91" stiffness="0.0007407407407407407" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+          <joint type="hinge" name="twist1" axis="1 0 0" range="-0.91 0.91" stiffness="0.0002592592592592592" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+          <geom name="flex01" type="box" contype="64" conaffinity="495" condim="3" friction="0.305 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0027 0.0 0.0" size="0.002678 0.0032500000000000003 7.25e-05" />
+          <body name="pet02" pos="-0.0054 0.0 0.0" euler="0 0 0">
+            <inertial mass="1.33e-05" pos="-0.0027 0.0 0.0" diaginertia="4.685038604166667e-11 3.234230270833333e-11 7.914608333333334e-11" />
+            <joint type="hinge" name="bend2" axis="0 1 0" range="-0.91 0.91" stiffness="0.0007407407407407407" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+            <joint type="hinge" name="twist2" axis="1 0 0" range="-0.91 0.91" stiffness="0.0002592592592592592" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+            <geom name="flex02" type="box" contype="64" conaffinity="495" condim="3" friction="0.305 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0027 0.0 0.0" size="0.002678 0.0032500000000000003 7.25e-05" />
+            <body name="pet03" pos="-0.0054 0.0 0.0" euler="0 0 0">
+              <inertial mass="1.33e-05" pos="-0.0027 0.0 0.0" diaginertia="4.685038604166667e-11 3.234230270833333e-11 7.914608333333334e-11" />
+              <joint type="hinge" name="bend3" axis="0 1 0" range="-0.91 0.91" stiffness="0.0007407407407407407" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+              <joint type="hinge" name="twist3" axis="1 0 0" range="-0.91 0.91" stiffness="0.0002592592592592592" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+              <geom name="flex03" type="box" contype="64" conaffinity="495" condim="3" friction="0.305 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0027 0.0 0.0" size="0.002678 0.0032500000000000003 7.25e-05" />
+              <body name="pet04" pos="-0.0054 0.0 0.0" euler="0 0 0">
+                <inertial mass="1.33e-05" pos="-0.0027 0.0 0.0" diaginertia="4.685038604166667e-11 3.234230270833333e-11 7.914608333333334e-11" />
+                <joint type="hinge" name="bend4" axis="0 1 0" range="-0.91 0.91" stiffness="0.0007407407407407407" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+                <joint type="hinge" name="twist4" axis="1 0 0" range="-0.91 0.91" stiffness="0.0002592592592592592" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+                <geom name="flex04" type="box" contype="64" conaffinity="495" condim="3" friction="0.305 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0027 0.0 0.0" size="0.002678 0.0032500000000000003 7.25e-05" />
+                <body name="pet05" pos="-0.0054 0.0 0.0" euler="0 0 0">
+                  <inertial mass="1.33e-05" pos="-0.0027 0.0 0.0" diaginertia="4.685038604166667e-11 3.234230270833333e-11 7.914608333333334e-11" />
+                  <joint type="hinge" name="bend5" axis="0 1 0" range="-0.91 0.91" stiffness="0.0007407407407407407" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+                  <joint type="hinge" name="twist5" axis="1 0 0" range="-0.91 0.91" stiffness="0.0002592592592592592" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+                  <geom name="flex05" type="box" contype="64" conaffinity="495" condim="3" friction="0.305 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0027 0.0 0.0" size="0.002678 0.0032500000000000003 7.25e-05" />
+                  <body name="pet06" pos="-0.0054 0.0 0.0" euler="0 0 0">
+                    <inertial mass="1.33e-05" pos="-0.0027 0.0 0.0" diaginertia="4.685038604166667e-11 3.234230270833333e-11 7.914608333333334e-11" />
+                    <joint type="hinge" name="bend6" axis="0 1 0" range="-0.91 0.91" stiffness="0.0007407407407407407" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+                    <joint type="hinge" name="twist6" axis="1 0 0" range="-0.91 0.91" stiffness="0.0002592592592592592" armature="1.05e-10" damping="2.75e-07" solreflimit="0.0006 1.0" />
+                    <geom name="flex06" type="box" contype="64" conaffinity="495" condim="3" friction="0.305 2e-05 1e-06" mass="0" solref="5.9999999999999995e-05 1.0" solimp=".968 .9998 .000016 .5 2" pos="-0.0027 0.0 0.0" size="0.002678 0.0032500000000000003 7.25e-05" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

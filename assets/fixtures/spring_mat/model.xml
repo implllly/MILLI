@@ -1,0 +1,9 @@
+<mujoco model="spring_mat">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="1.9999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="10" iterations="62" tolerance="2e-11" ccd_iterations="75" ccd_tolerance="1.2e-11" gravity="0 0 -9.81" solver="Newton" jacobian="dense" />
+  <worldbody>
+    <body name="mat">
+      <geom name="mat" type="box" contype="32" conaffinity="32640" condim="3" friction="0.51 2e-05 1e-06" mass="0" solref="0.00014099999999999998 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" size="0.3065 0.426 0.001" />
+    </body>
+  </worldbody>
+</mujoco>

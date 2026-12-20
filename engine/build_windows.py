@@ -112,7 +112,9 @@ def compile_all(tmp):
             '/Brepro', f'/out:{i}.dll', *('/export:' + s for s in symbols))
     for i, (_, dst, _, _) in enumerate(specs, 1):
         dst.parent.mkdir(parents=True, exist_ok=True)
-        (tmp / f'{i}.dll').replace(dst)
+        built = tmp / f'{i}.dll'
+        if not dst.exists() or sha(dst) != sha(built):
+            built.replace(dst)
 
 
 def main():
@@ -122,6 +124,7 @@ def main():
     if sys.platform != 'win32' or ctypes.sizeof(ctypes.c_void_p) != 8:
         raise SystemExit('Run this build in native Windows x64 Python.')
     os.chdir(HERE)
+    sys.path.insert(0, str(HERE.parent))
     if mj.__version__ != '3.16.0':
         raise SystemExit('Use the pinned MuJoCo build. Run install.cmd.')
     meta = dict(abi='win_amd64', mujoco=mj.__version__,

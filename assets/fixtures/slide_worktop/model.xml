@@ -1,0 +1,11 @@
+<mujoco model="slide_worktop">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="4.9999999999999996e-05" integrator="implicitfast" cone="elliptic" impratio="12.0" iterations="42" tolerance="1e-11" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0.0 0.0 -9.81" solver="Newton" jacobian="sparse">
+    <flag multiccd="disable" />
+  </option>
+  <worldbody>
+    <body name="worktop">
+      <geom name="worktop" type="box" contype="4" conaffinity="32257" priority="1" condim="3" friction="0.27 0.00012 5e-06" solref="0.000225 1.0" solimp="0.81 0.977 3.3e-05 0.5 2" size="0.49 0.6 0.01" />
+    </body>
+  </worldbody>
+</mujoco>

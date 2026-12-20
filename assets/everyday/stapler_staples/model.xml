@@ -1,0 +1,13 @@
+<mujoco model="stapler_staples">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="staples">
+      <freejoint name="staples/free" />
+      <inertial mass="0.00272" pos="0 0 0.00447" diaginertia="2.72e-07 8.7445008e-08 3.2912e-07" />
+      <geom name="rack/crown" type="box" size="0.00641 0.0168 0.00028" pos="0 0 0.00614" quat="1 0 0 0" contype="2" conaffinity="61" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.21 0.00035 2e-05" />
+      <geom name="rack/leg-1" type="box" size="0.00028 0.0168 0.00295" pos="-0.00613 0 0.00295" quat="1 0 0 0" contype="2" conaffinity="61" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.21 0.00035 2e-05" />
+      <geom name="rack/leg1" type="box" size="0.00028 0.0168 0.00295" pos="0.00613 0 0.00295" quat="1 0 0 0" contype="2" conaffinity="61" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.21 0.00035 2e-05" />
+    </body>
+  </worldbody>
+</mujoco>

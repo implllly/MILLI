@@ -1,0 +1,13 @@
+<mujoco model="earbuds_dock">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="dock">
+      <geom name="stand/mat" type="box" size="0.0195 0.037 0.0015" pos="0 0 0.0015" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      <geom name="stand/side-1" type="box" size="0.0027 0.0235 0.0055" pos="-0.01365 0 0.007" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      <geom name="stand/end-1" type="box" size="0.0065 0.00159 0.0055" pos="0 -0.03152 0.007" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      <geom name="stand/side1" type="box" size="0.0027 0.0235 0.0055" pos="0.01365 0 0.007" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+      <geom name="stand/end1" type="box" size="0.0065 0.00159 0.0055" pos="0 0.03152 0.007" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+    </body>
+  </worldbody>
+</mujoco>

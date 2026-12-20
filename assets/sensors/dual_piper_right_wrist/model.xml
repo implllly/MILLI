@@ -1,0 +1,44 @@
+<mujoco model="dual_piper_right_wrist">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" cone="elliptic" impratio="12" timestep="0.0005" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="piper">
+      <joint frictionloss="0.3" armature="0.005" />
+      <position inheritrange="1" forcerange="-100 100" />
+      <default class="finger">
+        <joint frictionloss="0" type="slide" />
+        <position forcerange="-10 10" />
+      </default>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="gray_mat" rgba="0.59 0.59 0.59 1" />
+    <material name="light_gray_mat" rgba="0.98 0.98 0.98 1" />
+    <material name="light_medium_gray_mat" rgba="0.85 0.85 0.85 1" />
+    <material name="dark_gray_mat" rgba="0.086 0.086 0.086 1" />
+    <material name="darker_gray_mat" rgba="0.14 0.14 0.14 1" />
+    <material name="white_mat" rgba="1 1 1 1" />
+    <material name="red_mat" rgba="0.82 0.15 0.15 1" />
+    <material name="black_mat" rgba="0 0 0 1" />
+    <material name="light_blue" rgba="0.79 0.82 0.93 1" />
+    <mesh name="housing0" file="housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="housing1" file="housing1.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="bracket0" file="bracket0.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="R/link6">
+      <camera name="right_wrist" pos="-0.055000117542192264 0.031999797973503434 0.03799999999999999" quat="0.16089617789831406 0.6885595519199961 -0.6885570227041812 -0.16089558689473774" resolution="320 240" fovy="67" mode="fixed" />
+      <geom name="right_housing0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing0" mass="0" rgba=".21 .26 .31 1" pos="-0.0543352846769226 0.000499800415358409 0.0393446750901665" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+      <geom name="right_housing1_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="housing1" mass="0" rgba=".21 .26 .31 1" pos="-0.0543352846769226 0.000499800415358409 0.0393446750901665" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+      <geom name="right_bracket0_visual" type="mesh" group="2" contype="0" conaffinity="0" mesh="bracket0" mass="0" rgba=".16 .17 .20 1" pos="0 0 0.00299999999999999" quat="0.707105482511236 0 0 0.707108079859474" />
+      <geom name="right_housing_collision" type="box" size="0.044957123696804 0.0125273447483778 0.0124999796971679" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="-0.0587378347078544 0.000456839097328206 0.0276164220966206" quat="0.581257298142784 0.402668337417164 -0.402666858336488 -0.581255163069431" />
+      <geom name="right_bracket_collision" type="mesh" mesh="bracket0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" pos="0 0 0.00299999999999999" quat="0.707105482511236 0 0 0.707108079859474" />
+    </body>
+  </worldbody>
+</mujoco>

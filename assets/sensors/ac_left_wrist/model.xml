@@ -1,0 +1,35 @@
+<mujoco model="ac_left_wrist">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="auto" meshdir="meshes" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="left_housing0" file="left_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="left_bracket0" file="left_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="left_saddle0" file="left_saddle0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="left_window0" file="left_window0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="left_lens00" file="left_lens00.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="left_lens10" file="left_lens10.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="left_link6">
+      <camera name="left_wrist" pos="0.06309350998206836 0.010070994515278582 0.06843573943899416" xyaxes="0.0016856707679293356 -0.9999369639947557 -0.011100745516062405 0.4830323050926108 -0.008905666052216285 0.8755572404755073" fovy="62.74349392300312" />
+      <geom type="mesh" mesh="left_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.52 0.54 0.56 1" name="left_housing0_visual" />
+      <geom name="left_housing_collision" type="box" size="0.0211 0.021 0.0117" pos="0.0565416742061507 0.00102027743976987 0.0719582340641853" quat="-0.607405723005734 -0.363181942067397 0.355816602526882 0.61037014178469" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="left_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.19 0.22 0.25 1" name="left_bracket0_visual" />
+      <geom name="left_bracket_collision" type="box" size="0.021 0.02356 0.0025" pos="0.0423933766241157 0.000954794091096036 0.0757084190544528" quat="-0.607405723005734 -0.363181942067397 0.355816602526882 0.61037014178469" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_bracket1_collision" type="box" size="0.00301 0.01446 0.02101" pos="0.0314863144392992 0.00132422738382045 0.0407742139190194" quat="0.00633383235362329 -0.00744924015384964 0.703131663391074 0.710992443930136" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_bracket2_collision" type="box" size="0.00626 0.005 0.021" pos="0.0350269519799179 0.00149541738720139 0.0258913519701634" quat="0.00633383235362329 -0.00744924015384964 0.703131663391074 0.710992443930136" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_bracket3_collision" type="box" size="0.00626 0.00525 0.00476" pos="0.0351108216266984 -0.0222280396484033 0.0233782757353134" quat="0.00633383235362329 -0.00744924015384964 0.703131663391074 0.710992443930136" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_bracket4_collision" type="box" size="0.00251 0.00776 0.00476" pos="0.0311082699985941 -0.022378257730092 0.0363018787542974" quat="0.00633383235362329 -0.00744924015384964 0.703131663391074 0.710992443930136" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_bracket5_collision" type="box" size="0.00626 0.00525 0.00476" pos="0.0350307522652217 0.0252689661413476 0.0239055611473264" quat="0.00633383235362329 -0.00744924015384964 0.703131663391074 0.710992443930136" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_bracket6_collision" type="box" size="0.00251 0.00776 0.00476" pos="0.0310282006371174 0.0251187480596589 0.0368291641663104" quat="0.00633383235362329 -0.00744924015384964 0.703131663391074 0.710992443930136" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="left_saddle0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.26 0.29 0.32 1" name="left_saddle0_visual" />
+      <geom name="left_saddle_collision" type="box" size="0.0049 0.0035 0.00366094425366189" pos="0.035013314434927 -0.0105 0.0217270330874799" quat="1 0 0 0" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_saddle1_collision" type="box" size="0.0049 0.0035 0.0024541641258317" pos="0.035013314434927 -0.0035 0.0241955502035968" quat="1 0 0 0" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_saddle2_collision" type="box" size="0.0049 0.0035 0.0025009727153257" pos="0.035013314434927 0.0035 0.0242725716917677" quat="1 0 0 0" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="left_saddle3_collision" type="box" size="0.0049 0.0035 0.00407488394118723" pos="0.035013314434927 0.0105 0.022178003471064" quat="1 0 0 0" group="3" mass="0" contype="16" conaffinity="47" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="left_window0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.045 0.058 0.069 1" name="left_window0_visual" />
+      <geom type="mesh" mesh="left_lens00" mass="0" contype="0" conaffinity="0" group="2" rgba="0.11 0.19 0.235 1" name="left_lens00_visual" />
+      <geom type="mesh" mesh="left_lens10" mass="0" contype="0" conaffinity="0" group="2" rgba="0.11 0.19 0.235 1" name="left_lens10_visual" />
+    </body>
+  </worldbody>
+</mujoco>

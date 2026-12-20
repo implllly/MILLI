@@ -1,0 +1,271 @@
+<mujoco model="yumi">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <visual>
+    <map znear=".001" />
+  </visual>
+  <asset>
+    <mesh name="yumi_body" file="yumi_body.stl" inertia="convex" />
+    <mesh name="contact_link_1" file="contact_link_1.stl" inertia="convex" />
+    <mesh name="contact_link_2" file="contact_link_2.stl" inertia="convex" />
+    <mesh name="contact_link_3" file="contact_link_3.stl" inertia="convex" />
+    <mesh name="contact_link_4" file="contact_link_4.stl" inertia="convex" />
+    <mesh name="contact_link_5" file="contact_link_5.stl" inertia="convex" />
+    <mesh name="contact_link_6" file="contact_link_6.stl" inertia="convex" />
+    <mesh name="contact_link_7" file="contact_link_7.stl" inertia="convex" />
+    <mesh name="yumi_base" file="yumi_base.stl" inertia="convex" />
+    <mesh name="contact_base" file="contact_base.stl" inertia="convex" />
+    <mesh name="contact_finger" file="contact_finger.stl" inertia="convex" />
+    <mesh name="yumi_finger" file="yumi_finger.stl" inertia="convex" />
+    <mesh name="yumi_link_1" file="yumi_link_1.stl" inertia="convex" />
+    <mesh name="yumi_link_2" file="yumi_link_2.stl" inertia="convex" />
+    <mesh name="yumi_link_3" file="yumi_link_3.stl" inertia="convex" />
+    <mesh name="yumi_link_4" file="yumi_link_4.stl" inertia="convex" />
+    <mesh name="yumi_link_5" file="yumi_link_5.stl" inertia="convex" />
+    <mesh name="yumi_link_6" file="yumi_link_6.stl" inertia="convex" />
+    <mesh name="yumi_link_7" file="yumi_link_7.stl" inertia="convex" />
+    <mesh name="yumi_overview_housing" file="yumi_overview_housing.stl" inertia="convex" />
+    <mesh name="yumi_overview_bezel" file="yumi_overview_bezel.stl" inertia="convex" />
+    <mesh name="yumi_overview_window" file="yumi_overview_window.stl" inertia="convex" />
+    <mesh name="yumi_overview_lens_rim" file="yumi_overview_lens_rim.stl" inertia="convex" />
+    <mesh name="yumi_overview_lens" file="yumi_overview_lens.stl" inertia="convex" />
+    <mesh name="yumi_overview_lens_iris" file="yumi_overview_lens_iris.stl" inertia="convex" />
+    <mesh name="yumi_overview_lens_reflection" file="yumi_overview_lens_reflection.stl" inertia="convex" />
+    <mesh name="yumi_overview_indicator" file="yumi_overview_indicator.stl" inertia="convex" />
+    <mesh name="yumi_overview_case_back" file="yumi_overview_case_back.stl" inertia="convex" />
+    <mesh name="yumi_overview_case_screws" file="yumi_overview_case_screws.stl" inertia="convex" />
+    <mesh name="yumi_overview_foot" file="yumi_overview_foot.stl" inertia="convex" />
+    <mesh name="yumi_overview_support" file="yumi_overview_support.stl" inertia="convex" />
+    <mesh name="yumi_overview_rail" file="yumi_overview_rail.stl" inertia="convex" />
+    <mesh name="yumi_overview_pivot" file="yumi_overview_pivot.stl" inertia="convex" />
+    <mesh name="yumi_overview_fasteners" file="yumi_overview_fasteners.stl" inertia="convex" />
+    <mesh name="yumi_wrist_housing" file="yumi_wrist_housing.stl" inertia="convex" />
+    <mesh name="yumi_wrist_bezel" file="yumi_wrist_bezel.stl" inertia="convex" />
+    <mesh name="yumi_wrist_window" file="yumi_wrist_window.stl" inertia="convex" />
+    <mesh name="yumi_wrist_lens_rim" file="yumi_wrist_lens_rim.stl" inertia="convex" />
+    <mesh name="yumi_wrist_lens" file="yumi_wrist_lens.stl" inertia="convex" />
+    <mesh name="yumi_wrist_lens_iris" file="yumi_wrist_lens_iris.stl" inertia="convex" />
+    <mesh name="yumi_wrist_lens_reflection" file="yumi_wrist_lens_reflection.stl" inertia="convex" />
+    <mesh name="yumi_wrist_indicator" file="yumi_wrist_indicator.stl" inertia="convex" />
+    <mesh name="yumi_wrist_case_back" file="yumi_wrist_case_back.stl" inertia="convex" />
+    <mesh name="yumi_wrist_case_screws" file="yumi_wrist_case_screws.stl" inertia="convex" />
+    <mesh name="yumi_wrist_mount" file="yumi_wrist_mount.stl" inertia="convex" />
+    <mesh name="yumi_wrist_support" file="yumi_wrist_support.stl" inertia="convex" />
+    <mesh name="yumi_wrist_pivot" file="yumi_wrist_pivot.stl" inertia="convex" />
+    <mesh name="yumi_wrist_fasteners" file="yumi_wrist_fasteners.stl" inertia="convex" />
+  </asset>
+  <worldbody>
+    <body name="yumi_body" pos="-0.064 0 0.1">
+      <geom name="torso_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_body" group="2" rgba="0.87 0.89 0.91 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="torso_base_collision" type="box" pos="-0.177 0 -0.05" quat="1 0 0 0" size="0.177 0.1925 0.05" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="torso_plinth_collision" type="box" pos="-0.174 0 0.047" quat="1 0 0 0" size="0.171 0.185 0.0475" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="torso_spine_collision" type="box" pos="-0.24 0 0.193" quat="1 0 0 0" size="0.109 0.097 0.098" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="torso_chest_collision" type="box" pos="-0.178 0 0.374" quat="1 0 0 0" size="0.163 0.091 0.082" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="torso_skid_l_collision" type="box" pos="0.051 0.148 0.038" quat="1 0 0 0" size="0.075 0.0435 0.0455" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="torso_skid_r_collision" type="box" pos="0.051 -0.148 0.038" quat="1 0 0 0" size="0.075 0.0435 0.0455" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <camera name="head" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" fovy="56" mode="fixed" resolution="640 480" />
+      <geom name="head_housing_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_housing" group="2" rgba="0.63 0.67 0.71 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_bezel_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_bezel" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_window_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_window" group="2" rgba="0.035 0.048 0.064 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_lens_rim_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_lens_rim" group="2" rgba="0.32 0.35 0.39 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_lens_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_lens" group="2" rgba="0.08 0.24 0.34 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_lens_iris_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_lens_iris" group="2" rgba="0.017 0.038 0.075 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_lens_reflection_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_lens_reflection" group="2" rgba="0.51 0.73 0.89 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_indicator_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_indicator" group="2" rgba="0.2 0.85 0.62 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_case_back_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_case_back" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_case_screws_visual" pos="0.092 0 0.637" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" type="mesh" mesh="yumi_overview_case_screws" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_housing_collision" type="box" pos="0.0858011029896523 0 0.648312987043885" quat="-0.685013820998529 -0.175374071746639 0.175374071746639 0.685013820998529" size="0.046 0.0135 0.0129" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="head_foot_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_overview_foot" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_support_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_overview_support" group="2" rgba="0.63 0.67 0.71 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_rail_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_overview_rail" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_pivot_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_overview_pivot" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_fasteners_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_overview_fasteners" group="2" rgba="0.63 0.67 0.71 1" contype="0" conaffinity="0" mass="0" />
+      <geom name="head_foot_collision" type="box" pos="-0.09 0 0.478" quat="1 0 0 0" size="0.03 0.0285 0.01" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="head_support_collision" type="box" pos="-0.09 0 0.572" quat="1 0 0 0" size="0.014 0.014 0.093" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="head_boom_collision" type="box" pos="-0.006 0 0.668" quat="1 0 0 0" size="0.096 0.013 0.0095" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <geom name="head_pivot_collision" type="box" pos="0.076 0 0.661" quat="1 0 0 0" size="0.0145 0.018 0.017" group="3" contype="1" conaffinity="62" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+      <body name="yumi_link_1_l" pos="0.05355 0.0725 0.41492" quat="0.217632359819185 0.408480280106656 0.313436734368763 0.829178768584776" gravcomp="1">
+        <inertial pos="0.0154702732454198 -0.0211077962774761 0.0624551933130503" mass="2.0" fullinertia="0.00484251571658916 0.00486647614240844 0.00366092967292566 0.000308197963384477 -0.000711396581828736 0.00092683991035502" />
+        <joint type="hinge" name="yumi_joint_1_l" range="-2.94087978961 2.94087978961" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+        <geom name="yumi_link_1_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_1" group="2" rgba="0.69 0.74 0.8 1" contype="0" conaffinity="0" mass="0" />
+        <geom name="yumi_link_1_l_collision" type="mesh" mesh="contact_link_1" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+        <body name="yumi_link_2_l" pos="0.03 0 0.1" quat="0.707106781188279 0.707106781184816 0 0" gravcomp="1">
+          <inertial pos="-0.0152968279353225 0.0675790015943183 -0.0160123104860473" mass="2.0" fullinertia="0.0087628232031734 0.00351069679217687 0.00869162190983613 0.00117256065284381 0.000250024710303408 -0.00121817595380249" />
+          <joint type="hinge" name="yumi_joint_2_l" range="-2.50454747661 0.759218224618" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+          <geom name="yumi_link_2_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_2" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+          <geom name="yumi_link_2_l_collision" type="mesh" mesh="contact_link_2" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+          <body name="yumi_link_3_l" pos="-0.03 0.17283 0" quat="0.707106781188279 -0.707106781184816 0 0" gravcomp="1">
+            <inertial pos="-0.0237726853946311 -0.0226896893715149 0.0560353964632768" mass="2.0" fullinertia="0.00345110076957149 0.0037795408457626 0.00325026380283811 -0.000493682275201184 0.000795417558674178 0.000732901624484857" />
+            <joint type="hinge" name="yumi_joint_7_l" range="-2.94087978961 2.94087978961" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+            <geom name="yumi_link_3_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_3" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+            <geom name="yumi_link_3_l_collision" type="mesh" mesh="contact_link_3" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+            <body name="yumi_link_4_l" pos="-0.04188 0 0.07873" quat="0.500000000002448 0.5 -0.5 0.499999999997552" gravcomp="1">
+              <inertial pos="0.0201876782434835 0.0600950782230772 -0.0159785636224562" mass="2.0" fullinertia="0.00762415295571227 0.00319078432061334 0.00775612857960818 -0.00143467325165139 -0.000385263180812035 -0.00113605061555839" />
+              <joint type="hinge" name="yumi_joint_3_l" range="-2.15548162621 1.3962634016" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+              <geom name="yumi_link_4_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_4" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+              <geom name="yumi_link_4_l_collision" type="mesh" mesh="contact_link_4" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+              <body name="yumi_link_5_l" pos="0.0405 0.16461 0" quat="0.707106781188279 -0.707106781184816 0 0" gravcomp="1">
+                <inertial pos="-0.0107246151074093 -0.0235951258474785 0.0541921527328902" mass="2.0" fullinertia="0.0034151363512126 0.00319435984415746 0.00208166529320596 -0.000226401792813491 0.000576843478874773 0.000943004235591546" />
+                <joint type="hinge" name="yumi_joint_4_l" range="-5.06145483078 5.06145483078" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+                <geom name="yumi_link_5_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_5" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+                <geom name="yumi_link_5_l_collision" type="mesh" mesh="contact_link_5" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                <body name="yumi_link_6_l" pos="-0.027 0 0.10039" quat="0.707106781188279 0.707106781184816 0 0" gravcomp="1">
+                  <inertial pos="0.0126135069067511 -0.0110918146083925 -0.0118092677102897" mass="2.0" fullinertia="0.00204779608322086 0.0020520334397743 0.00222786430649654 -1.57307669434655e-05 -0.000122728902069338 0.000101596884448093" />
+                  <joint type="hinge" name="yumi_joint_5_l" range="-1.53588974176 2.40855436775" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+                  <geom name="yumi_link_6_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_6" group="2" rgba="0.69 0.74 0.8 1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="yumi_link_6_l_collision" type="mesh" mesh="contact_link_6" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                  <body name="yumi_link_7_l" pos="0.027 0.029 0" quat="0.707106781188279 -0.707106781184816 0 0" gravcomp="1">
+                    <inertial pos="3.25102166432086e-05 -0.000684659088823901 -0.000406966758174709" mass="2.0" fullinertia="0.000440389688620592 0.00042828865528551 0.000734751201041004 1.53647613816187e-06 -6.05134767086222e-08 1.24803019504985e-05" />
+                    <joint type="hinge" name="yumi_joint_6_l" range="-3.99680398707 3.99680398707" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+                    <geom name="yumi_link_7_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_7" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                    <geom name="yumi_link_7_l_collision" type="mesh" mesh="contact_link_7" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                    <body name="gripper_l_base" pos="0 0 0.007" quat="-1.03411553555107e-13 0 0 1" gravcomp="1">
+                      <inertial pos="7.28193273250398e-06 0.000956965642434524 0.0416155399912669" mass="0.2" fullinertia="0.0001689916168732 0.000196464070449568 0.000130812502057291 -3.22211540354516e-08 8.29393578654869e-09 -3.95465319396476e-08" />
+                      <geom name="gripper_l_base_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_base" group="2" rgba="0.87 0.89 0.91 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="gripper_l_base_collision" type="mesh" mesh="contact_base" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <site name="left_tcp" pos="0 0 0.129" quat="0 0.707106781186547 0.707106781186547 0" size="0.0001" rgba="0 0 0 0" />
+                      <camera name="left_wrist" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" fovy="65" mode="fixed" resolution="640 480" />
+                      <geom name="left_housing_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_housing" group="2" rgba="0.63 0.67 0.71 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_bezel_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_bezel" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_window_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_window" group="2" rgba="0.035 0.048 0.064 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_lens_rim_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens_rim" group="2" rgba="0.32 0.35 0.39 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_lens_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens" group="2" rgba="0.08 0.24 0.34 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_lens_iris_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens_iris" group="2" rgba="0.017 0.038 0.075 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_lens_reflection_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens_reflection" group="2" rgba="0.51 0.73 0.89 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_indicator_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_indicator" group="2" rgba="0.2 0.85 0.62 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_case_back_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_case_back" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_case_screws_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_case_screws" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_housing_collision" type="box" pos="0 -0.0692738480051881 0.0478308628679475" quat="0.311832466179105 0.950137102231387 0 0" size="0.0255 0.0115 0.0089" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <geom name="left_mount_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_mount" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_support_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_support" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_pivot_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_pivot" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_fasteners_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_fasteners" group="2" rgba="0.63 0.67 0.71 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="left_mount_collision" type="box" pos="0 -0.0354 0.025" quat="0 0 0 1" size="0.017 0.0037 0.015" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <geom name="left_support_collision" type="box" pos="0 -0.058 0.025" quat="0 0 0 1" size="0.0155 0.0215 0.0035" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <geom name="left_pivot_collision" type="box" pos="0 -0.0733 0.0364" quat="0 0 0 1" size="0.015 0.0078 0.0111" group="3" contype="16" conaffinity="47" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <body name="gripper_l_finger_r" pos="0 -0.0065 0.0837" quat="1 0 0 0" gravcomp="1">
+                        <inertial pos="-0.00420044643002515 0.00614146844784778 0.0230589630931226" mass="0.01" fullinertia="1.81173206590913e-06 1.67946335139245e-06 2.76895494755897e-07 3.13755063430287e-09 -3.80787972874616e-08 -6.92430400183894e-08" />
+                        <joint type="slide" name="gripper_l_joint" range="0 0.025" axis="-1 0 0" damping="2" armature=".005" frictionloss="0" />
+                        <geom name="gripper_l_finger_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_finger" group="2" rgba="0.07 0.085 0.1 1" contype="0" conaffinity="0" mass="0" />
+                        <geom name="gripper_l_finger_r_collision" type="mesh" mesh="contact_finger" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="6" friction="1.20 .002 .00012" rgba="0 0 0 0" solref=".0014 1" solimp=".96 .999 .00025" mass="0" priority="2" />
+                      </body>
+                      <body name="gripper_l_finger_l" pos="0 0.0065 0.0837" quat="-1.03411553555107e-13 0 0 1" gravcomp="1">
+                        <inertial pos="-0.00420044643002515 0.00614146844784778 0.0230589630931226" mass="0.01" fullinertia="1.81173206590913e-06 1.67946335139245e-06 2.76895494755897e-07 3.13755063430287e-09 -3.80787972874616e-08 -6.92430400183894e-08" />
+                        <joint type="slide" name="gripper_l_joint_m" range="0 0.025" axis="-1 0 0" damping="2" armature=".005" frictionloss="0" />
+                        <geom name="gripper_l_finger_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_finger" group="2" rgba="0.07 0.085 0.1 1" contype="0" conaffinity="0" mass="0" />
+                        <geom name="gripper_l_finger_l_collision" type="mesh" mesh="contact_finger" pos="0 0 0" quat="1 0 0 0" group="3" contype="16" conaffinity="47" condim="6" friction="1.20 .002 .00012" rgba="0 0 0 0" solref=".0014 1" solimp=".96 .999 .00025" mass="0" priority="2" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="yumi_link_1_r" pos="0.05355 -0.0725 0.41492" quat="-0.219254576347175 0.407796360393671 -0.314289828223276 0.828765022835713" gravcomp="1">
+        <inertial pos="0.0154702732454198 -0.0211077962774761 0.0624551933130503" mass="2.0" fullinertia="0.00484251571658916 0.00486647614240844 0.00366092967292566 0.000308197963384477 -0.000711396581828736 0.00092683991035502" />
+        <joint type="hinge" name="yumi_joint_1_r" range="-2.94087978961 2.94087978961" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+        <geom name="yumi_link_1_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_1" group="2" rgba="0.69 0.74 0.8 1" contype="0" conaffinity="0" mass="0" />
+        <geom name="yumi_link_1_r_collision" type="mesh" mesh="contact_link_1" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+        <body name="yumi_link_2_r" pos="0.03 0 0.1" quat="0.707106781188279 0.707106781184816 0 0" gravcomp="1">
+          <inertial pos="-0.0152968279353225 0.0675790015943183 -0.0160123104860473" mass="2.0" fullinertia="0.0087628232031734 0.00351069679217687 0.00869162190983613 0.00117256065284381 0.000250024710303408 -0.00121817595380249" />
+          <joint type="hinge" name="yumi_joint_2_r" range="-2.50454747661 0.759218224618" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+          <geom name="yumi_link_2_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_2" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+          <geom name="yumi_link_2_r_collision" type="mesh" mesh="contact_link_2" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+          <body name="yumi_link_3_r" pos="-0.03 0.17283 0" quat="0.707106781188279 -0.707106781184816 0 0" gravcomp="1">
+            <inertial pos="-0.0237726853946311 -0.0226896893715149 0.0560353964632768" mass="2.0" fullinertia="0.00345110076957149 0.0037795408457626 0.00325026380283811 -0.000493682275201184 0.000795417558674178 0.000732901624484857" />
+            <joint type="hinge" name="yumi_joint_7_r" range="-2.94087978961 2.94087978961" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+            <geom name="yumi_link_3_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_3" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+            <geom name="yumi_link_3_r_collision" type="mesh" mesh="contact_link_3" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+            <body name="yumi_link_4_r" pos="-0.04188 0 0.07873" quat="0.500000000002448 0.5 -0.5 0.499999999997552" gravcomp="1">
+              <inertial pos="0.0201876782434835 0.0600950782230772 -0.0159785636224562" mass="2.0" fullinertia="0.00762415295571227 0.00319078432061334 0.00775612857960818 -0.00143467325165139 -0.000385263180812035 -0.00113605061555839" />
+              <joint type="hinge" name="yumi_joint_3_r" range="-2.15548162621 1.3962634016" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+              <geom name="yumi_link_4_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_4" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+              <geom name="yumi_link_4_r_collision" type="mesh" mesh="contact_link_4" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+              <body name="yumi_link_5_r" pos="0.0405 0.16461 0" quat="0.707106781188279 -0.707106781184816 0 0" gravcomp="1">
+                <inertial pos="-0.0107246151074093 -0.0235951258474785 0.0541921527328902" mass="2.0" fullinertia="0.0034151363512126 0.00319435984415746 0.00208166529320596 -0.000226401792813491 0.000576843478874773 0.000943004235591546" />
+                <joint type="hinge" name="yumi_joint_4_r" range="-5.06145483078 5.06145483078" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+                <geom name="yumi_link_5_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_5" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+                <geom name="yumi_link_5_r_collision" type="mesh" mesh="contact_link_5" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                <body name="yumi_link_6_r" pos="-0.027 0 0.10039" quat="0.707106781188279 0.707106781184816 0 0" gravcomp="1">
+                  <inertial pos="0.0126135069067511 -0.0110918146083925 -0.0118092677102897" mass="2.0" fullinertia="0.00204779608322086 0.0020520334397743 0.00222786430649654 -1.57307669434655e-05 -0.000122728902069338 0.000101596884448093" />
+                  <joint type="hinge" name="yumi_joint_5_r" range="-1.53588974176 2.40855436775" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+                  <geom name="yumi_link_6_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_6" group="2" rgba="0.69 0.74 0.8 1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="yumi_link_6_r_collision" type="mesh" mesh="contact_link_6" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                  <body name="yumi_link_7_r" pos="0.027 0.029 0" quat="0.707106781188279 -0.707106781184816 0 0" gravcomp="1">
+                    <inertial pos="3.25102166432086e-05 -0.000684659088823901 -0.000406966758174709" mass="2.0" fullinertia="0.000440389688620592 0.00042828865528551 0.000734751201041004 1.53647613816187e-06 -6.05134767086222e-08 1.24803019504985e-05" />
+                    <joint type="hinge" name="yumi_joint_6_r" range="-3.99680398707 3.99680398707" axis="0 0 1" armature="0.012" frictionloss="0" damping=".4" />
+                    <geom name="yumi_link_7_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_link_7" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                    <geom name="yumi_link_7_r_collision" type="mesh" mesh="contact_link_7" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                    <body name="gripper_r_base" pos="0 0 0.007" quat="-1.03411553555107e-13 0 0 1" gravcomp="1">
+                      <inertial pos="7.28193273250398e-06 0.000956965642434524 0.0416155399912669" mass="0.2" fullinertia="0.0001689916168732 0.000196464070449568 0.000130812502057291 -3.22211540354516e-08 8.29393578654869e-09 -3.95465319396476e-08" />
+                      <geom name="gripper_r_base_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_base" group="2" rgba="0.87 0.89 0.91 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="gripper_r_base_collision" type="mesh" mesh="contact_base" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <site name="right_tcp" pos="0 0 0.129" quat="0 0.707106781186547 0.707106781186547 0" size="0.0001" rgba="0 0 0 0" />
+                      <camera name="right_wrist" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" fovy="65" mode="fixed" resolution="640 480" />
+                      <geom name="right_housing_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_housing" group="2" rgba="0.63 0.67 0.71 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_bezel_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_bezel" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_window_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_window" group="2" rgba="0.035 0.048 0.064 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_lens_rim_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens_rim" group="2" rgba="0.32 0.35 0.39 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_lens_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens" group="2" rgba="0.08 0.24 0.34 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_lens_iris_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens_iris" group="2" rgba="0.017 0.038 0.075 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_lens_reflection_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_lens_reflection" group="2" rgba="0.51 0.73 0.89 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_indicator_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_indicator" group="2" rgba="0.2 0.85 0.62 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_case_back_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_case_back" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_case_screws_visual" pos="0 -0.064 0.055" quat="0.311832466179105 0.950137102231387 0 0" type="mesh" mesh="yumi_wrist_case_screws" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_housing_collision" type="box" pos="0 -0.0692738480051881 0.0478308628679475" quat="0.311832466179105 0.950137102231387 0 0" size="0.0255 0.0115 0.0089" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <geom name="right_mount_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_mount" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_support_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_support" group="2" rgba="0.32 0.36 0.41 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_pivot_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_pivot" group="2" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_fasteners_visual" pos="0 0 0" quat="0 0 0 1" type="mesh" mesh="yumi_wrist_fasteners" group="2" rgba="0.63 0.67 0.71 1" contype="0" conaffinity="0" mass="0" />
+                      <geom name="right_mount_collision" type="box" pos="0 -0.0354 0.025" quat="0 0 0 1" size="0.017 0.0037 0.015" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <geom name="right_support_collision" type="box" pos="0 -0.058 0.025" quat="0 0 0 1" size="0.0155 0.0215 0.0035" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <geom name="right_pivot_collision" type="box" pos="0 -0.0733 0.0364" quat="0 0 0 1" size="0.015 0.0078 0.0111" group="3" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" rgba="0 0 0 0" solref=".0018 1" solimp=".98 .999 .00015" mass="0" />
+                      <body name="gripper_r_finger_r" pos="0 -0.0065 0.0837" quat="1 0 0 0" gravcomp="1">
+                        <inertial pos="-0.00420044643002515 0.00614146844784778 0.0230589630931226" mass="0.01" fullinertia="1.81173206590913e-06 1.67946335139245e-06 2.76895494755897e-07 3.13755063430287e-09 -3.80787972874616e-08 -6.92430400183894e-08" />
+                        <joint type="slide" name="gripper_r_joint" range="0 0.025" axis="-1 0 0" damping="2" armature=".005" frictionloss="0" />
+                        <geom name="gripper_r_finger_r_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_finger" group="2" rgba="0.07 0.085 0.1 1" contype="0" conaffinity="0" mass="0" />
+                        <geom name="gripper_r_finger_r_collision" type="mesh" mesh="contact_finger" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="6" friction="1.20 .002 .00012" rgba="0 0 0 0" solref=".0014 1" solimp=".96 .999 .00025" mass="0" priority="2" />
+                      </body>
+                      <body name="gripper_r_finger_l" pos="0 0.0065 0.0837" quat="-1.03411553555107e-13 0 0 1" gravcomp="1">
+                        <inertial pos="-0.00420044643002515 0.00614146844784778 0.0230589630931226" mass="0.01" fullinertia="1.81173206590913e-06 1.67946335139245e-06 2.76895494755897e-07 3.13755063430287e-09 -3.80787972874616e-08 -6.92430400183894e-08" />
+                        <joint type="slide" name="gripper_r_joint_m" range="0 0.025" axis="-1 0 0" damping="2" armature=".005" frictionloss="0" />
+                        <geom name="gripper_r_finger_l_visual" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="yumi_finger" group="2" rgba="0.07 0.085 0.1 1" contype="0" conaffinity="0" mass="0" />
+                        <geom name="gripper_r_finger_l_collision" type="mesh" mesh="contact_finger" pos="0 0 0" quat="1 0 0 0" group="3" contype="32" conaffinity="31" condim="6" friction="1.20 .002 .00012" rgba="0 0 0 0" solref=".0014 1" solimp=".96 .999 .00025" mass="0" priority="2" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="target/yumi_joint_1_l" joint="yumi_joint_1_l" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-45 45" forcelimited="true" />
+    <position name="target/yumi_joint_2_l" joint="yumi_joint_2_l" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-45 45" forcelimited="true" />
+    <position name="target/yumi_joint_7_l" joint="yumi_joint_7_l" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-32 32" forcelimited="true" />
+    <position name="target/yumi_joint_3_l" joint="yumi_joint_3_l" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-32 32" forcelimited="true" />
+    <position name="target/yumi_joint_4_l" joint="yumi_joint_4_l" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-12 12" forcelimited="true" />
+    <position name="target/yumi_joint_5_l" joint="yumi_joint_5_l" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-12 12" forcelimited="true" />
+    <position name="target/yumi_joint_6_l" joint="yumi_joint_6_l" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-8 8" forcelimited="true" />
+    <position name="target/gripper_l_joint" joint="gripper_l_joint" kp="5000" kv="26" inheritrange="1" ctrllimited="true" forcerange="-28 28" forcelimited="true" />
+    <position name="target/gripper_l_joint_m" joint="gripper_l_joint_m" kp="5000" kv="26" inheritrange="1" ctrllimited="true" forcerange="-28 28" forcelimited="true" />
+    <position name="target/yumi_joint_1_r" joint="yumi_joint_1_r" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-45 45" forcelimited="true" />
+    <position name="target/yumi_joint_2_r" joint="yumi_joint_2_r" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-45 45" forcelimited="true" />
+    <position name="target/yumi_joint_7_r" joint="yumi_joint_7_r" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-32 32" forcelimited="true" />
+    <position name="target/yumi_joint_3_r" joint="yumi_joint_3_r" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-32 32" forcelimited="true" />
+    <position name="target/yumi_joint_4_r" joint="yumi_joint_4_r" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-12 12" forcelimited="true" />
+    <position name="target/yumi_joint_5_r" joint="yumi_joint_5_r" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-12 12" forcelimited="true" />
+    <position name="target/yumi_joint_6_r" joint="yumi_joint_6_r" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-8 8" forcelimited="true" />
+    <position name="target/gripper_r_joint" joint="gripper_r_joint" kp="5000" kv="26" inheritrange="1" ctrllimited="true" forcerange="-28 28" forcelimited="true" />
+    <position name="target/gripper_r_joint_m" joint="gripper_r_joint_m" kp="5000" kv="26" inheritrange="1" ctrllimited="true" forcerange="-28 28" forcelimited="true" />
+  </actuator>
+  <equality>
+    <joint joint1="gripper_l_joint" joint2="gripper_l_joint_m" polycoef="0 1 0 0 0" solref=".0015 1" solimp=".98 .999 .0001" />
+    <joint joint1="gripper_r_joint" joint2="gripper_r_joint_m" polycoef="0 1 0 0 0" solref=".0015 1" solimp=".98 .999 .0001" />
+  </equality>
+</mujoco>

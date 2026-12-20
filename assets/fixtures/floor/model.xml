@@ -1,0 +1,9 @@
+<mujoco model="floor">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.00025" integrator="implicitfast" cone="elliptic" impratio="10" iterations="35" tolerance="1e-10" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="floor">
+      <geom type="plane" size="1 1 0.01" rgba=".14 .15 .18 1" name="floor" />
+    </body>
+  </worldbody>
+</mujoco>

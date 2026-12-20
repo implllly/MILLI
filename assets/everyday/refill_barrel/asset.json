@@ -1,0 +1,7 @@
+{
+  "id": "refill_barrel",
+  "category": "everyday",
+  "family": "refill",
+  "source_name": "barrel",
+  "task_geom_group": 3
+}

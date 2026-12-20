@@ -1,0 +1,9 @@
+<mujoco model="door_key_entry_floor">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="entry/floor">
+      <geom name="entry/floor" type="box" size="1.95 2.05 0.024" quat="1 0 0 0" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.78 0.00035 2e-05" />
+    </body>
+  </worldbody>
+</mujoco>

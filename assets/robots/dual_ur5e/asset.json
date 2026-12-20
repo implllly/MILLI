@@ -1,0 +1,61 @@
+{
+  "id": "dual_ur5e",
+  "category": "robots",
+  "source": "engine/milli_robots/models/dual_ur5e/robot.h5",
+  "arms": {
+    "left": {
+      "wrist": "L/hand",
+      "gap_max": 0.085,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "L/shoulder_pan_joint",
+        "L/shoulder_lift_joint",
+        "L/elbow_joint",
+        "L/wrist_1_joint",
+        "L/wrist_2_joint",
+        "L/wrist_3_joint",
+        "L/right_slide",
+        "L/left_slide"
+      ],
+      "pads": [
+        "L/right_finger",
+        "L/left_finger"
+      ]
+    },
+    "right": {
+      "wrist": "R/hand",
+      "gap_max": 0.085,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "R/shoulder_pan_joint",
+        "R/shoulder_lift_joint",
+        "R/elbow_joint",
+        "R/wrist_1_joint",
+        "R/wrist_2_joint",
+        "R/wrist_3_joint",
+        "R/right_slide",
+        "R/left_slide"
+      ],
+      "pads": [
+        "R/right_finger",
+        "R/left_finger"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "bridge",
+      "MILLI dual_piper overview mast, fixed 53 deg vertical lens"
+    ],
+    "left_wrist": [
+      "L/hand",
+      "MILLI D435, offset bracket on 2F-85 coupling, 26 deg tilt and 64 deg vertical lens"
+    ],
+    "right_wrist": [
+      "R/hand",
+      "MILLI D435, offset bracket on 2F-85 coupling, 26 deg tilt and 64 deg vertical lens"
+    ]
+  }
+}

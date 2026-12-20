@@ -1,0 +1,31 @@
+<mujoco model="l5_wrist">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" cone="elliptic" impratio="12" timestep="0.0005" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="arx_l5">
+      <joint frictionloss="0.3" armature="0.005" />
+      <position inheritrange="1" forcerange="-100 100" />
+      <default class="finger">
+        <joint frictionloss="0" type="slide" />
+        <position forcerange="-10 10" />
+      </default>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="black_mat" rgba="0.1 0.1 0.1 1" />
+    <mesh name="camera" file="camera.obj" />
+  </asset>
+  <worldbody>
+    <body name="link6">
+      <geom mesh="camera" pos="0.06 0 -0.01" quat="-1 0 0 1" material="black_mat" class="visual" name="right_housing0_visual" />
+      <geom mesh="camera" pos="0.06 0 -0.01" quat="-1 0 0 1" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="right_housing_collision" type="mesh" mass="0" rgba="1 .35 .03 .43" />
+      <camera name="wrist" pos="0.0475 0 0.075" mode="fixed" focal="1.93e-3 1.93e-3" resolution="1280 720" sensorsize="3896e-6 2140e-6" quat="0.6028247635235479 0.3695963628162275 -0.3695950052154748 -0.6028269778266124" />
+    </body>
+  </worldbody>
+</mujoco>

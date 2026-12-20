@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "tasks": [
+    "slide-cycle",
+    "slide-extract",
+    "slide-seat",
+    "slide-guide"
+  ],
+  "timestep": 4.9999999999999996e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12.0",
+    "iterations": "42",
+    "tolerance": "1e-11",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0.0 0.0 -9.81",
+    "solver": "Newton",
+    "jacobian": "sparse",
+    "flag": {
+      "multiccd": "disable"
+    }
+  },
+  "mount": {
+    "asset": "ac_slide",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.0157
+      ],
+      "left_finger2": [
+        0.0157
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.007
+      ],
+      "right_finger2": [
+        0.007
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.0157,
+      "target/left_finger2": 0.0157,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.007,
+      "target/right_finger2": 0.007
+    }
+  },
+  "instances": [
+    {
+      "asset": "slide_deck",
+      "name": "slide_deck",
+      "position": [
+        0.3960446344136218,
+        -0.0068867468878283985,
+        0.07901426732025241
+      ],
+      "quat": [
+        0.6326820844414424,
+        0.0,
+        0.0,
+        0.7744116347439723
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "slide_worktop",
+      "name": "slide_worktop",
+      "position": [
+        0.393,
+        0.0,
+        -0.01
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "glass_slide",
+      "name": "glass_slide",
+      "position": [
+        0.41480763418541966,
+        0.09335701911442158,
+        0.0915422673202524
+      ],
+      "quat": [
+        0.6326820844414424,
+        0.0,
+        0.0,
+        0.7744116347439723
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "glass_slide",
+      "name": "glass_slide2",
+      "position": [
+        0.37530247016148366,
+        0.08531713291972806,
+        0.0915422673202524
+      ],
+      "quat": [
+        0.6326820844414424,
+        0.0,
+        0.0,
+        0.7744116347439723
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "glass_slide",
+      "name": "glass_slide3",
+      "position": [
+        0.3357973061375476,
+        0.07727724672503453,
+        0.0915422673202524
+      ],
+      "quat": [
+        0.6326820844414424,
+        0.0,
+        0.0,
+        0.7744116347439723
+      ],
+      "fixed": false
+    }
+  ]
+}
