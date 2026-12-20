@@ -1,0 +1,61 @@
+{
+  "id": "aloha2",
+  "category": "robots",
+  "source": "engine/milli_robots/models/aloha2/robot.h5",
+  "arms": {
+    "left": {
+      "wrist": "left/gripper_link",
+      "gap_max": 0.066,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "left/waist",
+        "left/shoulder",
+        "left/elbow",
+        "left/forearm_roll",
+        "left/wrist_angle",
+        "left/wrist_rotate",
+        "left/left_finger",
+        "left/right_finger"
+      ],
+      "pads": [
+        "left/left_finger_link",
+        "left/right_finger_link"
+      ]
+    },
+    "right": {
+      "wrist": "right/gripper_link",
+      "gap_max": 0.066,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "right/waist",
+        "right/shoulder",
+        "right/elbow",
+        "right/forearm_roll",
+        "right/wrist_angle",
+        "right/wrist_rotate",
+        "right/left_finger",
+        "right/right_finger"
+      ],
+      "pads": [
+        "right/left_finger_link",
+        "right/right_finger_link"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "aloha/gantry",
+      "Menagerie ALOHA 2 camera pose; D405 MJCF sensor height 2.14 mm / focal length 1.93 mm; centered 640x480 pinhole."
+    ],
+    "left_wrist": [
+      "left/gripper_base",
+      "Menagerie ALOHA 2 camera pose; D405 MJCF sensor height 2.14 mm / focal length 1.93 mm; centered 640x480 pinhole."
+    ],
+    "right_wrist": [
+      "right/gripper_base",
+      "Menagerie ALOHA 2 camera pose; D405 MJCF sensor height 2.14 mm / focal length 1.93 mm; centered 640x480 pinhole."
+    ]
+  }
+}

@@ -81,7 +81,7 @@ python -m tools.scene runs/custom.json --view
 
 ## 资产目录
 
-每个功能组件放在 `assets/<category>/<id>/`。子目录下包含独立可编译的 `model.xml`、描述文件 `asset.json` 和必要的 `meshes/`。几何使用米和弧度。内置分类如下。
+每个功能组件放在 `assets/<category>/<id>/`。子目录下包含独立可编译的 `model.xml`、描述文件 `asset.json` 和必要的 `meshes/`。几何使用米和弧度。当前资产库共 9 类、210 项。
 
 | 分类 | 内容 | 示例 ID |
 | --- | --- | --- |
@@ -95,7 +95,9 @@ python -m tools.scene runs/custom.json --view
 | tools | 工具 | hex_key |
 | tooling | 带标定工具的参考机械臂，共用 robots/ac 网格 | ac_expander、ac_rj45、ac_everyday |
 
-整机保留完整装配。独立相机与夹爪使用原挂载坐标系，作为单独组件放置时不会自动替换整机中的部件。工件的碰撞几何和 Blender 外观模型仍可分别编辑。模型许可见 [THIRD_PARTY.md](../THIRD_PARTY.md) 和原始 HDF5 的来源记录。
+[13 款机器人](../assets/robots/)均包含完整装配。每款本体的 `model.xml` 引用同目录下的 `meshes/`，`asset.json` 记录关节链和机位。通过任务接口加载内置本体时，还会校验[对应的 HDF5 快照](../engine/milli_robots/ASSETS.zh-CN.md)。
+
+`sensors/` 和 `grippers/` 分别提供原有六款本体的 15 个独立相机组件和 9 个夹爪组件。新增七款本体的相机和夹爪随整机提供。独立相机与夹爪使用原挂载坐标系，作为单独组件放置时不会自动替换整机中的部件。工件的碰撞几何和 Blender 外观模型仍可分别编辑。模型许可见 [THIRD_PARTY.md](../THIRD_PARTY.md) 和原始 HDF5 的来源记录。
 
 ## 新建资产
 

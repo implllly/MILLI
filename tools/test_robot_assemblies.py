@@ -1,16 +1,20 @@
-"""Regression tests for mounted HDF5 robots. Run python -m tools.test_robot_assemblies."""
+"""Regression tests for MJCF robots and HDF5 snapshots. Run python -m tools.test_robot_assemblies."""
 
 from dataclasses import replace
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 import h5py
 import mujoco as mj
 import numpy as np
 
 import milli_sim
-from engine.milli_robots import resolve, rig
+from engine.catalog import catalog
+from engine.milli_robots import assembly, available, resolve, rig
 
 
 class CameraAssemblies(unittest.TestCase):
@@ -24,6 +28,7 @@ class CameraAssemblies(unittest.TestCase):
                 camera = h["cameras"][name]
                 i = model.camera(name).id
                 body = model.cam_bodyid[i]
+                self.assertAlmostEqual(model.cam_fovy[i], camera["fovy_deg"][()])
                 self.assertEqual(model.body(body).name, camera.attrs["parent"])
                 np.testing.assert_allclose(
                     model.cam_pos[i], camera["pos"][:], atol=1e-10
@@ -43,8 +48,35 @@ class CameraAssemblies(unittest.TestCase):
                                 model.geom_contype[j] or model.geom_conaffinity[j], part
                             )
 
+    def test_standalone_mjcf_matches_snapshot(self):
+        assets = catalog()
+        for key in available():
+            with self.subTest(key=key):
+                robot = resolve(key)
+                self.assertEqual(assets[key].category, "robots")
+                model = mj.MjModel.from_xml_path(str(assets[key].path))
+                self.assertEqual(model.nu, (robot.dof + 2) * len(robot.standby))
+                self.assert_installed(model, key)
+
+    def test_editable_mjcf_is_the_runtime_source(self):
+        asset = catalog()["ur5e"]
+        with TemporaryDirectory() as tmp, patch.object(assembly, "ROOT", Path(tmp)):
+            folder = Path(tmp) / "robots" / asset.id
+            folder.mkdir(parents=True)
+            copyfile(asset.path.with_name("asset.json"), folder / "asset.json")
+            # A valid snapshot must not silently replace a missing MJCF.
+            with self.assertRaisesRegex(FileNotFoundError, "model.xml"):
+                rig.base(asset.id)
+
+            # tree() resolves mesh paths so the edit can reuse the original meshes.
+            root = asset.tree()
+            root.find(".//camera[@name='head']").set("fovy", "47")
+            ET.ElementTree(root).write(folder / "model.xml", encoding="utf-8")
+            model, _, _ = rig.compile_model(asset.id)
+            self.assertEqual(model.cam_fovy[model.cam("head").id], 47)
+
     def test_everyday(self):
-        for key in ("ac", "piper", "dual_piper", "l5", "panda", "tianji"):
+        for key in available("everyday", "life/lens"):
             with (
                 self.subTest(key=key),
                 milli_sim.environment(
@@ -61,6 +93,40 @@ class CameraAssemblies(unittest.TestCase):
                 geom = env.m.geom("head_housing_collision").id
                 self.assertEqual(env.m.geom_contype[geom], rig.FIXED)
                 self.assertTrue(env.m.geom_conaffinity[geom] & rig.PART)
+
+    def test_new_wrist_cameras_are_rigid_and_independent(self):
+        for key in (
+            "ur5e",
+            "widowx",
+            "kinova_gen3",
+            "aloha2",
+            "dual_ur5e",
+            "yumi",
+            "dual_panda",
+        ):
+            with self.subTest(key=key):
+                robot = resolve(key, "everyday", "life/lens")
+                model, chains, onboard = rig.compile_model(key)
+                self.assertEqual(model.nu, (robot.dof + 2) * len(chains))
+                self.assertEqual(onboard.keys, robot.cameras)
+                self.assertEqual(model.body_weldid[model.cam("head").bodyid[0]], 0)
+                for chain in chains:
+                    name = chain.side + "_wrist" if robot.dual else "wrist"
+                    body = model.cam(name).bodyid[0]
+                    wrist = model.body(chain.wrist).id
+                    last_joint = model.joint(chain.joints[-3]).id
+                    # A camera on a fixed child of the wrist is valid. A camera
+                    # on a moving finger or on the other arm is not.
+                    weld = model.body_weldid
+                    self.assertEqual(weld[body], weld[wrist])
+                    self.assertEqual(weld[body], model.jnt_bodyid[last_joint])
+                    bit = rig.LEFT if chain.side == "left" else rig.RIGHT
+                    with h5py.File(robot.folder / "robot.h5") as h:
+                        proxies = h["cameras"][name]["collision_geoms"].asstr()[:]
+                    self.assertTrue(any("housing" in g for g in proxies))
+                    for geom in proxies:
+                        self.assertEqual(model.geom(geom).contype[0], bit)
+                        self.assertTrue(model.geom(geom).conaffinity[0] & rig.PART)
 
     def test_industrial(self):
         for task, key in (

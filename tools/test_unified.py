@@ -43,7 +43,7 @@ class Unified(unittest.TestCase):
         idx = d.listing()
         self.assertEqual(idx["by_domain"], {"industrial": 33, "everyday": 30})
         self.assertEqual([idx["by_dimension"][k] for k in d.AXES], [31, 43, 25, 13, 10])
-        self.assertEqual(idx["robot_tasks"], 225)
+        self.assertEqual(idx["robot_tasks"], 435)
         old = {(r["number"], r["arm"]) for r in registry().values() if not r["exclusion"]}
         new = {(r["native_id"], a) for r in idx["entries"] if r["domain"] == "industrial"
                for a in r["robots"]}
@@ -51,7 +51,9 @@ class Unified(unittest.TestCase):
         self.assertEqual(sum(not v["exclusion"] for v in registry().values()), 934)
 
     def test_frozen_jobs(self):
-        for robot, count in zip(d.ROBOTS, [63, 34, 34, 34, 30, 30]):
+        counts = {"ac": 63, "piper": 34, "l5": 34, "panda": 34}
+        for robot in d.ROBOTS:
+            count = counts.get(robot, 30)
             plan, rows = unified.build(selection(arm=robot, episodes=2, seed=43), DEFAULTS)
             self.assertEqual(len(rows), 2*count)
             self.assertEqual({r["seed"] for r in rows}, {43, 44})

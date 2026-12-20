@@ -114,9 +114,9 @@ opt = bpy.data.cameras.new("Calibrated sensor")
 opt.sensor_width = 36.
 opt.sensor_fit = "HORIZONTAL"
 opt.clip_end = 6.
-# L5's glass reaches 3.6 mm in front of the optical center. AC's D405 lenses
+# Glass on L5 and Gen3 reaches up to 4.1 mm in front of the optical center. AC's D405 lenses
 # reach 4.17 mm. Clip the cover in its own view without moving the sensor.
-wrist_near = .005 if cfg["platform"] == "l5" else .003
+wrist_near = .005 if cfg["platform"] in ("l5", "kinova_gen3") else .003
 if cfg["platform"] == "ac" and any(g.get("name") for g in cfg["geometry"]):
     wrist_near = .005
 cam = put(bpy.data.objects.new("Sensor", opt), None)

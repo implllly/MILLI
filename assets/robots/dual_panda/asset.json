@@ -1,0 +1,63 @@
+{
+  "id": "dual_panda",
+  "category": "robots",
+  "source": "engine/milli_robots/models/dual_panda/robot.h5",
+  "arms": {
+    "left": {
+      "wrist": "L/hand",
+      "gap_max": 0.08,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "L/joint1",
+        "L/joint2",
+        "L/joint3",
+        "L/joint4",
+        "L/joint5",
+        "L/joint6",
+        "L/joint7",
+        "L/finger_joint1",
+        "L/finger_joint2"
+      ],
+      "pads": [
+        "L/left_finger",
+        "L/right_finger"
+      ]
+    },
+    "right": {
+      "wrist": "R/hand",
+      "gap_max": 0.08,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "R/joint1",
+        "R/joint2",
+        "R/joint3",
+        "R/joint4",
+        "R/joint5",
+        "R/joint6",
+        "R/joint7",
+        "R/finger_joint1",
+        "R/finger_joint2"
+      ],
+      "pads": [
+        "R/left_finger",
+        "R/right_finger"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "bridge",
+      "MILLI base mast"
+    ],
+    "left_wrist": [
+      "L/hand",
+      "RoboTwin center / MILLI -26 deg bracket, 64 deg vertical lens"
+    ],
+    "right_wrist": [
+      "R/hand",
+      "RoboTwin center / MILLI -26 deg bracket, 64 deg vertical lens"
+    ]
+  }
+}
