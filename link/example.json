@@ -14,7 +14,7 @@
     "task": "electronics.power.type_c/v2",
     "version": "milli.robot/1",
     "dim": 7,
-    "calibration_sha256": "f6769fb81d4682264d94e1e035e391c7553c7e342b0dd246d88fb6da1b1697df"
+    "calibration_sha256": "204b2b17378911107bbabdb19088b7d00c9f1415d4e75e3cf5da10a629e23b0f"
   },
   "width": 320,
   "startup_s": 90,
