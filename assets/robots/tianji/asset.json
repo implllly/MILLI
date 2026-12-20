@@ -1,0 +1,63 @@
+{
+  "id": "tianji",
+  "category": "robots",
+  "source": "engine/milli_robots/models/tianji/robot.h5",
+  "arms": {
+    "left": {
+      "wrist": "Arm_L9_Link",
+      "gap_max": 0.0814,
+      "sign": 1,
+      "reverse": true,
+      "joints": [
+        "Joint1_L",
+        "Joint2_L",
+        "Joint3_L",
+        "Joint4_L",
+        "Joint5_L",
+        "Joint6_L",
+        "Joint7_L",
+        "Arm_L10_Joint",
+        "Arm_L11_Joint"
+      ],
+      "pads": [
+        "Arm_L10_Link",
+        "Arm_L11_Link"
+      ]
+    },
+    "right": {
+      "wrist": "Arm_R9_Link",
+      "gap_max": 0.0814,
+      "sign": 1,
+      "reverse": true,
+      "joints": [
+        "Joint1_R",
+        "Joint2_R",
+        "Joint3_R",
+        "Joint4_R",
+        "Joint5_R",
+        "Joint6_R",
+        "Joint7_R",
+        "Arm_R10_Joint",
+        "Arm_R11_Joint"
+      ],
+      "pads": [
+        "Arm_R10_Link",
+        "Arm_R11_Link"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "Head depth_Link",
+      "Marvin Pro depth housing / assumed FoV"
+    ],
+    "left_wrist": [
+      "Link_Left_wrist",
+      "Marvin Pro wrist housing / MILLI +18 deg wedge, 77 deg vertical lens"
+    ],
+    "right_wrist": [
+      "Link_Right_wrist",
+      "Marvin Pro wrist housing / MILLI +18 deg wedge, 77 deg vertical lens"
+    ]
+  }
+}

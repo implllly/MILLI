@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "tasks": [
+    "lint-filter"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "42",
+    "tolerance": "1e-10",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.648991342389797e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.7671920514424325e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "lint_filter_worktop",
+      "name": "lint_filter_worktop",
+      "position": [
+        0.428,
+        -0.354,
+        -0.015
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lint_filter_towel",
+      "name": "lint_filter_towel",
+      "position": [
+        0.373,
+        -0.184,
+        0.001125
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lint_filter_linens",
+      "name": "lint_filter_linens",
+      "position": [
+        0.676,
+        -0.341,
+        0.051
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lint_filter_bottle",
+      "name": "lint_filter_bottle",
+      "position": [
+        0.555,
+        -0.128,
+        0.084
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lint_filter_washer",
+      "name": "lint_filter_washer",
+      "position": [
+        0.343058488732213,
+        0.0778084236631197,
+        0.016
+      ],
+      "quat": [
+        0.9997247075035326,
+        0.0,
+        0.0,
+        0.023462932616709713
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lint_filter_underlay",
+      "name": "lint_filter_underlay",
+      "position": [
+        0.074,
+        0.1776,
+        -0.015
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "lint_filter_filter",
+      "name": "lint_filter_filter",
+      "position": [
+        0.342723197666571,
+        -0.126271276801641,
+        0.00229
+      ],
+      "quat": [
+        0.9991553763795341,
+        0.0,
+        0.0,
+        -0.04109177353037341
+      ],
+      "fixed": false
+    }
+  ]
+}

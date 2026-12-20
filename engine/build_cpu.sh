@@ -17,6 +17,7 @@ for site in flexlock edgekey railmount springwire spindlering; do
   bash metrology/build.sh "$site"
 done
 python -m pistongland.compile_curved
+bash pistongland/build.sh test_rod
 bash opticalseat/build_flex.sh
 bash wirepath/build.sh monitor
 bash microstage/build.sh monitor

@@ -1,0 +1,7 @@
+{
+  "id": "change_refill_spent",
+  "category": "everyday",
+  "family": "change_refill",
+  "source_name": "spent",
+  "task_geom_group": 3
+}

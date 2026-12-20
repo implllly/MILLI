@@ -8,9 +8,7 @@ import math
 import numpy as np
 
 from .finger_contact import finger_bodies
-from .parts import (add, arc, azimuth, body, box, cylinder, inertia, offset, relative,
-                    table, wrap)
-from .roster import DETAIL, FIXED, HANDS, PART
+from .parts import azimuth, body, relative, wrap
 
 LUGS = ((30., 24.), (145., 31.), (267., 21.))
 TURN = 47.
@@ -52,58 +50,11 @@ class Photo:
         self.dwell = 0.
 
     def assemble(self, root):
-        w = root.find("worldbody")
-        # The padded region is 2.8 mm proud of the wood. Obstacles are also
-        # physical keep-outs, including the low items at the mat's far edge.
-        table(w, -2.8)
-        box(w, "pad", (337., 0., -1.4), (417., 564., 2.8), mu=.72, ref=.002)
-        box(w, "shelf", (749., 49., 19.), (127., 536., 44.))
-        box(w, "books", (605., -214., 29.2), (153., 212., 64.))
-        cylinder(w, "pot", (664., 327., 35.), 44., 76.)
-        cylinder(w, "spare", (612., 186., 52.), 36., 110.)
-        cylinder(w, "cap", (485., -177., 4.3), 28., 8.6)
-        from .parts import shape
-        from .roster import yaw
-        roll = yaw(math.radians(-104.)) @ np.array([[0., 0., 1.], [0., 1., 0.], [-1., 0., 0.]])
-        shape(w, "ellipsoid", "blower/bulb", (483., 196., 22.4), (22.4, 22.4, 34.), Q=roll)
-        cylinder(w, "blower/pipe", (468., 138., 22.4), 6., 57., Q=roll)
-        cam = body(w, "camera", self.dst, self.angle)
-        # The back rest fixes the camera. The front face and grip stand proud.
-        box(cam, "camera/shell", (6, 0, -27), (124, 71, 35))
-        box(cam, "camera/grip", (-43, 0, -15.5), (24, 69, 52))
-        box(cam, "camera/dial", (52, 38, -25), (25, 9, 20))
-        arc(cam, "mount/socket", 21.50, 27., -9.6, 0, step=12.)
-        cylinder(cam, "mount/baffle", (0, 0, -9.1), 21.5, 1.2)
-        for i, (a, width) in enumerate(LUGS):
-            b, later = LUGS[(i+1) % len(LUGS)]
-            if b < a:
-                b += 360.
-            arc(cam, f"mount/lip{i}", 19.05, 21.6, -2.4, 0,
-                a+width/2+4.25, b-later/2-4.25, step=9.)
-            # A positive stop at the end of each bayonet track.
-            stop = a+width*.5+TURN+.9
-            arc(cam, f"mount/stop{i}", 19.3, 21.6, -5.4, -2.36, stop, stop+4.)
-        pin = body(cam, "pin", offset([0, 0, 0], R_PIN, PIN))
-        add(pin, "joint", name="pin/slide", type="slide", axis="0 0 1",
-            range="-.00145 0", stiffness="540", damping="1.9", springref=".00036",
-            solreflimit=".0014 1", solimplimit=".97 .999 .00004")
-        inertia(pin, .003, (0, 0, -.8), (1.9, 1.9, 1.))
-        cylinder(pin, "pin/lock", (0, 0, .12), .91, 2.08,
-                 category=0, mask=PART, mu=.18)
-        lens = body(w, "lens", self.src, self.yaw, free=True)
-        inertia(lens, .157, (0, 0, 20.), (19.8, 19.8, 20.))
-        opts = dict(category=PART, mask=FIXED | DETAIL | HANDS, mu=.26)
-        cylinder(lens, "lens/rear", (0, 0, -3.5), 18.50, 7.4, **opts)
-        for i, (a, width) in enumerate(LUGS):
-            arc(lens, f"lens/lug{i}", 18., 20.92, -4.90, -2.88,
-                a-width*.5, a+width*.5, step=8., **opts)
-        slot = PIN-TURN
-        # The recessed tail of the lock bolt has its own void, not a decal.
-        arc(lens, "lens/flange", 20.85, 25.30, 0., 2.86,
-            slot+SLOT, slot+360.-SLOT, step=12., **opts)
-        cylinder(lens, "lens/base", (0, 0, 4.9), 26.2, 4.2, **opts)
-        cylinder(lens, "lens/focus", (0, 0, 21.), 28.4, 28.4, **opts)
-        cylinder(lens, "lens/front", (0, 0, 40.), 27.5, 10., **opts)
+        from .components import assemble_parts
+        assemble_parts(root, "lens", {
+            "camera": (self.dst, self.angle),
+            "lens": (self.src, self.yaw),
+        })
 
     def bind(self, m, d, arms):
         self.lens_id = m.body("lens").id

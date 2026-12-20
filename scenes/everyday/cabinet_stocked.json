@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "tasks": [
+    "cabinet-stocked"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "60",
+    "tolerance": "1e-10",
+    "ccd_iterations": "120",
+    "ccd_tolerance": "1e-10",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.6679818242782e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.789721772896846e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "product_table",
+      "name": "product_table",
+      "position": [
+        0.0,
+        0.0,
+        -0.017
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "cabinet_cabinet",
+      "name": "cabinet_cabinet",
+      "position": [
+        0.42693979196,
+        0.085503951006,
+        0.15612
+      ],
+      "quat": [
+        0.9990218201966552,
+        0.0,
+        0.0,
+        0.04421993635185195
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "cabinet_key",
+      "name": "cabinet_key",
+      "position": [
+        0.34288852733,
+        0.082150087948,
+        0.001305
+      ],
+      "quat": [
+        0.7241856970691933,
+        0.0,
+        0.0,
+        -0.6896050145992318
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "cabinet_stocked_journal",
+      "name": "cabinet_stocked_journal",
+      "position": [
+        0.58250852314,
+        -0.028319697699,
+        0.031348
+      ],
+      "quat": [
+        0.9987117589135461,
+        0.0,
+        0.0,
+        0.05074270989818017
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "cabinet_stocked_jade",
+      "name": "cabinet_stocked_jade",
+      "position": [
+        0.56651773908,
+        -0.089099628686,
+        0.11995235883
+      ],
+      "quat": [
+        0.999966276682302,
+        0.0,
+        0.0,
+        -0.008212520814818904
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "cabinet_stocked_cream",
+      "name": "cabinet_stocked_cream",
+      "position": [
+        0.57821681068,
+        0.042885142062,
+        0.11995908072
+      ],
+      "quat": [
+        -0.6944258165622842,
+        0.0,
+        0.0,
+        0.7195643024023669
+      ],
+      "fixed": false
+    }
+  ]
+}

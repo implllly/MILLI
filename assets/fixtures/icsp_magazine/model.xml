@@ -1,0 +1,15 @@
+<mujoco model="icsp_magazine">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="25.0" iterations="70" tolerance="1.e-10" ccd_iterations="75" ccd_tolerance="3.e-11" gravity="0 0 -9.81" solver="Newton" />
+  <worldbody>
+    <body name="magazine">
+      <geom name="shelf0" type="box" contype="128" conaffinity="54" condim="3" friction="0.41 2e-05 1e-06" mass="0" solref="0.00018 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.00233 0.0 -0.0022" size="0.00047999999999999996 0.00412 0.0022" />
+      <geom name="guard0" type="box" contype="128" conaffinity="54" condim="3" friction="0.41 2e-05 1e-06" mass="0" solref="0.00018 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.0035600000000000002 0.0 -0.0018800000000000002" size="0.0006999999999999997 0.00412 0.00252" />
+      <geom name="shelf1" type="box" contype="128" conaffinity="54" condim="3" friction="0.41 2e-05 1e-06" mass="0" solref="0.00018 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.00233 0.0 -0.0022" size="0.00047999999999999996 0.00412 0.0022" />
+      <geom name="guard1" type="box" contype="128" conaffinity="54" condim="3" friction="0.41 2e-05 1e-06" mass="0" solref="0.00018 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0035600000000000002 0.0 -0.0018800000000000002" size="0.0006999999999999997 0.00412 0.00252" />
+      <geom name="rail" type="box" contype="128" conaffinity="54" condim="3" friction="0.41 2e-05 1e-06" mass="0" solref="0.00018 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0 0.0 -0.012199999999999999" size="0.007 0.011 0.0078000000000000005" />
+      <geom name="block" type="box" contype="128" conaffinity="54" condim="3" friction="0.41 2e-05 1e-06" mass="0" solref="0.00018 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0 0.0 -0.0235" size="0.013000000000000001 0.014 0.0034999999999999996" />
+      <geom name="tab" type="box" contype="128" conaffinity="54" condim="3" friction="0.41 2e-05 1e-06" mass="0" solref="0.00018 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0 0.0 -0.028999999999999998" size="0.0235 0.0205 0.002" />
+    </body>
+  </worldbody>
+</mujoco>

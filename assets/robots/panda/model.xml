@@ -1,0 +1,286 @@
+<mujoco model="panda / MILLI camera assemblies v3">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" timestep="0.0005" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="panda">
+      <material specular="0.5" shininess="0.25" />
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973" />
+      <general dyntype="none" biastype="affine" ctrlrange="-2.8973 2.8973" forcerange="-87 87" />
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" />
+        <default class="fingertip_pad_collision_1">
+          <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445" />
+        </default>
+        <default class="fingertip_pad_collision_2">
+          <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_3">
+          <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_4">
+          <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395" />
+        </default>
+        <default class="fingertip_pad_collision_5">
+          <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material class="panda" name="white" rgba="1 1 1 1" />
+    <material class="panda" name="off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material class="panda" name="black" rgba="0.25 0.25 0.25 1" />
+    <material class="panda" name="green" rgba="0 1 0 1" />
+    <material class="panda" name="light_blue" rgba="0.039216 0.541176 0.780392 1" />
+    <mesh name="link0_c" file="link0.stl" />
+    <mesh name="link1_c" file="link1.stl" />
+    <mesh name="link2_c" file="link2.stl" />
+    <mesh name="link3_c" file="link3.stl" />
+    <mesh name="link4_c" file="link4.stl" />
+    <mesh name="link5_c0" file="link5_collision_0.obj" />
+    <mesh name="link5_c1" file="link5_collision_1.obj" />
+    <mesh name="link5_c2" file="link5_collision_2.obj" />
+    <mesh name="link6_c" file="link6.stl" />
+    <mesh name="link7_c" file="link7.stl" />
+    <mesh name="hand_c" file="hand.stl" />
+    <mesh file="link0_0.obj" />
+    <mesh file="link0_1.obj" />
+    <mesh file="link0_2.obj" />
+    <mesh file="link0_3.obj" />
+    <mesh file="link0_4.obj" />
+    <mesh file="link0_5.obj" />
+    <mesh file="link0_7.obj" />
+    <mesh file="link0_8.obj" />
+    <mesh file="link0_9.obj" />
+    <mesh file="link0_10.obj" />
+    <mesh file="link0_11.obj" />
+    <mesh file="link1.obj" />
+    <mesh file="link2.obj" />
+    <mesh file="link3_0.obj" />
+    <mesh file="link3_1.obj" />
+    <mesh file="link3_2.obj" />
+    <mesh file="link3_3.obj" />
+    <mesh file="link4_0.obj" />
+    <mesh file="link4_1.obj" />
+    <mesh file="link4_2.obj" />
+    <mesh file="link4_3.obj" />
+    <mesh file="link5_0.obj" />
+    <mesh file="link5_1.obj" />
+    <mesh file="link5_2.obj" />
+    <mesh file="link6_0.obj" />
+    <mesh file="link6_1.obj" />
+    <mesh file="link6_2.obj" />
+    <mesh file="link6_3.obj" />
+    <mesh file="link6_4.obj" />
+    <mesh file="link6_5.obj" />
+    <mesh file="link6_6.obj" />
+    <mesh file="link6_7.obj" />
+    <mesh file="link6_8.obj" />
+    <mesh file="link6_9.obj" />
+    <mesh file="link6_10.obj" />
+    <mesh file="link6_11.obj" />
+    <mesh file="link6_12.obj" />
+    <mesh file="link6_13.obj" />
+    <mesh file="link6_14.obj" />
+    <mesh file="link6_15.obj" />
+    <mesh file="link6_16.obj" />
+    <mesh file="link7_0.obj" />
+    <mesh file="link7_1.obj" />
+    <mesh file="link7_2.obj" />
+    <mesh file="link7_3.obj" />
+    <mesh file="link7_4.obj" />
+    <mesh file="link7_5.obj" />
+    <mesh file="link7_6.obj" />
+    <mesh file="link7_7.obj" />
+    <mesh file="hand_0.obj" />
+    <mesh file="hand_1.obj" />
+    <mesh file="hand_2.obj" />
+    <mesh file="hand_3.obj" />
+    <mesh file="hand_4.obj" />
+    <mesh file="finger_0.obj" />
+    <mesh file="finger_1.obj" />
+    <mesh name="head_bracket0" file="head_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_housing0" file="head_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_bezel0" file="head_bezel0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_lens0" file="head_lens0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_housing0" file="right_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_housing1" file="right_housing1.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_bracket0" file="right_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_wedge0" file="right_wedge0.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="link0" childclass="panda" pos="-0.112 -0.08700000000000001 0.0">
+      <inertial mass="0.629769" pos="-0.041018 -0.00014 0.049974" fullinertia="0.00315 0.00388 0.004285 8.2904e-7 0.00015 8.2299e-6" />
+      <geom mesh="link0_0" material="off_white" class="visual" />
+      <geom mesh="link0_1" material="black" class="visual" />
+      <geom mesh="link0_2" material="off_white" class="visual" />
+      <geom mesh="link0_3" material="black" class="visual" />
+      <geom mesh="link0_4" material="off_white" class="visual" />
+      <geom mesh="link0_5" material="black" class="visual" />
+      <geom mesh="link0_7" material="white" class="visual" />
+      <geom mesh="link0_8" material="white" class="visual" />
+      <geom mesh="link0_9" material="black" class="visual" />
+      <geom mesh="link0_10" material="off_white" class="visual" />
+      <geom mesh="link0_11" material="white" class="visual" />
+      <geom mesh="link0_c" class="collision" contype="0" conaffinity="0" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <body name="link1" pos="0 0 0.333" gravcomp="1">
+        <inertial mass="4.970684" pos="0.003875 0.002081 -0.04762" fullinertia="0.70337 0.70661 0.0091170 -0.00013900 0.0067720 0.019169" />
+        <joint name="joint1" armature="0.035" frictionloss="0" damping=".4" />
+        <geom material="white" mesh="link1" class="visual" />
+        <geom mesh="link1_c" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+        <body name="link2" quat="1 -1 0 0" gravcomp="1">
+          <inertial mass="0.646926" pos="-0.003141 -0.02872 0.003495" fullinertia="0.0079620 2.8110e-2 2.5995e-2 -3.925e-3 1.0254e-2 7.04e-4" />
+          <joint name="joint2" range="-1.7628 1.7628" armature="0.035" frictionloss="0" damping=".4" />
+          <geom material="white" mesh="link2" class="visual" />
+          <geom mesh="link2_c" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+          <body name="link3" pos="0 -0.316 0" quat="1 1 0 0" gravcomp="1">
+            <joint name="joint3" armature="0.035" frictionloss="0" damping=".4" />
+            <inertial mass="3.228604" pos="2.7518e-2 3.9252e-2 -6.6502e-2" fullinertia="3.7242e-2 3.6155e-2 1.083e-2 -4.761e-3 -1.1396e-2 -1.2805e-2" />
+            <geom mesh="link3_0" material="white" class="visual" />
+            <geom mesh="link3_1" material="white" class="visual" />
+            <geom mesh="link3_2" material="white" class="visual" />
+            <geom mesh="link3_3" material="black" class="visual" />
+            <geom mesh="link3_c" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+            <body name="link4" pos="0.0825 0 0" quat="1 1 0 0" gravcomp="1">
+              <inertial mass="3.587895" pos="-5.317e-2 1.04419e-1 2.7454e-2" fullinertia="2.5853e-2 1.9552e-2 2.8323e-2 7.796e-3 -1.332e-3 8.641e-3" />
+              <joint name="joint4" range="-3.0718 -0.0698" armature="0.035" frictionloss="0" damping=".4" />
+              <geom mesh="link4_0" material="white" class="visual" />
+              <geom mesh="link4_1" material="white" class="visual" />
+              <geom mesh="link4_2" material="black" class="visual" />
+              <geom mesh="link4_3" material="white" class="visual" />
+              <geom mesh="link4_c" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+              <body name="link5" pos="-0.0825 0.384 0" quat="1 -1 0 0" gravcomp="1">
+                <inertial mass="1.225946" pos="-1.1953e-2 4.1065e-2 -3.8437e-2" fullinertia="3.5549e-2 2.9474e-2 8.627e-3 -2.117e-3 -4.037e-3 2.29e-4" />
+                <joint name="joint5" armature="0.035" frictionloss="0" damping=".4" />
+                <geom mesh="link5_0" material="black" class="visual" />
+                <geom mesh="link5_1" material="white" class="visual" />
+                <geom mesh="link5_2" material="white" class="visual" />
+                <geom mesh="link5_c0" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                <geom mesh="link5_c1" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                <geom mesh="link5_c2" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                <body name="link6" quat="1 1 0 0" gravcomp="1">
+                  <inertial mass="1.666555" pos="6.0149e-2 -1.4117e-2 -1.0517e-2" fullinertia="1.964e-3 4.354e-3 5.433e-3 1.09e-4 -1.158e-3 3.41e-4" />
+                  <joint name="joint6" range="-0.0175 3.7525" armature="0.035" frictionloss="0" damping=".4" />
+                  <geom mesh="link6_0" material="off_white" class="visual" />
+                  <geom mesh="link6_1" material="white" class="visual" />
+                  <geom mesh="link6_2" material="black" class="visual" />
+                  <geom mesh="link6_3" material="white" class="visual" />
+                  <geom mesh="link6_4" material="white" class="visual" />
+                  <geom mesh="link6_5" material="white" class="visual" />
+                  <geom mesh="link6_6" material="white" class="visual" />
+                  <geom mesh="link6_7" material="light_blue" class="visual" />
+                  <geom mesh="link6_8" material="light_blue" class="visual" />
+                  <geom mesh="link6_9" material="black" class="visual" />
+                  <geom mesh="link6_10" material="black" class="visual" />
+                  <geom mesh="link6_11" material="white" class="visual" />
+                  <geom mesh="link6_12" material="green" class="visual" />
+                  <geom mesh="link6_13" material="white" class="visual" />
+                  <geom mesh="link6_14" material="black" class="visual" />
+                  <geom mesh="link6_15" material="black" class="visual" />
+                  <geom mesh="link6_16" material="white" class="visual" />
+                  <geom mesh="link6_c" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                  <body name="link7" pos="0.088 0 0" quat="1 1 0 0" gravcomp="1">
+                    <inertial mass="7.35522e-01" pos="1.0517e-2 -4.252e-3 6.1597e-2" fullinertia="1.2516e-2 1.0027e-2 4.815e-3 -4.28e-4 -1.196e-3 -7.41e-4" />
+                    <joint name="joint7" armature="0.035" frictionloss="0" damping=".4" />
+                    <geom mesh="link7_0" material="white" class="visual" />
+                    <geom mesh="link7_1" material="black" class="visual" />
+                    <geom mesh="link7_2" material="black" class="visual" />
+                    <geom mesh="link7_3" material="black" class="visual" />
+                    <geom mesh="link7_4" material="black" class="visual" />
+                    <geom mesh="link7_5" material="black" class="visual" />
+                    <geom mesh="link7_6" material="black" class="visual" />
+                    <geom mesh="link7_7" material="white" class="visual" />
+                    <geom mesh="link7_c" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                    <body name="hand" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834" gravcomp="1">
+                      <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
+                      <geom mesh="hand_0" material="off_white" class="visual" />
+                      <geom mesh="hand_1" material="black" class="visual" />
+                      <geom mesh="hand_2" material="black" class="visual" />
+                      <geom mesh="hand_3" material="white" class="visual" />
+                      <geom mesh="hand_4" material="off_white" class="visual" />
+                      <geom mesh="hand_c" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <body name="left_finger" pos="0 0 0.0584" gravcomp="1">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                        <joint name="finger_joint1" class="finger" damping="2" armature=".005" frictionloss="0" />
+                        <geom mesh="finger_0" material="off_white" class="visual" />
+                        <geom mesh="finger_1" material="black" class="visual" />
+                        <geom mesh="finger_0" class="collision" solref=".0014 1" solimp=".96 .999 .00025" contype="16" conaffinity="47" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_1" solref=".0014 1" solimp=".96 .999 .00025" contype="16" conaffinity="47" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_2" solref=".0014 1" solimp=".96 .999 .00025" contype="16" conaffinity="47" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_3" solref=".0014 1" solimp=".96 .999 .00025" contype="16" conaffinity="47" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_4" solref=".0014 1" solimp=".96 .999 .00025" contype="16" conaffinity="47" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_5" solref=".0014 1" solimp=".96 .999 .00025" contype="16" conaffinity="47" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                      </body>
+                      <body name="right_finger" pos="0 0 0.0584" quat="0 0 0 1" gravcomp="1">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                        <joint name="finger_joint2" class="finger" damping="2" armature=".005" frictionloss="0" />
+                        <geom mesh="finger_0" material="off_white" class="visual" />
+                        <geom mesh="finger_1" material="black" class="visual" />
+                        <geom mesh="finger_0" class="collision" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_1" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_2" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_3" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_4" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                        <geom class="fingertip_pad_collision_5" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" />
+                      </body>
+                      <site name="right_tcp" size=".0001" pos="0 0 0.1103" rgba="0 0 0 0" quat="0 1 0 0" />
+                      <camera name="wrist" pos="0.045 2.399963561217075e-14 0.042" quat="0.159064415959907 0.688983680195134 0.688983680194497 0.159064415963314" resolution="320 240" fovy="64" mode="fixed" />
+                      <geom type="mesh" mesh="right_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.23 0.29 0.345 1" name="right_housing0_visual" />
+                      <geom type="mesh" mesh="right_housing1" mass="0" contype="0" conaffinity="0" group="2" rgba="0.23 0.29 0.345 1" name="right_housing1_visual" />
+                      <geom name="right_housing_collision" type="box" size="0.044957123696804 0.0125273447483778 0.0124999796971679" pos="0.0504916264835065 0.0329570548534583 0.0307404971243556" quat="-0.374709505221641 -0.599660559563144 0.599660559564121 0.374709505222665" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom type="mesh" mesh="right_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.135 0.16 0.195 1" name="right_bracket0_visual" />
+                      <geom name="right_bracket_collision" type="box" size="0.0025 0.05 0.012005" pos="0.0215 0.022 0.020005" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_bracket1_collision" type="box" size="0.0075 0.05 0.0027" pos="0.0315 0.022 0.0107" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_bracket2_collision" type="box" size="0.003 0.05 0.002695" pos="0.042 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_bracket3_collision" type="box" size="0.002 0.04885 0.002695" pos="0.047 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_bracket4_collision" type="box" size="0.0015 0.04625 0.002695" pos="0.0505 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_bracket5_collision" type="box" size="0.000999999999999997 0.0426 0.002695" pos="0.053 0.022 0.010705" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_bracket6_collision" type="box" size="0.0048 0.0048 0.0015" pos="0.026 0 0.0065" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom type="mesh" mesh="right_wedge0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.36 0.41 0.47 1" name="right_wedge0_visual" />
+                      <geom name="right_wedge_collision" type="box" size="0.0018125 0.032 0.00161686668225343" pos="0.0483125 0.033 0.0150168666822534" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_wedge1_collision" type="box" size="0.0018125 0.032 0.00250088199901806" pos="0.0519375 0.033 0.0159008819990181" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_wedge2_collision" type="box" size="0.0018125 0.032 0.0033848973157827" pos="0.0555625 0.033 0.0167848973157827" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="right_wedge3_collision" type="box" size="0.0018125 0.032 0.00426891263254734" pos="0.0591875 0.033 0.0176689126325473" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <camera name="head" pos="0.198 0.14100000000000001 0.435" xyaxes="-0.19823355760216757 -0.9801548125884951 0.0 0.8114103469707119 -0.16410546343227883 0.5609658150908535" fovy="53" mode="fixed" />
+      <geom type="mesh" mesh="head_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.18 0.21 0.24 1" name="head_bracket0_visual" />
+      <geom name="head_bracket_collision" type="box" size="0.0125 0.012 0.216" pos="0.128 0.141 0.216" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="head_bracket1_collision" type="box" size="0.033 0.0125 0.015" pos="0.146 0.141 0.447" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.48 0.53 0.57 1" name="head_housing0_visual" />
+      <geom name="head_housing_collision" type="box" size="0.045 0.0155 0.012" pos="0.191292033211021 0.142356667440468 0.445099635390148" quat="-0.605289175801767 -0.185763922374969 0.227095314661219 0.739962496928058" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_bezel0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.05 0.06 0.075 1" name="head_bezel0_visual" />
+      <geom type="mesh" mesh="head_lens0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.07 0.3 0.37 1" name="head_lens0_visual" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="target/joint1" joint="joint1" kp="3400" kv="105" forcerange="-87 87" forcelimited="true" />
+    <position name="target/joint2" joint="joint2" kp="3400" kv="105" forcerange="-87 87" forcelimited="true" />
+    <position name="target/joint3" joint="joint3" kp="3400" kv="105" forcerange="-87 87" forcelimited="true" />
+    <position name="target/joint4" joint="joint4" kp="3400" kv="105" forcerange="-87 87" forcelimited="true" />
+    <position name="target/joint5" joint="joint5" kp="1400" kv="29" forcerange="-12 12" forcelimited="true" />
+    <position name="target/joint6" joint="joint6" kp="1400" kv="29" forcerange="-12 12" forcelimited="true" />
+    <position name="target/joint7" joint="joint7" kp="1400" kv="29" forcerange="-12 12" forcelimited="true" />
+    <position name="target/finger_joint1" joint="finger_joint1" kp="5000" kv="26" forcerange="-28 28" forcelimited="true" />
+    <position name="target/finger_joint2" joint="finger_joint2" kp="5000" kv="26" forcerange="-28 28" forcelimited="true" />
+  </actuator>
+  <equality>
+    <joint joint1="finger_joint1" joint2="finger_joint2" polycoef="0 1 0 0 0" solref=".0015 1" solimp=".98 .999 .0001" />
+  </equality>
+  <visual>
+    <global offwidth="960" offheight="720" />
+    <headlight ambient="0.44 0.44 0.44" diffuse="0.77 0.77 0.77" specular="0.25 0.25 0.25" />
+  </visual>
+</mujoco>

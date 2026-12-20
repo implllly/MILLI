@@ -1,6 +1,6 @@
 # 六款机器人与相机组件
 
-MILLI 从 `models/<id>/robot.h5` 读取机身、机位、支架和碰撞几何。工业工位与日常任务共用这份模型。每个工位可以调整基座位置、停用一条机械臂或为夹具配置自己的接触规则。
+MILLI 从 [独立 MJCF 资产库](../../assets/robots/) 读取机身、机位、支架和碰撞几何，原 `models/<id>/robot.h5` 用于快照对照。工业工位与日常任务共用这份模型。每个工位可以调整基座位置、停用一条机械臂或为夹具配置自己的接触规则。
 
 [查看六款机器人的相机与碰撞体图册](../../docs/robot-cameras.pdf) · [机器人接入说明](DEVELOPING.zh-CN.md)
 
@@ -25,7 +25,7 @@ with milli_sim.environment(task_id="lens", robot="panda", observation="proprio",
     print(env.interface().mounted_sides)
 ```
 
-仿真从 HDF5 中读取可编辑的 MJCF 和网格，在进程的临时目录展开网格，为每个场景创建独立的模型树。修改资产后请重启进程，重新生成绑定本体摘要的评测计划。只想查看单独编译的快照时，可在 MuJoCo 3.16.0 环境中调用 `tools.check_robot_assets.read(Path("engine/milli_robots/models/panda/robot.h5"))`。快照保留制作时的驱动配置，实际任务使用当前引擎的驱动限制和夹爪约束。
+仿真从 `assets/robots/<id>/model.xml`、`asset.json` 和 `meshes/` 创建各场景的独立模型树。编辑 HDF5 快照不会更改运行中的源模型。修改资产后请重启进程，重新生成绑定本体摘要的评测计划。只想查看单独编译的快照时，可在 MuJoCo 3.16.0 环境中调用 `tools.check_robot_assets.read(Path("engine/milli_robots/models/panda/robot.h5"))`。快照保留制作时的驱动配置，实际任务使用当前引擎的驱动限制和夹爪约束。
 
 ## 文件与机位
 

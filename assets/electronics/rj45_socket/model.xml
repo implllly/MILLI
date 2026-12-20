@@ -1,0 +1,106 @@
+<mujoco model="rj45_socket">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="8" iterations="58" tolerance="1e-11" ccd_iterations="75" ccd_tolerance="1e-10" gravity="0 0 -9.81" solver="Newton" />
+  <asset>
+    <mesh name="j_gate_b" vertex="0.0 -0.0072699999999999996 0.002032 0.0005300000000000001 -0.0072699999999999996 0.002032 0.0005300000000000001 -0.004980000000000001 0.002032 0.0 -0.005370000000000001 0.002032 0.0 -0.0072699999999999996 0.0031496000000000002 0.0005300000000000001 -0.0072699999999999996 0.0031496000000000002 0.0005300000000000001 -0.004980000000000001 0.0031496000000000002 0.0 -0.005370000000000001 0.0031496000000000002" />
+    <mesh name="j_funnel_b" vertex="0.0 -0.0034163 0.0062363 0.00042 -0.0034163 0.0059562999999999994 0.00042 -0.0034163 0.00788 0.0 -0.0034163 0.00788 0.0 0.0034163 0.0062363 0.00042 0.0034163 0.0059562999999999994 0.00042 0.0034163 0.00788 0.0 0.0034163 0.00788" />
+    <mesh name="j_rim_b" vertex="0.0 0.0036863 0.00441 0.00042 0.0034163 0.00441 0.00042 0.0068200000000000005 0.00441 0.0 0.0068200000000000005 0.00441 0.0 0.0036863 0.00786 0.00042 0.0034163 0.00786 0.00042 0.0068200000000000005 0.00786 0.0 0.0068200000000000005 0.00786" />
+    <mesh name="j_deck_b" vertex="0.0 -0.0036863 0.0031496000000000002 0.00042 -0.0034163 0.0031496000000000002 0.00042 -0.0068200000000000005 0.0031496000000000002 0.0 -0.0068200000000000005 0.0031496000000000002 0.0 -0.0036863 0.00785 0.00042 -0.0034163 0.00785 0.00042 -0.0068200000000000005 0.00785 0.0 -0.0068200000000000005 0.00785" />
+    <mesh name="j_gate_a" vertex="0.0 -0.0072699999999999996 -0.002032 0.0005300000000000001 -0.0072699999999999996 -0.002032 0.0005300000000000001 -0.004980000000000001 -0.002032 0.0 -0.005370000000000001 -0.002032 0.0 -0.0072699999999999996 -0.0031496000000000002 0.0005300000000000001 -0.0072699999999999996 -0.0031496000000000002 0.0005300000000000001 -0.004980000000000001 -0.0031496000000000002 0.0 -0.005370000000000001 -0.0031496000000000002" />
+    <mesh name="j_funnel_a" vertex="0.0 -0.0034163 -0.0062363 0.00042 -0.0034163 -0.0059562999999999994 0.00042 -0.0034163 -0.00788 0.0 -0.0034163 -0.00788 0.0 0.0034163 -0.0062363 0.00042 0.0034163 -0.0059562999999999994 0.00042 0.0034163 -0.00788 0.0 0.0034163 -0.00788" />
+    <mesh name="j_rim_a" vertex="0.0 0.0036863 -0.00441 0.00042 0.0034163 -0.00441 0.00042 0.0068200000000000005 -0.00441 0.0 0.0068200000000000005 -0.00441 0.0 0.0036863 -0.00786 0.00042 0.0034163 -0.00786 0.00042 0.0068200000000000005 -0.00786 0.0 0.0068200000000000005 -0.00786" />
+    <mesh name="j_deck_a" vertex="0.0 -0.0036863 -0.0031496000000000002 0.00042 -0.0034163 -0.0031496000000000002 0.00042 -0.0068200000000000005 -0.0031496000000000002 0.0 -0.0068200000000000005 -0.0031496000000000002 0.0 -0.0036863 -0.00785 0.00042 -0.0034163 -0.00785 0.00042 -0.0068200000000000005 -0.00785 0.0 -0.0068200000000000005 -0.00785" />
+    <mesh name="j_comb_lip" vertex="0.0 0.0036863 -0.004405 0.00042 0.0034163 -0.004405 0.00042 0.00521 -0.004405 0.0 0.00521 -0.004405 0.0 0.0036863 0.004405 0.00042 0.0034163 0.004405 0.00042 0.00521 0.004405 0.0 0.00521 0.004405" />
+  </asset>
+  <worldbody>
+    <body name="socket">
+      <geom name="j_side_a" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006785 0.0 -0.00691315" size="0.006365 0.0035163000000000004 0.0009568500000000004" />
+      <geom name="j_lip_a" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006635 -0.00563315 -0.0054748" size="0.006215 0.0022168499999999994 0.0023251999999999995" />
+      <geom name="j_catch_a" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.0033017999999999997 -0.006165 -0.0025908" size="0.0027917999999999997 0.0011849999999999994 0.0005588000000000001" />
+      <geom name="j_roof_a" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006635 0.005533150000000001 -0.006088" size="0.006215 0.00211685 0.001682" />
+      <geom name="j_end_a" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.013850000000000001 0.0 -0.0060349999999999996" size="0.001 0.0034163 0.001765" />
+      <geom name="j_side_b" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006785 0.0 0.00691315" size="0.006365 0.0035163000000000004 0.0009568500000000004" />
+      <geom name="j_lip_b" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006635 -0.00563315 0.0054748" size="0.006215 0.0022168499999999994 0.0023251999999999995" />
+      <geom name="j_catch_b" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.0033017999999999997 -0.006165 0.0025908" size="0.0027917999999999997 0.0011849999999999994 0.0005588000000000001" />
+      <geom name="j_roof_b" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006635 0.005533150000000001 0.006088" size="0.006215 0.00211685 0.001682" />
+      <geom name="j_end_b" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.013850000000000001 0.0 0.0060349999999999996" size="0.001 0.0034163 0.001765" />
+      <geom name="j_carrier" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006785 0.006302 0.0" size="0.006365 0.001408 0.004405" />
+      <geom name="j_tailwall" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.006635 -0.00749 0.0" size="0.006215 0.00043999999999999985 0.002032" />
+      <geom name="j_rear" type="box" contype="1" conaffinity="634" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.01426 -0.00020000000000000052 0.0" size="0.0005900000000000002 0.007 0.006200000000000001" />
+      <geom name="j_gate_b" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_gate_b" />
+      <geom name="j_funnel_b" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_funnel_b" />
+      <geom name="j_rim_b" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_rim_b" />
+      <geom name="j_deck_b" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_deck_b" />
+      <geom name="j_gate_a" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_gate_a" />
+      <geom name="j_funnel_a" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_funnel_a" />
+      <geom name="j_rim_a" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_rim_a" />
+      <geom name="j_deck_a" type="mesh" contype="1" conaffinity="18" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_deck_a" />
+      <geom name="j_comb" type="box" contype="1" conaffinity="58" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" pos="0.00076 0.00431315 0.0" size="0.00034 0.00089685 0.004409" />
+      <geom name="j_comb_lip" type="mesh" contype="1" conaffinity="26" condim="3" friction="0.19 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" mesh="j_comb_lip" />
+      <body name="leaf0" pos="0.00135 0.004505 -0.0035700000000000003" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact0" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf0_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf0_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf0_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf0_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+      <body name="leaf1" pos="0.00135 0.004505 -0.0025499999999999997" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact1" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf1_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf1_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf1_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf1_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+      <body name="leaf2" pos="0.00135 0.004505 -0.0015300000000000001" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact2" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf2_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf2_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf2_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf2_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+      <body name="leaf3" pos="0.00135 0.004505 -0.00051" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact3" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf3_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf3_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf3_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf3_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+      <body name="leaf4" pos="0.00135 0.004505 0.00051" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact4" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf4_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf4_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf4_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf4_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+      <body name="leaf5" pos="0.00135 0.004505 0.0015300000000000001" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact5" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf5_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf5_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf5_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf5_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+      <body name="leaf6" pos="0.00135 0.004505 0.0025499999999999997" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact6" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf6_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf6_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf6_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf6_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+      <body name="leaf7" pos="0.00135 0.004505 0.0035700000000000003" euler="0 0 0">
+        <inertial mass="1.5e-05" pos="0.0055 -0.0007 0.0" diaginertia="3e-11 1.75e-10 1.75e-10" />
+        <joint name="contact7" type="hinge" axis="0 0 1" stiffness="0.136" damping="3.3e-05" armature="6e-09" range="-0.025 0.205" solreflimit="0.00034 1.0" />
+        <geom name="leaf7_0" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0 0.0 0.0 0.0076 -0.00122 0.0" size="0.000204" />
+        <geom name="leaf7_1" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.0076 -0.00122 0.0 0.00882 -0.00173 0.0" size="0.000204" />
+        <geom name="leaf7_2" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00882 -0.00173 0.0 0.00957 -0.001595 0.0" size="0.000204" />
+        <geom name="leaf7_3" type="capsule" contype="4" conaffinity="26" condim="3" friction="0.172 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.999 0.99989 0.000011 0.5 2" fromto="0.00957 -0.001595 0.0 0.0107 -0.0009699999999999999 0.0" size="0.000204" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

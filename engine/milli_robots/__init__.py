@@ -144,6 +144,10 @@ def _model_files(robot):
     for path in here.glob("*.py"):
         yield "shared/" + path.name, path
     roots = {"model": robot.folder}
+    if robot.options.get("assembly"):
+        from engine.catalog import ROOT
+        roots["mjcf"] = ROOT / "robots" / robot.key
+        yield "shared/catalog.py", engine / "catalog.py"
     if robot.key in _SINGLE_MOUNTS and robot.industrial:
         # The connector stations use the source gripper dimensions for IK.
         yield "bench/robots.py", engine / "bench/robots.py"

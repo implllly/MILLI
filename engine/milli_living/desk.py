@@ -7,8 +7,8 @@ import math
 
 import numpy as np
 
-from .parts import add, body, box, cylinder, inertia, relative, table
-from .roster import FIXED, HANDS, PART, GUIDE, yaw
+from .parts import relative
+from .roster import yaw
 
 CENTERS = (-54., -35., -16., 16., 35., 54.)
 PIN_Y = -10.0
@@ -31,13 +31,6 @@ def arch():
         t = i*math.pi/12.
         a.append((-10.+10.*math.cos(t), TOP-FLOOR+7.2*math.sin(t)))
     return a
-
-
-def wire_segment(node, key, p, q, radius, mask):
-    return add(node, "geom", name=key, type="capsule", size=radius*.001,
-               fromto=np.r_[p, q]*.001, contype=GUIDE, conaffinity=mask, mass=0,
-               group=3, condim=4, friction=".26 .0002 .00001", solref=".0014 1",
-               solimp=".97 .999 .00012")
 
 
 class Desk:
@@ -63,76 +56,12 @@ class Desk:
         self.dwell = 0.
 
     def assemble(self, root):
-        # Near tangency at a post and a die-cut edge, a micron-scale
-        # ambiguity can put the manifold on the opposite box face. Resolve
-        # the contact normal before computing multiple contact points.
+        from .components import assemble_parts
         root.find("option").set("ccd_tolerance", "1e-9")
-        w = root.find("worldbody")
-        table(w)
-        # Flat leather cover and its desk surround.
-        box(w, "books", (618., 186., 23.), (172., 236., 46.), a=.05)
-        cylinder(w, "pencil cup", (665., -234., 55.), 41., 110.)
-        box(w, "pencil tin", (532., -131., 11.), (58., 197., 22.), a=-.094)
-        book = body(w, "planner", self.base, self.angle)
-        box(book, "binder/cover", (0., 0., 2.), (189., 272., 4.))
-        box(book, "binder/bed", (0., 0., 4.5), (181., 265., 1.), mu=.47)
-        box(book, "binder/pages", (0., 72., 7.), (152., 101., 4.), mu=.48)
-        # Independent metal posts. The tops must pass through the sheet.
-        for i, x in enumerate(CENTERS):
-            cylinder(book, f"post/{i}", (x, PIN_Y, (TOP+FLOOR)*.5), POST, TOP-FLOOR,
-                     category=FIXED, mask=PART | HANDS, mu=.29)
-        rail = body(book, "arches", (0., PIVOT, FLOOR))
-        add(rail, "joint", name="rings/turn", type="hinge", axis="1 0 0",
-            range=(OPEN, 0.), damping=".00163", frictionloss=".000055", armature=".000006",
-            solreflimit=".0015 1", solimplimit=".992 .999 .0001")
-        inertia(rail, .021, (0., -5.2, 13.), (13., 42., 43.))
-        path = arch()
-        for i, x in enumerate(CENTERS):
-            for j, ((y, z), (y1, z1)) in enumerate(zip(path, path[1:])):
-                wire_segment(rail, f"hoop/{i}/{j}", (x, y, z), (x, y1, z1),
-                             POST, PART | HANDS)
-        # Over-centre spring, with a zero-torque point between the two stops.
-        add(book, "site", name="rings/anchor", pos=(.066, .003, .002),
-            size=.0001, rgba="0 0 0 0")
-        add(rail, "site", name="rings/crank", pos=(.066, .004, .006),
-            size=.0001, rgba="0 0 0 0")
-        tendon = add(root, "tendon")
-        spring = add(tendon, "spatial", name="rings/toggle", stiffness=136.,
-                     damping=.018, springlength=.006)
-        for k in ("anchor", "crank"):
-            add(spring, "site", site="rings/"+k)
-        paper = body(w, "punched", self.src, self.heading, free=True)
-        inertia(paper, .0021, (0., -1., 0.), (4.33, 42.8, 42.9))
-        item = dict(category=PART, mask=FIXED | GUIDE | HANDS,
-                    condim=4, mu=.45, ref=.0015)
-        box(paper, "card/top", (0., 5.25, 0.), (148., 3.5, .80), **item)
-        box(paper, "card/bottom", (0., -6.25, 0.), (148., 5.5, .80), **item)
-        for j, (a, b) in enumerate(zip((-74.,)+tuple(x+3.5 for x in CENTERS),
-                                       tuple(x-3.5 for x in CENTERS)+(74.,))):
-            box(paper, f"card/web{j}", ((a+b)*.5, 0., 0.), (b-a, 7., .8), **item)
-        # Match the inscribed polygon of the visible die cut. A coarse
-        # circumscribed octagon lets the posts slip into invisible corners.
-        half = math.pi/SIDES
-        thickness = 1.7
-        u = BORE*math.cos(half)+thickness*.5
-        width = 2.*BORE*math.sin(half)+.002
-        for i, x in enumerate(CENTERS):
-            for j in range(SIDES):
-                ang = (2*j+1)*half
-                box(paper, f"card/hole{i}/{j}", (x+u*math.cos(ang), u*math.sin(ang), 0.),
-                    (thickness, width, .8), a=ang, **item)
-        # A stiff card flexes at two scored regions. No scripted following of the hand.
-        page = paper
-        for j, (parent_y, length) in enumerate(((-9., 42.), (-42., 47.))):
-            page = body(page, f"leaf{j}", (0., parent_y, 0.))
-            add(page, "joint", name=f"leaf/bend{j}", type="hinge", axis="1 0 0",
-                stiffness=1.3, damping=".005", armature=".000007", range="-.24 .24")
-            inertia(page, .0032 if j == 0 else .0098, (0., -length*(.5 if j == 0 else .78), 0.),
-                    (14., 42., 44.) if j == 0 else (19., 27., 32.))
-            box(page, f"card/leaf{j}", (0., -length*.5, 0.), (148., length, .76), **item)
-        box(page, "clip/fold", (0., 51.-CLIP, 6.7), (26., 12., 13.1),
-            category=PART, mask=FIXED | GUIDE | HANDS, mu=.53)
-        box(page, "clip/bail", (0., 51.-CLIP+14., 1.22), (18., 20., 1.5), **item)
+        assemble_parts(root, "binder", {
+            "planner": (self.base, self.angle),
+            "punched": (self.src, self.heading),
+        })
 
     def initial(self, m, d):
         d.joint("rings/turn").qpos[0] = OPEN+.001

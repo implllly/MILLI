@@ -1,0 +1,9 @@
+<mujoco model="lens_blower_bulb">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="blower/bulb">
+      <geom name="blower/bulb" type="ellipsoid" size="0.0224 0.0224 0.034" quat="0.435338404118087 0.557207747523235 0.435338404118087 -0.557207747523235" contype="1" conaffinity="54" group="0" mass="0" condim="4" solref="0.0015 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 2e-05" />
+    </body>
+  </worldbody>
+</mujoco>

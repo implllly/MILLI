@@ -1,0 +1,13 @@
+<mujoco model="m3_feed">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.00025" integrator="implicitfast" cone="elliptic" impratio="10" iterations="35" tolerance="1e-10" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="feed">
+      <geom name="feed_0_-1" pos="-0.0066 0.0 -0.009" type="box" size="0.0044 0.011 0.009" friction=".35 .00005 .00001" solref="0.0005 1" solimp=".995 .999 .0001" rgba=".25 .38 .49 1" />
+      <geom name="feed_0_1" pos="0.0066 0.0 -0.009" type="box" size="0.0044 0.011 0.009" friction=".35 .00005 .00001" solref="0.0005 1" solimp=".995 .999 .0001" rgba=".25 .38 .49 1" />
+      <geom name="feed_1_-1" pos="0.0 -0.0066 -0.009" type="box" size="0.0022 0.0044 0.009" friction=".35 .00005 .00001" solref="0.0005 1" solimp=".995 .999 .0001" rgba=".25 .38 .49 1" />
+      <geom name="feed_1_1" pos="0.0 0.0066 -0.009" type="box" size="0.0022 0.0044 0.009" friction=".35 .00005 .00001" solref="0.0005 1" solimp=".995 .999 .0001" rgba=".25 .38 .49 1" />
+      <geom name="feed_base" pos="0 0 -0.029" type="box" size="0.011 0.011 0.011" rgba=".19 .23 .25 1" solref="0.0005 1" />
+    </body>
+  </worldbody>
+</mujoco>

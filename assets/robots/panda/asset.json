@@ -1,0 +1,38 @@
+{
+  "id": "panda",
+  "category": "robots",
+  "source": "engine/milli_robots/models/panda/robot.h5",
+  "arms": {
+    "right": {
+      "wrist": "hand",
+      "gap_max": 0.08,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "joint7",
+        "finger_joint1",
+        "finger_joint2"
+      ],
+      "pads": [
+        "left_finger",
+        "right_finger"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "link0",
+      "MILLI base mast"
+    ],
+    "wrist": [
+      "hand",
+      "RoboTwin center / MILLI -26 deg bracket, 64 deg vertical lens"
+    ]
+  }
+}

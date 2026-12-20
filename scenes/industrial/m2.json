@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "tasks": [
+    "m2"
+  ],
+  "timestep": 2.4999999999999998e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "5",
+    "iterations": "60",
+    "tolerance": "1e-10",
+    "ccd_iterations": "75",
+    "ccd_tolerance": "1e-10",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton",
+    "jacobian": "sparse"
+  },
+  "mount": {
+    "asset": "ac_m2",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.0155
+      ],
+      "left_finger2": [
+        0.0155
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.011
+      ],
+      "right_finger2": [
+        0.011
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.0155,
+      "target/left_finger2": 0.0155,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.011,
+      "target/right_finger2": 0.011
+    }
+  },
+  "instances": [
+    {
+      "asset": "m2_fixture",
+      "name": "m2_fixture",
+      "position": [
+        0.38789396692275524,
+        0.024124366578340755,
+        0.045
+      ],
+      "quat": [
+        0.7556767498740775,
+        0.0,
+        0.0,
+        0.654944768434523
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "m2_vinyl",
+      "name": "m2_vinyl",
+      "position": [
+        0.404,
+        0.0,
+        0.001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "m2_desk",
+      "name": "m2_desk",
+      "position": [
+        0.3985,
+        0.01699999999999996,
+        -0.0125
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "m2_card",
+      "name": "m2_card",
+      "position": [
+        0.33481172958544625,
+        0.03437630173420635,
+        0.050100000000000006
+      ],
+      "quat": [
+        0.7556767498740775,
+        0.0,
+        0.0,
+        0.654944768434523
+      ],
+      "fixed": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<mujoco model="tianji_right_wrist">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="mv_Link_Right_wrist" file="mv_Link_Right_wrist.stl" inertia="shell" maxhullvert="112" />
+  </asset>
+  <worldbody>
+    <body name="Link_Right_wrist">
+      <geom mesh="mv_Link_Right_wrist" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" name="right_housing0_visual" />
+      <geom mesh="mv_Link_Right_wrist" type="mesh" group="3" mass="0" rgba="0 0 0 0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="right_housing_collision" />
+      <camera name="right_wrist" pos="0 -.002 0" xyaxes="-1 0 0 0 0.30901699437495 0.95105651629515" fovy="77" />
+    </body>
+  </worldbody>
+</mujoco>

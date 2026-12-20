@@ -1,0 +1,408 @@
+<mujoco model="o_ring">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="9.999999999999999e-06" integrator="implicitfast" cone="elliptic" impratio="4" iterations="35" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0.0 0.0 -9.81" solver="Newton" jacobian="sparse" />
+  <worldbody>
+    <body name="rub0" pos="0.0 0.0 0.0" quat="0.9998178078484746 0.0 0.0 0.01908798336835571">
+      <freejoint name="rub0" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord0" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord0s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord0s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub1" pos="-0.00025126250527041094 0.0021429450216720047 0.0" quat="0.9952380773048529 0.0 0.0 0.09747394258231101">
+      <freejoint name="rub1" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord1s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord1s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub2" pos="-0.0008346620102305802 0.00422020071851717 0.0" quat="0.9845223730644026 0.0 0.0 0.17525894252687133">
+      <freejoint name="rub2" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord2s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord2s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub3" pos="-0.00173583328287652 0.0061806181612628075 0.0" quat="0.9677367610070996 0.0 0.0 0.2519634128112411">
+      <freejoint name="rub3" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord3" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord3s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord3s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub4" pos="-0.0029325864956595837 0.007975925366216025 0.0" quat="0.9449847300130593 0.0 0.0 0.3271144448692926">
+      <freejoint name="rub4" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord4" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord4s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord4s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub5" pos="-0.004395453612684952 0.009561915911707852 0.0" quat="0.9164065539191781 0.0 0.0 0.40024870759813375">
+      <freejoint name="rub5" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord5" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord5s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord5s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub6" pos="-0.006088413990553765 0.01089953744690747 0.0" quat="0.8821784266842829 0.0 0.0 0.4709153039484312">
+      <freejoint name="rub6" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord6" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord6s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord6s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub7" pos="-0.007969781326149616 0.01195585329030685 0.0" quat="0.8425113760947839 0.0 0.0 0.5386785508546573">
+      <freejoint name="rub7" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord7" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord7s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord7s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub8" pos="-0.009993230111769835 0.012704853440130254 0.0" quat="0.7976499627081982 0.0 0.0 0.6031206653660691">
+      <freejoint name="rub8" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord8" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord8s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord8s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub9" pos="-0.012108936322871022 0.013128095026900044 0.0" quat="0.747870772055988 0.0 0.0 0.6638443404175263">
+      <freejoint name="rub9" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord9" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord9s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord9s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub10" pos="-0.014264804250909535 0.013215156438091624 0.0" quat="0.6934807094017846 0.0 0.0 0.7204751943596653">
+      <freejoint name="rub10" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord10" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord10s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord10s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub11" pos="-0.016407749272581484 0.012963893932821241 0.0" quat="0.6348151075683828 0.0 0.0 0.7726640791462631">
+      <freejoint name="rub11" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord11" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord11s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord11s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub12" pos="-0.018485004969426677 0.012380494427861044 0.0" quat="0.572235659499377 0.0 0.0 0.8200892329480451">
+      <freejoint name="rub12" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord12" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord12s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord12s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub13" pos="-0.020445422412172343 0.01147932315521516 0.0" quat="0.5061281883018913 0.0 0.0 0.8624582639213594">
+      <freejoint name="rub13" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord13" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord13s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord13s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub14" pos="-0.022240729617125532 0.010282569942432068 0.0" quat="0.43690026851882313 0.0 0.0 0.8995099529011228">
+      <freejoint name="rub14" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord14" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord14s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord14s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub15" pos="-0.023826720162617387 0.008819702825406728 0.0" quat="0.36497871329625436 0.0 0.0 0.9310158639038384">
+      <freejoint name="rub15" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord15" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord15s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord15s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub16" pos="-0.02516434169781695 0.007126742447537887 0.0" quat="0.29080694293847614 0.0 0.0 0.9567817525113959">
+      <freejoint name="rub16" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord16" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord16s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord16s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub17" pos="-0.026220657541216386 0.0052453751119420355 0.0" quat="0.21484225107436064 0.0 0.0 0.9766487634525021">
+      <freejoint name="rub17" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord17" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord17s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord17s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub18" pos="-0.02696965769103976 0.003221926326321789 0.0" quat="0.13755298529007362 0.0 0.0 0.9904944099982538">
+      <freejoint name="rub18" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord18" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord18s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord18s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub19" pos="-0.027392899277809524 0.001106220115220602 0.0" quat="0.05941565961046408 0.0 0.0 0.9982333291335516">
+      <freejoint name="rub19" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord19" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord19s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord19s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub20" pos="-0.02747996068900116 -0.0010496478128178555 0.0" quat="-0.01908798336835572 0.0 0.0 0.9998178078484746">
+      <freejoint name="rub20" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord20" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord20s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord20s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub21" pos="-0.02722869818373075 -0.00319259283448986 0.0" quat="-0.09747394258231103 0.0 0.0 0.9952380773048529">
+      <freejoint name="rub21" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord21" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord21s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord21s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub22" pos="-0.02664529867877058 -0.005269848531335025 0.0" quat="-0.1752589425268711 0.0 0.0 0.9845223730644027">
+      <freejoint name="rub22" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord22" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord22s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord22s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub23" pos="-0.02574412740612464 -0.007230265974080677 0.0" quat="-0.2519634128112411 0.0 0.0 0.9677367610070996">
+      <freejoint name="rub23" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord23" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord23s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord23s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub24" pos="-0.024547374193341576 -0.00902557317903388 0.0" quat="-0.3271144448692926 0.0 0.0 0.9449847300130593">
+      <freejoint name="rub24" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord24" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord24s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord24s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub25" pos="-0.023084507076316207 -0.010611563724525722 0.0" quat="-0.40024870759813375 0.0 0.0 0.9164065539191781">
+      <freejoint name="rub25" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord25" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord25s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord25s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub26" pos="-0.021391546698447395 -0.011949185259725312 0.0" quat="-0.47091530394843095 0.0 0.0 0.882178426684283">
+      <freejoint name="rub26" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord26" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord26s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord26s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub27" pos="-0.019510179362851543 -0.013005501103124706 0.0" quat="-0.5386785508546571 0.0 0.0 0.842511376094784">
+      <freejoint name="rub27" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord27" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord27s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord27s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub28" pos="-0.017486730577231324 -0.013754501252948123 0.0" quat="-0.603120665366069 0.0 0.0 0.7976499627081983">
+      <freejoint name="rub28" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord28" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord28s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord28s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub29" pos="-0.015371024366130137 -0.0141777428397179 0.0" quat="-0.6638443404175262 0.0 0.0 0.7478707720559881">
+      <freejoint name="rub29" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord29" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord29s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord29s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub30" pos="-0.01321515643809168 -0.01426480425090948 0.0" quat="-0.7204751943596652 0.0 0.0 0.6934807094017847">
+      <freejoint name="rub30" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord30" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord30s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord30s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub31" pos="-0.011072211416419675 -0.014013541745639096 0.0" quat="-0.772664079146263 0.0 0.0 0.6348151075683828">
+      <freejoint name="rub31" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord31" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord31s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord31s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub32" pos="-0.008994955719574482 -0.013430142240678913 0.0" quat="-0.820089232948045 0.0 0.0 0.5722356594993772">
+      <freejoint name="rub32" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord32" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord32s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord32s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub33" pos="-0.007034538276828817 -0.012528970968033015 0.0" quat="-0.8624582639213593 0.0 0.0 0.5061281883018915">
+      <freejoint name="rub33" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord33" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord33s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord33s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub34" pos="-0.005239231071875627 -0.011332217755249938 0.0" quat="-0.8995099529011227 0.0 0.0 0.4369002685188234">
+      <freejoint name="rub34" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord34" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord34s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord34s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub35" pos="-0.003653240526383772 -0.009869350638224583 0.0" quat="-0.9310158639038383 0.0 0.0 0.36497871329625464">
+      <freejoint name="rub35" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord35" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord35s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord35s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub36" pos="-0.0023156189911842096 -0.008176390260355743 0.0" quat="-0.9567817525113957 0.0 0.0 0.2908069429384764">
+      <freejoint name="rub36" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord36" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord36s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord36s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub37" pos="-0.0012593031477847738 -0.006295022924759905 0.0" quat="-0.9766487634525021 0.0 0.0 0.21484225107436092">
+      <freejoint name="rub37" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord37" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord37s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord37s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub38" pos="-0.0005103029979613982 -0.004271574139139672 0.0" quat="-0.9904944099982537 0.0 0.0 0.1375529852900739">
+      <freejoint name="rub38" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord38" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord38s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord38s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+    <body name="rub39" pos="-8.706141119163568e-05 -0.0021558679280384574 0.0" quat="-0.9982333291335516 0.0 0.0 0.05941565961046436">
+      <freejoint name="rub39" />
+      <inertial mass="1.2616515782251923e-05" pos="0 0 0" diaginertia="9.832923607195463e-12 9.856652954884315e-12 9.832923607195463e-12" />
+      <geom name="cord39" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-6.007035169944075e-05 -0.0013212047296710936 0.0 -3.5361166910092835e-06 -0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord39s1" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 -0.0004410061428205207 0.0 -3.5361166910092835e-06 0.0004410061428205207 0.0" size="0.0015625" />
+      <geom name="cord39s2" type="capsule" contype="1" conaffinity="32767" condim="3" priority="1" friction="0.63 0.00023 1.9e-05" solref="3.1e-05 1.0" solimp="0.72 0.985 0.000169 0.5 2" fromto="-3.5361166910092835e-06 0.0004410061428205207 0.0 -6.007035169944075e-05 0.0013212047296710936 0.0" size="0.0015625" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="rub0" body2="rub1" />
+    <exclude body1="rub0" body2="rub2" />
+    <exclude body1="rub0" body2="rub3" />
+    <exclude body1="rub1" body2="rub2" />
+    <exclude body1="rub1" body2="rub3" />
+    <exclude body1="rub1" body2="rub4" />
+    <exclude body1="rub2" body2="rub3" />
+    <exclude body1="rub2" body2="rub4" />
+    <exclude body1="rub2" body2="rub5" />
+    <exclude body1="rub3" body2="rub4" />
+    <exclude body1="rub3" body2="rub5" />
+    <exclude body1="rub3" body2="rub6" />
+    <exclude body1="rub4" body2="rub5" />
+    <exclude body1="rub4" body2="rub6" />
+    <exclude body1="rub4" body2="rub7" />
+    <exclude body1="rub5" body2="rub6" />
+    <exclude body1="rub5" body2="rub7" />
+    <exclude body1="rub5" body2="rub8" />
+    <exclude body1="rub6" body2="rub7" />
+    <exclude body1="rub6" body2="rub8" />
+    <exclude body1="rub6" body2="rub9" />
+    <exclude body1="rub7" body2="rub8" />
+    <exclude body1="rub7" body2="rub9" />
+    <exclude body1="rub7" body2="rub10" />
+    <exclude body1="rub8" body2="rub9" />
+    <exclude body1="rub8" body2="rub10" />
+    <exclude body1="rub8" body2="rub11" />
+    <exclude body1="rub9" body2="rub10" />
+    <exclude body1="rub9" body2="rub11" />
+    <exclude body1="rub9" body2="rub12" />
+    <exclude body1="rub10" body2="rub11" />
+    <exclude body1="rub10" body2="rub12" />
+    <exclude body1="rub10" body2="rub13" />
+    <exclude body1="rub11" body2="rub12" />
+    <exclude body1="rub11" body2="rub13" />
+    <exclude body1="rub11" body2="rub14" />
+    <exclude body1="rub12" body2="rub13" />
+    <exclude body1="rub12" body2="rub14" />
+    <exclude body1="rub12" body2="rub15" />
+    <exclude body1="rub13" body2="rub14" />
+    <exclude body1="rub13" body2="rub15" />
+    <exclude body1="rub13" body2="rub16" />
+    <exclude body1="rub14" body2="rub15" />
+    <exclude body1="rub14" body2="rub16" />
+    <exclude body1="rub14" body2="rub17" />
+    <exclude body1="rub15" body2="rub16" />
+    <exclude body1="rub15" body2="rub17" />
+    <exclude body1="rub15" body2="rub18" />
+    <exclude body1="rub16" body2="rub17" />
+    <exclude body1="rub16" body2="rub18" />
+    <exclude body1="rub16" body2="rub19" />
+    <exclude body1="rub17" body2="rub18" />
+    <exclude body1="rub17" body2="rub19" />
+    <exclude body1="rub17" body2="rub20" />
+    <exclude body1="rub18" body2="rub19" />
+    <exclude body1="rub18" body2="rub20" />
+    <exclude body1="rub18" body2="rub21" />
+    <exclude body1="rub19" body2="rub20" />
+    <exclude body1="rub19" body2="rub21" />
+    <exclude body1="rub19" body2="rub22" />
+    <exclude body1="rub20" body2="rub21" />
+    <exclude body1="rub20" body2="rub22" />
+    <exclude body1="rub20" body2="rub23" />
+    <exclude body1="rub21" body2="rub22" />
+    <exclude body1="rub21" body2="rub23" />
+    <exclude body1="rub21" body2="rub24" />
+    <exclude body1="rub22" body2="rub23" />
+    <exclude body1="rub22" body2="rub24" />
+    <exclude body1="rub22" body2="rub25" />
+    <exclude body1="rub23" body2="rub24" />
+    <exclude body1="rub23" body2="rub25" />
+    <exclude body1="rub23" body2="rub26" />
+    <exclude body1="rub24" body2="rub25" />
+    <exclude body1="rub24" body2="rub26" />
+    <exclude body1="rub24" body2="rub27" />
+    <exclude body1="rub25" body2="rub26" />
+    <exclude body1="rub25" body2="rub27" />
+    <exclude body1="rub25" body2="rub28" />
+    <exclude body1="rub26" body2="rub27" />
+    <exclude body1="rub26" body2="rub28" />
+    <exclude body1="rub26" body2="rub29" />
+    <exclude body1="rub27" body2="rub28" />
+    <exclude body1="rub27" body2="rub29" />
+    <exclude body1="rub27" body2="rub30" />
+    <exclude body1="rub28" body2="rub29" />
+    <exclude body1="rub28" body2="rub30" />
+    <exclude body1="rub28" body2="rub31" />
+    <exclude body1="rub29" body2="rub30" />
+    <exclude body1="rub29" body2="rub31" />
+    <exclude body1="rub29" body2="rub32" />
+    <exclude body1="rub30" body2="rub31" />
+    <exclude body1="rub30" body2="rub32" />
+    <exclude body1="rub30" body2="rub33" />
+    <exclude body1="rub31" body2="rub32" />
+    <exclude body1="rub31" body2="rub33" />
+    <exclude body1="rub31" body2="rub34" />
+    <exclude body1="rub32" body2="rub33" />
+    <exclude body1="rub32" body2="rub34" />
+    <exclude body1="rub32" body2="rub35" />
+    <exclude body1="rub33" body2="rub34" />
+    <exclude body1="rub33" body2="rub35" />
+    <exclude body1="rub33" body2="rub36" />
+    <exclude body1="rub34" body2="rub35" />
+    <exclude body1="rub34" body2="rub36" />
+    <exclude body1="rub34" body2="rub37" />
+    <exclude body1="rub35" body2="rub36" />
+    <exclude body1="rub35" body2="rub37" />
+    <exclude body1="rub35" body2="rub38" />
+    <exclude body1="rub36" body2="rub37" />
+    <exclude body1="rub36" body2="rub38" />
+    <exclude body1="rub36" body2="rub39" />
+    <exclude body1="rub37" body2="rub38" />
+    <exclude body1="rub37" body2="rub39" />
+    <exclude body1="rub37" body2="rub0" />
+    <exclude body1="rub38" body2="rub39" />
+    <exclude body1="rub38" body2="rub0" />
+    <exclude body1="rub38" body2="rub1" />
+    <exclude body1="rub39" body2="rub0" />
+    <exclude body1="rub39" body2="rub1" />
+    <exclude body1="rub39" body2="rub2" />
+  </contact>
+</mujoco>

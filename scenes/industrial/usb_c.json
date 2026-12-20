@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "tasks": [
+    "usb-c"
+  ],
+  "timestep": 1.2499999999999999e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "50.0",
+    "iterations": "80",
+    "tolerance": "1e-10",
+    "ccd_iterations": "75",
+    "ccd_tolerance": "1e-10",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton"
+  },
+  "mount": {
+    "asset": "ac_usb_a",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.013
+      ],
+      "left_finger2": [
+        0.013
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.013
+      ],
+      "right_finger2": [
+        0.013
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.013,
+      "target/left_finger2": 0.013,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.013,
+      "target/right_finger2": 0.013
+    }
+  },
+  "instances": [
+    {
+      "asset": "usb_c_target",
+      "name": "usb_c_target",
+      "position": [
+        0.354791,
+        -0.063429,
+        0.048
+      ],
+      "quat": [
+        0.8802124353938882,
+        0.0,
+        0.0,
+        -0.4745798864026586
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "usb_c_feed",
+      "name": "usb_c_feed",
+      "position": [
+        0.3043731774346169,
+        0.042465664812565265,
+        0.048
+      ],
+      "quat": [
+        0.8802124353938882,
+        0.0,
+        0.0,
+        -0.4745798864026586
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "usb_c_vinyl",
+      "name": "usb_c_vinyl",
+      "position": [
+        0.404,
+        0.0,
+        0.001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "usb_c_desk",
+      "name": "usb_c_desk",
+      "position": [
+        0.3985,
+        0.01699999999999996,
+        -0.0125
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "usb_c_plug",
+      "name": "usb_c_plug",
+      "position": [
+        0.3043731774346169,
+        0.042465664812565265,
+        0.048006
+      ],
+      "quat": [
+        0.8802124353938882,
+        0.0,
+        0.0,
+        -0.4745798864026586
+      ],
+      "fixed": false
+    }
+  ]
+}

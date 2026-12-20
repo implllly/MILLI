@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "tasks": [
+    "m3-insert",
+    "m3-drive",
+    "m3-loosen",
+    "m3-return",
+    "m3-cycle"
+  ],
+  "timestep": 0.000125,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "10",
+    "iterations": "35",
+    "tolerance": "1e-10",
+    "gravity": "0 0 -9.81",
+    "ccd_tolerance": "1e-10",
+    "ccd_iterations": "120"
+  },
+  "mount": {
+    "asset": "ac_m3",
+    "name": "arm",
+    "initial": {
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.013
+      ],
+      "right_finger2": [
+        0.013
+      ]
+    },
+    "controls": {
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.013,
+      "target/right_finger2": 0.013
+    }
+  },
+  "instances": [
+    {
+      "asset": "floor",
+      "name": "floor",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "m3_fixture",
+      "name": "m3_fixture",
+      "position": [
+        0.37783045317331604,
+        -0.13909052646500897,
+        0.04
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "m3_feed",
+      "name": "m3_feed",
+      "position": [
+        0.37383914021993053,
+        -0.03269059633412319,
+        0.04
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "m3_screw",
+      "name": "m3_screw",
+      "position": [
+        0.37383914021993053,
+        -0.03269059633412319,
+        0.042235
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "hex_key",
+      "name": "hex_key",
+      "position": [
+        0.2765812550103957,
+        -0.07460225315685211,
+        0.04008
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "m3_key_holder",
+      "name": "m3_key_holder",
+      "position": [
+        0.2765812550103957,
+        -0.07460225315685211,
+        0.04
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    }
+  ]
+}
