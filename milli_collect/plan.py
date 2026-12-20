@@ -21,12 +21,14 @@ from .core import (
     merge_protocol,
     normalize_policy,
     pending_row,
+    robot_sha256,
     resolve_task,
     task_digest,
     task_doc,
     task_slug,
     validate_collection,
     validate_protocol,
+    validate_task_protocol,
 )
 
 
@@ -101,6 +103,7 @@ def build_collection(config, config_path, *, default_name="MILLI collection"):
                     f"robot {robot!r} is not registered for task {spec['task_id']}")
             protocol = merge_protocol(task_options, case_config.get("options", {}))
             validate_protocol(protocol, spec["domain"])
+            validate_task_protocol(spec, robot, protocol)
             existing = task_record["cases"].get(robot)
             if existing is not None:
                 require(existing["protocol"] == protocol,
@@ -152,6 +155,7 @@ def build_collection(config, config_path, *, default_name="MILLI collection"):
             case = {
                 "case_id": f"{spec['catalog_id']}/{robot}",
                 "robot": robot,
+                "robot_sha256": robot_sha256(robot),
                 "slug": robot,
                 "protocol": protocol,
             }

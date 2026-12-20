@@ -2,6 +2,7 @@
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -34,6 +35,7 @@ parser.add_argument("--episode", required=True, type=int)
 parser.add_argument("--behaviors", required=True)
 parser.add_argument("--log", required=True)
 parser.add_argument("--repo", required=True)
+parser.add_argument("--replace", action="store_true")
 args = parser.parse_args()
 
 sys.path.insert(0, args.repo)
@@ -64,12 +66,14 @@ if action == "error":
         root, collection, task, case, episode, staging,
         status="error", stage="rollout", exc_type="RuntimeError",
         message="intentional test failure", traceback_text="test traceback",
+        replace=args.replace,
     )
 elif action == "no_layout":
     finalize_failure(
         root, collection, task, case, episode, staging,
         status="no_layout", stage="prepare", exc_type="NoLayout",
         message="intentional test no layout",
+        replace=args.replace,
     )
 else:
     raise SystemExit("unknown action " + action)
@@ -95,6 +99,186 @@ def config(**extra):
     return value
 
 
+def write_dense_recording(folder):
+    """Write a minimal valid dense capture accepted by verify_recording."""
+    import h5py
+    import numpy as np
+
+    from runner.capture import DENSE_FORMAT, _array_hash, _fingerprint
+
+    folder = Path(folder)
+    folder.mkdir(parents=True)
+    steps = 4
+    width, height = 96, 72
+    frames = steps + 1
+    seed = 123
+    protocol = {
+        "observation": "rgb_proprio",
+        "action": "joint",
+        "hz": 20,
+        "horizon": steps + 1,
+        "width": width,
+        "samples": 1,
+        "stride": 1,
+        "chunk": 12,
+        "language": "zh",
+        "views": "mounted",
+        "hand": "auto",
+        "posture": None,
+        "render_threads": 1,
+        "on_demand": False,
+    }
+    policy = {
+        "agent": "hold_policy:make",
+        "label": "dense test",
+        "plugins": None,
+        "checkpoint": None,
+        "checkpoint_sha256": None,
+        "driver_sha256": None,
+    }
+    times = np.arange(frames, dtype=np.float64) * 0.05
+    actions = np.linspace(0.1, 1.0, steps * 2, dtype=np.float64).reshape(steps, 2)
+    rewards = np.array([0.0, 0.0, 1.0, 1.0], dtype=np.float64)
+    instructions = ["test task"] * frames
+    proprio = np.column_stack((np.arange(frames), -np.arange(frames)))
+    images = np.zeros((frames, height, width, 3), dtype=np.uint8)
+    for i in range(frames):
+        images[i] = np.arange(height * width * 3, dtype=np.uint8).reshape(
+            height, width, 3,
+        ) + i
+    digests = [
+        _fingerprint({
+            "instruction": instructions[i],
+            "time_s": np.array([times[i]]),
+            "exposure_s": np.array([times[i]]),
+            "proprio": proprio[i],
+            "images": {"head": images[i]},
+        })
+        for i in range(frames)
+    ]
+    report = {
+        "seed": seed,
+        "steps": steps,
+        "metrics": {"strict": False, "fault": ""},
+        "config": {
+            "random_layout": {"seed": seed, "posture": "home"},
+            "protocol": {
+                "observation": "rgb_proprio",
+                "command": "joint",
+                "hz": 20,
+                "maximum_chunk": 12,
+                "stride": 1,
+                "samples": 1,
+            },
+        },
+        "action_sha256": _array_hash(actions),
+        "observation_chain": _fingerprint(digests),
+        "queries": 1,
+    }
+    launch = {
+        "seed": seed,
+        "revision": "milli.robot/1",
+        "capture": True,
+        "options": protocol,
+        "control_hand": "right",
+        "posture": "home",
+        "method": policy["agent"],
+        "label": policy["label"],
+        "driver_sha256": policy["driver_sha256"],
+        "case": {
+            "task": "industrial.dense-test/v1",
+            "catalog_id": "dense-test",
+            "domain": "industrial",
+            "robot": "ac",
+        },
+    }
+    interface = {
+        "version": "milli.robot/1",
+        "task_id": "dense-test",
+        "robot": "ac",
+        "profile": "rgb_proprio",
+        "action": "joint",
+        "hz": 20,
+        "chunk": 12,
+        "horizon": steps + 1,
+        "cameras": ["head"],
+        "control_hand": "right",
+        "active_sides": ["right"],
+        "mounted_sides": ["left", "right"],
+        "start": "feed",
+        "low": [0.0, 0.0],
+        "high": [1.0, 1.0],
+    }
+    string = h5py.string_dtype("utf-8")
+    with h5py.File(folder / "observations.h5", "w", locking="best-effort") as f:
+        f.attrs["format"] = DENSE_FORMAT
+        f.attrs["complete"] = True
+        data = f.create_group("data")
+        obs = data.create_group("observations")
+        obs.create_dataset("instruction", data=instructions, dtype=string)
+        obs.create_dataset("time_s", data=times[:, None])
+        obs.create_dataset("exposure_s", data=times[:, None])
+        obs.create_dataset("proprio", data=proprio)
+        images_group = data.create_group("images")
+        images_group.create_dataset("head", data=images)
+        data.create_dataset("image_tick", data=np.arange(frames, dtype="<i8"))
+        data.create_dataset("image_index", data=np.arange(frames, dtype="<i8"))
+        data.create_dataset("query_tick", data=np.array([0], dtype="<i8"))
+        data.create_dataset("actions", data=actions)
+        data.create_dataset("rewards", data=rewards)
+        terminated = np.zeros(steps, dtype=bool)
+        terminated[-1] = True
+        data.create_dataset("terminated", data=terminated)
+        data.create_dataset("truncated", data=np.zeros(steps, dtype=bool))
+        meta = f.create_group("meta")
+        meta.create_dataset("launch", data=json.dumps(launch), dtype=string)
+        meta.create_dataset("interface", data=json.dumps(interface), dtype=string)
+        meta.create_dataset("events", data=json.dumps([{"tick": 0}]), dtype=string)
+        audit = f.create_group("audit")
+        audit.create_dataset("report", data=json.dumps(report), dtype=string)
+        audit.create_dataset(
+            "observation_digests", data=np.asarray(digests, dtype="S64"),
+        )
+        audit.attrs["strict"] = False
+    task = {
+        "task_id": "industrial.dense-test/v1",
+        "catalog_id": "dense-test",
+        "domain": "industrial",
+    }
+    case = {"robot": "ac", "protocol": protocol}
+    episode = {"seed": seed}
+    collection = {"interface_version": "milli.robot/1"}
+    document = {
+        "steps": steps,
+        "status": "completed",
+        "strict": False,
+        "fault": "",
+        "effective": {
+            "posture": "home",
+            "control_hand": "right",
+            "active_sides": ["right"],
+            "mounted_sides": ["left", "right"],
+            "cameras": ["head"],
+            "start": "feed",
+            "action_dim": 2,
+            "resolution": [width, height],
+            "observation_hz": 20,
+            "image_stride": 1,
+            "image_hz": 20.0,
+            "horizon": steps + 1,
+        },
+        "policy": policy,
+        "counts": {
+            "steps": steps,
+            "observations": frames,
+            "actions": steps,
+            "image_sets": frames,
+            "cameras": 1,
+        },
+    }
+    return folder, collection, task, case, episode, document
+
+
 class CollectTests(unittest.TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
@@ -117,8 +301,8 @@ class CollectTests(unittest.TestCase):
         return dataset, summary
 
     def fake_command(self):
-        def command(root, task, case, episode):
-            return [
+        def command(root, task, case, episode, *, replace=False):
+            result = [
                 sys.executable, str(self.helper),
                 "--dataset", str(root),
                 "--task-slug", task["slug"],
@@ -128,6 +312,9 @@ class CollectTests(unittest.TestCase):
                 "--log", str(self.log),
                 "--repo", str(Path(__file__).resolve().parents[1]),
             ]
+            if replace:
+                result.append("--replace")
+            return result
         return command
 
     def read_log(self):
@@ -272,11 +459,35 @@ class CollectTests(unittest.TestCase):
             (config(policy={"agent": "not valid"}), "policy.agent"),
             (config(policy={"agent": "hold", "plugins": "missing-dir"}), "does not exist"),
             (config(defaults={"surprise": 1}), "unknown protocol"),
+            (config(tasks=[{"task": "rj45", "cases": [
+                {"robot": "ac", "options": {"posture": "handoff"}}
+            ]}]), "allowed postures"),
+            (config(tasks=[{"task": "m3-drive", "cases": [
+                {"robot": "ac", "options": {"hand": "left"}}
+            ]}]), "auto or right hand"),
+            (config(tasks=[{"task": "rj45", "cases": [
+                {"robot": "piper", "options": {"hand": "left"}}
+            ]}]), "only AC-One"),
         ]
         for index, (value, message) in enumerate(cases):
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
                 path = self.write_config(value, f"invalid-{index}.json")
                 plan_dataset(path, self.root / f"invalid-{index}")
+
+    def test_plan_freezes_robot_digest_and_rejects_changed_model(self):
+        dataset, _ = self.make_dataset()
+        collection = core.load_collection(dataset)
+        task = collection["tasks"][0]
+        case = task["cases"][0]
+        self.assertRegex(case["robot_sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(case["robot_sha256"], core.robot_sha256(case["robot"]))
+        saved = json.loads((
+            dataset / "tasks" / task["slug"] / "cases" / case["slug"] / "case.json"
+        ).read_text("utf8"))
+        self.assertEqual(saved["robot_sha256"], case["robot_sha256"])
+        collection["tasks"][0]["cases"][0]["robot_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "robot digest mismatch"):
+            core.validate_collection(collection)
 
     def test_no_layout_and_error_are_preserved_and_verified(self):
         dataset, _ = self.make_dataset()
@@ -342,6 +553,131 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(new_entry["seed"], seeds[0])
         self.assertTrue(verify_dataset(dataset)["complete"])
 
+    def test_retry_failed_preserves_evidence_when_workers_invalid_or_spawn_fails(self):
+        dataset, _ = self.make_dataset()
+        self.behaviors.write_text(json.dumps({"0": {"action": "error"}}), encoding="utf8")
+        with patch.object(runner, "worker_command", side_effect=self.fake_command()):
+            runner.run_dataset(dataset)
+        collection = core.load_collection(dataset)
+        task = collection["tasks"][0]
+        case = task["cases"][0]
+        final = (dataset / "tasks" / task["slug"] / "cases" / case["robot"] /
+                 "episodes" / "000000")
+        before = {path.name: path.read_bytes() for path in final.iterdir()}
+
+        with self.assertRaisesRegex(ValueError, "workers must be"):
+            runner.run_dataset(
+                dataset, resume=True, retry_failed=True, workers=0,
+            )
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in final.iterdir()}, before,
+        )
+
+        with patch.object(runner.subprocess, "Popen",
+                          side_effect=OSError("simulated spawn failure")):
+            with self.assertRaisesRegex(OSError, "simulated spawn failure"):
+                runner.run_dataset(
+                    dataset, resume=True, retry_failed=True, workers=1,
+                )
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in final.iterdir()}, before,
+        )
+        self.assertTrue(verify_dataset(dataset)["complete"])
+
+    def test_retry_publish_restores_old_episode_on_swap_failure(self):
+        from milli_collect import worker
+
+        case_dir = self.root / "case"
+        episodes = case_dir / "episodes"
+        final = episodes / "000000"
+        staging = episodes / ".staging" / "000000-1-test"
+        staging.mkdir(parents=True)
+        final.mkdir(parents=True)
+        (final / "old.txt").write_text("old", encoding="utf8")
+        (staging / "new.txt").write_text("new", encoding="utf8")
+        real_replace = os.replace
+        calls = []
+
+        def flaky_replace(source, target):
+            calls.append((source, target))
+            if len(calls) == 2:
+                raise OSError("simulated swap failure")
+            return real_replace(source, target)
+
+        with patch.object(worker.os, "replace", side_effect=flaky_replace):
+            with self.assertRaisesRegex(OSError, "simulated swap failure"):
+                worker._publish(staging, final, case_dir, replace=True)
+        self.assertTrue((final / "old.txt").is_file())
+        self.assertTrue((staging / "new.txt").is_file())
+        self.assertEqual(list(episodes.glob(".retry-*")), [])
+
+    def test_resume_recovers_stale_retry_staging_without_losing_old_episode(self):
+        from milli_collect import worker
+
+        dataset, _ = self.make_dataset()
+        self.behaviors.write_text(json.dumps({"0": {"action": "error"}}), encoding="utf8")
+        with patch.object(runner, "worker_command", side_effect=self.fake_command()):
+            runner.run_dataset(dataset)
+        collection = core.load_collection(dataset)
+        task = collection["tasks"][0]
+        case = task["cases"][0]
+        episode = case["episodes"][0]
+        episodes = (dataset / "tasks" / task["slug"] / "cases" / case["robot"] /
+                    "episodes")
+        final = episodes / episode["directory"]
+        before = {path.name: path.read_bytes() for path in final.iterdir()}
+
+        worker._create_staging(dataset, collection, task, case, episode)
+        pending, recovered, retried = runner.plan_pending(
+            dataset, collection, resume=True,
+        )
+        self.assertEqual((pending, recovered, retried), ([], [], []))
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in final.iterdir()}, before,
+        )
+        self.assertFalse((episodes / ".staging").exists())
+
+        worker._create_staging(dataset, collection, task, case, episode)
+        self.behaviors.write_text(json.dumps({"0": {"action": "no_layout"}}), encoding="utf8")
+        with patch.object(runner, "worker_command", side_effect=self.fake_command()):
+            summary = runner.run_dataset(
+                dataset, resume=True, retry_failed=True, workers=1,
+            )
+        self.assertEqual(summary["retried"], 1)
+        self.assertEqual(summary["counts"]["no_layout"], 2)
+        self.assertEqual(summary["counts"]["error"], 0)
+        self.assertTrue(verify_dataset(dataset)["complete"])
+
+    def test_retry_backup_restores_old_episode_after_interrupted_swap(self):
+        from milli_collect import worker
+
+        dataset, _ = self.make_dataset()
+        self.behaviors.write_text(json.dumps({"0": {"action": "error"}}), encoding="utf8")
+        with patch.object(runner, "worker_command", side_effect=self.fake_command()):
+            runner.run_dataset(dataset)
+        collection = core.load_collection(dataset)
+        task = collection["tasks"][0]
+        case = task["cases"][0]
+        episode = case["episodes"][0]
+        episodes = (dataset / "tasks" / task["slug"] / "cases" / case["robot"] /
+                    "episodes")
+        final = episodes / episode["directory"]
+        before = {path.name: path.read_bytes() for path in final.iterdir()}
+        backup = episodes / f".retry-{episode['directory']}-1234-deadbeef"
+        os.replace(final, backup)
+        worker._create_staging(dataset, collection, task, case, episode)
+
+        pending, recovered, retried = runner.plan_pending(
+            dataset, collection, resume=True,
+        )
+        self.assertEqual((pending, recovered, retried), ([], [], []))
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in final.iterdir()}, before,
+        )
+        self.assertEqual(list(episodes.glob(".retry-*")), [])
+        self.assertFalse((episodes / ".staging").exists())
+        self.assertTrue(verify_dataset(dataset)["complete"])
+
     def test_resume_requires_flag_and_rebuilds_indexes(self):
         dataset, _ = self.make_dataset()
         self.behaviors.write_text(json.dumps({"0": {"action": "no_layout"},
@@ -403,6 +739,35 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(error["status"], "interrupted")
         self.assertIn("exit code", error["error"]["message"])
 
+    def test_worker_start_failure_terminates_already_started_workers(self):
+        value = config(tasks=[{
+            "task": "rj45",
+            "cases": [{"robot": "ac", "episodes": 2, "seed_start": 300}],
+        }])
+        dataset, _ = self.make_dataset(value)
+        self.behaviors.write_text(json.dumps({
+            "0": {"action": "sleep"},
+            "1": {"action": "no_layout"},
+        }), encoding="utf8")
+        real_popen = runner.subprocess.Popen
+        spawned = []
+        calls = []
+
+        def flaky_popen(command, **kwargs):
+            calls.append(command)
+            if len(calls) == 2:
+                raise OSError("simulated startup failure")
+            process = real_popen(command, **kwargs)
+            spawned.append(process)
+            return process
+
+        with patch.object(runner, "worker_command", side_effect=self.fake_command()), \
+                patch.object(runner.subprocess, "Popen", side_effect=flaky_popen):
+            with self.assertRaisesRegex(OSError, "simulated startup failure"):
+                runner.run_dataset(dataset, workers=2)
+        self.assertEqual(len(spawned), 1)
+        self.assertIsNotNone(spawned[0].poll())
+
     def test_fail_fast_terminates_running_workers_and_leaves_pending(self):
         value = config(tasks=[{
             "task": "rj45",
@@ -444,6 +809,47 @@ class CollectTests(unittest.TestCase):
             self.assertEqual(cli.main(["run", "--dataset", str(dataset)]), 0)
         with redirect_stdout(io.StringIO()):
             self.assertEqual(cli.main(["verify", str(dataset)]), 0)
+
+    def test_dense_recording_checks_every_frame_and_finite_values(self):
+        import h5py
+        import numpy as np
+
+        from milli_collect.verify import verify_recording
+
+        folder, collection, task, case, episode, document = write_dense_recording(
+            self.root / "dense-valid",
+        )
+        verify_recording(folder, collection, task, case, episode, document)
+        with h5py.File(folder / "observations.h5", "r+", locking="best-effort") as f:
+            image = f["data/images/head"]
+            image[2, 0, 0, 0] = (int(image[2, 0, 0, 0]) + 1) % 256
+        with self.assertRaisesRegex(ValueError, "sensor readback 2"):
+            verify_recording(folder, collection, task, case, episode, document)
+
+        folder, collection, task, case, episode, document = write_dense_recording(
+            self.root / "dense-nan",
+        )
+        with h5py.File(folder / "observations.h5", "r+", locking="best-effort") as f:
+            f["data/rewards"][1] = np.nan
+        with self.assertRaisesRegex(ValueError, "non-finite reward"):
+            verify_recording(folder, collection, task, case, episode, document)
+
+        folder, collection, task, case, episode, document = write_dense_recording(
+            self.root / "dense-nan-action",
+        )
+        with h5py.File(folder / "observations.h5", "r+", locking="best-effort") as f:
+            f["data/actions"][1, 0] = np.nan
+        with self.assertRaisesRegex(ValueError, "non-finite action"):
+            verify_recording(folder, collection, task, case, episode, document)
+
+        folder, collection, task, case, episode, document = write_dense_recording(
+            self.root / "dense-observation",
+        )
+        with h5py.File(folder / "observations.h5", "r+", locking="best-effort") as f:
+            observation = f["data/observations/proprio"]
+            observation[2, 0] = float(observation[2, 0]) + 1.0
+        with self.assertRaisesRegex(ValueError, "sensor readback 2"):
+            verify_recording(folder, collection, task, case, episode, document)
 
 
 if __name__ == "__main__":

@@ -64,6 +64,7 @@ EPISODE_KEYS = (
     "episode_index", "directory", "seed", "status", "error", "strict", "fault", "steps",
     "protocol", "effective", "policy", "counts", "artifacts",
 )
+RETRY_BACKUP_PREFIX = ".retry-"
 
 
 def _uint32(value, label):
@@ -105,6 +106,28 @@ def task_catalog():
     return result
 
 
+@lru_cache(maxsize=1)
+def _industrial_task_metadata():
+    stations = {}
+    path = ROOT / "runner/data/dimensions.csv"
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            stations[row["task_id"]] = int(row["station"])
+    starts = {}
+    path = ROOT / "runner/data/index.csv"
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            starts.setdefault(row["task"], row["start"])
+    return stations, starts
+
+
+@lru_cache(maxsize=None)
+def robot_sha256(robot):
+    from engine.milli_robots import robot_digest
+
+    return robot_digest(robot)
+
+
 def resolve_task(name):
     require(isinstance(name, str) and name.strip() == name and name,
             "task must be a canonical full ID or catalog ID")
@@ -137,6 +160,7 @@ def case_digest(task, case):
         "catalog_id": task["catalog_id"],
         "domain": task["domain"],
         "robot": case["robot"],
+        "robot_sha256": case["robot_sha256"],
         "protocol": case["protocol"],
     })
 
@@ -254,6 +278,28 @@ def validate_protocol(protocol, domain=None):
     return protocol
 
 
+def validate_task_protocol(task, robot, protocol):
+    """Apply constraints that depend on the task and robot, not only the domain."""
+    if task["domain"] != "industrial":
+        return protocol
+    stations, starts = _industrial_task_metadata()
+    station = stations[task["task_id"]]
+    start = starts[task["task_id"]]
+    hand = protocol["hand"]
+    if robot != "ac":
+        require(hand == "auto", "only AC-One supports an explicit control hand")
+    elif station > 5:
+        require(hand == "auto",
+                f"{task['task_id']} has no matching single-hand action interface")
+    elif station == 4:
+        require(hand in ("auto", "right"),
+                f"{task['task_id']} only supports auto or right hand")
+    postures = (None, "handoff") if start == "handoff" else (None, "home", "ready")
+    require(protocol["posture"] in postures,
+            f"allowed postures for {task['task_id']}: {postures}")
+    return protocol
+
+
 def base_protocol():
     return validate_protocol(dict(DEFAULT_PROTOCOL))
 
@@ -292,6 +338,7 @@ def case_doc(collection, task, case):
         "catalog_id": task["catalog_id"],
         "domain": task["domain"],
         "robot": case["robot"],
+        "robot_sha256": case["robot_sha256"],
         "case_id": case["case_id"],
         "case_sha256": case["case_sha256"],
         "protocol": case["protocol"],
@@ -414,6 +461,21 @@ def find_episode(case, index):
 def episode_relpath(task, case, episode):
     return (f"tasks/{task['slug']}/cases/{case['slug']}/episodes/"
             f"{episode['directory']}")
+
+
+def retry_backup_path(final, pid, token):
+    final = Path(final)
+    return final.parent / f"{RETRY_BACKUP_PREFIX}{final.name}-{pid}-{token}"
+
+
+def retry_backup_target(path):
+    path = Path(path)
+    if not path.name.startswith(RETRY_BACKUP_PREFIX):
+        return None
+    target, separator, _ = path.name[len(RETRY_BACKUP_PREFIX):].partition("-")
+    require(separator and len(target) == 6 and target.isdigit(),
+            f"invalid retry backup name: {path.name}")
+    return target
 
 
 def staging_relpath(task, case):
@@ -549,7 +611,7 @@ def validate_collection(collection):
         task_count += 1
         for case in task["cases"]:
             require(isinstance(case, dict) and set(case) == {
-                "case_id", "robot", "slug", "case_sha256", "protocol", "episodes",
+                "case_id", "robot", "robot_sha256", "slug", "case_sha256", "protocol", "episodes",
             }, "case entry fields are invalid")
             require(case["robot"] in expected_task["robots"],
                     f"robot {case['robot']!r} is not registered for {task['task_id']}")
@@ -557,6 +619,9 @@ def validate_collection(collection):
             require(case["case_id"] == f"{task['catalog_id']}/{case['robot']}",
                     "case ID mismatch")
             validate_protocol(case["protocol"], task["domain"])
+            validate_task_protocol(expected_task, case["robot"], case["protocol"])
+            require(case["robot_sha256"] == robot_sha256(case["robot"]),
+                    f"robot digest mismatch for {case['robot']}")
             require(case["case_sha256"] == case_digest(expected_task, case),
                     "case digest mismatch")
             key = (task["task_id"], case["robot"])
@@ -660,7 +725,8 @@ __all__ = [
     "episode_relpath", "episode_row", "error_document", "find_case", "find_episode",
     "find_task", "index_doc", "load_collection", "merge_protocol", "normalize_policy",
     "pending_row", "policy_base", "read_json", "remove_empty_staging", "require_exact_keys",
-    "resolve_task", "save_episode", "staging_relpath", "task_catalog", "task_digest",
+    "resolve_task", "retry_backup_path", "retry_backup_target", "robot_sha256",
+    "save_episode", "staging_relpath", "task_catalog", "task_digest",
     "task_doc", "task_slug", "validate_agent", "validate_collection", "validate_protocol",
-    "write_json",
+    "validate_task_protocol", "write_json",
 ]

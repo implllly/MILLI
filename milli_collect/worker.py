@@ -6,11 +6,13 @@ import json
 import os
 from pathlib import Path
 import secrets
+import shutil
 import sys
 import traceback
 from types import SimpleNamespace
 
 from milli_eval.common import local, require, save, sha
+from . import RETRYABLE
 from .core import (
     artifact_manifest,
     cleanup_partials,
@@ -25,6 +27,7 @@ from .core import (
     policy_base,
     read_json,
     remove_empty_staging,
+    retry_backup_path,
     save_episode,
     staging_relpath,
 )
@@ -247,9 +250,19 @@ def _policy_result(collection, state):
     return value
 
 
-def _publish(staging, final, case_dir):
-    require(not final.exists(), f"episode directory already exists: {final}")
-    os.replace(staging, final)
+def _publish(staging, final, case_dir, *, replace=False):
+    if final.exists():
+        require(replace, f"episode directory already exists: {final}")
+        backup = retry_backup_path(final, os.getpid(), secrets.token_hex(4))
+        os.replace(final, backup)
+        try:
+            os.replace(staging, final)
+        except BaseException:
+            os.replace(backup, final)
+            raise
+        shutil.rmtree(backup)
+    else:
+        os.replace(staging, final)
     remove_empty_staging(case_dir)
 
 
@@ -261,7 +274,7 @@ def _failure_status(exc):
 
 
 def finalize_failure(root, collection, task, case, episode, staging, *, status, stage,
-                     exc_type, message, traceback_text=None, state=None):
+                     exc_type, message, traceback_text=None, state=None, replace=False):
     cleanup_partials(staging)
     error = error_document(exc_type, stage, message, traceback_text)
     save(staging / "error.json", error)
@@ -276,11 +289,12 @@ def finalize_failure(root, collection, task, case, episode, staging, *, status, 
     )
     save_episode(staging, document)
     final = local(root, episode_relpath(task, case, episode))
-    _publish(staging, final, final.parents[1])
+    _publish(staging, final, final.parents[1], replace=replace)
     return document
 
 
-def finalize_completed(root, collection, task, case, episode, staging, rollout, state):
+def finalize_completed(root, collection, task, case, episode, staging, rollout, state,
+                       *, replace=False):
     cleanup_partials(staging)
     document = episode_document(
         collection, task, case, episode,
@@ -295,32 +309,39 @@ def finalize_completed(root, collection, task, case, episode, staging, rollout, 
     document["artifacts"] = artifact_manifest(staging)
     save_episode(staging, document)
     final = local(root, episode_relpath(task, case, episode))
-    _publish(staging, final, final.parents[1])
+    _publish(staging, final, final.parents[1], replace=replace)
     return document
 
 
-def run_worker(dataset, task_slug, robot, episode_index):
+def run_worker(dataset, task_slug, robot, episode_index, *, replace=False):
     root = Path(dataset).resolve(strict=True)
     collection = load_collection(root)
     task = find_task(collection, task_slug)
     case = find_case(task, robot)
     episode = find_episode(case, episode_index)
     final = local(root, episode_relpath(task, case, episode))
-    require(not final.exists(), f"episode already exists: {final}")
+    if final.exists():
+        require(replace, f"episode already exists: {final}")
+        existing = read_json(final / "episode.json", "episode.json")
+        require(existing.get("status") in RETRYABLE,
+                f"only failed episodes may be retried: {final}")
     staging = _create_staging(root, collection, task, case, episode)
     state = {"driver_sha256": None, "stage": "worker"}
     try:
         rollout = _rollout(collection, task, case, episode, staging, state)
-        finalize_completed(root, collection, task, case, episode, staging, rollout, state)
+        finalize_completed(
+            root, collection, task, case, episode, staging, rollout, state,
+            replace=replace,
+        )
     except Exception as exc:
-        if final.exists():
+        if not staging.exists() or (final.exists() and not replace):
             raise
         status = _failure_status(exc)
         stage = getattr(exc, "collect_stage", state.get("stage", "worker"))
         finalize_failure(
             root, collection, task, case, episode, staging,
             status=status, stage=stage, exc_type=type(exc).__name__, message=str(exc),
-            traceback_text=traceback.format_exc(), state=state,
+            traceback_text=traceback.format_exc(), state=state, replace=replace,
         )
         return 0
     return 0
@@ -332,8 +353,11 @@ def main(argv=None):
     parser.add_argument("--task-slug", required=True)
     parser.add_argument("--robot", required=True)
     parser.add_argument("--episode", required=True, type=int)
+    parser.add_argument("--replace", action="store_true")
     args = parser.parse_args(argv)
-    return run_worker(args.dataset, args.task_slug, args.robot, args.episode)
+    return run_worker(
+        args.dataset, args.task_slug, args.robot, args.episode, replace=args.replace,
+    )
 
 
 if __name__ == "__main__":

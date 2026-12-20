@@ -65,6 +65,7 @@ The example config uses the short `hold` diagnostic horizon so it finishes quick
 - Each task has one or more `cases`. Each case names a registered `robot` and its episodes. Repeating the same task and robot is allowed only with identical protocol/options; incompatible settings fail during planning.
 - `seeds` lists explicit values. `seed_start` allocates consecutive values. With neither, `collect plan` draws unique values once and freezes them. Seeds are unique across the entire dataset, including different tasks and robots.
 - Protocol defaults may be overridden per task (`options`) and per case (`options`). Recognised fields are `observation`, `action`, `hz`, `horizon`, `width`, `samples`, `stride`, `chunk`, `language`, `views`, `hand`, `posture`, `render_threads` and `on_demand`. Omit `horizon` for the task's full budget. `resolution` in episode metadata is derived from `width`.
+- Task- and robot-specific constraints (such as allowed `hand` and `posture`) reject incompatible combinations during planning. Each case also freezes `robot_sha256` over the current robot model and assets; changing the model invalidates the old plan.
 - `policy.checkpoint` and `policy.checkpoint_sha256` are recorded as metadata. `driver_sha256` is computed for the factory source in each worker.
 
 ## Commands and recovery
@@ -82,7 +83,7 @@ bash milli collect verify DATASET --allow-incomplete
 - `run` starts at most `--workers` independent processes; one process handles one episode. MILLI environments must not share a process across threads because native sessions change the working directory.
 - A worker writes into `cases/<robot>/episodes/.staging/`, validates the self-contained `observations.h5` recording, writes `episode.json` last and atomically renames the staging directory to `000000`, `000001`, and so on.
 - On a dataset that already contains episodes or staging data, plain `run` refuses to continue. Pass `--resume` to validate completed records, ignore them, recover stale staging as `interrupted`, repair derived indexes and continue pending episodes.
-- `--retry-failed` requires `--resume` and retries only `error` and `interrupted` episodes. Each retry reuses the exact frozen seed. `no_layout` is deterministic for its seed and is preserved, not retried. A retry explicitly replaces the previous failed attempt directory.
+- `--retry-failed` requires `--resume` and retries only `error` and `interrupted` episodes. Each retry reuses the exact frozen seed. `no_layout` is deterministic for its seed and is preserved, not retried. The previous episode remains intact until the replacement attempt is finalized and atomically published (a `completed` replacement must pass recording verification first); invalid worker options, startup failures or failed swaps do not delete it. Stale staging or backups left by an interrupted replacement are reconciled on the next `--resume`, keeping the last published attempt authoritative.
 - `--fail-fast` stops launching new episodes after the first non-completed outcome and terminates active workers, recording their staging as `interrupted`. The CLI exits non-zero when it aborts.
 - A dataset lock prevents two mutating processes from writing the same dataset concurrently.
 
@@ -117,7 +118,7 @@ DATASET/
 
 Task directory names are readable portable slugs plus a short digest of the canonical task ID, so they cannot collide across case folds or renames. Case directories use the registry robot ID. Episode directories use six-digit case-local indices; the seed is always read from the plan/index/metadata, not from the directory name.
 
-`collection.json` contains the policy metadata, interface/catalog versions, task/case descriptors and frozen episode seeds. `dataset.json`, `task.json`, `case.json` and `index.json` are derived from the plan and episode metadata and are rebuilt by resume. Unsupported extra files are rejected by `collect verify`.
+`collection.json` contains the policy metadata, interface/catalog versions, task/case descriptors, robot model digests and frozen episode seeds. `dataset.json`, `task.json`, `case.json` and `index.json` are derived from the plan and episode metadata and are rebuilt by resume; `case.json` records the case `robot_sha256`. Unsupported extra files are rejected by `collect verify`.
 
 A successful episode contains only `episode.json` and `observations.h5`. A failed episode contains `episode.json` and `error.json`; if the failure happened after the recording was finalized, the complete `observations.h5` is retained as evidence as well. Collection no longer emits companion files such as `episode.npz`, `launch.json`, `layout.json`, `interface.json`, `report.json` or `result.json`. The `milli test --record` flow keeps its existing outputs.
 
@@ -144,7 +145,7 @@ Every published episode has one uniform schema:
 - exact directory layout and all derived task/case/index/dataset metadata;
 - global seed uniqueness, contiguous episode indices and frozen protocol compatibility per case;
 - every artifact size/SHA-256 and per-episode metadata identity;
-- completed recordings directly from `observations.h5` (format and completeness, action/reward/observation/image alignment, seed and protocol consistency, interface/launch/report metadata, policy queries and camera receipts, observation digest chain and pixel readback), without relying on any companion JSON or NPZ file;
+- completed recordings directly from `observations.h5` (format and completeness, finite action/reward/observation values, action/reward/observation/image alignment, seed and protocol consistency, interface/launch/report metadata, policy queries and camera receipts, per-frame observation digest chain and pixel readback), without relying on any companion JSON or NPZ file;
 - `NoLayout`, error and interruption metadata with their retained seeds and evidence.
 
 `verify --allow-incomplete` permits planned episodes that have not run yet. A completed dataset may legitimately contain `no_layout`, `error` or `interrupted` episodes; check `counts` and each `episode.json` before training. `all_completed` is reported separately.

@@ -139,6 +139,10 @@ def verify_recording(folder, collection, task, case, episode, document):
         require(document["steps"] == n and n > 0, "capture steps mismatch")
         require(actions.shape[1:] == (effective["action_dim"],), "action shape mismatch")
         require(rewards.shape == (n,), "reward shape mismatch")
+        require(actions.dtype.kind in "fiu" and np.isfinite(actions).all(),
+                "non-finite action")
+        require(rewards.dtype.kind in "fiu" and np.isfinite(rewards).all(),
+                "non-finite reward")
         launch = json.loads(f["meta/launch"].asstr()[()])
         interface = json.loads(f["meta/interface"].asstr()[()])
         report = json.loads(f["audit/report"].asstr()[()])
@@ -234,6 +238,10 @@ def verify_recording(folder, collection, task, case, episode, document):
         require(len(data["image_index"]) == n + 1, "observation index length mismatch")
         require(all(len(values) == n + 1 for values in data["observations"].values()),
                 "observation count mismatch")
+        for name, values in data["observations"].items():
+            if values.dtype.kind in "fc":
+                require(np.isfinite(values[:]).all(),
+                        f"non-finite observation: {name}")
         require(all(len(values) == frames for values in data["images"].values()),
                 "inconsistent cameras")
         if fmt == SPARSE_FORMAT:
@@ -280,8 +288,7 @@ def verify_recording(folder, collection, task, case, episode, document):
                 require(np.array_equal(times, times[starts][index]), "stale image")
             else:
                 require(np.all(index == -1), "unexpected image")
-            ticks = sorted(set([0, min(1, n), n]))
-            for i in ticks:
+            for i in range(n + 1):
                 require(_fingerprint(packet(f, i)) == str(digests[i]),
                         "sensor readback " + str(i))
         if frames:

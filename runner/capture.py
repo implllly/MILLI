@@ -403,9 +403,20 @@ def check_file(folder):
         d = f['data']
         n = len(ep['actions'])
         check(
+            ep['actions'].dtype.kind in 'fiu' and np.isfinite(ep['actions']).all(),
+            'non-finite action',
+        )
+        check(
+            ep['rewards'].dtype.kind in 'fiu' and np.isfinite(ep['rewards']).all(),
+            'non-finite reward',
+        )
+        check(
             len(d['image_index']) == n + 1 and all(len(v) == n + 1 for v in d['observations'].values()),
             'observations',
         )
+        for name, values in d['observations'].items():
+            if values.dtype.kind in 'fc':
+                check(np.isfinite(values[:]).all(), 'non-finite observation: ' + name)
         check(
             np.array_equal(d['actions'][:], ep['actions'])
             and np.array_equal(d['rewards'][:], ep['rewards']),
@@ -438,7 +449,7 @@ def check_file(folder):
         else:
             check(np.all(index == -1), 'unexpected image')
         if f.attrs['format'] != SPARSE_FORMAT:
-            ticks = sorted(set([0, min(1, n), n]))
+            ticks = list(range(n + 1))
             for i in ticks:
                 check(_fingerprint(packet(f, i)) == digests[i], 'sensor readback ' + str(i))
         return dict(

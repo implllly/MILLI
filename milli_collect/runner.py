@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import secrets
+import signal
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,7 @@ from .core import (
     pending_row,
     read_json,
     remove_empty_staging,
+    retry_backup_target,
     save_episode,
     staging_relpath,
     task_doc,
@@ -208,18 +210,64 @@ def recover_staging(root, collection):
                     f"staging contains a non-directory entry: {path.name}")
             episode = _staging_episode(staging_root, path, collection, task, case)
             key = episode["index"]
-            require(key not in seen, f"multiple staging directories for episode {key}")
-            seen.add(key)
             final = local(root, episode_relpath(task, case, episode))
             if final.exists():
+                require(final.is_dir() and not final.is_symlink(),
+                        f"episode path is not a directory: {final}")
+                document = read_json(final / "episode.json", "episode.json")
+                if document.get("status") in RETRYABLE:
+                    # A retried worker was killed before publishing. The last
+                    # published attempt stays authoritative; drop its debris.
+                    shutil.rmtree(path)
+                    continue
                 raise ValueError(
                     f"stale staging conflicts with a published episode: {final}"
                 )
+            require(key not in seen, f"multiple staging directories for episode {key}")
+            seen.add(key)
             document = _promote_interrupted(
                 root, collection, task, case, episode, path,
                 message="stale staging recovered on resume",
             )
             recovered.append((task, case, episode, document["status"]))
+        remove_empty_staging(case_dir)
+    return recovered
+
+
+def recover_retry_backups(root, collection):
+    """Restore an interrupted replacement or remove a superseded old record."""
+    root = Path(root)
+    recovered = []
+    for task, case in _iter_cases(collection):
+        case_dir = _case_dir(root, task, case)
+        episodes = case_dir / "episodes"
+        if not episodes.is_dir():
+            continue
+        planned = {episode["directory"] for episode in case["episodes"]}
+        for path in sorted(episodes.iterdir(), key=lambda item: item.name):
+            if not path.name.startswith(".retry-"):
+                continue
+            require(path.is_dir() and not path.is_symlink(),
+                    f"invalid retry backup: {path.name}")
+            directory = retry_backup_target(path)
+            require(directory in planned,
+                    f"retry backup does not match a planned episode: {path.name}")
+            final = episodes / directory
+            if final.exists():
+                require(final.is_dir() and not final.is_symlink(),
+                        f"episode path is not a directory: {final}")
+                shutil.rmtree(path)
+                continue
+            os.replace(path, final)
+            staging = episodes / ".staging"
+            if staging.is_dir():
+                for attempt in list(staging.iterdir()):
+                    if attempt.name.startswith(directory + "-"):
+                        require(attempt.is_dir() and not attempt.is_symlink(),
+                                f"invalid staging entry: {attempt.name}")
+                        shutil.rmtree(attempt)
+            remove_empty_staging(case_dir)
+            recovered.append((task, case, directory))
     return recovered
 
 
@@ -266,12 +314,14 @@ def plan_pending(root, collection, *, resume=False, retry_failed=False):
         raise ValueError(
             "dataset already contains episodes or staging data; pass --resume to continue"
         )
+    recover_retry_backups(root, collection)
     recovered = recover_staging(root, collection)
     rebuild_indexes(root, collection)
     if resume:
         from .verify import verify_dataset
         verify_dataset(root, allow_incomplete=True)
     retried = []
+    retried_keys = set()
     if retry_failed:
         for task, case in _iter_cases(collection):
             for episode in case["episodes"]:
@@ -280,43 +330,75 @@ def plan_pending(root, collection, *, resume=False, retry_failed=False):
                     continue
                 document = read_json(final / "episode.json", "episode.json")
                 if document["status"] in RETRYABLE:
-                    shutil.rmtree(final)
                     retried.append((task, case, episode))
-        if retried:
-            rebuild_indexes(root, collection)
+                    retried_keys.add((task["slug"], case["robot"], episode["index"]))
     pending = []
     for task, case in _iter_cases(collection):
         for episode in case["episodes"]:
             final = local(root, episode_relpath(task, case, episode))
-            if not final.exists():
+            key = (task["slug"], case["robot"], episode["index"])
+            if not final.exists() or key in retried_keys:
                 pending.append((task, case, episode))
     return pending, recovered, retried
 
 
-def worker_command(root, task, case, episode):
-    return [
+def worker_command(root, task, case, episode, *, replace=False):
+    command = [
         sys.executable, "-m", "milli_collect.worker",
         "--dataset", str(root),
         "--task-slug", task["slug"],
         "--robot", case["robot"],
         "--episode", str(episode["index"]),
     ]
+    if replace:
+        command.append("--replace")
+    return command
+
+
+def _signal(process, force):
+    signum = signal.SIGKILL if force else signal.SIGTERM
+    if os.name == "posix":
+        try:
+            os.killpg(process.pid, signum)
+            return
+        except (AttributeError, OSError, TypeError, ValueError):
+            pass
+    try:
+        (process.kill if force else process.terminate)()
+    except (OSError, AttributeError):
+        pass
 
 
 def _stop(process):
-    if process.poll() is not None:
-        return process.returncode
-    process.terminate()
+    code = process.poll()
+    if code is not None:
+        if os.name == "posix":
+            _signal(process, True)
+        return code
+    _signal(process, False)
     try:
         return process.wait(timeout=15)
     except subprocess.TimeoutExpired:
-        process.kill()
+        _signal(process, True)
         return process.wait()
 
 
-def execute_jobs(root, collection, jobs, *, workers=1, fail_fast=False):
+def _spawn(command):
+    options = {}
+    if os.name == "posix":
+        options["start_new_session"] = True
+    elif os.name == "nt":
+        options["creationflags"] = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    return subprocess.Popen(command, cwd=ROOT, env=os.environ.copy(), **options)
+
+
+def validate_workers(workers):
     require(type(workers) is int and 1 <= workers <= MAX_WORKERS,
             f"workers must be an integer from 1 to {MAX_WORKERS}")
+
+
+def execute_jobs(root, collection, jobs, *, workers=1, fail_fast=False):
+    validate_workers(workers)
     require(type(fail_fast) is bool, "fail_fast must be a boolean")
     pending = list(jobs)
     running = {}
@@ -324,85 +406,87 @@ def execute_jobs(root, collection, jobs, *, workers=1, fail_fast=False):
     total = len(pending)
     failures = 0
     aborted = False
-    while pending or running:
-        while pending and len(running) < workers and not aborted:
-            task, case, episode = pending.pop(0)
-            final = local(root, episode_relpath(task, case, episode))
-            require(not final.exists(), f"episode already published: {final}")
-            process = subprocess.Popen(
-                worker_command(root, task, case, episode),
-                cwd=ROOT,
-                env=os.environ.copy(),
-            )
-            running[process] = (task, case, episode)
-        finished = []
-        for process, job in list(running.items()):
-            code = process.poll()
-            if code is None:
-                continue
-            task, case, episode = job
-            final = local(root, episode_relpath(task, case, episode))
-            if not final.exists():
-                recover_episode(
-                    root, collection, task, case, episode,
-                    message="worker exited before publishing the episode",
-                    exit_code=code,
-                )
-            document = read_json(final / "episode.json", "episode.json")
-            status = document["status"]
-            processed.append({
-                "task_id": task["task_id"],
-                "catalog_id": task["catalog_id"],
-                "robot": case["robot"],
-                "episode_index": episode["index"],
-                "seed": episode["seed"],
-                "status": status,
-            })
-            print(
-                f"[{len(processed)}/{total}] {case['case_id']} "
-                f"{episode['directory']} seed={episode['seed']} {status}",
-                file=sys.stderr,
-                flush=True,
-            )
-            if status != "completed":
-                failures += 1
-            finished.append(process)
-            if fail_fast and status != "completed":
-                aborted = True
-        for process in finished:
-            del running[process]
-        if aborted:
-            pending.clear()
-            if running:
-                for process, (task, case, episode) in list(running.items()):
-                    code = _stop(process)
-                    final = local(root, episode_relpath(task, case, episode))
-                    if not final.exists():
-                        recover_episode(
-                            root, collection, task, case, episode,
-                            message="worker stopped by --fail-fast",
-                            exit_code=code,
-                        )
-                    document = read_json(final / "episode.json", "episode.json")
-                    processed.append({
-                        "task_id": task["task_id"],
-                        "catalog_id": task["catalog_id"],
-                        "robot": case["robot"],
-                        "episode_index": episode["index"],
-                        "seed": episode["seed"],
-                        "status": document["status"],
-                    })
-                    failures += 1
-                    print(
-                        f"[{len(processed)}/{total}] {case['case_id']} "
-                        f"{episode['directory']} seed={episode['seed']} "
-                        f"{document['status']}",
-                        file=sys.stderr,
-                        flush=True,
+    try:
+        while pending or running:
+            while pending and len(running) < workers and not aborted:
+                task, case, episode = pending.pop(0)
+                final = local(root, episode_relpath(task, case, episode))
+                process = _spawn(worker_command(
+                    root, task, case, episode, replace=final.exists(),
+                ))
+                running[process] = (task, case, episode)
+            finished = []
+            for process, job in list(running.items()):
+                code = process.poll()
+                if code is None:
+                    continue
+                task, case, episode = job
+                final = local(root, episode_relpath(task, case, episode))
+                if not final.exists():
+                    recover_episode(
+                        root, collection, task, case, episode,
+                        message="worker exited before publishing the episode",
+                        exit_code=code,
                     )
-                    del running[process]
-        if pending or running:
-            time.sleep(0.05)
+                document = read_json(final / "episode.json", "episode.json")
+                status = document["status"]
+                processed.append({
+                    "task_id": task["task_id"],
+                    "catalog_id": task["catalog_id"],
+                    "robot": case["robot"],
+                    "episode_index": episode["index"],
+                    "seed": episode["seed"],
+                    "status": status,
+                })
+                print(
+                    f"[{len(processed)}/{total}] {case['case_id']} "
+                    f"{episode['directory']} seed={episode['seed']} {status}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                if status != "completed":
+                    failures += 1
+                finished.append(process)
+                if fail_fast and status != "completed":
+                    aborted = True
+            for process in finished:
+                del running[process]
+            if aborted:
+                pending.clear()
+                if running:
+                    for process, (task, case, episode) in list(running.items()):
+                        code = _stop(process)
+                        final = local(root, episode_relpath(task, case, episode))
+                        if not final.exists():
+                            recover_episode(
+                                root, collection, task, case, episode,
+                                message="worker stopped by --fail-fast",
+                                exit_code=code,
+                            )
+                        document = read_json(final / "episode.json", "episode.json")
+                        processed.append({
+                            "task_id": task["task_id"],
+                            "catalog_id": task["catalog_id"],
+                            "robot": case["robot"],
+                            "episode_index": episode["index"],
+                            "seed": episode["seed"],
+                            "status": document["status"],
+                        })
+                        failures += 1
+                        print(
+                            f"[{len(processed)}/{total}] {case['case_id']} "
+                            f"{episode['directory']} seed={episode['seed']} "
+                            f"{document['status']}",
+                            file=sys.stderr,
+                            flush=True,
+                        )
+                        del running[process]
+            if pending or running:
+                time.sleep(0.05)
+    finally:
+        for process in list(running):
+            _stop(process)
+        running.clear()
     processed.sort(key=lambda row: (row["task_id"], row["robot"], row["episode_index"]))
     return {
         "processed": processed,
@@ -413,6 +497,12 @@ def execute_jobs(root, collection, jobs, *, workers=1, fail_fast=False):
 
 
 def run_dataset(dataset, *, workers=1, resume=False, retry_failed=False, fail_fast=False):
+    validate_workers(workers)
+    require(type(resume) is bool, "resume must be a boolean")
+    require(type(retry_failed) is bool, "retry_failed must be a boolean")
+    require(type(fail_fast) is bool, "fail_fast must be a boolean")
+    if retry_failed:
+        require(resume, "--retry-failed requires --resume")
     root = Path(dataset).resolve(strict=True)
     collection = load_collection(root)
     with dataset_lock(root / ".collect.lock"):
