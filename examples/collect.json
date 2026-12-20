@@ -1,0 +1,39 @@
+{
+  "format": "milli.collect.config/1",
+  "name": "rj45-lens-example",
+  "policy": {
+    "agent": "hold_policy:make",
+    "label": "hold probe",
+    "plugins": "."
+  },
+  "defaults": {
+    "observation": "proprio",
+    "action": "joint",
+    "hz": 20,
+    "horizon": 4,
+    "views": "mounted",
+    "hand": "auto"
+  },
+  "tasks": [
+    {
+      "task": "industrial.rj45.port5/v1",
+      "cases": [
+        {
+          "robot": "ac",
+          "episodes": 2,
+          "seed_start": 1
+        }
+      ]
+    },
+    {
+      "task": "life/lens",
+      "cases": [
+        {
+          "robot": "piper",
+          "episodes": 1,
+          "seed_start": 2000
+        }
+      ]
+    }
+  ]
+}

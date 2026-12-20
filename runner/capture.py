@@ -183,39 +183,54 @@ class Stream:
                 d[i:] = v
                 v.clear()
 
-    def finish(self, folder, strict):
+    def finish(self, folder, strict, tape=None):
         self.flush()
-        native = folder / 'episode.npz'
-        with np.load(native, allow_pickle=False) as src:
-            n = len(src['actions'])
-            check(
-                n + 1 == self.samples and len(self.flags) == n and len(src['observations']) == n + 1,
-                'wrong count',
-            )
-            for key in ('actions', 'rewards'):
-                self.data.create_dataset(key, data=src[key])
-            events = json.loads(str(src['events']))
-            if self.on_demand:
-                check(self.image_index[-1] >= 0, 'missing terminal exposure')
-                check(json.loads(str(src['report']))['exposure_ticks'] ==
-                      [i for i, frame in enumerate(self.image_index) if frame >= 0], 'exposure ticks')
-            self.data.create_dataset(
-                'query_tick', data=np.array([e['tick'] for e in events], dtype='<i8')
-            )
-            self.data.create_dataset('image_index', data=np.asarray(self.image_index, dtype='<i8'))
-            flags = np.asarray(self.flags, dtype=bool)
-            check(not flags[:-1].any() and flags[-1].any(), 'expected one episode boundary')
-            self.data.create_dataset('terminated', data=flags[:, 0])
-            self.data.create_dataset('truncated', data=flags[:, 1])
-            meta = self.f.create_group('meta')
-            meta['interface'] = self.description
-            meta['launch'] = encode(self.launch)
-            meta['events'] = str(src['events'])
-            audit = self.f.create_group('audit')
-            audit['report'] = str(src['report'])
-            audit.attrs['strict'] = bool(strict)
-            audit.attrs['episode_sha256'] = digest(native)
-            audit['observation_digests'] = src['observations'].astype('S64')
+        if tape is None:
+            native = folder / 'episode.npz'
+            with np.load(native, allow_pickle=False) as src:
+                actions = src['actions']
+                rewards = src['rewards']
+                observations = src['observations']
+                events_text = str(src['events'])
+                report_text = str(src['report'])
+                native_sha = digest(native)
+        else:
+            actions = np.asarray(tape['actions'])
+            rewards = np.asarray(tape['rewards'])
+            observations = np.asarray(tape['observations'])
+            events_text = str(tape['events'])
+            report_text = str(tape['report'])
+            native_sha = None
+        n = len(actions)
+        check(
+            n + 1 == self.samples and len(self.flags) == n and len(observations) == n + 1,
+            'wrong count',
+        )
+        for key, data in (('actions', actions), ('rewards', rewards)):
+            self.data.create_dataset(key, data=data)
+        events = json.loads(events_text)
+        if self.on_demand:
+            check(self.image_index[-1] >= 0, 'missing terminal exposure')
+            check(json.loads(report_text)['exposure_ticks'] ==
+                  [i for i, frame in enumerate(self.image_index) if frame >= 0], 'exposure ticks')
+        self.data.create_dataset(
+            'query_tick', data=np.array([e['tick'] for e in events], dtype='<i8')
+        )
+        self.data.create_dataset('image_index', data=np.asarray(self.image_index, dtype='<i8'))
+        flags = np.asarray(self.flags, dtype=bool)
+        check(not flags[:-1].any() and flags[-1].any(), 'expected one episode boundary')
+        self.data.create_dataset('terminated', data=flags[:, 0])
+        self.data.create_dataset('truncated', data=flags[:, 1])
+        meta = self.f.create_group('meta')
+        meta['interface'] = self.description
+        meta['launch'] = encode(self.launch)
+        meta['events'] = events_text
+        audit = self.f.create_group('audit')
+        audit['report'] = report_text
+        audit.attrs['strict'] = bool(strict)
+        if native_sha is not None:
+            audit.attrs['episode_sha256'] = native_sha
+        audit['observation_digests'] = observations.astype('S64')
         self.f.attrs['complete'] = True
         self.close()
         check(not self.path.exists(), 'refusing to replace a capture')
@@ -388,9 +403,20 @@ def check_file(folder):
         d = f['data']
         n = len(ep['actions'])
         check(
+            ep['actions'].dtype.kind in 'fiu' and np.isfinite(ep['actions']).all(),
+            'non-finite action',
+        )
+        check(
+            ep['rewards'].dtype.kind in 'fiu' and np.isfinite(ep['rewards']).all(),
+            'non-finite reward',
+        )
+        check(
             len(d['image_index']) == n + 1 and all(len(v) == n + 1 for v in d['observations'].values()),
             'observations',
         )
+        for name, values in d['observations'].items():
+            if values.dtype.kind in 'fc':
+                check(np.isfinite(values[:]).all(), 'non-finite observation: ' + name)
         check(
             np.array_equal(d['actions'][:], ep['actions'])
             and np.array_equal(d['rewards'][:], ep['rewards']),
@@ -423,7 +449,7 @@ def check_file(folder):
         else:
             check(np.all(index == -1), 'unexpected image')
         if f.attrs['format'] != SPARSE_FORMAT:
-            ticks = sorted(set([0, min(1, n), n]))
+            ticks = list(range(n + 1))
             for i in ticks:
                 check(_fingerprint(packet(f, i)) == digests[i], 'sensor readback ' + str(i))
         return dict(
