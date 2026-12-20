@@ -44,14 +44,14 @@ def compare(source: Path, output: Path):
             assessment = current.assess(name, None, missing=UNKNOWN)
         new = assessment["strict"]
         row = dict(episode_id=job["episode_id"], task=name, robot=job["robot"], budget=budget,
-                   evidence_sha256=fingerprint(files), native_strict=strict, strict_v3=new,
-                   functional_v3=assessment["functional"],
+                   evidence_sha256=fingerprint(files), native_strict=strict, strict_v4=new,
+                   functional_v4=assessment["functional"],
                    changed_strict=(strict != (new == PASS)) if strict is not None and new in (PASS, FAIL, BLOCKED) else None)
         for g in v1.AXES:
             row["v1_"+g] = NA if g not in legacy else UNKNOWN if legacy[g] is None else PASS if legacy[g] else FAIL
-            row["v3_"+g] = assessment["groups"][g]
+            row["v4_"+g] = assessment["groups"][g]
         row.update({g: assessment["groups"][g] for g in current.GATES})
-        row["changed_axes"] = ",".join(g for g in v1.AXES if row["v1_"+g] != row["v3_"+g])
+        row["changed_axes"] = ",".join(g for g in v1.AXES if row["v1_"+g] != row["v4_"+g])
         for key in ("failed", "not_reached", "unknown", "invalid"):
             row[key] = ",".join(assessment[key])
         rows.append(row)
@@ -60,8 +60,8 @@ def compare(source: Path, output: Path):
     summary = dict(version=current.VERSION, rules_sha256=current.digest(), episodes=len(rows),
                    changed_strict=sum(r["changed_strict"] is True for r in rows),
                    changed_axes=sum(bool(r["changed_axes"]) for r in rows),
-                   unknown=sum(r["strict_v3"] == UNKNOWN for r in rows),
-                   invalid=sum(r["strict_v3"] == INVALID for r in rows),
+                   unknown=sum(r["strict_v4"] == UNKNOWN for r in rows),
+                   invalid=sum(r["strict_v4"] == INVALID for r in rows),
                    physics_replayed=False, diagnostic_comparison=True)
     output.mkdir(parents=True, exist_ok=False)
     table(output/"comparison.csv", rows)

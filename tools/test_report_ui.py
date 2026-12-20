@@ -13,6 +13,7 @@ if __name__ == "__main__":
 
 from milli_eval import protocol_v2, report
 from milli_eval.common import load
+from milli_eval.v2_rules import PUBLIC
 
 
 HAN = re.compile(r"[\u3400-\u9fff]")
@@ -23,7 +24,12 @@ class ReportUI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = protocol_v2.catalog()
-        rows = [dict(task=t, v2={}, media=dict(inputs={}, global_video=None)) for t in cls.catalog]
+        rows = []
+        for task in cls.catalog:
+            row = dict(task=task, media=dict(inputs={}, global_video=None), native_strict=False,
+                       native_checks={"solver": False}, fault="solver_warning")
+            protocol_v2.project(row, {"fault": "solver_warning"})
+            rows.append(row)
         cls.page = report.html(rows, {"milli": {}})
         cls.payload = {name: json.loads(body) for name, body in re.findall(
             r'<script\b[^>]*\bid="(data|locale-data)"[^>]*>(.*?)</script>', cls.page, re.S)}
@@ -59,16 +65,37 @@ class ReportUI(unittest.TestCase):
         for task, info in self.catalog.items():
             native = info["native_id"]
             name = "everyday" if isinstance(native, str) else "precision" if native < 10 else "assembly"
-            for rule in protocol_v2.rules(task).values():
+            rules = protocol_v2.rules(task)
+            public = {rule.key for rule in rules.values() if rule.group in PUBLIC}
+            displayed = self.payload["data"]["rules"][task]
+            with self.subTest(task=task):
+                self.assertEqual({r["key"] for r in displayed}, public)
+                self.assertTrue(all(r["group"] in PUBLIC for r in displayed))
+            for rule in rules.values():
                 for source in (rule.requirement, rule.window, rule.unit):
                     if not HAN.search(source):
                         continue
                     with self.subTest(task=task, rule=rule.key, source=source):
                         # Check each table independently. Global merging could hide a missing shared key.
-                        for text in (tables[name].get(source), embedded.get(source)):
+                        sources = [tables[name].get(source)]
+                        if rule.key in public:
+                            sources.append(embedded.get(source))
+                        for text in sources:
                             self.assertIsInstance(text, str)
                             self.assertTrue(text.strip())
                             self.assertNotRegex(text, HAN)
+
+    def test_public_page_contains_only_result_and_safety_evidence(self):
+        for row in self.payload["data"]["episodes"]:
+            with self.subTest(task=row["task"]):
+                self.assertTrue({"native_strict", "native_checks", "fault", "strict"}.isdisjoint(row))
+                result = row["v2"]
+                self.assertTrue({"strict", "diagnostics"}.isdisjoint(result))
+                self.assertEqual(set(result["groups"]), set(PUBLIC))
+                self.assertEqual(result["checks"].keys(), protocol_v2.public_rules(row["task"]).keys())
+                self.assertEqual(row["failed_checks"], result["failed"])
+        self.assertNotIn("solver_warning", self.page)
+        self.assertNotIn("Strict SR", self.page)
 
     def test_offline_brand_assets(self):
         wordmark = (report.BRAND / "wordmark-small.svg").read_text(encoding="utf8").strip()
@@ -109,6 +136,33 @@ class ReportUI(unittest.TestCase):
         self.assertRegex(self.page, r'<html\b[^>]*\blang="en"')
         self.assertNotRegex(self.page, r"\bnavigator\s*\.\s*languages?\b")
         self.assertIn((report.WEB / "language.js").read_text(encoding="utf8").strip(), self.page)
+
+    @unittest.skipUnless(shutil.which("node"), "Optional JS runtime check requires Node.js")
+    def test_functional_badges_and_rates_ignore_developer_verdicts(self):
+        script = (report.WEB / "app.js").read_text(encoding="utf8")
+        # Run the actual display helpers. Skip only the initial DOM render.
+        harness = r"""
+        const code = require("fs").readFileSync(0, "utf8").replace(/setup\(\);\s*$/, "");
+        const document = {
+          getElementById: () => ({textContent: "{}"}), querySelectorAll: () => [], addEventListener: () => {}
+        };
+        const view = new Function("document", "window", "tr", code +
+          "\nreturn {outcome, badge, rate, verdict};")(document, {addEventListener: () => {}}, en => en);
+        const row = {score_status:"scored", functional:true, strict:false,
+          v2:{functional:"PASS", strict:"FAIL", groups:{safety:"FAIL"}}};
+        const missing = {...row, functional:null, v2:{functional:"UNKNOWN", strict:"FAIL"}};
+        const failed = {...row, functional:false, strict:true, v2:{functional:"FAIL"}};
+        const legacy = {score_status:"scored", strict:true};
+        const values = [row, missing, failed, legacy].map(
+          r => [view.verdict(r), view.badge(r), view.outcome(r)]);
+        console.log(JSON.stringify([values, view.rate({functional_rate:null, strict_rate:1})]));
+        """
+        run = subprocess.run([shutil.which("node"), "-e", harness], input=script, encoding="utf8",
+                             capture_output=True, timeout=10)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout), [
+            [[True, "good", "Passed"], [None, "pill", "Unknown"], [False, "fail", "Failed"],
+             [True, "good", "Passed"]], "—"])
 
     @unittest.skipUnless(shutil.which("node"), "Optional JS runtime check requires Node.js")
     def test_locale_selection_with_non_english_browser(self):

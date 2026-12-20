@@ -51,7 +51,8 @@ def expansion():
     yield "change-refill", dict(refill, withdrawn=True, put_aside=True, spent_stable_s=.12)
     yield "door-key", dict(seated=True, unlocked=True, forced=False, door_held=True, swing_deg=8., stable_s=.12)
     yield "lockbox", dict(inserted=True, unlocked=True, bypass=False, lid_held=True, lid_deg=17., stable_s=.121)
-    yield "shirt-button", dict(through=True, retained=True, released=True, damaged=False, stable_s=.2)
+    yield "shirt-button", dict(through=True, retained=True, released=True, damaged=False, stable_s=.2,
+                               peak_spread_mm=[.2, .2], fold_deg=[1., 1.])
     yield "zip-bag", dict(closed=17, released=True, stable_s=.2)
     yield "bottle", dict(engaged=True, clockwise_deg=450., gap_mm=-.08, lateral_mm=.1, tilt_deg=.5,
                          released=True, stable_s=.2)
@@ -236,10 +237,18 @@ class EverydayV2(unittest.TestCase):
         self.assertEqual(score("keycap", k, returned=False)["groups"]["inspection"], FAIL)
         self.assertEqual(score("keycap", k, grounded=False)["groups"]["quality"], FAIL)
 
+    def test_button_overlap_does_not_establish_material_damage(self):
+        m = self.cases["shirt-button"]
+        for fields, expected in (({}, UNKNOWN), (dict(penetration_mm=.32), UNKNOWN),
+                                 (dict(penetration_mm=.35, peak_spread_mm=[0, 6.19]), FAIL)):
+            result = score("shirt-button", m, damaged=True, **fields)
+            self.assertEqual(result["functional"], PASS)
+            self.assertEqual(result["groups"]["safety"], expected)
+
     def test_damaged_vs_seated(self):
         for name in ("laptop-usbc", "laptop-power", "shirt-button", "yellow-leaf"):
             m = self.cases[name]
-            v = score(name, m, damaged=True)
+            v = score(name, m, damaged=True, **({"penetration_mm": .1} if name == "shirt-button" else {}))
             self.assertEqual(v["strict"], FAIL)
             self.assertEqual(v["failed"], ["damaged"])
             self.assertEqual(v["groups"]["safety"], FAIL)

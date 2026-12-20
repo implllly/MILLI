@@ -126,6 +126,7 @@ class RJ45(gym.Env):
         if self.servo.model is not s.m:self._bind_robot()
         self.clock0=s.d.time;self.ended=False;self.last=None;self.fault='';self.idx=0;self.cache={}
         self.journal=[];self.exposures=0
+        self.pull_meter={}
         return self._observe(),{}
     def _rgb(self,name):
         if name not in self.protocol.cameras:raise ValueError('requested camera outside profile')
@@ -213,7 +214,7 @@ class RJ45(gym.Env):
         out['final_pose_mm_deg']=end.round(7).tolist()
         if not out['feed_lift'] or end[0]<11.69:return out
         test=branch(s)
-        r=audit(s,z,test,after)
+        r=audit(s,z,test,after,pull_meter=self.pull_meter)
         out['detail']=r
         out['inserted_and_retained']=r['passed']
         out['strict']=r['passed']

@@ -1,4 +1,4 @@
-"""Result scores for Protocol v3. Strict verdicts are read-only inputs."""
+"""Protocol v4 scores use only observed task outcomes."""
 from collections import defaultdict
 from math import isfinite
 from statistics import mean
@@ -6,9 +6,9 @@ from statistics import mean
 from .common import require
 from .dimensions import AXES, _protocol
 from .outcomes import EVIDENCE, score_axis
-from .v2_rules import BLOCKED, FAIL, INVALID, NA, PASS, UNKNOWN
+from .v2_rules import BLOCKED, FAIL, INVALID, NA, PASS
 
-VERSION = "milli.points/2"
+VERSION = "milli.points/3"
 MAX_PARTIAL = .95
 IDENTITY = ("variant", "robot", "method", "protocol", "config_sha256")
 
@@ -38,7 +38,7 @@ def assess(e):
     task = e["task"]
     native = protocol_v2.catalog()[task]["native_id"]
     adapter = credit_everyday if isinstance(native, str) else credit_precision if native < 10 else credit_assembly
-    available = e["score_status"] == "scored" and e["strict"] not in (INVALID, NA)
+    available = e["score_status"] == "scored" and e["functional"] not in (INVALID, NA)
     checks = e["checks"]
     for key, check in checks.items():
         check["score_axis"] = score_axis(task, key, check["group"])
@@ -74,11 +74,10 @@ def assess(e):
             buckets[axis].append(check["points"])
     axes = {axis: _average(buckets[axis]) for axis in AXES}
     score = _average(axes[axis] for axis in primary)
-    unsafe = any(c["group"] == "safety" and c["status"] == FAIL for c in checks.values())
     reason = ("insufficient_evidence" if score is None else
-              "motion_stop" if unsafe and not score else "unsafe" if unsafe else None)
+              "motion_stop" if e["functional"] == BLOCKED and not score else None)
     if score is not None:
-        require(0 <= score <= 100 and (e["strict"] != PASS or score == 100),
+        require(0 <= score <= 100 and (e["functional"] != PASS or score == 100),
                 "inconsistent episode score for " + task)
     e.update(episode_score=score, dimension_scores=axes, skill_score=score, score_reason=reason)
 
@@ -88,17 +87,19 @@ def _average(values):
     return mean(data) if data and None not in data else None
 
 
+def _rate(states):
+    return _average(1. if state == PASS else 0. if state in (FAIL, BLOCKED) else None
+                    for state in states)
+
+
 def _task(items):
-    n = len(items)
-    passed = sum(e["strict"] == PASS for e in items)
-    known = sum(e["strict"] in (PASS, FAIL, BLOCKED) for e in items)
-    graded = sum(e["episode_score"] is not None for e in items)
     axes = {a: _average(e["dimension_scores"][a] for e in items if e["dimensions"][a] != NA)
             for a in AXES}
-    return dict(planned=n, graded=graded, passed=passed, strict_rate=passed/n if known == n else None,
+    return dict(planned=len(items), graded=sum(e["episode_score"] is not None for e in items),
+                passed=sum(e["functional"] == PASS for e in items),
                 task_score=_average(e["episode_score"] for e in items), dimension_scores=axes,
-                functional_rate=_average(1. if e["functional"] == PASS else 0.
-                                         if e["functional"] in (FAIL, BLOCKED) else None for e in items))
+                functional_rate=_rate(e["functional"] for e in items),
+                safety_rate=_rate(e["gates"]["safety"] for e in items))
 
 
 def _aggregate(items, *, mixed=False, unresolved=False):
@@ -108,25 +109,27 @@ def _aggregate(items, *, mixed=False, unresolved=False):
     by_task = {t: _task(batch) for t, batch in tasks.items()}
     if unresolved:
         for t in by_task.values():
-            t.update(strict_rate=None, task_score=None, functional_rate=None, dimension_scores=dict.fromkeys(AXES))
+            t.update(safety_rate=None, task_score=None, functional_rate=None, dimension_scores=dict.fromkeys(AXES))
     # Each applicable task has one vote per dimension, even with unequal seeds.
     axes = {a: _average(by_task[t]["dimension_scores"][a] for t, batch in tasks.items()
                         if batch[0]["dimensions"][a] != NA) for a in AXES}
     graded = sum(t["graded"] for t in by_task.values())
     complete = (bool(items) and graded == len(items) and not unresolved
-                and all(e["strict"] in (PASS, FAIL, BLOCKED) and not e["unknown"] for e in items))
+                and all(e["functional"] in (PASS, FAIL, BLOCKED) and not e["unknown"] and not e["invalid"]
+                        for e in items))
     full = all(e["budget"] == "full-budget" for e in items)
     active = [v for v in axes.values() if v is not None]
     score = mean(active) if complete and active else None
     return dict(planned=len(items), graded=graded, passed=sum(t["passed"] for t in by_task.values()),
-                strict_rate=_average(t["strict_rate"] for t in by_task.values()) if not unresolved else None,
+                functional_rate=_average(t["functional_rate"] for t in by_task.values()),
+                safety_rate=_average(t["safety_rate"] for t in by_task.values()),
                 dimension_scores=axes, milli_score=score, by_task=by_task, tasks=len(tasks),
                 coverage=len(active), mixed=mixed, full_budget=full, complete=complete, unresolved_protocol=unresolved,
                 comparable=complete and full and not mixed, full_five=complete and full and not mixed and len(active)==5)
 
 
 def build(rows, episodes, report):
-    """Match the strict denominator, exposing mixed runs only as a labelled preview."""
+    """Match the functional denominator, exposing mixed runs only as a labelled preview."""
     groups = report["groups"]
     batches = [[] for g in groups]
     lookup = {tuple(g[k] for k in IDENTITY): i for i, g in enumerate(groups)}
@@ -161,7 +164,8 @@ def build(rows, episodes, report):
         require(len(batch) == g["planned"], "inconsistent score group size")
         strides = {e["stride"] for e in batch}
         result = _aggregate(batch, unresolved=g.get("unresolved_protocol", False))
-        require(result["strict_rate"] == g["overall"]["rate"], "strict rate drift")
+        require(result["functional_rate"] == g["overall"]["rate"], "functional rate drift")
+        require(result["safety_rate"] == g["gates"]["safety"]["rate"], "safety rate drift")
         out.append(dict(**{k: g[k] for k in IDENTITY}, stride=next(iter(strides)) if len(strides)==1 else None,
                         **result))
     # A pooled diagnostic is useful for multiple sampling settings on one

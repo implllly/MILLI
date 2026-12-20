@@ -81,6 +81,10 @@ def scored(row, raw, native):
         row.update(input_count=0, input_cameras=[])
 
 
+def _success(row):
+    return row["functional"] if "v2" in row else row["strict"]
+
+
 def finish(row):
     if "dimensions" in row and row["score_status"] != "scored":
         row["dimensions"] = dict.fromkeys(row["dimensions"])
@@ -93,7 +97,7 @@ def finish(row):
         row.update(boundary=media["boundary"], input_cameras=media["input_cameras"],
                    input_count=None if media["input_cameras"] is None else len(media["input_cameras"]),
                    duration_s=media["duration_us"]/1e6, end_reason=media["terminal_reason"])
-        if row["end_reason"] == "truncated" and row.get("budget") == "full-budget" and row["strict"] is False:
+        if row["end_reason"] == "truncated" and row.get("budget") == "full-budget" and _success(row) is False:
             row["end_reason"] = "timeout"
     row.update(video_status="complete" if not media["missing"] and video else
                "partial" if video or media["inputs"] else "missing",
@@ -104,19 +108,24 @@ def finish(row):
 
 
 def counts(rows, *, comparable=True):
-    known = [r for r in rows if r["score_status"] == "scored" and r["strict"] is not None]
+    field = "functional" if rows and "v2" in rows[0] else "strict"
+    known = [r for r in rows if r["score_status"] == "scored" and r[field] is not None]
     n, k = len(rows), len(known)
     negative = [r for r in known if r.get("split") == "fault"]
     valid = [r for r in known if r.get("split") != "fault"]
-    passed = sum(r["strict"] for r in valid)
+    passed = sum(r[field] for r in valid)
     ordinary = bool(n and comparable and not any(r.get("split") == "fault" for r in rows))
+    rates = {field + "_rate": passed/n if ordinary and n == k else None}
+    if field == "functional":
+        safety = [protocol_v2.flag(r["v2"]["groups"]["safety"]) for r in rows]
+        rates["safety_rate"] = sum(safety)/n if ordinary and None not in safety else None
+    else:
+        rates["faults"] = sum(bool(r.get("fault")) for r in known)
     return dict(planned=n, scored=k, missing=n-k, passed=passed, failed=len(valid)-passed,
-                invalid_accepted=sum(r["strict"] for r in negative),
-                invalid_rejected=sum(not r["strict"] for r in negative),
-                faults=sum(bool(r.get("fault")) for r in known), timeouts=sum(r.get("end_reason") == "timeout"
-                                                                            for r in known),
-                strict_rate=passed/n if ordinary and n == k else None, lower=passed/n if ordinary else None,
-                upper=(passed+n-k)/n if ordinary else None)
+                invalid_accepted=sum(r[field] for r in negative),
+                invalid_rejected=sum(not r[field] for r in negative),
+                timeouts=sum(r.get("end_reason") == "timeout" for r in known),
+                lower=passed/n if ordinary else None, upper=(passed+n-k)/n if ordinary else None, **rates)
 
 
 def summarize(rows, run_id):
@@ -140,7 +149,8 @@ def summarize(rows, run_id):
                  expected_inputs=sum(r.get("input_count") or 0 for r in rows),
                  unknown_inputs=sum(r.get("input_count") is None for r in rows),
                  included_inputs=sum(len(r["media"]["inputs"]) for r in rows))
-    scored_count = sum(r["score_status"] == "scored" and r["strict"] is not None for r in rows)
+    scored_count = sum(r["score_status"] == "scored" and _success(r) is not None
+                       for r in rows)
     ready = scored_count == len(rows)
     extra = {}
     if rows and "v2" in rows[0]:
@@ -176,20 +186,26 @@ def table(rows, run_id, *, detail=None):
     writer = csv.writer(buf)
     axes = dimensions.AXES if any("dimensions" in r for r in rows) else ()
     v2 = bool(rows and "v2" in rows[0])
-    more = ["dimensions_version", "native_strict", "strict_status", "functional_status", *protocol_v2.GATES, "diagnostics", "not_reached", "unknown_checks", "invalid_checks", "checks"] if v2 else []
+    columns = COLUMNS
+    if v2:
+        columns = ["functional" if k == "strict" else k for k in COLUMNS
+                   if k not in ("fault", "feed_lift", "inserted_and_retained")]
+    more = (["dimensions_version", "functional_status", *protocol_v2.GATES, "not_reached",
+             "unknown_checks", "invalid_checks", "checks"] if v2 else [])
     if detail:
         more.extend(["episode_score", "task_score", "milli_score", *[a+"_score" for a in axes]])
-    writer.writerow(COLUMNS + (["domain", *axes] if axes else []) + more)
+    writer.writerow(columns + (["domain", *axes] if axes else []) + more)
     for row in rows:
-        values = [_cell(run_id if k == "run_id" else row.get(k)) for k in COLUMNS]
+        values = [_cell(run_id if k == "run_id" else row.get(k)) for k in columns]
         if axes:
             values.append(row["domain"])
             if v2:
-                result = row["v2"]
+                result = protocol_v2.public_result(row["task"], row["v2"])
                 values.extend(result["groups"][k] for k in axes)
-                values.extend([row["dimensions_version"], _cell(row.get("native_strict")), result["strict"], result["functional"],
-                               *(result["groups"][k] for k in protocol_v2.GATES), _cell(result["diagnostics"]), _cell(result["not_reached"]),
-                               _cell(result["unknown"]), _cell(result["invalid"]), _cell(result["checks"])])
+                values.extend([row["dimensions_version"], result["functional"],
+                               *(result["groups"][k] for k in protocol_v2.GATES),
+                               _cell(result["not_reached"]), _cell(result["unknown"]),
+                               _cell(result["invalid"]), _cell(result["checks"])])
             else:
                 flags = row["dimensions"]
                 values.extend("N/A" if k not in flags else "unknown" if flags[k] is None

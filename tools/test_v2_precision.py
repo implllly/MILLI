@@ -14,9 +14,9 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from engine.ethernet.grip import insertion_grip
-from milli_eval import STATE_FORMAT
+from milli_eval import STATE_FORMAT, evaluation, points, protocol_v2
 from milli_eval.capture import terminal_meter
-from milli_eval.common import dumps, sha
+from milli_eval.common import TASKS, dumps, sha
 from milli_eval.evidence import evidence_files, v2_metrics
 from milli_eval.v2_precision import rules
 from milli_eval.v2_rules import BLOCKED, FAIL, INVALID, NA, PASS, UNKNOWN, evaluate, validate
@@ -123,7 +123,7 @@ class Precision(unittest.TestCase):
                            grip_longest_ms=.05, grip_loss_ms=.05)
         self.assertEqual(score(1, m)["groups"], dict(
             mounting=NA, insertion=PASS, locking=PASS, loosening=NA, inspection=NA,
-            quality=PASS, verification=PASS, validity=PASS, safety=PASS, diagnostic=FAIL))
+            quality=PASS, verification=PASS, validity=PASS, safety=PASS, simulation=PASS, diagnostic=FAIL))
         self.assertEqual(score(1, m)["strict"], PASS)
         m = cable()
         m["detail"].update(solver_limit=80, solver_warning=False, pull_x=11.69)
@@ -172,12 +172,77 @@ class Precision(unittest.TestCase):
             self.assertEqual(v["invalid"], [field])
             self.assertEqual(v["failed"], [])
             d[field] = 79
-            self.assertEqual(score(1, m)["strict"], FAIL)
+            # Legacy pull=False alone cannot distinguish a numerical alarm
+            # from a real loss of latch retention or pin contact.
+            self.assertEqual(score(1, m)["strict"], UNKNOWN if field == "pull_solver" else FAIL)
+
+    def test_rj45_pull_outcome_is_independent_of_numerics(self):
+        m = cable()
+        d = m["detail"]
+        d.update(service_min_x=11.701, pull_wrong_max=.009, pull_x=11.70,
+                 solver_limit=80, solver_warning=False)
+        self.assertEqual(score(1, m)["functional"], PASS)
+        d["checks"].update(pull=False, quality=False)
+        d.update(pull_peak_um=21., peak_um=41., solver_warning=True, pull_solver=80)
+        m["fault"] = "solver_warning"
+        result = score(1, m)
+        self.assertEqual(result["checks"]["pull_overlap"], FAIL)
+        self.assertEqual(result["checks"]["pull"], PASS)
+        self.assertEqual(result["functional"], PASS)
+        self.assertEqual(result["strict"], INVALID)
+        for field in ("pull_solver", "solver_limit", "solver_warning", "solver", "pull_peak_um"):
+            del d[field]
+        self.assertEqual(score(1, m)["functional"], PASS)
+        for field, value in (("service_min_x", 11.7), ("service_min_pin", .01), ("pull_x", 11.699),
+                             ("pull_min_pin", .01), ("pull_catch", .1), ("pull_wrong_max", .01)):
+            with self.subTest(field=field):
+                current = deepcopy(m)
+                current["detail"][field] = value
+                current["detail"]["checks"]["pull"] = True
+                self.assertEqual(score(1, current)["functional"], FAIL)
+
+    def test_public_scores_do_not_include_pull_diagnostics(self):
+        def public(metrics):
+            result = protocol_v2.assess("rj45", metrics)
+            row = dict(task="rj45", v2=result, score_status="scored", track="seeded", declared={"agent": "test"})
+            output = evaluation.episode(row, metrics)
+            points.assess(output)
+            return output
+
+        m = cable()
+        d = m["detail"]
+        d.update(service_min_x=12., pull_wrong_max=.004, seating=seating(),
+                 solver_limit=80, solver_warning=False)
+        baseline = public(m)
+        self.assertEqual(baseline["episode_score"], 100.)
+        d["checks"].update(pull=False, quality=False)
+        d.update(solver_warning=True, pull_peak_um=42., peak_um=44., pull_solver=99)
+        m["fault"] = "solver_warning"
+        self.assertEqual(public(m), baseline)
+        d["pull_wrong_max"] = .01
+        failed = public(m)
+        self.assertEqual(failed["functional"], FAIL)
+        self.assertAlmostEqual(failed["dimension_scores"]["locking"], 200 / 3)
+
+    def test_rj45_legacy_negative_cannot_locate_the_pull_failure(self):
+        m = cable()
+        d = m["detail"]
+        d["checks"]["pull"] = False
+        d.update(pull_peak_um=45., solver_limit=80, pull_solver=10)
+        self.assertEqual(score(1, m)["functional"], UNKNOWN)
+        d.update(pull_wrong_max=.003)
+        self.assertEqual(score(1, m)["functional"], UNKNOWN)
+        d.update(service_min_x=12.)
+        self.assertEqual(score(1, m)["functional"], PASS)
+        d.update(service_min_x=None)
+        self.assertEqual(score(1, m)["functional"], UNKNOWN)
 
     def test_rj45_skipped_audit(self):
         m = dict(feed_lift=False, fault="", elapsed_s=0.)
         self.assertEqual(score(1, m)["strict"], UNKNOWN)
         m["elapsed_s"] = 1.
+        self.assertEqual(score(1, m)["strict"], UNKNOWN)
+        m["final_pose_mm_deg"] = [-26.]
         self.assertEqual(score(1, m)["groups"]["insertion"], BLOCKED)
         m.update(feed_lift=True, final_pose_mm_deg=[11.6899])
         self.assertEqual(score(1, m)["groups"]["insertion"], FAIL)
@@ -217,6 +282,8 @@ class Meter(unittest.TestCase):
         env = Box(s=s, protocol=Box(start="feed"), clock0=0., fault="")
         got = terminal_meter(Box(native=env), "rj45")
         self.assertEqual(got, dict(seating=seating(), solver_limit=80, solver_warning=False))
+        env.pull_meter = dict(service_min_x=12., pull_wrong_max=.005)
+        self.assertEqual(terminal_meter(env, "rj45"), {**got, **env.pull_meter})
         env.protocol.start = "handoff"
         env.clock0 = .2
         self.assertEqual(terminal_meter(env, "rj45")["seating"]["tab_min_deg"], -.79)
@@ -236,7 +303,7 @@ class Meter(unittest.TestCase):
         self.assertFalse(terminal_meter(env, "slide-seat")["overlap_ok"])
 
     def test_archive_binding(self):
-        with TemporaryDirectory(dir=ROOT) as folder:
+        with TemporaryDirectory() as folder:
             root = Path(folder)
             archive, observation, tape = [root / n for n in ("episode.npz", "observations.h5", "states.h5")]
             archive.write_bytes(b"episode")
@@ -246,23 +313,55 @@ class Meter(unittest.TestCase):
             with h5py.File(tape, "w") as f:
                 f.attrs.update(**record, complete=True, episode_sha256=sha(archive),
                                observation_sha256=sha(observation))
-            def read():
-                data = dict(case=dict(number=1, key="01-ac"), archive=sha(archive),
+            def read(number=1, meter=None):
+                if meter is not None:
+                    with h5py.File(tape, "r+") as f:
+                        f.attrs["meter_v2"] = dumps(dict(task=TASKS[number], detail=meter))
+                data = dict(case=dict(number=number, key=f"{number:02d}-ac"), archive=sha(archive),
                             recording=dict(sha256=sha(observation), states=dict(record, sha256=sha(tape))))
                 (root / "result.json").write_text(dumps(data), encoding="utf8")
                 return evidence_files(root)
             m = cable()
             self.assertIs(v2_metrics(root, read(), "rj45", m), m)
-            with h5py.File(tape, "r+") as f:
-                f.attrs["meter_v2"] = dumps(dict(task="rj45", detail=extra))
-            files = read()
-            measured = v2_metrics(root, files, "rj45", m)
+            measured = v2_metrics(root, read(meter=extra), "rj45", m)
             self.assertEqual(measured["detail"], dict(m["detail"], **extra))
             self.assertNotIn("seating", m["detail"])
+            extra = dict(seating=seating(), service_min_x=12., pull_wrong_max=.001)
+            files = read(meter=extra)
+            measured = v2_metrics(root, files, "rj45", m)
+            self.assertEqual(measured["detail"], dict(m["detail"], **extra))
+            self.assertNotIn("pull_wrong_max", m["detail"])
             with self.assertRaisesRegex(ValueError, "checksum"):
                 v2_metrics(root, {**files, tape.name: "wrong"}, "rj45", m)
             with self.assertRaisesRegex(ValueError, "unbound"):
                 v2_metrics(root, {**files, archive.name: "wrong"}, "rj45", m)
+
+            bad = dict(extra, solver_limit=-1, solver_warning="unknown")
+            measured = v2_metrics(root, read(meter=bad), "rj45", m)
+            self.assertEqual(score(1, measured)["functional"], PASS)
+            self.assertEqual(score(1, measured)["checks"]["solver"], UNKNOWN)
+            for meter in (dict(extra, unrecognized=True), dict(extra, service_min_x=None)):
+                with self.assertRaisesRegex(ValueError, "invalid RJ45 meter"):
+                    v2_metrics(root, read(meter=meter), "rj45", m)
+            with self.assertRaisesRegex(ValueError, "conflicting"):
+                v2_metrics(root, read(meter=extra), "rj45", measured)
+
+            for number in range(23, 30):
+                task = TASKS[number]
+                raw = original(number)
+                baseline = protocol_v2.assess(task, raw)
+                public = protocol_v2.public_result(task, baseline)
+                fields = ["solver_ok"] if number < 26 else ["solver_ok", "overlap_ok"]
+                for value in (False, 1, "unknown", None):
+                    with self.subTest(task=task, value=value):
+                        files = read(number, dict.fromkeys(fields, value))
+                        observed = v2_metrics(root, files, task, raw)
+                        result = protocol_v2.assess(task, observed)
+                        self.assertEqual(protocol_v2.public_result(task, result), public)
+                        for key in fields:
+                            self.assertEqual(result["checks"][key], FAIL if value is False else UNKNOWN)
+                with self.assertRaisesRegex(ValueError, "invalid solver meter"):
+                    v2_metrics(root, read(number, {"unrecognized": True}), task, raw)
 
 
 if __name__ == "__main__":

@@ -73,7 +73,19 @@ class OutcomeChecks(unittest.TestCase):
         start = dict(feed_lift=True, elapsed_s=1.)
         result = self.accepted(1, audit(world, raw, pull, 0), **start)
         self.assertEqual(result["diagnostics"]["control"], FAIL)
-        pull[-1, 14] = 0
+        meter = {}
+        pull[-1, 24], pull[-1, 29] = 21., 70
+        detail = audit(world, raw, pull, 0, pull_meter=meter)
+        self.assertEqual(detail, audit(world, raw, pull, 0))
+        self.assertFalse(detail["checks"]["pull"])
+        self.assertEqual(meter, dict(service_min_x=12., pull_wrong_max=0.))
+        self.assertEqual(score(1, {**detail, **meter}, **start)["functional"], PASS)
+        for col, value in ((1, 11.7), (13, .01)):
+            current = pull.copy()
+            current[0, col] = value
+            detail = audit(world, raw, current, 0, pull_meter=meter)
+            self.assertEqual(score(1, {**detail, **meter}, **start)["functional"], FAIL)
+        pull[-1, 24], pull[-1, 29], pull[-1, 14] = 0, 0, 0
         self.rejected(1, audit(world, raw, pull, 0), "pull", **start)
 
     def test_usb_pickup_is_independent_of_continuity(self):

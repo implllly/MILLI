@@ -7,6 +7,7 @@ is never reconstructed from a verdict or a similar-looking endpoint.
 from collections.abc import Mapping
 
 from .common import TASKS
+from .v2_precision import _lift
 from .v2_rules import Rule
 
 
@@ -51,7 +52,7 @@ _RJ45 = {
     "released": "airgap_mm",
     "free": "bad",
     "quality": "peak_um mate_um pair",
-    "pull": "service_x service_min_pin pull_x pull_min_pin pull_catch pull_peak_um",
+    "pull": "service_min_x service_min_pin pull_x pull_min_pin pull_catch pull_wrong_max",
 }
 
 
@@ -88,16 +89,13 @@ def _flag(out, checks, key):
 
 def _rj45(out, metrics, detail, checks, key):
     if key == "feed_lift":
-        # _finish initializes the flag to False on a fault or empty trace.
-        elapsed = metrics.get("elapsed_s")
-        if not metrics.get("fault") and (metrics.get("final_pose_mm_deg") or
-                                         (type(elapsed) in (int, float) and elapsed > 0)):
+        if _lift(metrics) is not None:
             _take(out, metrics, "feed_lift elapsed_s", "")
     elif key == "audit_depth":
         _index(out, metrics, "final_pose_mm_deg", (0,), "")
         # At the rounded threshold, the existence of the native audit matters.
         if checks and out.get("final_pose_mm_deg[0]") in (None, 11.69):
-            for name in (*_RJ45, "lock"):
+            for name in ("pins", "released", "lock"):
                 _flag(out, checks, name)
     elif key in ("depth", "latch"):
         if "seating" in detail:
@@ -116,6 +114,16 @@ def _rj45(out, metrics, detail, checks, key):
         if (detail.get(key) is None or detail.get("solver_limit") is None
                 or (key == "solver" and detail.get("solver_warning") is None)):
             _flag(out, checks, "quality" if key == "solver" else "pull")
+    elif key == "pull_overlap":
+        _take(out, detail, "pull_peak_um")
+        if not out and checks.get("pull") is True:
+            _flag(out, checks, "pull")
+    elif key == "pull":
+        _take(out, detail, _RJ45[key])
+        if "service_min_x" not in detail and "pull_wrong_max" not in detail:
+            _take(out, detail, "service_x")
+            if checks.get("pull") is True:
+                _flag(out, checks, "pull")
     elif key in _RJ45:
         _flag(out, checks, key)
         _take(out, detail, _RJ45[key])
@@ -216,7 +224,7 @@ def measurements(task, rule, metrics):
         value = _mapping(detail["diagnostics"]).get(key)
         if type(value) is bool:
             out["detail.diagnostics." + key] = value
-    if key not in checks and "diagnostics" not in detail:
+    if key not in checks:
         if key == "pickup":
             _flag(out, checks, "carry")
         elif key == "transport.pickup":

@@ -20,6 +20,7 @@ h2{font-size:clamp(24px,2.18vw,32px)}
 p{color:var(--sub);line-height:1.6}
 .ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .shell{width:min(calc(100% - 2 * var(--gutter)),1130px);margin:auto}
+main>section{scroll-margin-top:120px}
 header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
 .bar,.brand,.action,nav,.heading,.intro,.line,.controls,.steps,.strip,.pulse,.filters,.tracks,footer,.dialog-head{display:flex;align-items:center}
 .bar{justify-content:space-between;height:69px;gap:20px}

@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from milli_eval import bundle, cli, protocol_v2
+from milli_eval import bundle, cli, evaluation, ledger, points, protocol_v2
 from milli_eval.common import load, save
 from xpl_client import parse_args, plan
 from xpl_result import publish, summarize
@@ -73,6 +73,51 @@ class TaskTests(unittest.TestCase):
             with self.subTest(argv=argv), self.assertRaises(ValueError):
                 plan(self.args(*argv), data)
 
+    def _publish_episode(self, row, metrics=None):
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            root = out / "eval"
+            (root / "records").mkdir(parents=True)
+            summary = ledger.summarize([row], "id")
+            key = row["episode_id"]
+            if metrics is not None:
+                details = {key: evaluation.episode(row, metrics)}
+                summary["scorecard"] = points.build([row], details, summary["milli"])
+            save(root / "records/plan.json", {})
+            save(root / "summary.json", summary)
+            save(root / "records/manifest.json", dict(run_id="id", episodes={key: row}))
+            with patch("xpl_result.verify", return_value=dict(run_id="id")):
+                result = publish(out)
+            with (out / "episodes.csv").open() as f:
+                return result, next(csv.DictReader(f))
+
+    def test_public_results_keep_safety_separate(self):
+        from tools.test_protocol_v2 import episode, LENS
+
+        metrics = dict(LENS, fault="unreachable_pose")
+        result, case = self._publish_episode(episode("lens", metrics), metrics)
+        rates = result["groups"][0]
+        self.assertEqual(result["schema_version"], "milli.xpl.results/2")
+        self.assertEqual(result["success_rate"], 1.)
+        self.assertEqual(result["functional_counts"], {"PASS": 1})
+        self.assertEqual((rates["functional_rate"], rates["safety_rate"]), (1., 0.))
+        self.assertEqual(rates["by_domain"]["everyday"]["functional_rate"], 1.)
+        self.assertEqual(rates["by_task"]["lens"]["task_score"], 100.)
+        self.assertEqual((rates["milli_score"], rates["dimension_scores"]["insertion"]), (100., 100.))
+        self.assertEqual((case["functional"], case["safety"]), ("true", "FAIL"))
+        self.assertNotIn("strict", case)
+        self.assertNotIn("strict_rate", rates)
+
+    def test_legacy_results_keep_strict_verdict(self):
+        from tools.test_unified import row
+
+        result, case = self._publish_episode(row("lens", 0, False))
+        self.assertEqual(result["schema_version"], "milli.xpl.results/1")
+        self.assertEqual(result["success_rate"], 0.)
+        self.assertEqual(result["strict_counts"], {"FAIL": 1})
+        self.assertEqual(case["strict"], "false")
+        self.assertNotIn("functional", case)
+
     def test_missing_rollouts_and_integrity(self):
         with TemporaryDirectory() as root:
             out = Path(root)
@@ -93,14 +138,16 @@ class TaskTests(unittest.TestCase):
             bundle.publish(evaluation)
             recorded = publish(out)
             self.assertEqual(recorded, summarize(evaluation))
-            self.assertEqual(recorded["strict_counts"], {"UNKNOWN": 2})
+            self.assertEqual(recorded["functional_counts"], {"UNKNOWN": 2})
             self.assertEqual(recorded["failed"], 0)
             self.assertIsNone(recorded["success_rate"])
             self.assertTrue((evaluation / "evaluation.json").is_file())
             with (out / "episodes.csv").open() as f:
                 rows = list(csv.DictReader(f))
             self.assertEqual([r["score_status"] for r in rows], ["error", "pending"])
-            self.assertEqual([r["strict"] for r in rows], ["", ""])
+            self.assertEqual([r["functional"] for r in rows], ["", ""])
+            self.assertEqual([r["functional_status"] for r in rows], ["UNKNOWN", "UNKNOWN"])
+            self.assertNotIn("strict", rows[0])
             save(evaluation / "summary.json", dict(load(evaluation / "summary.json"), planned=1))
             with self.assertRaisesRegex(ValueError, "summary mismatch"):
                 summarize(out)

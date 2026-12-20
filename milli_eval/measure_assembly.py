@@ -410,7 +410,7 @@ def measurements(task, rule, metrics):
         _read(out, detail, prefix, "diagnostics." + check)
     else:
         _read(out, detail, prefix, "checks." + check)
-        if (task in ("ffc", "m2") and check == "pickup" and "diagnostics" not in detail
+        if (task in ("ffc", "m2") and check == "pickup"
                 and isinstance(detail.get("checks"), Mapping) and check not in detail["checks"]):
             _read(out, detail, prefix, "checks.carry")
     if "detail.outcome_rule" in rule.source:

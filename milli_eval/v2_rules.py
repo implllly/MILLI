@@ -1,13 +1,14 @@
-"""Executable evidence contract shared by both domains of MILLI Protocol v3."""
+"""Executable evidence contract shared by both domains of MILLI Protocol v4."""
 from dataclasses import dataclass
 from typing import Callable
 
 from .common import require
 from .dimensions import AXES
 
-GATES = ("quality", "verification", "validity", "safety")
 FUNCTION = AXES + ("quality", "verification")
-GROUPS = AXES + GATES + ("diagnostic",)
+GATES = ("quality", "verification", "safety")
+PUBLIC = AXES + GATES
+GROUPS = PUBLIC + ("validity", "simulation", "diagnostic")
 PASS, FAIL, BLOCKED, NA, UNKNOWN, INVALID = "PASS", "FAIL", "NOT_REACHED", "N/A", "UNKNOWN", "INVALID"
 
 
@@ -45,6 +46,12 @@ def validate(rules):
             if rule.group != "diagnostic":
                 require(all(by_key[k].group != "diagnostic" for k in rule.requires),
                         "a diagnostic cannot block acceptance: " + key)
+            if rule.group in FUNCTION:
+                require(all(by_key[k].group in FUNCTION for k in rule.requires),
+                        "a result requires functional evidence: " + key)
+            if rule.group == "safety":
+                require(all(by_key[k].group in PUBLIC for k in rule.requires),
+                        "safety cannot depend on simulator checks: " + key)
         pending -= ready
     return by_key
 
@@ -93,12 +100,11 @@ def evaluate(by_key, metrics, *, missing=None, skipped=()):
         visit(key)
     groups = {g: conjunction(outcomes[k] for k, r in by_key.items() if r.group == g)
               for g in GROUPS}
-    if groups["validity"] == FAIL or any(groups[g] == INVALID for g in AXES + GATES):
-        groups = {g: INVALID if v != NA else NA for g, v in groups.items()}
-    # An interrupted attempt is observable but cannot poison a later result.
-    # Keep eligibility separate, so a real collision still bars strict success.
+    # The internal audit can reject a rollout without changing any observed
+    # outcome. In particular a solver failure must never rewrite an axis.
     functional = conjunction(groups[g] for g in FUNCTION)
-    verdict = conjunction((functional, groups["safety"], groups["validity"]))
+    verdict = (INVALID if groups["validity"] == FAIL else
+               conjunction((functional, groups["safety"], groups["validity"], groups["simulation"])))
     diagnostics = {k: v for k, v in outcomes.items() if by_key[k].group == "diagnostic"}
     required = [(k, v) for k, v in outcomes.items() if k not in diagnostics]
     return dict(strict=verdict, functional=functional, diagnostics=diagnostics, groups=groups, checks=outcomes,

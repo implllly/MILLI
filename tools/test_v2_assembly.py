@@ -141,7 +141,12 @@ class AssemblyRules(unittest.TestCase):
             with self.subTest(task=n):
                 self.assertEqual(score(n, **good)["strict"], PASS)
                 bad = score(n, {combined: False}, **{**good, **collision})
-                self.assertEqual(bad["groups"]["safety"], FAIL)
+                if n in (12, 13, 15):
+                    self.assertEqual(bad["groups"]["safety"], FAIL)
+                else:
+                    self.assertEqual(bad["groups"]["simulation"], FAIL)
+                    self.assertEqual(bad["groups"]["safety"], PASS)
+                self.assertEqual(bad["functional"], PASS)
                 self.assertEqual(bad["groups"]["validity"], PASS)
                 self.assertEqual(bad["strict"], FAIL)
                 self.assertEqual(score(n, {combined: False}, **{**good, **invalid})["strict"], INVALID)

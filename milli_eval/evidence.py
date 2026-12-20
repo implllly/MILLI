@@ -57,15 +57,27 @@ def v2_metrics(raw, files, task, metrics):
             "wrong or conflicting supplementary meter")
     if task == "rj45":
         fields = {"min_depth_mm", "max_depth_mm", "tab_abs_deg", "tab_min_deg"}
-        require(set(extra) == {"seating", "solver_limit", "solver_warning"} and
-                type(extra["solver_limit"]) is int and extra["solver_limit"] > 0 and
-                type(extra["solver_warning"]) is bool and set(extra["seating"]) == fields and
-                all(type(x) in (int, float) and np.isfinite(x) for x in extra["seating"].values()),
+        # Legacy tapes lack the two pull extrema. Solver telemetry is optional
+        # and does not establish either seating or retention.
+        pull = {"service_min_x", "pull_wrong_max"}
+        seating = extra.get("seating")
+        flags = {"solver_warning"}
+        require(set(extra) <= {"seating", "solver_limit"} | flags | pull and
+                isinstance(seating, dict) and set(seating) == fields and
+                all(type(x) in (int, float) and np.isfinite(x) for x in seating.values()) and
+                (not pull.intersection(extra) or pull <= extra.keys() and
+                 all(type(extra[k]) in (int, float) and np.isfinite(extra[k]) for k in pull)),
                 "invalid RJ45 meter")
+        if "solver_limit" in extra and (type(extra["solver_limit"]) is not int or extra["solver_limit"] <= 0):
+            extra["solver_limit"] = None
     else:
-        fields = {"solver_ok", "overlap_ok"} if task in TASKS[26:30] else {"solver_ok"}
-        require(set(extra) == fields and all(type(x) is bool for x in extra.values()),
-                "invalid solver meter")
+        flags = {"solver_ok", "overlap_ok"} if task in TASKS[26:30] else {"solver_ok"}
+        require(set(extra) <= flags, "invalid solver meter")
+    # Keep malformed telemetry unknown in the private projection. The
+    # original values remain available in the hash-bound state archive.
+    for key in flags.intersection(extra):
+        if type(extra[key]) is not bool:
+            extra[key] = None
     return {**metrics, "detail": {**detail, **extra}}
 
 

@@ -189,5 +189,8 @@
   "保持扣合，已松手，线速度 < 8 mm/s，角速度 < 0.2 rad/s，连续 ≥ 0.2 s": "Button remains fastened and released, linear speed < 8 mm/s and angular speed < 0.2 rad/s continuously for ≥ 0.2 s",
   "受载断开前后": "Immediately before and after separation under load",
   "断开时对夹，或断开前后相邻 2 ms 内同一手对夹且断开时仍有一指接触": "Opposing grasp at rupture, or the same hand pinches within 2 ms on both sides of rupture and maintains one finger in contact at rupture",
-  "仍夹住已摘下的黄叶，保持分离，连续 ≥ 0.15 s": "Detached yellow leaf remains grasped and separated continuously for ≥ 0.15 s"
+  "仍夹住已摘下的黄叶，保持分离，连续 ≥ 0.15 s": "Detached yellow leaf remains grasped and separated continuously for ≥ 0.15 s",
+  "无不可达指令或受力自碰撞": "No unreachable commands or force-bearing self-collisions",
+  "扣眼折角绝对值未超过 0.86 rad，张开量未超过 6.18 mm": "Absolute bend angle at the buttonhole ≤ 0.86 rad and opening ≤ 6.18 mm",
+  "无网格自交及开放面横穿，机器人、夹指和场景穿入均 ≤ 1 mm": "No mesh self-intersections or open-surface crossings. Penetration of the robot, fingers and scene remains ≤ 1 mm."
 }

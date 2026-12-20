@@ -31,7 +31,7 @@ This checkout includes [all six robot models](engine/milli_robots/models/) with 
 
 ## Unified MILLI evaluation
 
-[One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. MILLI Evaluation Protocol v2 derives strict success from the applicable physical checks. It reports five task-balanced capability rates and a score out of 100 when all five are covered with complete evidence and full budgets.
+[One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. MILLI Evaluation Protocol v4 reports functional success, five capability scores and a separate safety rate. The task outcome determines success. Safety and simulator checks have no weight in the capability scores.
 
 ## Everyday
 
@@ -146,7 +146,7 @@ Industrial and Everyday use one robot model and control interface per embodiment
 
 **[Evaluation and video](docs/evaluation.md)** · Run `bash milli eval --plan examples/eval.json --out runs/check` from the current checkout. Open `runs/check/report.html` to review the original simulation from a fixed camera alongside the RGB views delivered to the policy. Browse `videos/global/` and `videos/inputs/` directly or load `episodes.csv` for analysis.
 
-**Three levels of scoring** · Open `runs/check/report.html` for the MILLI score, five capabilities and strict success rate. Choose a task for its mean score and select an episode bar for measurements, points and synchronized replay. All 63 tasks also export the scores to [`evaluation.json`](docs/evaluation.md#reading-evaluationjson) and `episodes.csv`.
+**Three levels of scoring** · Open `runs/check/report.html` for the MILLI score, five capabilities and functional success rate. Choose a task for its mean score and select an episode bar for measurements, points and synchronized replay. All 63 tasks also export the scores to [`evaluation.json`](docs/evaluation.md#reading-evaluationjson) and `episodes.csv`.
 
 **Fresh layouts on `main`** · [Download current source](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [Layout and control guide](docs/random-layouts.md)
 

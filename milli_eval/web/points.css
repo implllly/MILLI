@@ -9,8 +9,8 @@
 .score-line{grid-template-columns:repeat(4,1fr);padding:25px 0 23px}
 .statistic{padding-left:clamp(12px,3.4vw,56px);border-left:1px solid var(--line)}
 .statistic:first-child{border:0;padding-left:0}
-.statistic>span{color:var(--sub);font-size:16px;font-weight:550}
-.readout{gap:10px;align-items:baseline;margin-top:10px}
+.statistic>span{overflow-wrap:anywhere;color:var(--sub);font-size:16px;font-weight:550}
+.readout{gap:10px;align-items:baseline;margin-top:10px;flex-wrap:wrap}
 .readout strong{font:500 clamp(36px,3.82vw,54px)/1 var(--serif);letter-spacing:-.04em}
 .statistic:first-child strong,.picked-score{color:var(--solid)}
 .readout small,.point-muted,.point-caption{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -59,6 +59,8 @@
 /* Checks and score definitions */
 #point-evidence{margin:29px 0 18px}
 .point-checks{margin-top:13px}
+.point-checks+h2{margin-top:24px}
+.selected-actions{flex-wrap:wrap}
 .point-checks details,.point-labels,#point-help{border-bottom:1px solid var(--line)}
 .point-check-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,2.7fr) repeat(4,minmax(68px,1fr));align-items:center;gap:16px;padding:11px 0;font-variant-numeric:tabular-nums;text-align:right}
 .point-check-row>*{overflow-wrap:anywhere}
@@ -97,7 +99,6 @@ details[open] .point-check-row b:before{content:"−"}
   .task-picker{gap:7px}
   .task-picker>span:first-child{display:none}
   .task-picker select{flex-basis:100%}
-  .readout{flex-wrap:wrap}
   .score-line{grid-template-columns:1fr 1fr;gap:19px 0;padding:20px 0}
   .statistic{padding-left:22px}
   .statistic:nth-child(odd){border:0;padding-left:0}

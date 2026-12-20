@@ -24,7 +24,7 @@ def _flag(metrics, name, diagnostic=False):
         if not isinstance(checks, Mapping):
             return None
     value = checks.get(name)
-    if not diagnostic and name not in checks and "diagnostics" not in detail:
+    if not diagnostic and name not in checks:
         return _legacy_lift_or_drive(detail, checks, name)
     return value if type(value) is bool else None
 
@@ -82,18 +82,21 @@ def _number(value):
 
 
 def _lift(m):
-    # The native environment initializes feed_lift=False even for an empty trace.
-    measured = m.get("final_pose_mm_deg") or (_number(m.get("elapsed_s")) and m["elapsed_s"] > 0)
+    # _finish initializes feed_lift=False even on an early exit with elapsed
+    # time. A recorded terminal pose distinguishes a measured negative.
     value = m.get("feed_lift")
-    if measured and not m.get("fault") and type(value) is bool:
+    if type(value) is bool and m.get("final_pose_mm_deg"):
         return value
+    if value is True and _number(m.get("elapsed_s")) and m["elapsed_s"] > 0:
+        return True
     return None
 
 
 def _audit_depth(m):
     # _finish checks the unrounded end pose. The presence of the resulting
     # witness resolves the one uncertain value at the printed boundary.
-    if isinstance(m.get("detail"), Mapping) and m["detail"].get("checks"):
+    checks = m["detail"].get("checks") if isinstance(m.get("detail"), Mapping) else None
+    if isinstance(checks, Mapping) and any(type(checks.get(k)) is bool for k in ("pins", "released", "lock")):
         return True
     depth = m["final_pose_mm_deg"][0]
     if _number(depth) and depth < 11.69:
@@ -128,30 +131,50 @@ def _solver(m, pull):
     detail = m["detail"]
     limit = detail.get("solver_limit")
     peak = detail.get("pull_solver" if pull else "solver")
-    if type(limit) is int and limit > 0 and _number(peak):
+    if "solver_limit" in detail or (not pull and "solver_warning" in detail):
+        if type(limit) is not int or limit <= 0 or not _number(peak):
+            return None
         if peak >= limit or (not pull and detail.get("solver_warning") is True):
             return False
-        if pull or detail.get("solver_warning") is False:
-            return True
+        return True if pull or detail.get("solver_warning") is False else None
     # Both historical checks include a solver prerequisite. A rejected
     # assembly alone is never evidence of an invalid simulation.
     return True if _flag(m, "pull" if pull else "quality") is True else None
 
 
-def _physical(m, pull):
+def _quality(m):
     d = m["detail"]
-    if pull:
-        # service_x is the last sample, not the minimum. It can disprove
-        # retention, but only the witness can certify every service sample.
-        limits = dict(service_x=lambda x: x > 11.70, service_min_pin=lambda x: x > .01,
-                      pull_x=lambda x: x >= 11.70, pull_min_pin=lambda x: x > .01,
-                      pull_catch=lambda x: x > .1, pull_peak_um=lambda x: x <= 20.)
-    else:
-        limits = dict(peak_um=lambda x: x <= 40., mate_um=lambda x: x <= 20.)
-    if any(_number(d.get(name)) and not test(d[name]) for name, test in limits.items()):
+    if ((_number(d.get("peak_um")) and d["peak_um"] > 40.) or
+            (_number(d.get("mate_um")) and d["mate_um"] > 20.)):
         return False
-    if _solver(m, pull) is True:
-        return _flag(m, "pull" if pull else "quality")
+    if _solver(m, False) is True:
+        return _flag(m, "quality")
+    return None
+
+
+def _pull_overlap(m):
+    depth = m["detail"].get("pull_peak_um")
+    if _number(depth):
+        return depth <= 20.
+    return True if _flag(m, "pull") is True else None
+
+
+def _pull(m):
+    """Test mechanical retention and connectivity independently of the solver."""
+    d = m["detail"]
+    limits = dict(service_min_x=lambda x: x > 11.70, service_min_pin=lambda x: x > .01,
+                  pull_x=lambda x: x >= 11.70, pull_min_pin=lambda x: x > .01,
+                  pull_catch=lambda x: x > .1, pull_wrong_max=lambda x: x < .01)
+    if any(_number(d.get(k)) and not test(d[k]) for k, test in limits.items()):
+        return False
+    if all(_number(d.get(k)) for k in limits):
+        return True
+    # Legacy service_x is only the last sample. It can disprove retention,
+    # but passing the old, stricter conjunction is needed to prove it.
+    if _number(d.get("service_x")) and d["service_x"] <= 11.70:
+        return False
+    if "service_min_x" not in d and "pull_wrong_max" not in d and _flag(m, "pull") is True:
+        return True
     return None
 
 
@@ -184,12 +207,14 @@ def _rj45():
         Rule("control", "diagnostic", "detail.{diagnostics.control,grip_samples,grip_recovered,grip_longest_ms,grip_loss_ms}",
              "有样本且双指各 > 0.01，允许单指短时失力，单次 ≤ 0.025、累计 ≤ 0.25，"
              "前后一步均在窗内双指夹持且插深不回退", "N, ms", "推进深度 [0, 11.65) mm", _control, gate),
-        Rule("quality", "safety", "detail.{peak_um,mate_um,checks.quality}",
-             "配合穿透 ≤ 20，全局穿透 ≤ 40", "μm", "全程", lambda m: _physical(m, False), gate),
-        Rule("pull", "verification", "detail.{checks.pull,service_x,service_min_pin,pull_x,pull_min_pin,"
-             "pull_catch,pull_peak_um}", "初段插深 > 11.70，末段 ≥ 11.70 且卡耳 > 0.1，两段各触点 > 0.01，"
-             "全程错接 < 0.01、配合穿透 ≤ 20", "mm, N, μm",
-             "策略结束后模拟器施加 2→5 N，前 160 ms 和末 50 ms", lambda m: _physical(m, True), gate),
+        Rule("quality", "simulation", "detail.{peak_um,mate_um,checks.quality}",
+             "配合穿透 ≤ 20，全局穿透 ≤ 40", "μm", "全程", _quality, gate),
+        Rule("pull_overlap", "simulation", "detail.pull_peak_um / legacy detail.checks.pull",
+             "回拉配合穿透 ≤ 20", "μm", "外部回拉全程", _pull_overlap, gate),
+        Rule("pull", "verification", "detail.{service_min_x,service_min_pin,pull_x,pull_min_pin,"
+             "pull_catch,pull_wrong_max} / legacy detail.{service_x,checks.pull}",
+             "初段插深 > 11.70，末段 ≥ 11.70 且卡耳 > 0.1，两段各触点 > 0.01，全程错接 < 0.01", "mm, N",
+             "策略结束后模拟器施加 2→5 N，前 160 ms 和末 50 ms", _pull, gate),
     ] + _checks([
         ("pins", "insertion", "8 路触点各 > 0.01，错接 ≤ 0.01", "N", "末 100 ms，错接查全程"),
         ("released", "quality", "残余接触 < 0.01，指距 > 17，工具离件 > 15", "N, mm", "末 100 ms 与终位"),
@@ -210,7 +235,7 @@ def _usb(type_c):
         ("no_strike", "safety", "非预期机械臂及夹具接触力 < 0.001", "N", "全程"),
         ("force", "safety", f"止挡峰值 < {20 if type_c else 35}，夹爪峰值 < 60", "N", "全程"),
         ("travel", "safety", "背托行程绝对值 < 0.19", "mm", "全程"),
-        ("resolution", "safety", "内部穿透 ≤ 40，触点穿透 < 25，全局穿透 < 100", "μm", "全程"),
+        ("resolution", "simulation", "内部穿透 ≤ 40，触点穿透 < 25，全局穿透 < 100", "μm", "全程"),
         ("solver", "validity", "求解器迭代次数低于模型上限", "次", "全程"),
     ] + ([
         ("isolated", "safety", "屏蔽壳与导电区接触 < 0.0001", "N", "全程"),
@@ -230,8 +255,8 @@ def _header():
         ("supported", "mounting", "支承力 > 0.0015", "N", "末 200 ms"),
         ("release", "quality", "夹爪残余力 < 0.00001 且工具撤离 > 10", "N, mm", "末 200 ms 与终位"),
         ("no_incident", "safety", "非预期碰撞峰值 < 0.001", "N", "全程"),
-        ("peak_pin", "safety", "针脚穿透 ≤ 12", "μm", "全程"),
-        ("all_contacts", "safety", "全局穿透 < 45", "μm", "全程"),
+        ("peak_pin", "simulation", "针脚穿透 ≤ 12", "μm", "全程"),
+        ("all_contacts", "simulation", "全局穿透 < 45", "μm", "全程"),
         ("load", "safety", "六根针法向力合计峰值 < 0.8", "N", "全程"),
         ("solver", "validity", "求解器迭代次数低于模型上限", "次", "全程"),
     ])
@@ -241,12 +266,12 @@ def _safety():
     return _checks([
         ("no_incident", "safety", "无非预期碰撞事件", "布尔", "全程"),
         ("solver", "validity", "求解器迭代次数低于模型上限", "次", "全程"),
-        ("jaw_penetration", "safety", "夹持区穿透 < 100", "μm", "全程"),
-        ("socket", "safety", "工具与内六角孔穿透 ≤ 20", "μm", "全程"),
-        ("thread", "safety", "螺纹穿透 ≤ 20", "μm", "全程"),
-        ("guide", "safety", "导向区穿透 ≤ 14", "μm", "全程"),
-        ("head", "safety", "螺钉头穿透 ≤ 50", "μm", "全程"),
-        ("feeder", "safety", "供料座穿透 ≤ 50", "μm", "全程"),
+        ("jaw_penetration", "simulation", "夹持区穿透 < 100", "μm", "全程"),
+        ("socket", "simulation", "工具与内六角孔穿透 ≤ 20", "μm", "全程"),
+        ("thread", "simulation", "螺纹穿透 ≤ 20", "μm", "全程"),
+        ("guide", "simulation", "导向区穿透 ≤ 14", "μm", "全程"),
+        ("head", "simulation", "螺钉头穿透 ≤ 50", "μm", "全程"),
+        ("feeder", "simulation", "供料座穿透 ≤ 50", "μm", "全程"),
         ("speed", "safety", "最大速度比 ≤ 1", "比值", "全程"),
         ("effort", "safety", "最大驱动力比 ≤ 1 + 10⁻⁹", "比值", "全程"),
         ("travel", "safety", "最大关节行程越界量 < 10⁻⁸", "rad, m", "全程"),

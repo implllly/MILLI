@@ -1,4 +1,4 @@
-"""Protocol v3 rules for the thirty Everyday scenes.
+"""Protocol v4 rules for the thirty Everyday scenes.
 
 Read only the public, JSON-compatible measurements from Everyday.report().
 An event latch describes its own stage. A retained fit needs present-state
@@ -90,6 +90,23 @@ def _two_pins(bud):
 def _guard(m):
     guard = m.get("load_guard")
     return _flag(guard, "valid") if isinstance(guard, Mapping) else None
+
+
+def _fabric_safe(m):
+    # The native damage latch also includes disc tunnelling. Where it fired,
+    # only an independent mechanical witness can resolve the cause.
+    spread = m.get("peak_spread_mm")
+    fold = m.get("fold_deg")
+    if isinstance(spread, (list, tuple)) and any(_number(x) and x > 6.18 for x in spread):
+        return False
+    if isinstance(fold, (list, tuple)) and any(_number(x) and abs(x) > degrees(.86) for x in fold):
+        return False
+    if m.get("damaged") is False:
+        return True
+    depth = m.get("penetration_mm")
+    if m.get("damaged") is True and _number(depth) and 0 <= depth <= .25:
+        return False
+    return None
 
 
 def _rings_still(m):
@@ -384,7 +401,8 @@ _add("shirt-button",
      _bit("through", INSERT, "本次已将纽扣圆盘穿过扣眼，穿过时轴线竖直方向余弦 > 0.65", "本次穿入至终态"),
      _bit("retained", LOCK, "扣眼回弹且仍扣住纽扣，轴线竖直方向余弦 > 0.94，"
           "折角绝对值 < 0.45 rad，张开量 < 0.39 mm", requires=("through",)),
-     _bit("damaged", SAFETY, "穿透未超过 0.25 mm，折角绝对值未超过 0.86 rad，张开量未超过 6.18 mm", THROUGHOUT, wanted=False),
+     Rule("damaged", SAFETY, "peak_spread_mm, fold_deg",
+          "扣眼折角绝对值未超过 0.86 rad，张开量未超过 6.18 mm", "布尔", THROUGHOUT, _fabric_safe),
      _release("夹指不再夹持衣料"),
      _dwell(.20, "保持扣合，已松手，线速度 < 8 mm/s，角速度 < 0.2 rad/s", ("through",), legacy_veto="damaged"))
 

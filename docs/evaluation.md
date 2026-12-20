@@ -4,7 +4,7 @@
 
 ## Unified five-capability evaluation
 
-`milli-63-v3` covers 33 industrial and 30 Everyday tasks in one catalog, plan, and scorecard. The domain is a reporting field. AC-One covers all 63 tasks. PiPER, L5 and Panda each cover 34. Dual PiPER and Tianji each cover 30. The 225 supported task–robot pairs retain their native start states and budgets. Protocol v3 derives strict success from the physical criteria. The original verdict remains available for comparison.
+`milli-63-v4` covers 33 industrial and 30 Everyday tasks in one catalog, plan, and scorecard. The domain is a reporting field. AC-One covers all 63 tasks. PiPER, L5 and Panda each cover 34. Dual PiPER and Tianji each cover 30. The 225 supported task–robot pairs retain their native start states and budgets. Protocol v4 evaluates functional success from observed task outcomes. Safety compliance appears separately. Simulator checks stay in the developer records.
 
 | Capability | Industrial tasks | Everyday tasks | Total |
 |---|---:|---:|---:|
@@ -30,11 +30,11 @@ For a vision policy create a fresh plan with `--observation rgb_proprio` and use
 - The default selects AC-One and one seed per task. For ten trials per task use `--episodes 10 --seed 100`, giving seeds 100–109 and 630 planned episodes on AC-One. Seeds are replay keys within a task and robot. Industrial tasks 06 and 07 use their required handoff starts. Other tasks start at home.
 - Repeat `--task` to combine tasks such as `--task 2 --task life/lens`. Select a subset using `--capability locking` or `--domain everyday`. Unsupported explicit task–robot pairs fail validation. Compare methods using the same plan, camera selection and distinct output folders with `score report ... --compare SECOND_RUN`.
 - `plan.json` binds the rules, two tables and `robot_sha256`. The robot digest covers the registered configuration, shared model and control code, and model assets. `cases.csv` lists applicable skills per episode. `rules.csv` gives each task’s evidence fields, thresholds, units, time windows and prerequisites. Keep all three files together.
-- In `episodes.csv`, `strict` is the v3 verdict and `native_strict` is the native result. Open an episode in `report.html` to inspect individual conditions. Raw reports, rewards and policy observations retain their original semantics.
-- Each task declares applicable capabilities, required outcome conditions, safety, external verification and validity checks. Diagnostic history is excluded. A valid strict pass requires every applicable condition. A robot pulling a part or operating a probe demonstrates inspection. The simulator's RJ45 pull is external verification. The RJ45 insertion depth and latch angles are scored separately.
-- `PASS` and `FAIL` are measured outcomes. `NOT_REACHED` counts as an end-to-end failure. `reached_rate` reports the conditional rate among measured stages. `N/A` is excluded. `UNKNOWN` and `INVALID` retain their planned weight, suppress affected rates and produce bounds. Invalid physics is never a policy failure.
-- In `summary.json`, `milli.groups` reports `overall.rate` as the task-macro strict rate. Each capability averages the success rates of applicable tasks equally. For complete full-budget groups with all five capabilities, `milli_score` is 100 times the mean of the five rates. Report task coverage when comparing subsets. Diagnostics, defective fixtures and examples cannot supply a full score. `score report ... --require-complete` checks scoring coverage. Use `verify-export` for media and evidence integrity and `audit` for native physics replay.
-- Run `bash milli score rescore runs/eval63 runs/compare-v3` to apply native, v1 and v3 criteria to the same measurements. This compares scoring rules without replaying actions. See the [protocol reference in Chinese](protocol-v2.zh-CN.md).
+- In `episodes.csv`, `functional` gives the success flag and `functional_status` gives the corresponding state. The `safety` column reports safety separately. Open an episode in `report.html` to inspect individual conditions. Raw reports, rewards and policy observations retain their original semantics.
+- Functional success requires the applicable capabilities, quality conditions and external verification. A safety failure or an unavailable safety reading leaves task results and skill scores unchanged. A robot pulling a part or operating a probe demonstrates inspection. The simulator's RJ45 pull is external verification. The RJ45 insertion depth and latch angles are scored separately.
+- `PASS` and `FAIL` are measured outcomes. `NOT_REACHED` counts as an end-to-end failure. `reached_rate` reports the conditional rate among measured stages. `N/A` is excluded. `UNKNOWN` and `INVALID` retain their planned weight, suppress affected rates and produce bounds. Only missing or invalid outcome evidence affects score availability.
+- In `summary.json`, `milli.groups` reports `overall.rate` as the task-macro functional success rate. Each capability averages the success rates of applicable tasks equally. For complete full-budget groups with all five capabilities, `dimension_pass_score` is 100 times the mean of the five binary rates. The continuous score lives in `scorecard.groups[].milli_score`. Report task coverage when comparing subsets. Diagnostics, defective fixtures and examples cannot supply a full score. `score report ... --require-complete` checks scoring coverage. Use `verify-export` for media and evidence integrity and `audit` for native physics replay.
+- Run `bash milli score rescore runs/eval63 runs/compare-v4` to apply native, v1 and v4 criteria to the same measurements. This compares scoring rules without replaying actions. See the [protocol reference in Chinese](protocol-v2.zh-CN.md).
 - The 934 runnable registered Industrial cases use the same robot implementation as seeded Industrial and Everyday evaluations. Their fixed schedule remains a separate suite. Generate fresh plans and recordings for `milli-2.0.0`. Verification requires the current runner, `milli.robot/1`, model digest and scoring rules. Earlier recordings need their original checkout.
 
 ## Running a policy and exporting video
@@ -51,8 +51,8 @@ Open **`runs/check/report.html`** locally. The example holds position for four c
 ```text
 runs/check/
   report.html        offline player and episode list
-  evaluation.json    v3 scores, pass conditions, measurements and failure reasons
-  summary.json       coverage, failures and strict rates
+  evaluation.json    v4 scores, pass conditions, measurements and failure reasons
+  summary.json       coverage, functional success and safety compliance
   episodes.csv       one row per planned episode, with relative paths
   videos/
     global/rj45/seed-1000.mp4
@@ -69,31 +69,31 @@ Keep the directory together. The player works offline with its adjacent `videos/
 
 ## Reading evaluation.json
 
-Protocol v3 writes `evaluation.json` directly under `--out` when `milli eval` finishes the batch. Find its path in the terminal's `evaluation` field or follow the **Evaluation JSON** link in the offline player. The file covers the tasks in this plan, including interrupted episodes. During a run, use `summary.json` to follow progress.
+Protocol v4 writes `evaluation.json` directly under `--out` when `milli eval` finishes the batch. Find its path in the terminal's `evaluation` field or follow the **Evaluation JSON** link in the offline player. The file covers the tasks in this plan, including interrupted episodes. During a run, use `summary.json` to follow progress.
 
 | Question | Where to look |
 |---|---|
-| What was evaluated? | `schema_version` is `milli.evaluation/3` and `protocol` is `milli-63-v3`. Under `summary`, read `tasks`, `planned` and `scored` for the number of tasks, planned episodes and known strict outcomes. |
-| What were the scores? | Read `summary.scorecard.groups[]` for `milli_score`, `dimension_scores`, `coverage`, `strict_rate` and `by_task[task].task_score`. Each episode contains `episode_score`. Each check has `points`, `credit_basis` and `formula`. |
-| What passed? | Each `summary.groups[]` entry retains v3 capability rates, `gates`, task-macro strict success in `overall.rate` and the historical five-rate average in `milli_score`. |
-| What happened in an episode? | Look up an ID such as `rj45/seed-1000` in `episodes`. Read `strict`, `dimensions`, `gates` and `outcome_reason`. The `failure_reasons` map covers failed checks only. |
+| What was evaluated? | `schema_version` is `milli.evaluation/4` and `protocol` is `milli-63-v4`. Under `summary`, read `tasks`, `planned` and `scored` for the number of tasks, planned episodes and known functional outcomes. |
+| What were the scores? | Read `summary.scorecard.groups[]` for `milli_score`, `dimension_scores`, `coverage`, `functional_rate`, `safety_rate` and `by_task[task].task_score`. Each episode contains `episode_score`. Each check has `points`, `credit_basis` and `formula`. |
+| What passed? | Each `summary.groups[]` entry gives capability pass rates, `gates`, task-macro functional success in `overall.rate` and the binary five-rate average in `dimension_pass_score`. |
+| What happened in an episode? | Look up an ID such as `rj45/seed-1000` in `episodes`. Read `functional`, `dimensions`, `gates.safety` and `outcome_reason`. The `failure_reasons` map lists failed functional conditions. |
 | Why did a check fail? | For example, inspect `episodes["rj45/seed-1000"].checks.pins`. Read `group` for the owner, `requirement` for the threshold or event condition, `unit` and `window` for units and timing, `actual` for readings keyed by source field, and `status`, `reason` and `blocked_by` for the decision and its prerequisites. |
 
 RJ45's `pins` belongs to `insertion`. Each of eight contact forces must exceed 0.01 N and incorrect contacts must stay at or below 0.01 N. Once tested, a reading of 0 in `actual["detail.pin_min"]` fails the minimum force condition. If the plug never reached the inspection depth, check `blocked_by` for `audit_depth`.
 
-The episode's `measurements` include extra raw fields. Some fields may retain initialization values after an early stop. Use each check's `status` and `actual` for interpretation. Event-only observers retain booleans. A missing numeric reading stays missing. `actual: null` means no fields were available. Everyday records runtime faults separately from deliberate demo mistakes.
+The episode's `measurements` index the public readings by field name. Some fields may retain initialization values after an early stop. Use each check's `status` and `actual` for interpretation. Event-only observers retain booleans. A missing numeric reading stays missing. A null `actual` means no fields were available.
 
 A `NOT_REACHED` stage may still have partial readings. `N/A` means inapplicable, `UNKNOWN` means insufficient evidence and `INVALID` indicates an invalid result. Incomplete evidence withholds affected scores. Diagnostic runs show preview scores. For groups differing only in image stride, `summary.scorecard.mixed_preview` provides a separate diagnostic view.
 
 ### Contact, repeat visits and dwell times
 
-| Task | Strict acceptance window |
+| Task | Measurement window |
 |---|---|
-| 01 · RJ45 | Prove pickup, insertion, eight contacts, latch recovery, release and independent pull retention. Record grip dips as diagnostics. |
+| 01 · RJ45 | Prove pickup, insertion, eight contacts, latch recovery, release and independent pull retention. |
 | 13, 14 · Spring terminals | Allow a regrasp. Require the pull test, release and, for removal, actual unlocking, extraction and return. |
-| 15, 17 · Bearing and circlip | Check seating, support, groove retention and final stability. Short pad unloads are diagnostic. Keep the required proof load. |
-| 30 · Gauge inspection | Accept only 012, 0012, 0112 or 0122. A lift >4.5 mm separates visits. Each visit must satisfy targeting and 80 ms of stable contact, including the repeat. Peak force must stay <0.665 N. |
-| E13–E16 · Cabinet and chest | After a valid key turn, keep the door or lid at ≥40° for 0.30 s continuously. Supporting it or removing the key is allowed. Each loose item must stay at least partly inside and clear of the desk throughout the episode. |
+| 15, 17 · Bearing and circlip | Check seating, support, groove retention and final stability. Keep the required proof load. |
+| 30 · Gauge inspection | Accept only 012, 0012, 0112 or 0122. A lift >4.5 mm separates visits. Each visit must satisfy targeting and 80 ms of stable contact, including the repeat. The separate safety limit for peak force is 0.665 N. |
+| E13–E16 · Cabinet and chest | After a valid key turn, keep the door or lid at ≥40° for 0.30 s continuously. Supporting it or removing the key is allowed. The safety check requires each loose item to stay at least partly inside and clear of the desk throughout the episode. |
 | E17 · Ear tip | Hold the bud with both fingers and lift the engaged tip >6 mm clear of all external contacts for 0.24 s. The first qualifying sample starts the clock at zero. An interruption resets it. |
 
 Recovery within budget is allowed. Required checks must describe the final assembly. The time limit for task 26 remains 15 s.
@@ -102,7 +102,7 @@ Regenerate plans with the current `rules_sha256`. Missing required evidence stay
 
 ### Outcome scores
 
-In `report.html`, select a group, a task and an episode. `milli.points/2` reports functional results separately from safety eligibility. `strict` requires `functional`, safety and validity to pass. The historical module name `protocol_v2` and internal key `v2` are retained. Check `dimensions_version` for the protocol.
+In `report.html`, select a group, a task and an episode. `milli.points/3` uses only functional evidence. Solver status, numerical penetration and mesh checks are kept out of user reports and scoring. The historical module name `protocol_v2` and internal key `v2` are retained. Check `dimensions_version` for the protocol.
 
 Reports open in English. The language menu also offers Simplified Chinese, Japanese, Korean, French, German and Spanish. Technical criteria and formulas appear in English or Simplified Chinese. Fonts and translations work offline.
 
@@ -110,7 +110,7 @@ Reports open in English. The language menu also offers Simplified Chinese, Japan
 2. **Task score.** Average the episodes for one task under one protocol.
 3. For each skill, average the applicable tasks with equal weight. Average those skills for the MILLI score. Use matching protocols and coverage.
 
-Pass earns 100. Unreached checks score zero. Measured shortfalls receive up to 95 using the recorded formula. Static facts such as rest or open jaws require supporting progress. Earlier grip interruptions carry no penalty. Safety violations bar acceptance and preserve observed results. Unknown outcomes block a complete comparison. Invalid and excluded episodes receive no score.
+Pass earns 100. Unreached checks score zero. Measured shortfalls receive up to 95 using the recorded formula. Static facts such as rest or open jaws require supporting progress. Earlier grip interruptions carry no penalty. Safety compliance is an independent readout. Unknown outcomes block a complete comparison. Invalid and excluded episodes receive no score.
 
 Use `bash milli export --resume runs/check --only report` to rebuild the report for a current bundle, preferably on a copy. This updates reports and checks media without calling the policy. Run `bash milli verify-export runs/check` to check the result against the evidence.
 
@@ -128,8 +128,8 @@ For a registered full-budget evaluation, generate a plan from this checkout. Rep
 
 ```bash
 bash milli score plan dev runs/plan --task 31 --arm ac --observation proprio
-bash milli eval --plan runs/plan --out runs/dev31 --agent hold_policy:make --plugins examples --video-renderer mujoco --video-width 320 --video-fps 5
-bash milli score report runs/plan runs/dev31 runs/scores --require-complete
+bash milli eval --plan runs/plan --out runs/dev41 --agent hold_policy:make --plugins examples --video-renderer mujoco --video-width 320 --video-fps 5
+bash milli score report runs/plan runs/dev41 runs/scores --require-complete
 ```
 
 For custom suites use `defaults` and `cases` as in [eval.json](../examples/eval.json). Each case overrides its defaults. Select `track` and specify `fixed` with `key`, `random` with `number`, or `life` with `task`. For the latter two, set `arm` and optionally `seed`. Omitted seeds are drawn once before the first episode. Set a distinct `variant` label or positive `repeat` index for repeated cases. The label does not change the renderer. CLI `--agent`, `--plugins` and `--input-cameras` override the plan. An optional top-level `checkpoint` identifier and `checkpoint_sha256` are declarations by the caller.
@@ -185,6 +185,6 @@ bash milli export --source native=runs/raw --out runs/imported --input-cameras h
 bash milli verify-export runs/imported --allow-incomplete
 ```
 
-`verify-export` checks the evidence, decoded videos, timeline and indexes. `audit` separately re-simulates a native episode. Repair reuses frozen settings and verified raw recordings. It never calls the policy or fills in absent scores. Use a new run to change the plan. A failed task with a complete record is valid. Incomplete batch exports return exit code 2. Missing eligible scores leave the affected strict rate unknown, with coverage and bounds in `summary.json`.
+`verify-export` checks the evidence, decoded videos, timeline and indexes. `audit` separately re-simulates a native episode. Repair reuses frozen settings and verified raw recordings. It never calls the policy or fills in absent scores. Use a new run to change the plan. A failed task with a complete record is valid. Incomplete batch exports return exit code 2. Missing eligible scores leave the affected functional rate unknown, with coverage and bounds in `summary.json`.
 
 Repeat `--source NAME=DIR` to compare raw recordings from the current build. Import copies records and leaves the sources intact. Only declare cameras that the adapter received. Action data alone cannot supply verified global video. Missing states or images remain explicit gaps. `--allow-incomplete` permits declared gaps while retaining checks on existing evidence.

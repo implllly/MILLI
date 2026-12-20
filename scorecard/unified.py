@@ -192,19 +192,23 @@ def report(args):
     scores = []
     for name, group in methods.items():
         for scope, target in [("overall", group), *group["by_domain"].items(), *group["by_task"].items()]:
-            metrics = {"strict": target["overall"], **target["dimensions"], **target.get("gates", {})}
+            headline = "functional" if "functional" in target else "strict"
+            metrics = {headline: target.get("functional", target["overall"]),
+                       **target["dimensions"], **target.get("gates", {})}
+            extra = {}
+            if "dimension_pass_score" in target:
+                extra["dimension_pass_score"] = target["dimension_pass_score"]
+            if "scorecard" in group:
+                points = group["scorecard"]
+                progress = points if scope == "overall" else points["by_task"].get(scope, {})
+                extra.update(milli_score=progress.get("milli_score"), task_score=progress.get("task_score"))
             for dimension, result in metrics.items():
-                extra = {"milli_score": target["milli_score"],
-                         "native_strict_rate": target["native_overall"]["rate"],
-                         "changed_strict": target["changed_strict"]} if "milli_score" in target else {}
                 if "scorecard" in group:
-                    card = group["scorecard"]
-                    progress = card if scope == "overall" else card["by_task"].get(scope, {})
-                    extra.update(process_score=progress.get("milli_score", progress.get("task_score")),
-                                 dimension_score=progress.get("dimension_scores", {}).get(dimension))
+                    extra["dimension_score"] = progress.get("dimension_scores", {}).get(dimension)
                 scores.append(dict(method=name, scope=scope, dimension=dimension, **result, **extra))
     table(args.output/"scores.csv", scores)
     return dict(plan_sha256=plan["plan_sha256"], methods={
         k: {field: m[field] for field in ("method", "planned", "scored", "overall", "dimensions",
-                                         "milli_score", "scorecard", "changed_strict", "evidence_complete") if field in m}
+                                         "functional", "gates", "dimension_pass_score", "scorecard",
+                                         "evidence_complete") if field in m}
         for k, m in methods.items()})

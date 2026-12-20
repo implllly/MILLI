@@ -1,4 +1,4 @@
-"""Protocol v3 rules for industrial stations 6–15 (tasks 10–33).
+"""Protocol v4 rules for industrial stations 6–15 (tasks 10–33).
 
 Each native witness belongs to one group. The constants below describe the
 windows in the engine graders, not policy ticks. Wherever possible keep the
@@ -17,7 +17,7 @@ from .v2_rules import Rule
 
 MOUNT, INSERT, LOCK = "mounting", "insertion", "locking"
 UNLOCK, INSPECT, QUALITY, VALID = "loosening", "inspection", "quality", "validity"
-SAFETY, DIAGNOSTIC = "safety", "diagnostic"
+SAFETY, DIAGNOSTIC, SIMULATION = "safety", "diagnostic", "simulation"
 ALL = "全程逐物理步"
 END = "末段 150 ms"
 RATED = "各关节速度与额定值之比 ≤1，力矩或推力比 ≤1+1e-9，行程越界量 <1e-8"
@@ -54,7 +54,7 @@ def _pickup(condition):
         detail = _detail(metrics)
         # An old uninterrupted carry proves pickup. A failed conjunction
         # cannot distinguish a missed pickup from a later regrasp.
-        if "diagnostics" in detail or "pickup" in detail.get("checks", {}):
+        if "pickup" in detail.get("checks", {}):
             return _flag(detail, "pickup")
         return True if _flag(detail, "carry") is True else None
 
@@ -129,8 +129,8 @@ def _ffc():
         _check("tools", SAFETY, "非预期工具、夹碰和障碍接触力 <0.001 N", "N"),
         _check("flex", SAFETY, "弯曲角 <28°，扭转角 <25°", "°"),
         _check("no_tool_overload", SAFETY, "最大夹持力 <8 N", "N"),
-        _part("numeric", "overlap", SAFETY, "peak_um", "最大穿透量 ≤20 µm", "µm", lambda x: x <= 20),
-        _part("numeric", "crown_overlap", SAFETY, "crowns_um", "触点穿透量 <8 µm", "µm", lambda x: x < 8),
+        _part("numeric", "overlap", SIMULATION, "peak_um", "最大穿透量 ≤20 µm", "µm", lambda x: x <= 20),
+        _part("numeric", "crown_overlap", SIMULATION, "crowns_um", "触点穿透量 <8 µm", "µm", lambda x: x < 8),
         _solver("numeric", "iterations", 70),
     ]
 
@@ -154,8 +154,8 @@ def _board():
         _check("released", QUALITY, "夹持与拨柱力 <0.0001 N", "N", tail),
         _check("steady", QUALITY, "满 100 ms，模块两端漂移均 ≤15 µm", "µm", tail),
         _check("loads", SAFETY, "壳体 <8 N、夹垫 <9 N、误触 <0.001 N，簧片行程在 [−0.09,0.49] mm", "N、mm"),
-        _part("numeric", "overlap", SAFETY, "overlap_um", "最大穿透量 <25 µm", "µm", lambda x: x < 25),
-        _part("numeric", "signal_overlap", SAFETY, "signal_um", "信号触点穿透量 <12 µm", "µm", lambda x: x < 12),
+        _part("numeric", "overlap", SIMULATION, "overlap_um", "最大穿透量 <25 µm", "µm", lambda x: x < 25),
+        _part("numeric", "signal_overlap", SIMULATION, "signal_um", "信号触点穿透量 <12 µm", "µm", lambda x: x < 12),
         _solver("numeric", "solver", 60),
     ]
 
@@ -178,7 +178,7 @@ def _relay():
         _check("settled", QUALITY, "位置波动 <0.021 mm，卡舌波动 <0.011 mm，俯仰波动 <0.06°", "mm、°", tail),
         _check("no_interference", SAFETY, "干涉、相邻接触与额外碰撞的峰值分别 <0.11、0.02、0.04 N", "N"),
         _check("forces", SAFETY, "夹垫峰值 ≤9.5 N，法向峰值 <25 N，拉压力在 (−19,16) N", "N"),
-        _check("overlap", SAFETY, "全局穿透 <66 µm，钩唇穿透 <31 µm", "µm"),
+        _check("overlap", SIMULATION, "全局穿透 <66 µm，钩唇穿透 <31 µm", "µm"),
         _part("numerics", "actuator_margin", SAFETY, "saturated", "执行器饱和步数为 0", "步", lambda x: x == 0),
         _solver("numerics", "iterations", 58),
     ]
@@ -213,7 +213,7 @@ def _terminal(service):
         _check("clearance", SAFETY, "意外接触 <0.095 N，避让区接触 <0.02 N", "N"),
         _check("grip_limit", SAFETY, "夹持力 <7 N，轴向力在 (−8.1,4.8) N", "N"),
         _check("part_limit", SAFETY, "按钮、夹面、导向、料架峰值分别 <7.1、12、8、7.5 N", "N"),
-        _check("overlap", SAFETY, "总体、弹片、导向穿透分别 <75、38、42 µm", "µm"),
+        _check("overlap", SIMULATION, "总体、弹片、导向穿透分别 <75、38、42 µm", "µm"),
         _check("tail", SAFETY, "线尾弯曲角 <0.72 rad", "rad"),
         _part("numerics", "actuator_margin", SAFETY, "saturated", "执行器饱和步数为 0", "步", lambda x: x == 0),
         _solver("numerics", "iterations", 62),
@@ -250,7 +250,7 @@ def _bearing(number):
         _check("accidental", SAFETY, "误碰峰值 <0.122 N", "N"),
         _check("bearing_load", SAFETY, "轴与挡圈峰值分别 <16、29 N，料架与支点各 <9.7 N", "N"),
         _check("fingers", SAFETY, "指垫载荷 <13.8 N，轴向力在 (−8.4,11) N", "N"),
-        _check("overlap", SAFETY, "总体、轴孔、挡圈槽穿透分别 <33、21、22 µm", "µm"),
+        _check("overlap", SIMULATION, "总体、轴孔、挡圈槽穿透分别 <33、21、22 µm", "µm"),
         _part("numerics", "actuator_margin", SAFETY, "fraction", "执行器载荷比 <0.999999", "比值", lambda x: x < .999999),
         _solver("numerics", "iterations", 65),
     ]
@@ -316,7 +316,7 @@ def _seal(transfer_only):
         _check("duration", QUALITY, "总时长在 [0.15,15] s，计时容差 1e-8 s", "s", "整条轨迹"),
         _check("quiet", QUALITY, "速度 <5 mm/s，中心位置波动 <0.032 mm", "mm/s、mm", END),
         _check("no_collision", SAFETY, "三类非预期接触分别 <0.034、0.011、0.025 N", "N"),
-        _check("overlap", SAFETY, "全程穿透 <250 µm，末段 <28 µm", "µm", "全程及末段 150 ms"),
+        _check("overlap", SIMULATION, "全程穿透 <250 µm，末段 <28 µm", "µm", "全程及末段 150 ms"),
         _check("material", SAFETY, "各段伸长比在 (0.83,1.29)，方向余弦 >0.10，速度 <19 m/s", "比值、m/s"),
         _check("force", SAFETY, "接触、压套、工具载荷分别 <23、18、52 N，夹持力 <2.5 N", "N"),
         _check("iterations", VALID, "求解器单步迭代次数低于模型上限 35", "次"),
@@ -357,7 +357,7 @@ def _lens(retain):
         _check("settled", QUALITY, "有效记录时长 ≥150 ms", "ms", "整条轨迹"),
         _check("rated", SAFETY, RATED, "比值、rad、m"),
         _check("impact", SAFETY, "冲击 <0.02 N，接触峰值 <9 N，工具作用力 <5 N", "N"),
-        _check("penetration", SAFETY, "全程穿透 <45 µm、末段 <12 µm，簧垫穿透 <3 µm", "µm", "全程及末段 150 ms"),
+        _check("penetration", SIMULATION, "全程穿透 <45 µm、末段 <12 µm，簧垫穿透 <3 µm", "µm", "全程及末段 150 ms"),
         _solver("integration", "max_iterations", 36),
     ]
     if not retain:
@@ -403,8 +403,8 @@ def _wire(number):
         _check("motion_radius", SAFETY, "最小弯曲半径 ≥36 mm", "mm"),
         _check("final_radius", QUALITY, "末段最小弯曲半径 ≥18 mm", "mm", END),
         _check("rated", SAFETY, RATED, "比值、rad、m"),
-        _part("numerical", "overlap", SAFETY, "max_overlap_um", "最大穿透量 <110 µm", "µm", lambda x: x < 110),
-        _part("numerical", "end_overlap", SAFETY, "final_overlap_um", "末段穿透量 <40 µm", "µm", lambda x: x < 40, END),
+        _part("numerical", "overlap", SIMULATION, "max_overlap_um", "最大穿透量 <110 µm", "µm", lambda x: x < 110),
+        _part("numerical", "end_overlap", SIMULATION, "final_overlap_um", "末段穿透量 <40 µm", "µm", lambda x: x < 40, END),
         _solver("numerical", "solver_ok", 40),
     ]
     if number != 24:
@@ -440,7 +440,7 @@ def _slide(number):
         _check("travel_limit", SAFETY, "压夹行程在 (−0.006,0.285) rad，罩壳接触力 <0.012 N", "rad、N"),
         _check("loading", SAFETY, "接触、夹爪、扳片、滚轮、料架、基准峰值分别 <2.6、3.25、2.10、0.6、3.65、1.20 N", "N"),
         _check("joint_limits", SAFETY, RATED, "比值、rad、m"),
-        _part("numerical", "overlap_ok", SAFETY, "overlap_ok", "全程穿透 <45 µm，末段穿透 <8 µm", "µm", None, "全程及末段 150 ms"),
+        _part("numerical", "overlap_ok", SIMULATION, "overlap_ok", "全程穿透 <45 µm，末段穿透 <8 µm", "µm", None, "全程及末段 150 ms"),
         _solver("numerical", "solver_ok", 42),
     ]
     if number == 27:
@@ -494,8 +494,8 @@ def _bridge(number):
         _check("joint_limits", SAFETY, RATED, "比值、rad、m"),
         _check("stroke", SAFETY, "测头行程在 (−0.32,3.46) mm", "mm"),
         _check("loads", SAFETY, "夹爪、销、载荷、法向力和测头峰值分别 <9、28、42、17、1 N", "N"),
-        _part("numerical", "overlap", SAFETY, "depth_um", "最大穿透量 <25 µm", "µm", lambda x: x < 25),
-        _part("numerical", "pin_overlap", SAFETY, "pin_depth_um", "两销穿透量均 <1.25 µm", "µm", lambda x: x < 1.25),
+        _part("numerical", "overlap", SIMULATION, "depth_um", "最大穿透量 <25 µm", "µm", lambda x: x < 25),
+        _part("numerical", "pin_overlap", SIMULATION, "pin_depth_um", "两销穿透量均 <1.25 µm", "µm", lambda x: x < 1.25),
         _solver("numerical", "solver", 65),
     ]
     if number == 31:

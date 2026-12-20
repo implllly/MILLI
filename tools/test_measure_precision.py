@@ -54,11 +54,23 @@ class PrecisionEvidence(unittest.TestCase):
         for key, names in {
             "pins": ["pin_min"], "free": ["bad"], "released": ["airgap_mm"],
             "quality": ["mate_um", "peak_um"],
-            "pull": ["service_x", "service_min_pin", "pull_x", "pull_min_pin", "pull_catch", "pull_peak_um"],
+            "pull": ["service_x", "service_min_pin", "pull_x", "pull_min_pin", "pull_catch"],
+            "pull_overlap": ["pull_peak_um"],
         }.items():
             data = read(1, key, m)
             for field in names:
                 self.assertEqual(data["detail." + field], d[field])
+
+    def test_rj45_pull_measurements_exclude_combined_and_numerical_flags(self):
+        m = fixture("diagnostics/rj45/report.json")
+        d = m["detail"]
+        d.update(service_min_x=12.0, pull_wrong_max=.001, pull_peak_um=50., pull_solver=999)
+        d["checks"]["pull"] = False
+        expected = ("service_min_x", "service_min_pin", "pull_x", "pull_min_pin", "pull_catch", "pull_wrong_max")
+        self.assertEqual(read(1, "pull", m), {"detail." + k: d[k] for k in expected})
+        self.assertEqual(read(1, "pull_overlap", m), {"detail.pull_peak_um": 50.})
+        m["fault"] = "solver_warning"
+        self.assertIs(read(1, "feed_lift", m)["feed_lift"], True)
 
     def test_rj45_seating_is_separate_from_pull_and_point_samples(self):
         m = dict(detail=dict(checks=dict(lock=False, pull=True), final_x=14., pull_min_tab=.42,

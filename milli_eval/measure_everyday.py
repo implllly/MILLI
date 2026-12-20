@@ -87,7 +87,6 @@ _EXTRA = {
     "shirt-button": {
         "through": ("touched", "entered"),
         "retained": ("offset_mm", "disc_low_mm", "spread_mm", "fold_deg"),
-        "damaged": ("peak_spread_mm",),
     },
     "zip-bag": {"closed": ("stations", "max_gap_mm", "open_length_mm", "touched", "seated")},
     "bottle": {"engaged": ("lifted",)},

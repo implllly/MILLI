@@ -150,5 +150,7 @@
   "供料至入孔": "From the feeder to hole entry",
   "在供料位夹住螺帽，随后夹持抬起至相对深度 <−5 并脱离支承": "Grip the screw head at the feeder and lift it clear of the support to a relative depth <−5",
   "扳手与内六角孔承力的正向转动占比 >80%，覆盖至少 45 个四分之一圈区间": "Loaded hex key contact during >80% of rotation in the required direction, covering at least 45 quarter-turn intervals",
-  "阶段目标方向转动": "Rotation in the required direction during this stage"
+  "阶段目标方向转动": "Rotation in the required direction during this stage",
+  "初段插深 > 11.70，末段 ≥ 11.70 且卡耳 > 0.1，两段各触点 > 0.01，全程错接 < 0.01": "Initial depth > 11.70, final depth ≥ 11.70 and latch ear force > 0.1. Force at each pin > 0.01 in both windows. Mismatched contact force < 0.01 throughout",
+  "回拉配合穿透 ≤ 20": "Mating penetration ≤ 20 during the pull test"
 }

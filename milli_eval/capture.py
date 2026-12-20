@@ -64,7 +64,8 @@ def terminal_meter(env, task):
         moving = raw[raw[:, 0] >= after - 1e-5]
         if not len(moving):
             return {}
-        return dict(solver_limit=int(s.m.opt.iterations),
+        return dict(**getattr(env, "pull_meter", {}),
+                    solver_limit=int(s.m.opt.iterations),
                     solver_warning=bool(s.d.warning.number.any()),
                     seating=dict(min_depth_mm=float(terminal[:, 1].min()),
                                  max_depth_mm=float(terminal[:, 1].max()),

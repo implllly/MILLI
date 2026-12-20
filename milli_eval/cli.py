@@ -173,12 +173,15 @@ def single(args, kind, evaluate):
     summary = publish(root, environment=review_environment)
     result["directory"] = str(root)
     result["bundle"] = links(root, summary)
-    # The archive retains its native verdict. The user-facing result follows
-    # the same v2 verdict as the bundle, including unknown or invalid outcomes.
     episode = load(root/"records/manifest.json")["episodes"][job["episode_id"]]
     if "v2" in episode:
-        result.update(strict=episode["strict"], native_strict=episode.get("native_strict"),
-                      dimensions_version=episode["dimensions_version"], v2=episode["v2"])
+        from . import evaluation
+        observed = load(root/evaluation.FILENAME)["episodes"][job["episode_id"]]
+        result = dict(directory=str(root), bundle=result["bundle"], task=episode["task"],
+                      dimensions_version=episode["dimensions_version"], success=episode["functional"],
+                      functional=episode["functional"], functional_status=observed["functional"],
+                      safety=observed["gates"]["safety"], failed=episode["failed_checks"],
+                      episode_score=observed["episode_score"], dimension_scores=observed["dimension_scores"])
     if not summary["evaluation_complete"]:
         raise RuntimeError(f"Evaluation evidence is incomplete. See {root/'report.html'}")
     if not summary["video_complete"]:
@@ -199,7 +202,7 @@ def links(root, summary):
     if "scorecard" in summary:
         card = summary["scorecard"]
         extra["scorecard"] = dict(version=card["version"], groups=[
-            {k: g[k] for k in ("method", "config_sha256", "stride", "milli_score", "strict_rate",
+            {k: g[k] for k in ("method", "config_sha256", "stride", "milli_score", "functional_rate", "safety_rate",
                                "dimension_scores", "coverage", "comparable")} for g in card["groups"]])
     return dict(**extra, report=str(root/"report.html"), summary=str(root/"summary.json"),
                 episodes=str(root/"episodes.csv"), video_complete=summary["video_complete"],
@@ -345,7 +348,7 @@ def main():
     p = argparse.ArgumentParser(prog="milli")
     subs = p.add_subparsers(dest="command", required=True)
     a = subs.add_parser("eval", help="evaluate a declared suite and write a self-contained report",
-                        description="Write evaluation.json (Protocol v3), report.html and videos under --out.")
+                        description="Write evaluation.json (Protocol v4), report.html and videos under --out.")
     a.add_argument("--plan", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
     policy = a.add_mutually_exclusive_group()

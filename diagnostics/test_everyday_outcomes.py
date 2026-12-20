@@ -200,7 +200,7 @@ class EverydayOutcomes(unittest.TestCase):
             ("laptop-power", dict(lifted=True, seated=True, released=True, damaged=True)),
             ("door-key", dict(seated=True, unlocked=True, swing_deg=12.0, forced=True)),
             ("lockbox", dict(inserted=True, unlocked=True, lid_deg=20.0, bypass=True)),
-            ("shirt-button", dict(through=True, retained=True, released=True, damaged=True)),
+            ("shirt-button", dict(through=True, retained=True, released=True, damaged=True, peak_spread_mm=[6.2, 0.])),
         ):
             with self.subTest(task=task):
                 legacy = score(task, dict(metrics, stable_s=0.0))
