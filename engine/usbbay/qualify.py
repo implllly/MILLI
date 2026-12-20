@@ -67,7 +67,10 @@ def grade(s,r):
         unsupported_ticks=misses,vertical_lift_mm=float(xyz[:,2].max()),settled_um=float(np.ptp(p,axis=0).max()*1000),
         shell_to_tongue_N=float(r[:,54].max()),insert_to_tongue_N=float(r[:,55].max()),
         shield_to_land_N=float(r[:,53].max()))
-    tests=dict(carry=start<end and len(a)*dt>=.25 and info['vertical_lift_mm']>9. and not misses,
+    pickup=start<end and info['vertical_lift_mm']>9.
+    info.update(pick_tick=start if len(a) else None, stop_tick=end if len(k) else None,
+                diagnostics=dict(carry=bool(pickup and len(a)*dt>=.25 and not misses)))
+    tests=dict(pickup=pickup,
         retained=info['at_stop_N']>.02 and min(info['detent_min_N'])>.01,
         contacts=info['contact_count']==s.bitcount and info['wrong_pair_N']<.0005,
         depth=float(abs(depth-c.depth).max())<.040,alignment=info['max_lateral_mm']<.18 and info['rotation_deg']<1.5,

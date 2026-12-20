@@ -225,6 +225,8 @@ class YellowLeaf:
         self.overload = np.zeros(n)
         self.torn = np.zeros(n, dtype=bool)
         self.gripped = self.captured = self.damaged = False
+        self.controlled = False
+        self.loaded_hands = self.pending_hands = set()
         self.held_s = 0.0
         self.attachment = surfaces(self.side, self.pattern)[0][0] * 0.001
 
@@ -239,12 +241,12 @@ class YellowLeaf:
                 normals.setdefault(b, []).append(frame[:3])
             if b in target:
                 normals.setdefault(a, []).append(-frame[:3])
-        pinched = any(
-            u @ v < -0.5
+        pinches = {
+            (left, right)
             for left, right in self.hands
-            for u in normals.get(left, ())
-            for v in normals.get(right, ())
-        )
+            if any(u @ v < -0.5 for u in normals.get(left, ()) for v in normals.get(right, ()))
+        }
+        pinched = bool(pinches)
         self.gripped |= pinched and not self.torn[0]
         # Each active weld contributes 3 force + 3 torque rows. Require a
         # sustained resultant load to avoid counting a single impact impulse.
@@ -260,8 +262,21 @@ class YellowLeaf:
         self.peak = np.maximum(self.peak, load)
         self.overload = np.where(load > BREAK_N, self.overload + elapsed, 0.0)
         rupture = (~self.torn) & (self.overload >= FRACTURE_S)
+        # Bridge only the rupture sample. The same hand must pinch under
+        # load immediately before and after, with one pad still touching
+        # at rupture. A fallen leaf picked up later cannot establish this.
+        if self.pending_hands:
+            self.controlled |= elapsed <= 0.002 and bool(self.pending_hands & pinches)
+            self.pending_hands = set()
+        if rupture[0]:
+            self.captured = pinched
+            self.controlled = pinched
+            if not pinched and elapsed <= 0.002:
+                self.pending_hands = {
+                    hand for hand in self.loaded_hands if any(p in normals for p in hand)
+                }
+        self.loaded_hands = pinches if self.overload[0] > 0.0 else set()
         if rupture.any():
-            self.captured |= bool(rupture[0] and pinched)
             d.eq_active[self.links[rupture]] = 0
             self.torn |= rupture
         origin = d.xpos[self.stem] + d.xmat[self.stem].reshape(3, 3) @ self.attachment
@@ -270,12 +285,13 @@ class YellowLeaf:
         self.damaged |= bool(
             self.torn[1:].any() or d.xmat[self.soil, 8] < 0.90 or d.xmat[self.stem, 8] < 0.60
         )
-        removed = self.captured and pinched and separation > 0.035 and not self.damaged
+        removed = self.controlled and pinched and separation > 0.035
         self.held_s = self.held_s + elapsed if removed else 0.0
         return dict(
-            success=bool(self.held_s >= 0.15),
+            success=bool(self.held_s >= 0.15 and not self.damaged),
             gripped=bool(self.gripped),
             grasped_at_rupture=self.captured,
+            controlled_detachment=self.controlled,
             detached=bool(self.torn[0]),
             green_lost=int(self.torn[1:].sum()),
             damaged=self.damaged,

@@ -58,7 +58,22 @@ class Protocol(unittest.TestCase):
                 self.assertNotEqual(v2.assess(task, dict(strict=True, success=True))["strict"], PASS)
         self.assertNotIn("inspection", v2.catalog()["rj45"]["criteria"])
         self.assertEqual(v2.rules("rj45")["pull"].group, "verification")
-        self.assertEqual(v2.rules("rj45")["control"].group, "quality")
+        self.assertEqual(v2.rules("rj45")["control"].group, "diagnostic")
+
+    def test_diagnostic_unavailable_or_failed_never_blocks_a_result(self):
+        def check(key, group, *requires):
+            return Rule(key, group, key, "observed", "bool", "final", lambda m: m.get(key), requires)
+        diag = check("continuity", "diagnostic")
+        with self.assertRaisesRegex(ValueError, "diagnostic"):
+            validate([diag, check("aligned", "insertion", "continuity")])
+        rules = validate([diag, check("aligned", "insertion"), check("no_damage", "safety")])
+        for value in (None, False, True):
+            result = v2.evaluate(rules, dict(aligned=True, continuity=value, no_damage=True))
+            self.assertEqual((result["strict"], result["functional"]), (PASS, PASS))
+            self.assertFalse(result["unknown"] or result["failed"])
+        damaged = v2.evaluate(rules, dict(aligned=True, no_damage=False))
+        self.assertEqual((damaged["strict"], damaged["functional"]), (FAIL, PASS))
+        self.assertEqual(damaged["failed"], ["no_damage"])
 
     def test_invalid_graph(self):
         def check(key, *names):
@@ -69,15 +84,15 @@ class Protocol(unittest.TestCase):
 
     def test_attribution_and_five_axis_mean(self):
         rows = [episode("lens", LENS), episode("keycap", KEYCAP), episode("yellow-leaf", LEAF)]
-        self.assertEqual(group(rows)["milli_score"], 100.)
-        self.assertIsNone(group(rows[:2])["milli_score"])
+        self.assertEqual(group(rows)["dimension_pass_score"], 100.)
+        self.assertIsNone(group(rows[:2])["dimension_pass_score"])
         rows[0] = episode("lens", dict(LENS, latched=False))
         result = group(rows)
-        self.assertEqual(result["milli_score"], 80.)
+        self.assertEqual(result["dimension_pass_score"], 80.)
         self.assertAlmostEqual(result["overall"]["rate"], 2/3)
-        self.assertEqual(result["changed_strict"], 1)
+        self.assertNotIn("changed_strict", result)
         rows[0] = episode("lens", dict(LENS, released=False, stable_s=0))
-        self.assertEqual(group(rows)["milli_score"], 100.)
+        self.assertEqual(group(rows)["dimension_pass_score"], 100.)
         self.assertEqual(rows[0]["v2"]["groups"]["quality"], FAIL)
         self.assertFalse(rows[0]["strict"])
 
@@ -100,11 +115,12 @@ class Protocol(unittest.TestCase):
             s = summarize([r], "x")
             self.assertFalse(s["evaluation_complete"])
             self.assertEqual((s["scored_rollouts"], s["executed_rollouts"]), (0, 1))
-            self.assertEqual(group([r])["overall"]["invalid"], 1)
+            self.assertEqual(group([r])["overall"]["unknown"], 1)
         r = episode("usb-c", dict(fault="unreachable_pose", ticks=0))
         self.assertTrue(v2.complete(r))
         self.assertEqual(r["v2"]["groups"]["insertion"], BLOCKED)
-        self.assertEqual(r["failed_checks"], ["motion_safe"])
+        self.assertEqual(r["failed_checks"], [])
+        self.assertEqual(r["v2"]["groups"]["safety"], FAIL)
         r = episode("m3-insert", dict(fault="incident", ticks=1000, detail={"checks": {}}))
         self.assertIn("transport.engaged", r["v2"]["unknown"])
         self.assertFalse(v2.complete(r))
@@ -115,14 +131,14 @@ class Protocol(unittest.TestCase):
     def test_missing_and_diagnostic(self):
         rows = [episode("keycap", KEYCAP), episode("yellow-leaf", LEAF)]
         g = group([*rows, episode("lens", None)])
-        self.assertIsNone(g["milli_score"])
+        self.assertIsNone(g["dimension_pass_score"])
         self.assertIsNone(g["overall"]["rate"])
         self.assertEqual((g["overall"]["lower"], g["overall"]["upper"]), (2/3, 1.))
         with self.assertRaisesRegex(ValueError, "rules"):
             initial(dict(rows[0], rules_sha256="0"*64))
         for r in rows:
             r["budget"] = "diagnostic"
-        self.assertIsNone(group([*rows, episode("lens", LENS, budget="diagnostic")])["milli_score"])
+        self.assertIsNone(group([*rows, episode("lens", LENS, budget="diagnostic")])["dimension_pass_score"])
 
     def test_plan_versions_and_rule_tampering(self):
         options = dict(arm="ac", seed=10, episodes=2, tasks=[], domain=None, capability=None)
@@ -139,7 +155,7 @@ class Protocol(unittest.TestCase):
             self.assertEqual((plan["version"], len(plan["cases"])), (v2.VERSION, 126))
             with (output/"rules.csv").open(encoding="utf-8-sig") as fp:
                 rules = list(csv.DictReader(fp))
-            self.assertEqual(len(rules), sum(len(v2.rules(t)) for t in v2.catalog()))
+            self.assertEqual(len(rules), sum(len(v2.public_rules(t)) for t in v2.catalog()))
             (output/"rules.csv").write_bytes(b"tampered")
             with self.assertRaisesRegex(ValueError, "rule table"):
                 read_plan(output)

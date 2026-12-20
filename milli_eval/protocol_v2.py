@@ -1,4 +1,4 @@
-"""MILLI Evaluation Protocol v2. A single task contract drives both outcomes and attribution."""
+"""MILLI Evaluation Protocol v4. A single task contract drives both outcomes and attribution."""
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -8,10 +8,11 @@ from math import isfinite
 from . import dimensions as v1
 from .common import fingerprint, require
 from .dimensions import AXES
-from .v2_rules import (Rule, GATES, PASS, FAIL, BLOCKED, INVALID, NA, UNKNOWN,
+from .outcomes import EVIDENCE, score_axis
+from .v2_rules import (Rule, FUNCTION, GATES, PUBLIC, PASS, FAIL, BLOCKED, INVALID, NA, UNKNOWN,
                        evaluate, flag, validate)
 
-VERSION = "milli-63-v2"
+VERSION = "milli-63-v4"
 
 
 def _solver_fault(fault):
@@ -23,7 +24,7 @@ def _runtime_ok(metrics):
     return not _solver_fault(fault) if isinstance(fault, str) else None
 
 
-def _motion_ok(metrics):
+def motion_ok(metrics):
     fault = metrics.get("fault", "")
     return (not fault or _solver_fault(fault)) if isinstance(fault, str) else None
 
@@ -71,7 +72,7 @@ def _mesh_ok(mesh, ticks):
 
 
 def _everyday_motion_ok(metrics):
-    ok = _motion_ok(metrics)
+    ok = motion_ok(metrics)
     if ok is not True:
         return ok
     g = metrics.get("geometry")
@@ -97,29 +98,64 @@ def _everyday_motion_ok(metrics):
     return _mesh_ok(g.get("mesh"), g["steps"])
 
 
+def _self_contact(metrics):
+    motion = motion_ok(metrics)
+    if motion is not True:
+        return motion
+    geometry = metrics.get("geometry")
+    steps = geometry.get("self_contact_steps") if isinstance(geometry, dict) else None
+    return steps == 0 if type(steps) is int and steps >= 0 else None
+
+
 @lru_cache(maxsize=None)
 def rules(task):
     from . import v2_assembly, v2_everyday, v2_precision
     key = v1.catalog()[task]["native_id"]
     source = v2_everyday if isinstance(key, str) else v2_precision if key < 10 else v2_assembly
-    base = [
-        Rule("runtime_valid", "validity", "fault", "无求解器异常或无效的预置交接", "bool", "全程", _runtime_ok),
-        Rule("motion_safe", "quality", "fault,geometry,ticks",
-             "指令可达、无受力自碰撞、非相邻网格自交及开放面横穿，机器人接触、夹指穿入支撑面和场景实体网格穿入均 ≤ 1 mm",
-             "bool", "逐物理步监测接触，至少 50 Hz 核查网格", _everyday_motion_ok) if isinstance(key, str) else
-        Rule("motion_safe", "quality", "fault", "无不可达指令、碰撞或超限停机", "bool", "全程", _motion_ok),
-    ]
+    base = [Rule("runtime_valid", "validity", "fault", "无求解器异常或无效的预置交接",
+                 "bool", "全程", _runtime_ok)]
+    if isinstance(key, str):
+        base.extend([
+            Rule("motion_safe", "safety", "fault,geometry.self_contact_steps",
+                 "无不可达指令或受力自碰撞", "bool", "全程", _self_contact),
+            Rule("motion_geometry", "simulation", "fault,geometry,ticks",
+                 "无网格自交及开放面横穿，机器人、夹指和场景穿入均 ≤ 1 mm",
+                 "bool", "逐物理步监测接触，至少 50 Hz 核查网格", _everyday_motion_ok),
+        ])
+    else:
+        base.append(Rule("motion_safe", "safety", "fault", "无不可达指令、碰撞或超限停机",
+                         "bool", "全程", motion_ok))
     return validate([*base, *source.rules(key)])
+
+
+@lru_cache(maxsize=None)
+def public_rules(task):
+    return {k: r for k, r in rules(task).items() if r.group in PUBLIC}
+
+
+def public_result(task, result):
+    """The public ledger contains task evidence and a separate safety readout."""
+    contract = public_rules(task)
+    checks = {k: result["checks"][k] for k in contract}
+
+    def keys(state):
+        return [k for k, v in checks.items() if v == state and contract[k].group in FUNCTION]
+
+    return dict(functional=result["functional"], groups={k: result["groups"][k] for k in PUBLIC},
+                checks=checks, failed=keys(FAIL), invalid=keys(INVALID), unknown=keys(UNKNOWN),
+                not_reached=keys(BLOCKED))
 
 
 @lru_cache(maxsize=1)
 def catalog():
     result = {}
     for task, prior in v1.catalog().items():
-        checks = list(rules(task).values())
+        checks = list(public_rules(task).values())
         criteria = {g: "、".join(r.key for r in checks if r.group == g)
                     for g in AXES if any(r.group == g for r in checks)}
-        result[task] = dict(prior, criteria=criteria, rules=[r.spec() for r in checks])
+        result[task] = dict(prior, criteria=criteria, rules=[
+            dict(r.spec(), score_axis=score_axis(task, r.key, r.group),
+                 credit_evidence=list(EVIDENCE.get((task, r.key), ()))) for r in checks])
     return result
 
 
@@ -127,7 +163,9 @@ def catalog():
 def digest():
     # Bind executable predicates as well as their descriptions, independent of CRLF.
     files = ("protocol_v2", "v2_rules", "v2_assembly", "v2_everyday", "v2_precision",
-             "life_dimensions", "dimensions", "capture", "evidence")
+             "life_dimensions", "dimensions", "capture", "evidence", "outcomes", "points",
+             "credit_assembly", "credit_everyday", "credit_precision",
+             "measure_assembly", "measure_everyday", "measure_precision")
     sources = {k: Path(__file__).with_name(k+".py").read_text(encoding="utf-8-sig") for k in files}
     return fingerprint([VERSION, catalog(), sources])
 
@@ -142,7 +180,7 @@ def listing():
 
 
 def assess(task, metrics, *, missing=None):
-    """Compute a strict status, all five capabilities and the separate acceptance gates."""
+    """Retain the private replay audit alongside independently scored outcomes."""
     if not isinstance(metrics, dict) or not metrics:
         missing = missing or UNKNOWN
         metrics = {}
@@ -156,7 +194,7 @@ def assess(task, metrics, *, missing=None):
     elif v1.catalog()[task]["domain"] == "industrial":
         if "fault" not in metrics:
             metrics = dict(metrics, fault=None)
-        if (_motion_ok(metrics) is False and "detail" not in metrics and
+        if (motion_ok(metrics) is False and "detail" not in metrics and
                 (task in ("rj45", "usb-a", "usb-c", "icsp", "ffc") or metrics.get("ticks") == 0)):
             skipped = set(contract) - {"runtime_valid", "motion_safe"}
     return evaluate(contract, metrics, missing=missing, skipped=skipped)
@@ -167,8 +205,10 @@ def project(row, metrics=None, *, missing=None):
     row["v2"] = result
     row["strict"] = flag(result["strict"])
     row["dimensions"] = {g: flag(result["groups"][g]) for g in AXES if result["groups"][g] != NA}
-    row["checks"] = result["checks"]
-    row["failed_checks"] = result["failed"]
+    row["functional"] = flag(result["functional"])
+    visible = public_result(row["task"], result)
+    row["checks"] = visible["checks"]
+    row["failed_checks"] = visible["failed"]
 
 
 def _metric(items):
@@ -183,7 +223,9 @@ def _metric(items):
 
 
 def complete(row):
-    return (row["score_status"] == "scored" and row["strict"] is not None and not row["v2"]["unknown"])
+    return (row["score_status"] == "scored" and flag(row["v2"]["functional"]) is not None
+            and not any(r.group in FUNCTION and row["v2"]["checks"][k] in (UNKNOWN, INVALID)
+                        for k, r in public_rules(row["task"]).items()))
 
 
 def _scores(rows):
@@ -191,18 +233,16 @@ def _scores(rows):
         return _metric((r["task"], r["v2"]["groups"][g]) for r in rows)
 
     dims = {g: group(g) for g in AXES}
-    overall = _metric((r["task"], r["v2"]["strict"]) for r in rows)
-    native = v1._metric((r["task"], r.get("native_strict")) for r in rows)
+    functional = _metric((r["task"], r["v2"]["functional"]) for r in rows)
     full = all(r.get("budget") == "full-budget" for r in rows)
-    scored = sum(r["score_status"] == "scored" and r["strict"] is not None for r in rows)
     ready = all(complete(r) for r in rows)
     rates = [d["rate"] for d in dims.values()]
     score = 100 * mean(rates) if full and ready and None not in rates else None
-    return dict(task_count=len({r["task"] for r in rows}), planned=len(rows), scored=scored,
-                overall=overall, dimensions=dims, gates={g: group(g) for g in GATES},
-                milli_score=score, evidence_complete=ready, native_overall=native,
-                changed_strict=sum(r["strict"] is not None and r.get("native_strict") is not None and
-                                   r["native_strict"] != r["strict"] for r in rows))
+    return dict(task_count=len({r["task"] for r in rows}), planned=len(rows),
+                scored=functional["planned"] - functional["missing"],
+                overall=functional, functional=functional,
+                dimensions=dims, gates={g: group(g) for g in GATES},
+                dimension_pass_score=score, evidence_complete=ready)
 
 
 def summarize(rows):

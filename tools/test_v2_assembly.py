@@ -27,6 +27,8 @@ CONTRACT = {number: validate(rules(number)) for number in range(10, 34)}
 def score(number, changed=None, **detail):
     checks = dict.fromkeys(WITNESSES[number], True)
     checks.update(changed or {})
+    if number >= 18:
+        detail.setdefault("outcome_rule", "final_attempt_v1")
     if number in (13, 14):
         detail.setdefault("hold_rule", "single_face_v1")
     if number in (15, 17):
@@ -48,13 +50,17 @@ class AssemblyRules(unittest.TestCase):
             self.assertEqual(score(number)["strict"], PASS)
             for name in names:
                 with self.subTest(number=number, name=name):
-                    # No native witness may silently disappear. An unsplit
-                    # false safety conjunction alone cannot identify a cause.
                     result = score(number, {name: False})
-                    self.assertIn(result["strict"], (FAIL, INVALID, UNKNOWN))
-                    if name in contract:
-                        self.assertEqual(result["checks"][name], FAIL)
-                    self.assertEqual(score(number, {name: None})["strict"], UNKNOWN)
+                    missing = score(number, {name: None})
+                    if name in contract and contract[name].group == "diagnostic":
+                        self.assertNotIn(name, result["failed"])
+                        self.assertNotIn(name, missing["unknown"])
+                        self.assertIn(name, result["diagnostics"])
+                    else:
+                        self.assertIn(result["strict"], (FAIL, INVALID, UNKNOWN))
+                        if name in contract:
+                            self.assertEqual(result["checks"][name], FAIL)
+                        self.assertEqual(missing["strict"], UNKNOWN)
             for evidence in ({}, {"strict": True, "success": True}, {"detail": {"checks": 1}},
                              {"detail": {"passed": True}}, {"detail": None}):
                 self.assertEqual(set(evaluate(contract, evidence)["checks"].values()), {UNKNOWN})
@@ -77,30 +83,28 @@ class AssemblyRules(unittest.TestCase):
             self.assertEqual(result["groups"]["inspection"], FAIL if n in probes else NA)
             self.assertEqual(result["groups"]["verification"], NA)
         self.assertEqual(score(13, {"hold": False})["groups"]["locking"], PASS)
-        self.assertEqual(score(13, {"hold": False})["groups"]["quality"], FAIL)
+        self.assertEqual(score(13, {"hold": False})["groups"]["diagnostic"], FAIL)
         self.assertEqual(score(13, {"withdraw": False})["groups"]["locking"], FAIL)
         self.assertEqual(score(14, {"unlock": False})["groups"]["loosening"], FAIL)
         self.assertEqual(score(28, {"held_free": False})["groups"]["locking"], FAIL)
-        self.assertEqual(score(30, {"stylus_force": False})["groups"]["quality"], FAIL)
+        self.assertEqual(score(30, {"stylus_force": False})["groups"]["safety"], FAIL)
         self.assertEqual(score(30, {"stylus_force": False})["groups"]["inspection"], PASS)
 
-    def test_contact_history_needs_new_evidence(self):
+    def test_contact_history_is_observable_but_not_required(self):
         for n in (13, 14):
             checks = dict.fromkeys(WITNESSES[n], True)
-            self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks, drop_ms=0))["strict"], PASS)
             for drop in (None, 0.02, False, "0", float("nan")):
-                self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks, drop_ms=drop))["strict"], UNKNOWN)
-            checks["hold"] = False
-            self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks, drop_ms=0))["strict"], UNKNOWN)
-            self.assertEqual(score(n, hold_rule="other", drop_ms=0)["strict"], UNKNOWN)
+                v = evaluate(CONTRACT[n], dict(checks=checks, drop_ms=drop))
+                self.assertEqual(v["strict"], PASS)
+                self.assertEqual(v["diagnostics"]["hold"], UNKNOWN)
+            self.assertEqual(score(n, {"hold": False})["diagnostics"]["hold"], FAIL)
             self.assertEqual(score(n, {"pull": False}, hold_rule=None)["strict"], FAIL)
         for n in (15, 17):
-            checks = dict.fromkeys(WITNESSES[n], True)
             for value in (False, True):
-                checks["uninterrupted_support"] = value
-                self.assertEqual(evaluate(CONTRACT[n], dict(checks=checks))["strict"], UNKNOWN)
-            self.assertEqual(score(n, support_rule="other")["strict"], UNKNOWN)
-            self.assertEqual(score(n, {"seat": False}, support_rule=None)["checks"]["uninterrupted_support"], BLOCKED)
+                v = score(n, {"uninterrupted_support": value}, support_rule=None)
+                self.assertEqual(v["strict"], PASS)
+                self.assertEqual(v["diagnostics"]["uninterrupted_support"], UNKNOWN)
+            self.assertEqual(score(n, {"seat": False})["checks"]["uninterrupted_support"], BLOCKED)
         self.assertNotIn("uninterrupted_support", CONTRACT[16])
 
     def test_physical_prerequisites(self):
@@ -137,7 +141,12 @@ class AssemblyRules(unittest.TestCase):
             with self.subTest(task=n):
                 self.assertEqual(score(n, **good)["strict"], PASS)
                 bad = score(n, {combined: False}, **{**good, **collision})
-                self.assertEqual(bad["groups"]["quality"], FAIL)
+                if n in (12, 13, 15):
+                    self.assertEqual(bad["groups"]["safety"], FAIL)
+                else:
+                    self.assertEqual(bad["groups"]["simulation"], FAIL)
+                    self.assertEqual(bad["groups"]["safety"], PASS)
+                self.assertEqual(bad["functional"], PASS)
                 self.assertEqual(bad["groups"]["validity"], PASS)
                 self.assertEqual(bad["strict"], FAIL)
                 self.assertEqual(score(n, {combined: False}, **{**good, **invalid})["strict"], INVALID)
@@ -162,7 +171,7 @@ class AssemblyRules(unittest.TestCase):
         relay = evaluate(CONTRACT[12], archived(12))
         self.assertEqual(relay["failed"], ["no_interference"])
         self.assertEqual(relay["groups"]["inspection"], PASS)
-        self.assertEqual(relay["groups"]["quality"], FAIL)
+        self.assertEqual(relay["groups"]["safety"], FAIL)
         bearing = evaluate(CONTRACT[15], archived(15))
         self.assertEqual(bearing["failed"], ["proof"])
         self.assertEqual(bearing["groups"]["locking"], PASS)
@@ -173,10 +182,11 @@ class AssemblyRules(unittest.TestCase):
         self.assertEqual(check["checks"]["loaded_clip"], BLOCKED)
         self.assertEqual(evaluate(CONTRACT[30], archived(30)["tasks"]["inspect"])["failed"], ["ordered"])
         self.assertEqual(evaluate(CONTRACT[30], archived(31)["tasks"]["inspect"])["strict"], PASS)
-        # The older slide record lacks the positive load-transfer witnesses.
+        # Earlier slide records omit handover diagnostics but prove installation.
         old = evaluate(CONTRACT[28], archived(28)["tasks"]["seat"])
-        self.assertEqual(old["strict"], UNKNOWN)
-        self.assertEqual(set(old["unknown"]), {"stage_overlap", "gripped_to_seat"})
+        self.assertEqual(old["strict"], PASS)
+        self.assertEqual(old["diagnostics"]["stage_overlap"], UNKNOWN)
+        self.assertEqual(old["diagnostics"]["gripped_to_seat"], UNKNOWN)
 
 
 if __name__ == "__main__":

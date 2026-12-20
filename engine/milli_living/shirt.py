@@ -393,10 +393,10 @@ class Shirt:
             np.linalg.norm(d.cvel[i, 3:]) < 0.008 and np.linalg.norm(d.cvel[i, :3]) < 0.2
             for i in self.panels
         )
-        ok = retained and not held and still and not self.damaged
+        ok = retained and not held and still
         self.hold = self.hold + elapsed if ok else 0.0
         return dict(
-            success=self.hold >= 0.2,
+            success=self.hold >= 0.2 and not self.damaged,
             touched=self.touched,
             entered=self.entered,
             through=self.through,

@@ -7,12 +7,14 @@ is never reconstructed from a verdict or a similar-looking endpoint.
 from collections.abc import Mapping
 
 from .common import TASKS
+from .v2_precision import _lift
 from .v2_rules import Rule
 
 
 # Native USB-A/C and ICSP checks correspond to different physical observers,
 # even when they share a check name. See usbbay/qualify and throughhole/audit.
 _USB = {
+    "pickup": "pick_tick stop_tick duration_carried_s vertical_lift_mm unsupported_ticks dt",
     "carry": "duration_carried_s vertical_lift_mm unsupported_ticks dt",
     "depth": "depth_range_mm depth_target_mm",
     "alignment": "max_lateral_mm rotation_deg",
@@ -29,6 +31,7 @@ _USB = {
     "backed": "rear_spring_N",
 }
 _ICSP = {
+    "pickup": "duration_gripped_s vertical_lift_mm dt",
     "carry": "duration_gripped_s vertical_lift_mm unsupported_ticks dt",
     "complete": "present",
     "through_all": "through emergence_mm radial_clearance_um pin_to_hole",
@@ -49,7 +52,7 @@ _RJ45 = {
     "released": "airgap_mm",
     "free": "bad",
     "quality": "peak_um mate_um pair",
-    "pull": "service_x service_min_pin pull_x pull_min_pin pull_catch pull_peak_um",
+    "pull": "service_min_x service_min_pin pull_x pull_min_pin pull_catch pull_wrong_max",
 }
 
 
@@ -86,16 +89,13 @@ def _flag(out, checks, key):
 
 def _rj45(out, metrics, detail, checks, key):
     if key == "feed_lift":
-        # _finish initializes the flag to False on a fault or empty trace.
-        elapsed = metrics.get("elapsed_s")
-        if not metrics.get("fault") and (metrics.get("final_pose_mm_deg") or
-                                         (type(elapsed) in (int, float) and elapsed > 0)):
+        if _lift(metrics) is not None:
             _take(out, metrics, "feed_lift elapsed_s", "")
     elif key == "audit_depth":
         _index(out, metrics, "final_pose_mm_deg", (0,), "")
         # At the rounded threshold, the existence of the native audit matters.
         if checks and out.get("final_pose_mm_deg[0]") in (None, 11.69):
-            for name in (*_RJ45, "lock"):
+            for name in ("pins", "released", "lock"):
                 _flag(out, checks, name)
     elif key in ("depth", "latch"):
         if "seating" in detail:
@@ -114,6 +114,16 @@ def _rj45(out, metrics, detail, checks, key):
         if (detail.get(key) is None or detail.get("solver_limit") is None
                 or (key == "solver" and detail.get("solver_warning") is None)):
             _flag(out, checks, "quality" if key == "solver" else "pull")
+    elif key == "pull_overlap":
+        _take(out, detail, "pull_peak_um")
+        if not out and checks.get("pull") is True:
+            _flag(out, checks, "pull")
+    elif key == "pull":
+        _take(out, detail, _RJ45[key])
+        if "service_min_x" not in detail and "pull_wrong_max" not in detail:
+            _take(out, detail, "service_x")
+            if checks.get("pull") is True:
+                _flag(out, checks, "pull")
     elif key in _RJ45:
         _flag(out, checks, key)
         _take(out, detail, _RJ45[key])
@@ -131,6 +141,7 @@ _M3 = {
     "withdrawn": "tcp_distance_mm",
 }
 _TRANSPORT = {
+    "pickup": "pickup gripped raised", "engaged": "engaged",
     "pocket": "source", "cap_clamp": "gripped", "airlift": "raised", "arrived": "arrival",
     # entrance marks reaching the guide, not the first measured engagement.
     "held_across": "raised entrance max_air_gap_ticks",
@@ -142,6 +153,7 @@ _HALF = {
     "part_still": "end_range_um",
 }
 _ROTARY = {
+    "tool_drive": "tool_motion tool_quarters",
     "angle": "turns", "pitch": "pitch_mm", "tool_engaged": "first_engagement",
     "grasp_motion": "gripped_motion", "driven": "loaded_motion quarter_turns_with_contact",
     "depth": "depth_mm", "tilt": "tilt_deg", "drift": "end_range_um",
@@ -207,4 +219,17 @@ def measurements(task, rule, metrics):
             _take(out, detail, fields[key])
     elif task in TASKS[4:9]:
         _fastener(out, metrics, detail, checks, key)
+    if rule.group == "diagnostic" and "diagnostics" in detail:
+        out.pop("detail.checks." + key, None)
+        value = _mapping(detail["diagnostics"]).get(key)
+        if type(value) is bool:
+            out["detail.diagnostics." + key] = value
+    if key not in checks:
+        if key == "pickup":
+            _flag(out, checks, "carry")
+        elif key == "transport.pickup":
+            for original in ("transport.cap_clamp", "transport.airlift"):
+                _flag(out, checks, original)
+        elif key in ("drive.tool_drive", "undo.tool_drive"):
+            _flag(out, checks, key.replace("tool_drive", "driven"))
     return out

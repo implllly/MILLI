@@ -42,6 +42,12 @@ def payload_for(rows, summary, detail=None):
         data = {k: v for k, v in row.items() if k not in
                 ("media", "files", "instruction", "protocol_sha256", "layout_id", "observation_chain",
                  "action_sha256", "label")}
+        if "v2" in row:
+            from .protocol_v2 import public_result
+            for field in ("strict", "native_strict", "native_checks", "fault", "feed_lift",
+                          "inserted_and_retained"):
+                data.pop(field, None)
+            data["v2"] = public_result(row["task"], row["v2"])
         data["inputs"] = {k: dict(path=v["path"], offset=v["offset_us"]) for k, v in media["inputs"].items()}
         data["requests"] = media.get("queries", [])
         data["terminal"] = (media["global_video"] or {}).get("terminal")
@@ -50,10 +56,10 @@ def payload_for(rows, summary, detail=None):
         if detail:
             e = detail["episodes"][row["episode_id"]]
             data["points"] = {k: e[k] for k in ("episode_score", "dimension_scores", "skill_score",
-                              "operation_score", "score_reason", "group_index", "stride", "outcome_reason",
-                              "milestones", "milestone_cap")}
+                              "score_reason", "group_index", "stride", "outcome_reason",
+                              "functional")}
             data["points"]["checks"] = {key: {k: c[k] for k in ("actual", "points", "formula", "reason",
-                                             "credit_basis", "blocked_by")} for key, c in e["checks"].items()}
+                                             "credit_basis", "blocked_by", "score_axis")} for key, c in e["checks"].items()}
         public.append(data)
     with (ROOT/"runner/data/dimensions.csv").open(encoding="utf-8-sig", newline="") as f:
         titles = {TASKS[int(r["task_number"])]: [r["task"], r["task_zh"]] for r in csv.DictReader(f)}

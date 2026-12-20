@@ -38,7 +38,7 @@ AC-One 覆盖[全部 33 项工业任务](docs/tasks.md)。PiPER、L5 和 Panda �
 
 ## MILLI 统一五维评测
 
-[统一评测说明](docs/evaluation.zh-CN.md#63-项任务的统一五维评测) · 33 项工业任务与 30 项生活任务共用一份计划。运行 `bash milli score catalog --unified` 查看 63 项任务、支持的本体和分项判据。用 `bash milli score plan unified runs/plan63 --arm ac` 生成复现计划。[MILLI Evaluation Protocol v2](docs/protocol-v2.zh-CN.md) 用逐项物理判据评定严格成功，报告安装、插接、锁紧、松脱和主动检验五项能力。完整预算且五维证据齐全时另给百分制综合分。
+[统一评测说明](docs/evaluation.zh-CN.md#63-项任务的统一五维评测) · 33 项工业任务与 30 项生活任务共用一份计划。运行 `bash milli score catalog --unified` 查看 63 项任务、支持的本体和分项判据。用 `bash milli score plan unified runs/plan63 --arm ac` 生成复现计划。[MILLI Evaluation Protocol v4](docs/protocol-v2.zh-CN.md) 按任务结果统计功能成功率，报告安装、插接、锁紧、松脱和主动检验五项能力。安全合规率单列。完整预算且五维证据齐全时给出百分制综合分。
 
 ## MILLI Everyday · 生活精细操作
 
@@ -153,7 +153,7 @@ Industrial 和 Everyday 共用 [机器人接口 milli.robot/1](docs/robot-interf
 
 **[评测与视频导出](docs/evaluation.zh-CN.md)** · 在当前源码下运行 `bash milli eval --plan examples/eval.json --out runs/check`，打开 `runs/check/report.html` 即可对照全局视角与策略收到的机载画面。直接查看视频可进入 `videos/global/` 和 `videos/inputs/`，逐回合数据见 `episodes.csv`。
 
-**查看三级成绩单** · 63 项任务共用[百分制评分](docs/protocol-v2.zh-CN.md#三级百分制)。打开 `runs/check/report.html`，首页并列显示 MILLI 综合分、五维能力分与严格成功率。选择任务查看均分，点击柱条检查单回合得分、实测值和同步回放。相同成绩自动写入 [`evaluation.json`](docs/evaluation.zh-CN.md#读懂-evaluationjson) 与 `episodes.csv`。
+**查看三级成绩单** · 63 项任务共用[百分制评分](docs/protocol-v2.zh-CN.md#三级百分制)。打开 `runs/check/report.html`，首页并列显示 MILLI 综合分、五维能力分与功能成功率。选择任务查看均分，点击柱条检查单回合得分、实测值和同步回放。相同成绩自动写入 [`evaluation.json`](docs/evaluation.zh-CN.md#读懂-evaluationjson) 与 `episodes.csv`。
 
 **主分支新增随机布局** · [下载当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [布局与控制说明](docs/random-layouts.zh-CN.md)
 

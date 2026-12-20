@@ -41,7 +41,7 @@ def expansion():
                        error_deg=1., clip_mm=[.01, -.09], released=True, holding_bud=[0, 2],
                        lift_mm=7., no_external_contact=True, hold_s=.24)
     for name in ("laptop-usbc", "laptop-power"):
-        yield name, dict(loaded=True, seated=True, damaged=False, released=True, stable_s=.25)
+        yield name, dict(lifted=True, loaded=True, seated=True, damaged=False, released=True, stable_s=.25)
     yield "keycap", dict(lifted=True, seated=True, pressed=True, released=True, returned=True,
                          grounded=True, stable_s=.18)
     yield "remote", dict(lifted=2, seated_cells=[2, 1], released=True, on_desk=True, stable_s=.20)
@@ -49,13 +49,14 @@ def expansion():
     refill = dict(fed=True, seated=True, released=True, stable_s=.18)
     yield "refill", refill
     yield "change-refill", dict(refill, withdrawn=True, put_aside=True, spent_stable_s=.12)
-    yield "door-key", dict(seated=True, unlocked=True, forced=False, swing_deg=8., stable_s=.12)
+    yield "door-key", dict(seated=True, unlocked=True, forced=False, door_held=True, swing_deg=8., stable_s=.12)
     yield "lockbox", dict(inserted=True, unlocked=True, bypass=False, lid_held=True, lid_deg=17., stable_s=.121)
-    yield "shirt-button", dict(through=True, retained=True, released=True, damaged=False, stable_s=.2)
+    yield "shirt-button", dict(through=True, retained=True, released=True, damaged=False, stable_s=.2,
+                               peak_spread_mm=[.2, .2], fold_deg=[1., 1.])
     yield "zip-bag", dict(closed=17, released=True, stable_s=.2)
     yield "bottle", dict(engaged=True, clockwise_deg=450., gap_mm=-.08, lateral_mm=.1, tilt_deg=.5,
                          released=True, stable_s=.2)
-    yield "yellow-leaf", dict(detached=True, grasped_at_rupture=True, root_gap_mm=36.,
+    yield "yellow-leaf", dict(detached=True, controlled_detachment=True, grasped_at_rupture=True, root_gap_mm=36.,
                               damaged=False, held_s=.15)
 
 
@@ -123,7 +124,7 @@ class EverydayV2(unittest.TestCase):
         self.assertEqual(v["groups"]["insertion"], FAIL)
         self.assertEqual(score("earbuds", m, L=None)["strict"], UNKNOWN)
         self.assertEqual(score("earbuds", m, lid_closed=False)["groups"]["quality"], FAIL)
-        self.assertEqual(score("earbuds", m, load_guard={"valid": False})["groups"]["quality"], FAIL)
+        self.assertEqual(score("earbuds", m, load_guard={"valid": False})["groups"]["safety"], FAIL)
         self.assertEqual(score("earbuds", m, load_guard={})["strict"], UNKNOWN)
 
     def test_binder_missing_velocity(self):
@@ -144,8 +145,9 @@ class EverydayV2(unittest.TestCase):
         z = self.cases["zipper"]
         self.assertEqual(score("zipper", z, inserted=False)["groups"]["insertion"], FAIL)
         self.assertEqual(score("zipper", z, slider_mm=129)["strict"], PASS)
-        for fields in (dict(n_closed=17), dict(slider_mm=128.99), dict(moved_slider=False)):
+        for fields in (dict(n_closed=17), dict(slider_mm=128.99)):
             self.assertEqual(score("zipper", z, **fields)["groups"]["locking"], FAIL)
+        self.assertEqual(score("zipper", z, moved_slider=False)["strict"], PASS)
         f = self.cases["lint-filter"]
         self.assertEqual(score("lint-filter", f, hooks=[True, False])["groups"]["insertion"], FAIL)
         self.assertEqual(score("lint-filter", f, pressed=False)["checks"]["latched"], BLOCKED)
@@ -187,7 +189,7 @@ class EverydayV2(unittest.TestCase):
                                                   ("lockbox", "lid_deg", .29, "bypass")):
             m = self.cases[name]
             self.assertEqual(score(name, m, **{angle: degrees(threshold)})["groups"]["loosening"], FAIL)
-            self.assertEqual(score(name, m, **{override: True})["groups"]["quality"], FAIL)
+            self.assertEqual(score(name, m, **{override: True})["groups"]["safety"], FAIL)
             self.assertEqual(score(name, m, stable_s=.12)["strict"], FAIL if name == "lockbox" else PASS)
 
     def test_each_stocked_item_is_protected(self):
@@ -214,7 +216,9 @@ class EverydayV2(unittest.TestCase):
             self.assertEqual(score(name, self.cases[name], seated=False)["groups"]["insertion"], FAIL)
         m = self.cases["change-refill"]
         self.assertEqual(score("change-refill", m, spent_stable_s=0.)["groups"]["loosening"], FAIL)
-        self.assertEqual(score("change-refill", m, put_aside=False)["groups"]["insertion"], BLOCKED)
+        v = score("change-refill", m, put_aside=False)
+        self.assertEqual(v["groups"]["insertion"], PASS)
+        self.assertEqual(v["strict"], FAIL)
 
     def test_active_inspection(self):
         pods = self.cases["pods"]
@@ -233,13 +237,22 @@ class EverydayV2(unittest.TestCase):
         self.assertEqual(score("keycap", k, returned=False)["groups"]["inspection"], FAIL)
         self.assertEqual(score("keycap", k, grounded=False)["groups"]["quality"], FAIL)
 
+    def test_button_overlap_does_not_establish_material_damage(self):
+        m = self.cases["shirt-button"]
+        for fields, expected in (({}, UNKNOWN), (dict(penetration_mm=.32), UNKNOWN),
+                                 (dict(penetration_mm=.35, peak_spread_mm=[0, 6.19]), FAIL)):
+            result = score("shirt-button", m, damaged=True, **fields)
+            self.assertEqual(result["functional"], PASS)
+            self.assertEqual(result["groups"]["safety"], expected)
+
     def test_damaged_vs_seated(self):
         for name in ("laptop-usbc", "laptop-power", "shirt-button", "yellow-leaf"):
             m = self.cases[name]
-            v = score(name, m, damaged=True)
+            v = score(name, m, damaged=True, **({"penetration_mm": .1} if name == "shirt-button" else {}))
             self.assertEqual(v["strict"], FAIL)
             self.assertEqual(v["failed"], ["damaged"])
-            self.assertEqual(v["groups"]["quality"], FAIL)
+            self.assertEqual(v["groups"]["safety"], FAIL)
+            self.assertEqual(v["functional"], PASS)
         for name in ("laptop-usbc", "laptop-power"):
             self.assertEqual(score(name, self.cases[name], seated=False)["groups"]["insertion"], FAIL)
         leaf = self.cases["yellow-leaf"]

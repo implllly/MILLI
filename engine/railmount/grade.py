@@ -45,16 +45,20 @@ def judge(w,r):
     snapped=(r[:,21]<-.11)&(r[:,17]>.14)&(bend>.06)&hook&catch
     seated=snapped&(abs(xyz[:,2])<.12)&(abs(pitch)<.37)&(abs(roll)<.39)&(abs(yaw)<.68)
     grip0=first(grip&(rack>.015))
-    up=first(grip&(xyz[:,2]>c.pickup[2]+9.)&(rack<=.001))
-    hung=first(grip&hook&(pitch>6.)&(pitch<19.5)&(abs(xyz[:,1]-c.bay)<2.4))
-    deflected=first(grip&hook&(bend>.98)&(r[:,17]>.14))
-    lock=first(grip&seated&(r[:,19]>.16))
+    ticks=np.arange(n)
+    up=first((ticks>grip0)&grip&(xyz[:,2]>c.pickup[2]+9.)&(rack<=.001))
+    hung=first((ticks>up)&grip&hook&(pitch>6.)&(pitch<19.5)&(abs(xyz[:,1]-c.bay)<2.4))
+    deflected=first((ticks>hung)&grip&hook&(bend>.98)&(r[:,17]>.14))
+    lock=first((ticks>deflected)&grip&seated&(r[:,19]>.16))
     # The seated checkpoint must precede the pull. No presumed knowledge of
     # when the operator intends to switch tasks or of the module's configuration.
     valid_pose=hook&catch&(abs(xyz[:,1]-c.bay)<.8)&(abs(pitch)<.70)&(abs(roll)<.48)&(abs(yaw)<.60)
     proof=valid_pose&grip&(r[:,9]>=1.55)&(r[:,20]<=-.17)&(r[:,21]<=-.17)&(r[:,38]<-1.1)&(r[:,42]<.001)
     if lock<0:proof[:]=False
     else:proof[:lock+1]=False
+    # A proof on an earlier, subsequently detached module cannot qualify.
+    detached=np.flatnonzero(~(hook&catch))
+    if len(detached):proof[:detached[-1]+1]=False
     i,j=longest(proof)
     span=(j-i)*dt
     index=first((r[:,10:14].sum(1)<.008)&(np.arange(n)>=max(1,j)))
@@ -88,7 +92,8 @@ def judge(w,r):
     event=lambda x:round(x*dt,8) if x>=0 else None
     stats={'grip':grip0,'clear':up,'hang':hung,'bend':deflected,'seat':lock,'pull':i if j>i else -1,
          'end_pull':j if j>i else -1,'release':index if j>i else -1}
-    result=dict(passed=all(checks.values()),checks=checks,failed=[k for k,v in checks.items()if not v],events={k:event(v) for k,v in stats.items()},
+    diagnostics=dict(continuous_grip=checks.pop('continuous_grip'))
+    result=dict(passed=all(checks.values()),checks=checks,diagnostics=diagnostics,failed=[k for k,v in checks.items()if not v],events={k:event(v) for k,v in stats.items()},
         proof_ms=span*1.e3,hook_mean_N=-r[i:j,20].mean() if i<j else 0.,catch_mean_N=-r[i:j,21].mean() if i<j else 0.,
         mean_pull_N=r[i:j,9].mean() if j>i else 0.,min_pull_N=r[i:j,9].min() if j>i else 0.,
         peak_bend_mm=bend.max(),rest_bend_mm=bend[-1],final_position_mm=xyz[-1].tolist(),

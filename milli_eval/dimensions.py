@@ -137,9 +137,9 @@ def summarize(rows, *, scoring=_scores, version=VERSION):
             group["unresolved_protocol"] = True
             for subset in [group, *group["by_task"].values(), *group["by_domain"].values()]:
                 metrics = [subset["overall"], *subset["dimensions"].values()]
-                if "milli_score" in subset:
-                    subset.update(milli_score=None, evidence_complete=False)
-                    metrics.extend([subset["native_overall"], *subset["gates"].values()])
+                if "dimension_pass_score" in subset:
+                    subset.update(dimension_pass_score=None, evidence_complete=False)
+                    metrics.extend(subset["gates"].values())
                 for metric in metrics:
                     metric.update(rate=None, lower=None, upper=None)
                     if "reached_rate" in metric:

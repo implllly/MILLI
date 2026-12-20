@@ -120,6 +120,15 @@ def _usb(key, a):
 
 
 def _icsp(key, a):
+    if key == "through_all":
+        # Each flag certifies one pin's entire geometric and emergence window.
+        through, mapping = a["detail.through"], a["detail.pin_to_hole"]
+        if (not isinstance(through, (list, tuple)) or len(through) != 6
+                or not all(type(x) is bool for x in through)
+                or not isinstance(mapping, (list, tuple)) or len(mapping) != 6
+                or not all(type(x) is int for x in mapping) or sorted(mapping) != list(range(1, 7))):
+            return None
+        return _combine(_low("通过各自孔位且穿出量合格的针数", sum(through), 6))
     if key == "flush":
         # throughhole/model.py sets LAND = 0.035 mm above the board.
         lo, hi = _array(a["detail.lower_face_mm"], 2, signed=True)
@@ -140,8 +149,6 @@ def _icsp(key, a):
         return _combine(_high("针脚穿透峰值 μm", a["detail.peak_pin_um"], 12.))
     if key == "all_contacts":
         return _combine(_high("全局穿透峰值 μm", a["detail.peak_all_um"], 45.))
-    # Per-pin emergence reports only minima. A fully observed upper envelope
-    # and the complete geometric test are unavailable.
     return None
 
 
@@ -178,9 +185,9 @@ def _m3(key, a):
         ratio = _number(a[prefix + "gripped_motion"])
         if ratio <= 1:
             return _combine(_low("夹持转动占比", ratio, .90))
-    if name == "driven":
-        ratio = _number(a[prefix + "loaded_motion"])
-        count = a[prefix + "quarter_turns_with_contact"]
+    if name in ("driven", "tool_drive"):
+        ratio = _number(a[prefix + ("tool_motion" if name == "tool_drive" else "loaded_motion")])
+        count = a[prefix + ("tool_quarters" if name == "tool_drive" else "quarter_turns_with_contact")]
         if ratio <= 1 and type(count) is int and 0 <= count <= 48:
             return _combine(_low("承力转动占比", ratio, .80), _low("有接触的四分之一圈区间数", count, 45))
     if name == "tilt":

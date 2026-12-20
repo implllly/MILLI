@@ -76,7 +76,8 @@ def judge(x,r,joints,mode='install',instrumented=True,sample_ticks=None):
     assert ii.ndim==1 and len(ii)==len(joints)and ii[-1]==n and (np.diff(np.r_[0,ii])>0).all()and np.diff(np.r_[0,ii]).max()<=dwell
     far=clearance(x,np.asarray(joints)[ii>n-window])
     plate=profile(x)
-    checks=dict(feed=0<=orig<grab<lift,transport=0<lift<arrive and gap is not None and gap<.81,
+    diagnostics = dict(transport=bool(0 < lift < arrive and gap is not None and gap < .81))
+    checks=dict(feed=0<=orig<grab<lift,
                 transfer=0<arrive<transfer,held_then_released=transfer>arrive>0 and np.all(free[-window:]),
                 tools_clear=far.min()>47. and np.max(tail[:,76])<.00001,unassisted=duration>=.15 and q1[79]<1.e-5,
                 duration=.15<=duration<=15.+1.e-8,quiet=q1[12]<.005**2 and np.ptp(route[-window:],axis=0).max()<.032,
@@ -107,12 +108,12 @@ def judge(x,r,joints,mode='install',instrumented=True,sample_ticks=None):
         shoulder=after((r[:,36]>.01)&(r[:,7]>1.1),expanded)
         root=after((r[:,38]>.02)&(r[:,83]>=math.ceil(.5*c.n)),shoulder)
         relaxed=(r[:,83]==c.n)&(r[:,38]>.15)&(r[:,26]>.021)&(r[:,23]<(c.z0+.014)*.001)
-        final=sustained(relaxed&free&(r[:,76]<1.e-5),root,dt,.15)
+        final=sustained(relaxed&free&(r[:,76]<1.e-5),root-1,dt,.15)
         events.update(press=press,expanded=expanded,land=shoulder,groove=root,withdraw=final)
         vertical=tail[:,37].mean()+tail[:,39].mean()+tail[:,41].mean()
         shoulder_margin=min(-plate['bottom'],plate['top'])-q1[23]*1.e3 if plate else None
         checks.update(press=0<transfer<press<expanded,pass_shoulder=0<expanded<shoulder<root,
-            snap=0<root<final,compression=bool(plate)and plate['depth']>1.5 and plate['depth']<c.diameter-.03 and
+            snap=0<root<=final,compression=bool(plate)and plate['depth']>1.5 and plate['depth']<c.diameter-.03 and
                    abs(plate['bore']-c.groove)<.001 and shoulder_margin>=-.014 and q0[89]*1.e3>plate['bore']-.025 and
                    q1[89]*1.e3<plate['bore']+.041 and q0[90]*1.e3>plate['lands']+.069,
             all_sectors=q0[83]==c.n and q0[38]>.15 and q0[26]>.021 and q1[34]<1.e-5,
@@ -126,7 +127,8 @@ def judge(x,r,joints,mode='install',instrumented=True,sample_ticks=None):
              push_peak_N=-low[49],root_peak_N=high[38],strain_end=tail[:,6:8].mean()-1.)
     checks={k:bool(v)for k,v in checks.items()}
     failed=[k for k,v in checks.items()if not v]
-    return dict(passed=all(checks.values()),checks=checks,failed=failed,mode=mode,
+    return dict(passed=all(checks.values()),checks=checks,diagnostics=diagnostics,
+                outcome_rule='final_attempt_v1',failed=failed,mode=mode,
                 times_s={k:round(i*dt,9)if i>=0 else None for k,i in events.items()},vertical_N=vertical,**vals)
 
 def audit(k,mode='install',save=False):

@@ -196,11 +196,11 @@ class Installed(unittest.TestCase):
         detail = load(self.root/"evaluation.json")
         self.assertEqual(detail["summary"]["scored"], 1)
         stopped = detail["episodes"]["rj45/seed-1000"]
-        self.assertEqual(stopped["strict"], "UNKNOWN")
+        self.assertEqual(stopped["functional"], "UNKNOWN")
         self.assertTrue(stopped["outcome_reason"])
         self.assertEqual(stopped["failure_reasons"], {})
         self.assertIsNone(stopped["checks"]["pins"]["actual"])
-        self.assertIsNone(summary["by_variant"]["default"]["strict_rate"])
+        self.assertIsNone(summary["by_variant"]["default"]["functional_rate"])
         row = load(self.root/"records/manifest.json")["episodes"]["rj45/seed-1000"]
         self.assertEqual((row["score_status"], row["video_status"]), ("interrupted", "partial"))
         frozen = self.root/"records/plan.json"
@@ -249,7 +249,7 @@ class Installed(unittest.TestCase):
             np.testing.assert_array_equal(trace["time"], [0., 0.])
             np.testing.assert_array_equal(trace["qpos"][0], trace["qpos"][1])
         e = next(iter(load(self.root/"evaluation.json")["episodes"].values()))
-        self.assertEqual((e["strict"], e["episode_score"], e["score_reason"]), ("FAIL", 0., "motion_stop"))
+        self.assertEqual((e["functional"], e["episode_score"], e["score_reason"]), ("NOT_REACHED", 0., "motion_stop"))
 
 
 if __name__ == "__main__":

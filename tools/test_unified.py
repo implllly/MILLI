@@ -170,6 +170,38 @@ class Unified(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differs from unified plan"):
                 unified._read_bundle(path, plan, False)
 
+    def test_public_report_separates_functional_and_safety_evidence(self):
+        from milli_eval import evaluation, points, protocol_v2
+        from tools.test_protocol_v2 import episode, LENS
+
+        metrics = dict(LENS, fault="solver_warning")
+        case = episode("lens", metrics)
+        self.assertEqual(case["v2"]["functional"], "PASS")
+        self.assertEqual(case["v2"]["strict"], "INVALID")
+        report = protocol_v2.summarize([case])
+        detail = {case["episode_id"]: evaluation.episode(case, metrics)}
+        group = report["groups"][0]
+        group["scorecard"] = points.build([case], detail, report)["groups"][0]
+        plan, _ = unified.build(selection(tasks=["lens"]), dict(DEFAULTS, observation="proprio"))
+        with TemporaryDirectory() as tmp, patch.object(unified, "open_plan", return_value=plan), \
+                patch.object(unified, "_read_bundle", return_value=group):
+            args = SimpleNamespace(plan=None, runs=None, output=Path(tmp)/"out", compare=None,
+                                   require_receipts=False, require_complete=True)
+            method = unified.report(args)["methods"]["A"]
+            self.assertEqual(method["functional"]["rate"], 1.)
+            self.assertIn("safety", method["gates"])
+            self.assertNotIn("validity", method["gates"])
+            with (args.output/"scores.csv").open(encoding="utf-8-sig") as f:
+                scores = {(r["scope"], r["dimension"]): r for r in csv.DictReader(f)}
+            headline = scores["overall", "functional"]
+            self.assertEqual(float(headline["rate"]), 1.)
+            self.assertEqual(float(headline["milli_score"]), 100.)
+            self.assertNotIn("native_strict_rate", headline)
+            self.assertNotIn(("overall", "strict"), scores)
+            self.assertNotIn(("lens", "simulation"), scores)
+            self.assertEqual(float(scores["lens", "insertion"]["dimension_score"]), 100.)
+            self.assertEqual(float(scores["lens", "functional"]["task_score"]), 100.)
+
     def test_ambiguous_import_suppresses_comparison(self):
         a = row("lens", 0, True)
         b = row("usb-c", 1, True, posture="ready")

@@ -167,7 +167,7 @@ def main():
     )
     s.set_defaults(fn=generate)
     from scorecard.rescore import compare
-    rescore = cmds.add_parser("rescore", help="compare native/v1 and v2 from a bundle or raw archive")
+    rescore = cmds.add_parser("rescore", help="compare native/v1 and current rules from a bundle or raw archive")
     rescore.add_argument("source", type=Path)
     rescore.add_argument("output", type=Path)
     rescore.set_defaults(fn=lambda a: compare(a.source, a.output))

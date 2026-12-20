@@ -45,13 +45,13 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(out["run_id"], summary["run_id"])
         self.assertEqual(out["summary"]["tasks"], 63)
         self.assertEqual(out["summary"]["scored"], 0)
-        self.assertEqual(out["summary"]["strict_counts"]["UNKNOWN"], 63)
+        self.assertEqual(out["summary"]["functional_counts"]["UNKNOWN"], 63)
         self.assertEqual(len(out["episodes"]), 63)
         self.assertFalse(verify(self.root, allow_incomplete=True)["complete"])
         for e in out["episodes"].values():
             self.assertEqual(e["failure_reasons"], {})
             self.assertEqual(set(e["dimensions"]), set(dimensions.AXES))
-            rules = protocol_v2.rules(e["task"])
+            rules = protocol_v2.public_rules(e["task"])
             self.assertEqual(e["checks"].keys(), rules.keys())
             for key, check in e["checks"].items():
                 for field, value in rules[key].spec().items():
@@ -77,8 +77,8 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(e["checks"]["inserted"]["blocked_by"], ["lifted"])
         self.assertEqual(e["checks"]["inserted"]["status"], "NOT_REACHED")
         self.assertNotIn("inserted", e["failure_reasons"])
-        self.assertEqual(e["checks"]["motion_safe"]["actual"], {"fault_recorded": False,
-                         "geometry": LENS["geometry"], "ticks": LENS["ticks"]})
+        self.assertEqual(e["checks"]["motion_safe"]["actual"], {"motion_stopped": False,
+                                                             "self_contact_steps": 0})
         self.assertEqual(e["measurements"]["lateral_mm"], 1.1)
 
     def test_rj45_meter_and_native_contacts(self):
@@ -100,10 +100,10 @@ class Evaluation(unittest.TestCase):
     def test_invalid_unknown_and_interrupted(self):
         metrics = {"fault": "solver_warning"}
         e = evaluation.episode(episode("rj45", metrics), metrics)
-        self.assertEqual(e["strict"], "INVALID")
-        self.assertIn("runtime_valid", e["invalid"])
-        self.assertIn("runtime_valid", e["outcome_reason"])
-        self.assertEqual(e["checks"]["runtime_valid"]["actual"], metrics)
+        self.assertEqual(e["functional"], "UNKNOWN")
+        self.assertNotIn("runtime_valid", e["checks"])
+        self.assertNotIn("runtime_valid", e["outcome_reason"])
+        self.assertNotIn("fault", e)
         self.assertEqual(e["failure_reasons"], {})
         missing = dict(LENS, latched=None)
         check = evaluation.episode(episode("lens", missing), missing)["checks"]["latched"]
@@ -147,7 +147,7 @@ class Evaluation(unittest.TestCase):
         publish(self.root)
         detail = load(self.root/"evaluation.json")
         e = detail["episodes"][job["episode_id"]]
-        self.assertEqual(e["strict"], "UNKNOWN")
+        self.assertEqual(e["functional"], "UNKNOWN")
         for field in ("method", "protocol", "config_sha256"):
             self.assertIsNone(e[field])
         verify(self.root, allow_incomplete=True)
@@ -159,10 +159,10 @@ class Evaluation(unittest.TestCase):
         with patch.object(evaluation, "_metrics", side_effect=[m for t, m in samples]):
             out = evaluation.build(self.root, rows, original)
         group = out["summary"]["groups"][0]
-        self.assertEqual(group["milli_score"], 80.)
+        self.assertEqual(group["dimension_pass_score"], 80.)
         self.assertEqual(group["dimensions"], original["milli"]["groups"][0]["dimensions"])
         self.assertEqual(group["overall"]["rate"], 2/3)
-        self.assertEqual(out["episodes"]["lens/seed-0"]["strict"], "FAIL")
+        self.assertEqual(out["episodes"]["lens/seed-0"]["functional"], "FAIL")
 
     def test_modified_deleted_and_rebuilt(self):
         cli.initialize(self.root, [next(plan())], VIDEO)

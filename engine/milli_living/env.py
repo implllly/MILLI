@@ -251,6 +251,7 @@ class Everyday:
             geometry["first_violation"] = dict(mesh["violation"], reason="visual_intersection")
         success = completed and geometry["valid"]
         return plain(dict(self._metrics, task_complete=completed, geometry=geometry,
+                          dwell_basis="functional",
                           success=success, strict=success, fault=self.fault,
                           elapsed_s=self.ticks/self.protocol.hz, dt=DT,
                           ticks=self.ticks*round(1./(self.protocol.hz*DT))))

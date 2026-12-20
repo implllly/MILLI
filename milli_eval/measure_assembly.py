@@ -23,6 +23,7 @@ _ACTUATION = {
 _FFC = {
     **_ACTUATION,
     "start": "@start_part_mm",
+    "pickup": "carry_ms max_lift_mm",
     "carry": "carry_ms transport_gap_ms max_lift_mm",
     "open": "open_deg",
     "level": "parallel_deg",
@@ -48,13 +49,14 @@ _FFC = {
 _BOARD = {
     **_ACTUATION,
     "feed": "@start_part_mm pick_time_s",
+    "pickup": "pick_time_s slot_entry_s lift_mm",
     "carry": "pick_time_s key_entry_s transport_gap_ms lift_mm",
     "angle": "first_pitch_deg key_entry_s",
     "depth": "terminal_xyz_mm trailing_xyz_mm tail_error_mm over_key_mm",
     "contacts": "contacts missing end_min_N mispair_N dielectric_end_N peak_registered min_registered",
     "alignment": "tip_angle_deg terminal_xyz_mm up_after_release_deg",
     "support": "min_boss_N retainer_force_N",
-    "order": "key_entry_s inclined_s support_s turn_s lock_s",
+    "order": "slot_entry_s key_entry_s inclined_s support_s turn_s lock_s",
     "cam": "turn_deg post_peak_N cam_travel_mm",
     "key": "axle_peak_N key_peak_N",
     "released": "last_grip_N",
@@ -110,6 +112,7 @@ _TERMINAL = {
     "regrip": "events.installed events.free_end events.regrasp free_ms",
     "unlock": ("events.regrasp events.unlock events.escape events.clear withdrawal_ms open_fraction "
                "min_lug_N min_stroke_mm"),
+    "return_grip": "events.regrasp events.deposit",
     "extract": "events.regrasp events.clear events.deposit events.release peak_extraction_N",
     "return_seat": "events.deposit events.release final_offset_mm final_position_mm weight_N",
     "return_still": "events.release @ticks @dt",
@@ -146,7 +149,8 @@ _BEARING = {
     "proof": ("events.test events.end_test proof_ms mean_lift_N mean_clip_N mean_rise_mm "
               "mean_groove_z_N mean_lip_z_N"),
     "retained": "events.withdraw",
-    "reseat": "events.end_test events.reseat events.retreat proof_gap_ms",
+    "proof_grip": "events.regrasp events.reseat proof_gap_ms",
+    "reseat": "events.end_test events.reseat events.retreat",
     "upper_travel": "events.withdraw events.regrasp max_up_mm",
 }
 
@@ -201,7 +205,7 @@ _LENS = {
     "parked": "ring_weight_N",
     "ring_supply": "times_s.tray times_s.spanner times_s.extract times_s.mouth",
     "ring_transfer": "times_s.extract times_s.mouth times_s.engage gap_ring_ms",
-    "order": "times_s.seated times_s.engage",
+    "order": "times_s.seated times_s.mouth times_s.engage",
     "turned": "thread.turn_deg thread.advance_mm thread.largest_step_deg",
     "driven": "thread.powered_clockwise_deg thread.drive_work_mJ",
     "helix": "thread.min_gap_mm thread.max_gap_mm thread.band_mm thread.load_time_s thread.final_gap_mm",
@@ -243,7 +247,7 @@ _WIRE = {
     "placed_before_pull": "events_s.placed",
     "lift_challenge": "events_s.tested probe.start_s probe.mean_lift_mm probe.min_lift_mm",
     "loaded_clip": "events_s.loaded probe.start_s probe.retention_N probe.min_N probe.height_mm",
-    "return_after_test": "events_s.placed events_s.loaded events_s.free",
+    "return_after_test": "events_s.placed events_s.loaded events_s.last_unsealed events_s.free",
 }
 
 # microstage/handover.grade replaces the original stage summary with an
@@ -277,7 +281,7 @@ _SLIDE = {
     "supported": "stage.valid stage.vertical_N stage.lands_N",
     "held_free": "events_s.react events_s.retained stage.roller_N stage.datum_N",
     "end_installed": "events_s.retained end_relative_mm end_yaw_deg end_tilt_deg",
-    "lever_first": "events_s.open events_s.present",
+    "lever_first": "events_s.open events_s.guide",
     "guide_entry": "events_s.guide",
     "guided": "events_s.guide events_s.slid",
     "sequence": "events_s.slid events_s.release events_s.react",
@@ -314,7 +318,7 @@ _BRIDGE = {
     "in_tolerance": "min_straight[].contained min_straight[].clearance_um min_straight[].straight_mm",
     "handover": "events_s.dual events_s.shared events_s.release sharing_ms",
     "supported_to_open": "events_s.shared events_s.release grip_lapse_to_transfer_ms",
-    "let_go": "events_s.release",
+    "let_go": "events_s.dual events_s.release",
     "settled": "events_s.release events_s.seated",
     "three_rests": "support_N total_mount_force_N weight_N",
     "datum": "support_max_height_um final_error_um end_yaw_deg end_tilt_deg",
@@ -376,7 +380,7 @@ def _read(out, obj, prefix, path):
                 _read(out, item, f"{name}[{i}].", rest)
     elif rest:
         _read(out, value, name + ".", rest)
-    elif prefix.endswith("checks.") or key in {
+    elif prefix.endswith(("checks.", "diagnostics.")) or key in {
             "solver_ok", "overlap_ok", "order", "joint_support", "continuous",
             "valid", "held", "located", "contained", "assisted", "carry_single_face", "support_protected"}:
         if type(value) is bool or value is None:
@@ -385,7 +389,7 @@ def _read(out, obj, prefix, path):
         labels = key.endswith("pair") or key == "joint_names"
         if all(_scalar(v) or (labels and isinstance(v, str)) for v in value):
             out[name] = list(value)
-    elif _scalar(value) or (key in {"bad", "other", "worst", "serial", "hold_rule", "support_rule"} and isinstance(value, str)):
+    elif _scalar(value) or (key in {"bad", "other", "worst", "serial", "hold_rule", "support_rule", "outcome_rule"} and isinstance(value, str)):
         out[name] = value
 
 
@@ -402,7 +406,15 @@ def measurements(task, rule, metrics):
     prefix = "detail." if "detail" in metrics else ""
     fields, check = spec if isinstance(spec, tuple) else (spec, rule.key)
     out = {}
-    _read(out, detail, prefix, "checks." + check)
+    if rule.group == "diagnostic" and "diagnostics" in detail:
+        _read(out, detail, prefix, "diagnostics." + check)
+    else:
+        _read(out, detail, prefix, "checks." + check)
+        if (task in ("ffc", "m2") and check == "pickup"
+                and isinstance(detail.get("checks"), Mapping) and check not in detail["checks"]):
+            _read(out, detail, prefix, "checks.carry")
+    if "detail.outcome_rule" in rule.source:
+        _read(out, detail, prefix, "outcome_rule")
     for path in fields.split():
         if path.startswith("@"):
             _read(out, metrics, "", path[1:])

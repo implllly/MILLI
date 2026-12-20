@@ -26,7 +26,7 @@ def evaluate(x,r,rate,requested=None):
     loose=(a[:,11:13].max(1)<.00002)
     feed=(a[:,13]>.016)&(abs(box[:,0])<.83)&(abs(box[:,1])<.25)&(abs(box[:,2])<.113)
     start=span(feed&loose,ticks(.023))
-    pickup=first(feed&touch,start)
+    pickup=first(feed&touch&(yaw<1.),start)
     # Project the negative end and both side faces of the glass, including roll and yaw, against the actual slot lip.
     left_edge=box[:,0]-.5*(np.abs(a[:,3])*c.length+np.abs(a[:,7]*a[:,5]-a[:,8]*a[:,4])*c.width+np.abs(a[:,6])*c.thick)
     inside=left_edge<-38.+c.overlap
@@ -44,10 +44,12 @@ def evaluate(x,r,rate,requested=None):
     opened=span(clear,ticks(.025))
     low=(w[:,2]<2.35)&(w[:,2]>-.17)&(tilt<1.15)&(yaw<3.)
     arrival=first(touch&atstage&low,xfer)
-    entrance=first(touch&atstage&low&clear&(w[:,1]>1.01),xfer)
-    slide=first(touch&clear&low&atstage&(w[:,1]<.77)&(abs(w[:,0])<.42),entrance)
+    guided_arrival = None if xfer is None or opened is None else max(xfer, opened)
+    entrance = first(touch & atstage & low & clear & (w[:,1] > 1.01), guided_arrival)
+    slide = first(touch & clear & low & atstage & (w[:,1] < .77) & (abs(w[:,0]) < .42), entrance)
     bare=first(loose&low&atstage,arrival)
-    reacted=first((a[:,18]>.022)&(a[:,15:17].min(1)>.004)&atstage&low,bare)
+    reacted_mask = (a[:,18] > .022) & (a[:,15:17].min(1) > .004) & atstage & low
+    reacted=first(reacted_mask,bare)
     # The free stage must support the glass on both rails while the grippers stand clear.
     mass=c.mass*9.81
     settled=(a[:,9]<.00054)&(a[:,10]<.015)
@@ -56,7 +58,14 @@ def evaluate(x,r,rate,requested=None):
     aligned=(abs(w[:,0])<.15)&(abs(w[:,1])<.125)&(abs(w[:,2])<.027)&(yaw<.18)&(tilt<.16)
     safe=loose&(r[:,3+2]>xyz[:,2]*.001+.012)&(r[:,8]>.018)
     installed=settled&held&support&aligned&safe
-    seated=span(installed,h,reacted)
+    seated = span(installed, h, None if bare is None else bare-1)
+    if seated is not None:
+        # Anchor the release to the successful installation. Earlier
+        # openings of the fingers can precede a correction or a new try.
+        grips = np.flatnonzero(~loose[:seated])
+        start_free = int(grips[-1])+1 if len(grips) else 0
+        bare = first(loose & low & atstage, max(arrival, start_free-1))
+        reacted = first(reacted_mask, bare-1)
     reop=span(clear,ticks(.031),None if seated is None else seated+h-1)
     regain=first(clear&touch&atstage&low,reop)
     raise2=first(lift&atstage,regain)
@@ -84,7 +93,7 @@ def evaluate(x,r,rate,requested=None):
        joint_limits=all(rate[n]for n in ('speed','effort','travel')),
        numerical=hi[22]<m.opt.iterations and hi[16]<.000045 and r[late,16].max()<.000008 and not stop(r))
     base=dict(feed=start is not None and start*dt<.06,label_at_pick=pickup is not None and yaw[pickup]<1.,
-        extracted=out is not None,lifted=up is not None,held_together=secure,**touches)
+        extracted=out is not None,lifted=up is not None,**touches)
     location=seated if seated is not None else max(0,N-h)
     obs=slice(location,min(N,location+h))
     sample=dict(valid=seated is not None,start_s=clock(location),dx_mm=w[obs,0].mean(),dy_mm=w[obs,1].mean(),
@@ -100,21 +109,24 @@ def evaluate(x,r,rate,requested=None):
     out={}
     for mode in MODES:
         tests=base.copy()
+        diagnostics = dict(held_together=bool(secure))
         if mode=='extract':
             tests.update(still_holding=lift[-min(N,ticks(.095)):].all()and N>=ticks(.095),
                          clear_of_source=abs(box[-1,0])<20. and abs(box[-1,1])<10.)
         else:
-            tests.update(transfer=carried,arrival=arrival is not None,let_go=bare is not None,
+            diagnostics['transfer'] = bool(carried)
+            tests.update(arrival=arrival is not None,let_go=bare is not None,
                 spring_and_rail=reacted is not None,aligned=(aligned&held&settled).any(),
                 supported=(support&loose&atstage&settled).any(),held_free=seated is not None)
             if mode!='cycle':tests.update(end_installed=installed[late].all()and N>=h)
             if mode in ('guided','cycle'):
-                tests.update(lever_first=opened is not None and arrival is not None and opened<arrival,guide_entry=entrance is not None,
-                    guided=slide is not None,sequence=slide is not None and bare is not None and reacted is not None and slide<bare<reacted)
+                tests.update(lever_first=entrance is not None and opened<entrance,guide_entry=entrance is not None,
+                    guided=slide is not None,sequence=slide is not None and bare is not None and reacted is not None and slide<bare<=reacted)
             if mode=='cycle':
                 tests.update(open_again=reop is not None,pick_again=regain is not None,remove=raise2 is not None,aligned_return=entering is not None,
                     under_lips=keyed is not None,returned=clear_again is not None and back[late].all()and N>=h)
         tests={n:bool(v)for n,v in tests.items()}
-        out[mode]=dict(**rec,mode=mode,checks=tests,failed=[n for n,v in tests.items()if not v],passed=all(tests.values()))
+        out[mode]=dict(**rec,mode=mode,checks=tests,diagnostics=diagnostics,outcome_rule='final_attempt_v1',
+                       failed=[n for n,v in tests.items()if not v],passed=all(tests.values()))
     return out
 def judge(x,r,rate,mode):return evaluate(x,r,rate)[mode]

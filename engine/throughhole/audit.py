@@ -79,8 +79,10 @@ def grade(s,r,motion=True,carry=None):
         grip_peak_N=float(r[:,8:10].max()),duration_gripped_s=float((gripping&lift).sum()*dt),
         unsupported_ticks=int((~hold).sum()),pad_residual_N=float(z[:,8:10].max()),peak_iter=int(r[:,26].max()),
         vertical_lift_mm=float(pos[:,2].max()-s.c.src[2]))
+    pickup=bool(len(x) and a['vertical_lift_mm']>4.)
+    a['diagnostics']=dict(carry=bool(pickup and a['duration_gripped_s']>.25 and not a['unsupported_ticks']))
     a['checks']={k:bool(v)for k,v in dict(
-        carry=a['vertical_lift_mm']>4. and a['duration_gripped_s']>.25 and not a['unsupported_ticks'] if motion else True,
+        pickup=pickup if motion else True,
         through_all=all(a['through']),complete=all(a['present']),tilt=a['maximum_tilt_deg']<1.5,
         flush=min(a['lower_face_mm'])>=LAND-.015 and max(a['lower_face_mm'])<=LAND+.04,
         stable=len(r)>=n and a['settled_um']<12.,

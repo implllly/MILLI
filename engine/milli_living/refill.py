@@ -73,7 +73,13 @@ class Refill:
         self.pads = [set(a.pads) for a in arms]
         self.v = [int(m.joint(k + "/free").dofadr[0]) for k in ("barrel", "cartridge")]
 
-    def measure(self, m, d, elapsed):
+    def on_contact(self, m, d):
+        # A short traversal of the guide still counts. Release and settling
+        # are measured only on the normal actuator clock.
+        if not self.fed:
+            self._track_feed(m, d)
+
+    def _track_feed(self, m, d):
         other, grip = set(), set()
         for a, b in m.geom_bodyid[d.contact.geom]:
             if a in self.ids:
@@ -110,6 +116,10 @@ class Refill:
             self.started = True
         if self.started and 35.0 < depth < LENGTH and skew < 0.62 and tilt < 2.0:
             self.fed = True
+        return other, depth, front, skew, tilt
+
+    def measure(self, m, d, elapsed):
+        other, depth, front, skew, tilt = self._track_feed(m, d)
         release = self.finger_bodies.isdisjoint(other)
         still = all(
             np.linalg.norm(d.qvel[i : i + 3]) < 0.005
@@ -211,12 +221,9 @@ class ChangeRefill(Refill):
         )
         self.rest = self.rest + elapsed if self.extracted and aside and still else 0.0
         self.parked |= self.rest >= 0.12
-        if not self.parked:
-            self.picked = self.started = self.fed = False
+        # The new shaft may enter while the spent one settles. Both
+        # independent dwell intervals must still be current at acceptance.
         result = super().measure(m, d, elapsed)
-        if not (self.parked and aside):
-            self.stable = 0.0
-            result.update(success=False, stable_s=0.0)
         result.update(
             spent_gripped=self.taken,
             withdrawn=self.extracted,

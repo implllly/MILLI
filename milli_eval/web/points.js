@@ -5,18 +5,15 @@ function pointReason(p) {
   return ({
     excluded:tr("Excluded","不计分"),
     insufficient_evidence:tr("Insufficient evidence","证据不足"),
-    motion_stop:tr("Safety stop","安全停机"),
-    no_milestone:tr("No action observed","未观察到有效动作"),
-    partial_milestone:tr("Partial action","动作未完成")
+    motion_stop:tr("Stage not reached","未进入该阶段")
   })[p.score_reason] || "—";
 }
 function criterionTitle(task, k) {
   const names = {
     feed_lift:"Pick up cable|取料抬升", audit_depth:"Reach inspection depth|进入验收深度",
     depth:"Insertion depth|末段插深", latch:"Latch recovery|锁舌回弹", pins:"Pin contact|触点导通",
-    pull:"Pull test|回拉验证", control:"Grip during insertion|推进夹持", released:"Release|松开插头",
-    free:"Clearance|无干涉", quality:"Penetration limits|穿透量", solver:"Solver|求解器",
-    pull_solver:"Pull solver|回拉求解器", motion_safe:"Motion safety|运动安全",runtime_valid:"Simulation|仿真有效"
+    pull:"Pull test|回拉验证", released:"Release|松开插头", free:"Clearance|无干涉",
+    motion_safe:"Motion safety|运动安全"
   };
   return task === "rj45" && names[k] ? label(names[k]) : k;
 }
@@ -37,13 +34,19 @@ function fitSeeds() {
   if (!bars?.clientWidth) return;
   const buttons = Array.from(bars.children);
   const width = bars.clientWidth / buttons.length;
-  const gap = Math.ceil(32/width);
+  const tags = buttons.map(b=>b.querySelector("span"));
+  const digits = tags.reduce((n,tag)=>Math.max(n,tag.textContent.length),0);
+  const slot = Math.max(32, digits*7+10);
+  const gap = Math.ceil(slot/width);
   const selected = buttons.findIndex(b=>b.getAttribute("aria-pressed")==="true");
-  for (const [i,b] of buttons.entries()) {
-    const tag = b.querySelector("span");
-    tag.hidden = (i-selected)%gap!==0;
-    tag.style.transform = !i && buttons.length>1 ? "translateX("+Math.max(0,14-width/2)+"px)" :
-      i===buttons.length-1 ? "translateX("+Math.min(0,width/2-14)+"px)" : "";
+  // Keep the selected seed visible at both ends, even for long numeric IDs.
+  const center = (selected+.5)*width;
+  const offset = Math.max(slot/2-center, Math.min(0,bars.clientWidth-slot/2-center));
+  for (const [i,tag] of tags.entries()) {
+    const x = (i+.5)*width;
+    tag.hidden = i!==selected && ((i-selected)%gap!==0 || x<slot/2 ||
+      x>bars.clientWidth-slot/2 || Math.abs(x-center-offset)<slot);
+    tag.style.transform = i===selected ? "translateX("+offset+"px)" : "";
   }
   const scroll=bars.parentElement;
   if (scroll.scrollWidth>scroll.clientWidth) {
@@ -71,11 +74,12 @@ function initScorecard() {
   const explain = $("point-explain");
   explain.replaceChildren();
   for (const [k,v] of [
-    [tr("Episode score","回合分"),tr("80% skills + 20% operations. Skills alone if operations do not apply.","能力占 80%，操作占 20%。无操作项时仅计能力。")],
+    [tr("Episode score","回合分"),tr("Mean of applicable skills. Safety is reported separately.","适用能力等权。安全合规单独报告。")],
     [tr("Task score","任务分"),tr("Mean episode score for one task.","同一任务的回合均分。")],
-    [tr("MILLI score","综合分"),tr("Average applicable tasks per skill, then average skills. Includes operations.","各维度内适用任务等权，再对维度等权，含操作分。")],
-    [tr("Strict SR","严格成功率"),tr("All required checks must pass. Partial credit never counts as success.","所有必要判据通过才算成功。")],
-    [tr("Partial credit","部分分"),tr("Measured shortfalls earn up to 95. Unreached checks score zero. Action evidence caps each component.","实测未达标最高 95 分，未到达记零分。各分项受动作进度限制。")]
+    [tr("MILLI score","综合分"),tr("Average applicable tasks per skill, then average skills.","各维度内适用任务等权，再对维度等权。")],
+    [tr("Functional SR","功能成功率"),tr("All required outcomes must pass. Partial credit alone does not count as success.","所有必要结果均满足才算成功，部分得分不计为成功。")],
+    [tr("Safety compliance","安全合规率"),tr("Safety checks do not affect functional success or skill scores.","安全合规单独统计，不影响功能成功率和五维得分。")],
+    [tr("Partial credit","部分分"),tr("Measured shortfalls earn up to 95. Unreached checks score zero.","实测未达标最高 95 分，未到达记零分。")]
   ]) {
     const line=addText(explain,"p");
     addText(line,"b",k); addText(line,"span",v);
@@ -91,7 +95,7 @@ function drawScorecard() {
   const first = batch[0], tasks = Object.keys(g.by_task);
   if (!tasks.includes(taskKey)) taskKey = tasks[0];
   const t = g.by_task[taskKey], taskRows = batch.filter(e=>e.task===taskKey);
-  const status = !g.complete ? tr("Incomplete","未完成") : !g.full_budget ? tr("Diagnostic","诊断") : "";
+  const status = !g.complete ? tr("Incomplete","未完成") : !g.full_budget ? tr("Short budget","短预算") : "";
   word("card-run",[first.checkpoint || first.method,first.variant === "default" ? "" : first.variant,
     first.robot==="ac" ? "AC-One" : first.robot, first.control_hz && first.control_hz+" Hz",status,
     !g.complete && g.graded+" / "+g.planned].filter(Boolean).join("  /  "));
@@ -106,16 +110,17 @@ function drawScorecard() {
     taskSelect.value = taskKey;
     taskSelect.onchange = () => { taskKey=taskSelect.value; focusID=null; drawScorecard(); };
     addText(group,"span",tr("Task","任务")); group.append(taskSelect);
-    addText(group,"span",tr("Strict SR","严格成功率")+" "+percent(t.strict_rate)+"  ·  "+
+    addText(group,"span",tr("Functional SR","功能成功率")+" "+percent(t.functional_rate)+"  ·  "+
+      tr("Safety compliance","安全合规率")+" "+percent(t.safety_rate)+"  ·  "+
       tr("Scored","已评分")+" "+t.graded+" / "+t.planned,"point-muted");
   }
   const stats=scoreBox(zone,"score-line");
   for (const [k,v,extra] of [
+    [tr("Functional SR","功能成功率"),percent(g.functional_rate),
+      tasks.length>1 ? tr("Task average","任务等权") : g.functional_rate == null ? "" : g.passed+" / "+g.planned],
     [tr("MILLI score","综合分"),decimal(g.milli_score),"/ 100"],
     [tr("Task score","任务分"),decimal(t.task_score),"/ 100"],
-    [tr("Operations","操作分"),decimal(t.operation_score),"/ 100"],
-    [tr("Strict SR","严格成功率"),percent(g.strict_rate),tasks.length>1 ?
-      tr("Task average","任务等权") : g.passed+" / "+g.planned]
+    [tr("Safety compliance","安全合规率"),percent(g.safety_rate),tasks.length>1 ? tr("Task average","任务等权") : ""]
   ]) {
     const block=scoreBox(stats,"statistic");
     addText(block,"span",k);
@@ -175,6 +180,7 @@ function drawEpisodes(list) {
     }
     const actions=scoreBox(side,"point-between selected-actions");
     addText(actions,"span",outcome(e),badge(e));
+    addText(actions,"span",tr("Safety","安全合规")+" · "+stateName(e.v2.groups.safety),"point-muted");
     actions.append(button(tr("Details","详情")+" →",()=>detail(e)));
     if (!media) addText(side,"p",e.points.score_reason?pointReason(e.points):tr("Missing video","缺少视频"));
   }
@@ -200,17 +206,21 @@ function drawEpisodes(list) {
 function drawCriteria(list) {
   const zone=$("point-evidence");
   zone.replaceChildren();
-  const h=scoreBox(zone,"point-between");
-  addText(h,"h2",tr("Checks","判据"));
+  const specs = taskCriteria(list[0].task);
+  drawCheckTable(zone,list,tr("Checks","判据"),specs.filter(r => r.group !== "safety"));
+  drawCheckTable(zone,list,tr("Safety","安全合规"),specs.filter(r => r.group === "safety"));
+}
+function drawCheckTable(zone,list,heading,specs) {
+  if (!specs.length) return;
+  addText(zone,"h2",heading);
   const grid=scoreBox(zone,"point-panel point-checks");
   const columns=scoreBox(grid,"point-check-row point-labels");
   const states=["PASS","FAIL","NOT_REACHED","UNKNOWN"];
   for (const t of [tr("Check","判据"),tr("Breakdown","判定分布"),tr("Pass","通过"),tr("Fail","失败"),
      tr("Unreached","未到达"),tr("Other","其他")]) addText(columns,"span",t);
   const task=list[0].task;
-  const specs=[...rules[task]];
   if (task==="rj45") {
-    const order=["feed_lift","audit_depth","depth","pins","latch","released","pull","control","quality","free","motion_safe","runtime_valid","solver","pull_solver"];
+    const order=["feed_lift","audit_depth","depth","pins","latch","released","pull","free","motion_safe"];
     specs.sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
   }
   for (const r of specs) {
@@ -227,8 +237,7 @@ function drawCriteria(list) {
       seg.style.width=(n/list.length*100)+"%";
       addText(row,"span",n,"seg-n"+i);
     }
-    const category = dimensions[r.group] ? label(dimensions[r.group]) : label({
-      quality:"Quality|操作质量",validity:"Validity|有效性",verification:"Verification|外部验收"}[r.group]);
+    const category = label(publicGroups[r.group]);
     addText(det,"p",[r.key,category,physicalRule(r)].join("  ·  "));
   }
 }

@@ -51,7 +51,7 @@ def branch(r):
     assert np.array_equal(packet(a),end)
     mj.mj_forward(m,d)
     return data
-def audit(r,raw,pull,t0):
+def audit(r,raw,pull,t0,*,pull_meter=None):
     m=r.m;a=r.a
     n=round(.1/m.opt.timestep)
     v=raw[-n:];end=pull[-(n//2):]
@@ -61,17 +61,24 @@ def audit(r,raw,pull,t0):
         i=int(z[:,21].argmax());g,h=z[i,22:24].astype(int)
         return [a.names[g],a.names[h]]
     good,grip=insertion_grip(moving,m.opt.timestep)
-    close=np.min(v[:,5:13])>.01 and np.max(raw[:,13])<=.01
+    close=len(v)==n and np.min(v[:,5:13])>.01 and np.max(raw[:,13])<=.01
     lock=np.max(v[:,1])<=12.90 and np.min(v[:,1])>11.705 and np.max(abs(v[:,4]))<.8 and np.min(moving[:,4])<-2.
     openok=np.max(v[:,28])<.01 and r.r.gap(r.d)>17 and np.linalg.norm(r.reltcp()-a.pose()[:3])>15.
     safety=peak(raw,17)<.05 and peak(raw,18)<.05 and peak(raw,19)<.05 and peak(moving,20)<.05
     quality=peak(raw,24)<=20. and peak(raw,21)<=40. and peak(raw,29)<m.opt.iterations and not r.d.warning.number.any()
     service=pull[:len(pull)//2]
-    good2=np.min(service[:,1])>11.70 and np.min(service[:,5:13])>.01
-    hang=good2 and np.min(end[:,1])>=11.70 and np.min(end[:,14])>.1 and np.min(end[:,5:13])>.01 and np.max(pull[:,13])<.01 and peak(pull,24)<=20. and peak(pull,29)<m.opt.iterations
-    checks=dict(control=good,pins=close,lock=lock,released=openok,free=safety,quality=quality,pull=hang)
+    service_min_x=float(np.min(service[:,1]))
+    pull_wrong_max=peak(pull,13)
+    if pull_meter is not None:
+        # Keep the original native report byte-compatible for exact replay.
+        pull_meter.update(service_min_x=service_min_x,pull_wrong_max=pull_wrong_max)
+    good2=service_min_x>11.70 and np.min(service[:,5:13])>.01
+    retained=(good2 and np.min(end[:,1])>=11.70 and np.min(end[:,14])>.1
+              and np.min(end[:,5:13])>.01 and pull_wrong_max<.01)
+    hang=retained and peak(pull,24)<=20. and peak(pull,29)<m.opt.iterations
+    checks=dict(pins=close,lock=lock,released=openok,free=safety,quality=quality,pull=hang)
     checks={k:bool(u)for k,u in checks.items()}
-    return dict(passed=all(checks.values()),checks=checks,**grip,
+    return dict(passed=all(checks.values()),checks=checks,diagnostics=dict(control=good),**grip,
         pin_min=float(np.min(v[:,5:13])),peak_um=peak(raw,21),pair=pairs(raw),mate_um=peak(raw,24),
         bad=[peak(raw,i)for i in (17,18,19)],solver=peak(raw,29),final_x=float(v[-1,1]),peak_x=peak(raw,1),
         service_x=float(service[-1,1]),service_min_pin=float(np.min(service[:,5:13])),service_catch=peak(service,14),

@@ -131,4 +131,4 @@ bash milli life audit runs/lens-new/eval
 1. `convert` 按原始清单顺序选前 40 条 AC-One 双臂镜头装配示教，剩余 10 条保留评测。每 100 毫秒取同一时刻的三路 RGB 和实测状态，标签为该时段最后一条 50 Hz 绝对指令。此降采样保留控制目标，无法还原 50 Hz 的中间运动。转换先写 XPolicyLab 标准 HDF5，再调用官方 ACT 的 `detr/process_data.py`。验收覆盖种子、布局、全部动作与状态，以及逐相机抽样的 RGB。
 2. `train` 使用上游 `ACTPolicy`、`EpisodicDataset` 和 `get_norm_stats`，由 MILLI 训练脚本控制数据划分和训练轮次。仅前 32 条参与梯度和归一化，后 8 条各取 3 个固定窗口计算归一化 L1。保存最后一轮权重、统计量和部署参数。默认每条预测 10 步，服务端时序集成后每个控制步重新推理一次。
 3. `eval` 核对权重和数据清单，启动官方 `setup_policy_server.py`，运行 MILLI 原生判分并核验导出。默认第一条留出布局、完整任务时限、10 Hz、640×480、每像素 1 个采样。训练示教为每像素 4 个采样且经过视频和 JPEG 压缩。`--frames` 只用于诊断。`--episodes` 按清单顺序取前 N 个留出种子。`--plan` 指定自定义 MILLI 计划时，种子选择由计划负责。
-4. `eval/report.html` 和 `eval/episodes.csv` 给出任务结果。`life audit` 用记录的动作重放物理仿真。`check_xpl_replay.py` 在 GPU 上从保存的无损观测重新推理，按顺序比较每条 14 维动作。它默认复核第一个回合，`--case` 从 0 开始。只有 `strict` 表示达到了任务成功条件。
+4. `eval/report.html` 和 `eval/episodes.csv` 给出任务结果。`life audit` 用记录的动作重放物理仿真。`check_xpl_replay.py` 在 GPU 上从保存的无损观测重新推理，按顺序比较每条 14 维动作。它默认复核第一个回合，`--case` 从 0 开始。查看 `functional_status` 了解每个回合的功能判定。安全合规单独报告，不影响功能成功率和五维得分。

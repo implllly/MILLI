@@ -65,9 +65,11 @@ bash ../XPolicyLab/policy/demo_policy/eval.sh MILLI lens demo milli_dual6 joint 
 
 ## 阅读结果
 
-- `summary.json` 给出任务数、计划与已计分回合数、通过与失败数、缺失数、原生校验结果和分组统计。所有率均为 0 到 1 之间的小数。组内先按任务计算严格通过率，再对任务等权平均。
-- `success_rate` 只在完整时限、评分证据齐全且所有回合属于同一可比组时给出。短测使用 `diagnostic_rate`。跨机器人、协议或预算混合时，查阅 `groups` 下的 `by_task`、`by_domain` 及各组 `strict_rate`。原生排除的故障负例和演示记录列在 `excluded`，不计入 `passed` 与 `failed`。`strict_counts` 保留所有回合的原生判定分布。缺失和无效证据单列，未定义的率为 `null`。
-- `episodes.csv` 每行对应一个计划回合，包含布局种子、评分状态、结束原因、控制频率、视频和原始记录的相对路径。原生 `eval/evaluation.json` 提供每项检查和评分细节，`eval/report.html` 可离线阅读。未完成的批次可能尚未生成详细报告。
+- 在 `milli.xpl.results/2` 中，`summary.json` 的 `passed` 和 `failed` 按功能结果统计。`functional_counts` 列出所有计划回合的功能判定分布。故障负例和演示记录列在 `excluded`，不计入通过与失败数。
+- `success_rate` 是任务等权的功能成功率。仅在完整时限、评分证据齐全且所有回合属于同一可比组时给出。短测的 `diagnostic_rate` 只表示限时测试中的功能成功率。跨机器人、协议或预算混合时，查看 `groups` 下的 `by_task` 和 `by_domain`。各级 `functional_rate` 和 `safety_rate` 分列，取值为 0 到 1。无法确定的率为 `null`。
+- 完整报告中，各组的 `milli_score`、`dimension_scores` 和 `by_task` 下的 `task_score`、`dimension_scores` 给出百分制得分。安全合规率单独报告，不改变功能成功率和五维成绩。
+- `episodes.csv` 每行对应一个计划回合。`functional_status` 和 `functional` 给出功能判定及其布尔值，`safety` 给出安全判定。另有布局种子、评分状态、结束原因、控制频率、视频和原始记录的相对路径。原生 `eval/evaluation.json` 提供评分细节，`eval/report.html` 可离线阅读。未完成的批次可能尚未生成详细报告。
+- 旧版 `milli.xpl.results/1` 继续使用原有严格判定及 `strict_rate`，与新版功能成功率的定义不同。
 - `bash milli xpl results --out runs/check-suite` 会从原生记录重新校验并返回摘要。也可指向 `runs/check-suite/eval`。原生证据放在 `eval/`，上层 XPolicyLab 文件不会改变原生索引。
 
 运行 `bash milli python tools/check_xpl_tasks.py` 可检查任务注册、启动参数、留出隔离和缺失证据处理。运行 `bash milli python tools/check_xpl_client.py` 可检查本机 WebSocket 的逐步和批量调用。

@@ -44,7 +44,18 @@ def helical(c,r,start):
        turn_deg=theta[0]-theta[-1],largest_step_deg=np.abs(dtheta).max(initial=0.),
        powered_clockwise_deg=-np.minimum(0.,dtheta[drive]).sum(),
        drive_work_mJ=(np.deg2rad(dtheta[drive])*torque[drive]).sum()*1000.,
-       load_time_s=float(active.sum()*c.dt),final_gap_mm=margin[-1])
+       load_time_s=float(active[start:].sum()*c.dt),final_gap_mm=margin[-1])
+
+
+def engagement(r, rest, near, dt):
+    """Select a fresh flank contact after seating, never a suffix of an early turn."""
+    if rest is None or near is None:
+        return None
+    earliest = max(rest + round(.04 / dt), near + 1)
+    contact = r[:, 63] > 1.e-5
+    return first(contact & ~np.r_[False, contact[:-1]], earliest - 1)
+
+
 def judge(a,r,rate,mode):
     if mode not in ('seat','assemble')or r.ndim!=2 or r.shape[1]!=112 or not len(r) or not np.isfinite(r).all():
         raise ValueError('optical record')
@@ -72,8 +83,9 @@ def judge(a,r,rate,mode):
     released=empty&(r[:,56]<1.e-6)&(r[:,58]<1.e-6)
     tail_motion=max(np.ptp(P[-h:],axis=0))
     forces=t[:,82].mean()
+    diagnostics = dict(carry=bool(over is not None and drop is not None and drop < .81))
     tests=dict(start=support is not None and support<round(.05/dt),
-        lift=grip is not None and lift is not None,carry=over is not None and drop is not None and drop<.81,
+        lift=grip is not None and lift is not None,
         seated_without_drive=rest is not None,final_seat=seated[-h:].all(),face_up=lo[9]>.80,
         clear_zone=lo[74:79].min()*1.e3>=c.clear,edge_loading=hi[108]<1.e-6 and hi[83]<3.,
         glass_balance=abs(forces-W)<.04*W,glass_quiet=tail_motion<.004 and high[27]<.0005 and high[28]<.024,
@@ -100,11 +112,19 @@ def judge(a,r,rate,mode):
         grab=first(both&tray,rv)
         raise_ring=first(both&(Q[:,2]>c.parked[2]+3.)&(H<12.)&(r[:,61]<1.e-6),grab)
         near=first(both&(Q[:,2]>c.high+.06)&(o<2.75),raise_ring)
-        slip_ms=slip(both,raise_ring,near,dt)
-        flank=first(r[:,63]>1.e-5)
+        # Returning above the mouth ends an attempt. A momentary contact
+        # dropout without withdrawal cannot reset the helical corridor.
+        above_mouth = both & (Q[:, 2] > c.high + .06) & (o < 2.75)
+        if near is not None:
+            near = int(np.flatnonzero(above_mouth)[-1])
+        slip_ms = slip(both, raise_ring, near, dt)
+        flank = engagement(r, rest, near, dt)
+        diagnostics['ring_transfer'] = bool(slip_ms is not None and slip_ms < .81
+                                            and near is not None and flank is not None and near < flank)
         lift_force=-t[:,51]
         teeth=first((r[:,68]>.002)&(r[:,50]>.10),flank)
-        clamp=dwell((r[:,68]>.07)&(r[:,50]>.10)&released,round(.15/dt),teeth)
+        clamp=dwell((r[:,68]>.07)&(r[:,50]>.10)&released,round(.15/dt),
+                    None if teeth is None else teeth-1)
         times.update(tray=rv,spanner=grab,extract=raise_ring,mouth=near,engage=flank,preload=teeth,locked=clamp)
         hdata=helical(c,r,flank)
         arc={int(key):span(key)for key in np.unique(t[:,66])}
@@ -112,8 +132,7 @@ def judge(a,r,rate,mode):
         pad_mean=t[:,102:108].mean(0);springs=t[:,96:102].mean(0)
         vertical=(t[:,84]-t[:,51]).mean()
         tests.update(ring_supply=rv is not None and rv<round(.05/dt) and raise_ring is not None and near is not None,
-            ring_transfer=slip_ms is not None and slip_ms<.81 and near is not None and flank is not None and near<flank,
-            order=rest is not None and flank is not None and rest+round(.04/dt)<flank and r[:flank,50].max(initial=0.)<.0001,
+            order=flank is not None and r[rest:flank,50].max(initial=0.)<.0001,
             turned=bool(hdata and hdata['turn_deg']>=360. and hdata['advance_mm']>.45 and hdata['largest_step_deg']<1.),
             driven=bool(hdata and hdata['powered_clockwise_deg']>300. and hdata['drive_work_mJ']>1.e-4),
             helix=bool(hdata and hdata['min_gap_mm']>-.024 and hdata['max_gap_mm']<2*c.seal+.024 and hdata['load_time_s']>.6),
@@ -130,5 +149,6 @@ def judge(a,r,rate,mode):
           preload_N=lift_force.mean(),max_preload_N=-lo[51],max_spring_um=hi[96:102].max()*1.e6,
           min_spring_um=lo[96:102].min()*1.e6)
     checks={k:bool(v)for k,v in tests.items()}
-    return dict(mode=mode,checks=checks,passed=all(checks.values()),failed=[k for k,val in checks.items()if not val],
+    return dict(mode=mode,checks=checks,diagnostics=diagnostics,outcome_rule='final_attempt_v1',
+        passed=all(checks.values()),failed=[k for k,val in checks.items()if not val],
         times_s={k:(None if i is None else round(i*dt,9))for k,i in times.items()},**data)

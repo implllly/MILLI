@@ -145,7 +145,7 @@ class DualFFC(gym.Env):
             end_state=hash_array(np.r_[d.qpos,d.qvel,d.ctrl]),integrator_trace=hash_array(raw))
         if self.fault or not len(raw):return out
         detail=release_tests(self.witness,raw);ch=detail['checks']
-        out.update(detail=detail,strict=bool(detail['passed']),feed_lift=bool(ch['carry']),
+        out.update(detail=detail,strict=bool(detail['passed']),feed_lift=bool(ch['pickup']),
             inserted_and_retained=all(ch[k]for k in ('depth','locked','correct','release','stable','loaded_proof')))
         return out
     def report(self):

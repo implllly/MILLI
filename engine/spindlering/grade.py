@@ -86,6 +86,7 @@ def judge(w,r,mode='complete'):
                 overlap=r[:,53].max()<33. and r[:,78].max()<21. and r[:,79].max()<22.,
                 numerics=r[:,56].max()<m.opt.iterations and r[:,57].max()<.999999)
     events=dict(grasp=grip,lift=lift,hover=hover,bore=enter,shoulder=seat,released=depart)
+    diagnostics=dict(delivery=bool(checks.pop('delivery')))
     more={}
     if mode!='bearing':
         lower,upper=ledge(w);retainer=min(lower,upper)
@@ -105,8 +106,14 @@ def judge(w,r,mode='complete'):
         snap=pocket&(r[:,44]>28.)&(r[:,87]>=4.)&(balance<.123)&(r[:,37]<.001)
         away=(r[:,39:41].max(1)<.001)&(r[:,42]<.001)&(np.linalg.norm(tool-ring,axis=1)>22.)
         clip=later(snap,at)
-        rest,end=interval(snap&away&carried,clip,dt,.12)
         proof_seat=snap&away
+        # If the clip is reinstalled, require a fresh release and load test
+        # on the final installation. Do not reuse an earlier proof.
+        release_after=clip
+        if mode=='complete' and clip>=0:
+            interruptions=np.flatnonzero(~proof_seat[clip:])
+            if len(interruptions):release_after=clip+int(interruptions[-1])
+        rest,end=interval(proof_seat&carried,release_after,dt,.12)
         supported,safe,peak,total=(_support_gaps(low[depart:rest],protected[depart:rest],dt)
             if 0<depart<rest else (False,False,None,None))
         more.update(support_rule='single_pad_v1',support_protected=safe,
@@ -119,6 +126,8 @@ def judge(w,r,mode='complete'):
                ring_load=r[:,39:41].max()<149. and r[:,42].max()<15. and r[:,44].max()<365. and r[:,46].max()<32. and r[:,48].max()<16.,
                equal_pins=np.max(abs(r[:,17:19]))<146. and r[:,73].max()<.01176,
                uninterrupted_support=supported)
+        diagnostics.update(transport=bool(checks.pop('transport')),
+                           uninterrupted_support=bool(checks.pop('uninterrupted_support')))
         events.update(pins=pins,expand=expanded,raise_ring=carry,above=over,crossing=crossing,aligned=at,snap=clip,withdraw=rest)
         last=np.s_[max(0,n-window):n]
         edge=r[last,80:84]
@@ -137,8 +146,9 @@ def judge(w,r,mode='complete'):
             relax=later(hold&transfer&proof_seat,j-1) if j>0 else -1
             out,until=interval(carried&proof_seat,relax,dt,.15)
             pull_gap=gap(hold,regrasp,relax,dt)
+            diagnostics['proof_grip']=bool(pull_gap is not None and pull_gap<.51)
             checks.update(regrasp=0<rest<regrasp,proof=(j-i)*dt>=.050-1.e-9,retained=rest>0 and np.all(proof_seat[rest:]),
-                        reseat=0<j<=relax<out<until and pull_gap is not None and pull_gap<.51,
+                        reseat=0<j<=relax<out<until,
                         upper_travel=rest>0 and up[rest:].max()<.30)
             events.update(regrasp=regrasp,test=i,end_test=j,reseat=relax,retreat=out)
             more.update(proof_ms=1000.*(j-i)*dt,max_up_mm=up[regrasp:].max()if regrasp>0 else None,proof_gap_ms=pull_gap,
@@ -146,7 +156,7 @@ def judge(w,r,mode='complete'):
                         mean_rise_mm=up[i:j].mean()if j>i else None,mean_groove_z_N=-r[i:j,45].mean()if j>i else None,
                         mean_lip_z_N=-r[i:j,47].mean()if j>i else None)
     checks={k:bool(v)for k,v in checks.items()}
-    return dict(mode=mode,passed=all(checks.values()),checks=checks,failed=[k for k,v in checks.items()if not v],
+    return dict(mode=mode,passed=all(checks.values()),checks=checks,diagnostics=diagnostics,failed=[k for k,v in checks.items()if not v],
             events={k:round(v*dt,9)if v>=0 else None for k,v in events.items()},
             support_N=r[final,31].mean(),seat_N=r[final,28:31].mean(0).tolist(),weight_N=W,
             deviation_mm=xy[final].max(),tilt_deg=t[final].max(),height_mm=up[final].mean(),drop_ms=b_gap,

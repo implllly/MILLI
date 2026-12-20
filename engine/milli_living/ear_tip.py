@@ -87,9 +87,10 @@ class EarTip:
         grip = any(hand <= touched for hand in self.pads)
         pressed = not self.finger_bodies.isdisjoint(touched)
         self.picked |= bool(grip and not resting and d.xpos[self.tip, 2] > 0.007)
-        if self.entered:
-            self.contact |= hit & (gap > 0.11)
-            self.peak = np.maximum(self.peak, gap * hit)
+        # Direct contact with each lip witnesses the crossing even if the
+        # preceding approach was between two actuator observations.
+        self.contact |= hit & (gap > 0.11)
+        self.peak = np.maximum(self.peak, gap * hit)
         return pressed, resting, gap
 
     def measure(self, m, d, elapsed):
@@ -124,7 +125,7 @@ class EarTip:
         clear = not held and all(
             np.linalg.norm(d.site_xpos[site] - d.xpos[self.tip]) > 0.024 for site in self.tcp
         )
-        ok = seated and self.entered and self.contact.all() and stopped and clear and not resting
+        ok = seated and self.contact.all() and stopped and clear and not resting
         self.stable = self.stable + elapsed if ok else 0.0
         return dict(
             success=bool(self.stable >= 0.20),
