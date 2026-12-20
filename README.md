@@ -1,195 +1,132 @@
 <p align="center">
-  <a href="https://milli-project.github.io/?lang=en#workcells/10/0/ac/head">
+  <a href="https://milli-project.github.io/?lang=en">
     <picture>
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 959px)" srcset="docs/media/readme/milli-en-compact.webp">
-      <img src="docs/media/readme/milli-en.webp" width="100%" alt="MILLI — Can robots master the last millimeter? Robotic assembly benchmark with 15 workcells, 33 tasks, 4 robots and 934 runnable cases. Exploded view of the bearing, circlip and shaft.">
+      <source media="(prefers-color-scheme: dark) and (max-width: 680px)" srcset="docs/media/readme/hero-en-compact-dark.png">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/hero-en-dark.png">
+      <source media="(max-width: 680px)" srcset="docs/media/readme/hero-en-compact.png">
+      <img src="docs/media/readme/hero-en.png" width="100%" alt="MILLI · A Benchmark for Fine-Grained Robotic Manipulation">
     </picture>
   </a>
 </p>
+<p align="center"><strong>63 tasks</strong> across Industrial and Everyday, spanning 13 robots and five manipulation capabilities.</p>
+<p align="center"><a href="https://milli-project.github.io/?lang=en">Project</a> &emsp; <a href="https://milli-project.github.io/?lang=en#library">Task library</a> &emsp; <a href="https://milli-project.github.io/?lang=en#matrix">Task matrix</a> &emsp; <a href="https://milli-project.github.io/?lang=en#protocol">Scoring</a> &emsp; <a href="#quick-start">Quick start</a> &emsp; <a href="README.zh-CN.md">简体中文</a></p>
 
-<p align="center">
-  <a href="README.zh-CN.md" lang="zh-CN" title="简体中文">中文</a>&ensp;
-  <strong><a href="https://milli-project.github.io/?lang=en#workcells" title="Explore all 15 workcells">Tasks</a></strong>&ensp;
-  <a href="https://milli-project.github.io/?lang=en#environments" title="Watch simulation videos">Demos</a>&ensp;
-  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.3.0" title="Download MILLI v1.3.0">Download</a>&nbsp;&nbsp;&nbsp;<a href="docs/guide.md" title="Developer guide">Docs</a>
-</p>
+[![Industrial and Everyday simulation replays. Open the task collection.](docs/media/readme/wall.webp)](https://milli-project.github.io/?lang=en#library)
 
-**MILLI** tests mounting, insertion, locking, loosening and inspection in simulation. In the [bearing workcell](https://milli-project.github.io/?lang=en#workcells/10/0/ac/head), a 20&nbsp;mm bore fits over a 19.972&nbsp;mm shaft with just **14&nbsp;µm of radial clearance**. The robot must seat the bearing, fit the circlip and pass a pull test.
+A robot seats a [bearing](https://milli-project.github.io/?lang=en#workcells/10/0/ac/head) with **14 µm of radial clearance**. The same robot fits a [keycap](https://milli-project.github.io/?lang=en#workcells/everyday/keycap/ac) and presses it to check the rebound. MILLI tests both in simulation. The same protocol measures what the robot accomplished and reports safety separately.
 
-<p align="center">
-  <a href="https://milli-project.github.io/?lang=en#matrix">
-    <picture>
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 959px)" srcset="docs/media/readme/skills-en-compact.webp">
-      <img src="docs/media/readme/skills-en.webp" width="100%" alt="Open the capability matrix. AC-One camera views of an optical lens, a USB-C plug, a ribbon cable latch, an M3 screw and a two-pin gauge.">
-    </picture>
-  </a>
-</p>
+## Quick start
 
-[All 33 industrial tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
-
-This checkout includes [13 standalone MJCF robot models](assets/robots/) with camera housings and collision geometry. MILLI loads `assets/robots/<id>/model.xml` with the adjacent `asset.json` and `meshes/` directory. It checks the corresponding HDF5 reference snapshot at load time. [Original six camera assemblies (PDF)](docs/robot-cameras.pdf) · [Robot assets and snapshots (Chinese)](engine/milli_robots/ASSETS.zh-CN.md)
-
-## Editable MJCF scenes
-
-Run `python -m tools.scene --list` to browse the [210 assets](assets/). Each of the [45 editable layouts](scenes/) includes a calibrated reference rig. Use `--unmounted` to load fixtures alone, or run `python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1` to exercise the native controller and scoring. See the [Python example](examples/scene.py) and [scene guide (Chinese)](docs/scenes.zh-CN.md).
-
-## Unified MILLI evaluation
-
-[One plan and scorecard](docs/evaluation.md#unified-five-capability-evaluation) cover 33 industrial and 30 Everyday tasks. Run `bash milli score catalog --unified` for supported robots and checks. Use `bash milli score plan unified runs/plan63 --arm ac` to generate a reproducible suite. MILLI Evaluation Protocol v4 reports functional success, five capability scores and a separate safety rate. The task outcome determines success. Safety and simulator checks have no weight in the capability scores.
-
-## Everyday
-
-[24 optional household tasks](docs/everyday-extension.md) cover power connectors, refill changes, keyed locks, plant care and more. Run `milli life expansion` to list IDs, instructions and robots.
-
-[**Watch the six tasks**](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head) · [Onboard cameras](https://milli-project.github.io/everyday/?lang=en#cameras/lens/dual_piper/left_wrist/operation) · [Trial log](https://milli-project.github.io/everyday/?lang=en#records/zipper/panda/head) · [Run Everyday](docs/everyday.md)
-
-[![MILLI Everyday. Mount a lens, return earbuds, thread a six-hole divider, reload a stapler, zip a denim jacket and fit a lint filter. Fixed replay cameras.](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
-
-The current checkout supports [13 robots across all 30 Everyday tasks](docs/everyday.md#robots-and-cameras). The original gallery covers **six tasks on six robots**, including Dual PiPER and Tianji Marvin Pro. Single arms receive head and wrist images. Dual arms receive the head and both wrists. The video camera is available only after evaluation. The [examples](docs/media/everyday/evidence.json) use known poses and stay outside the industrial scorecard.
-
-**Docking AirPods Pro** · [Match contact loads to the video](https://milli-project.github.io/everyday/?lang=en#replay/earbuds/tianji/head) · [Calibration guide](docs/airpods-pro.md)
-
-Inspect attraction, spring contact and hinge torque. The 2 kHz log is reproducible. Default parameters await physical measurements.
-
-[Source and assets](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [Offline viewer](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-everyday.zip)
-
-## Quick start · Industrial tasks
-
-For the standalone MJCF assets, install from this checkout. The v1.3.0 ZIPs below use the original assets. Install [uv](https://docs.astral.sh/uv/) and run the commands from a writable project folder. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
-
-### Linux and macOS
-
-[**Download source and assets**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Platform guide](docs/platforms.md)
-
-Linux x86-64 and ARM64 require GCC and G++. Apple Silicon and Intel Macs require Apple Command Line Tools.
-
-```bash
-bash install.sh
-bash milli demo runs/first
-```
-
-### Windows x64
-
-[**Download Windows ZIP**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [Windows guide](docs/windows.md)
-
-Use PowerShell. The package includes 28 prebuilt DLLs and runs without WSL or a compiler.
-
-```powershell
-.\install.cmd
-.\milli.cmd demo runs\first
-```
-
-<details>
-<summary><strong>Source install, physics-only mode and verification</strong></summary>
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then [download the current source and assets](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) or clone the repository.
 
 ```bash
 git clone --depth 1 https://github.com/milli-project/MILLI.git
 cd MILLI
 ```
 
-Run the installer above for your platform. Building a Windows checkout requires Visual Studio 2022 C++ x64 tools. On Ubuntu 24.04 ARM64 the installer can prepare a local Blender runtime. On macOS use `xcode-select --install` if needed. Use a native terminal on Apple Silicon.
+| [Windows · x64](docs/windows.md) | [Linux · x86-64 and ARM64](docs/platforms.md) | [macOS · Apple Silicon and Intel](docs/platforms.md) |
+| :--- | :--- | :--- |
+| PowerShell and Visual Studio 2022 C++ x64 Build Tools | GCC and G++. On Ubuntu 24.04 ARM64 the installer can prepare Blender locally. | Apple Command Line Tools. Use a native terminal on Apple Silicon. |
+| `.\install.cmd` | `bash install.sh` | `bash install.sh` |
+| `.\milli.cmd score catalog --unified` | `bash milli score catalog --unified` | `bash milli score catalog --unified` |
 
-Both installers accept `--physics-only`. Rerun the full installer to enable RGB. The full install tests capture by holding an RJ45 plug still for two steps. Expect `strict: false` followed by `Physics and capture OK`.
-
-[Package requirements](docs/guide.md#installation) · [Verification commands](docs/guide.md#verification) · [SHA-256 checksums](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt)
-
-</details>
-
-## Read a verdict
-
-Open `runs/first/verdict.json` and look for `strict` and `failed`. The first demo lifts a bridge plate. Next, replay the RJ45 insertion. Compare the current verdict with the archived checks printed by `criteria`.
+**Open your first report.** Run this short interface test in a fresh output directory. In PowerShell, replace `bash milli` with `.\milli.cmd`.
 
 ```bash
-bash milli demo runs/rj45 --number 1
-bash milli criteria 1
+bash milli eval --plan examples/eval.json --out runs/check --video-width 640 --video-samples 2
+bash milli verify-export runs/check
 ```
 
-Use a fresh output folder for each run. In PowerShell, replace `bash milli` with `.\milli.cmd`.
+Open **`runs/check/report.html`** locally. The example holds position for four control steps in each of three workcells. Use it to check capture, playback and the report layout. Only full-budget runs qualify for a benchmark score.
 
-| Archived AC-One replay | Original verdict |
-| :--- | :--- |
-| [Bridge lift](https://milli-project.github.io/?lang=en#workcells/15/1/ac/head)<br>**Pass**&nbsp;11/11 | After 1,963 commands, the robot holds the plate steady above the feeder. |
-| [RJ45 insertion](https://milli-project.github.io/?lang=en#workcells/1/0/ac/head)<br>**Fail**&nbsp;6/7 | The plug stays seated and earns a terminal reward of 1. One finger loses contact during insertion, failing the `control` check. |
+## Task collection
 
-The original [check list](runner/data/metrics.csv) records the archived verdict. Current runs use [bounded contact losses and dwell times](docs/evaluation.md#contact-repeat-visits-and-dwell-times). The archived RJ45 trace has nine isolated dips totaling 0.225 ms and meets the current grip rule. A new replay uses the installed model. Reference commands do not measure policy success.
+One [task matrix](https://milli-project.github.io/?lang=en#matrix) covers **33 Industrial** and **30 Everyday** tasks. A task can test several capabilities. Choose an example to see its replay, physical tolerances and scoring rules.
 
-<details>
-<summary><strong>Reference runs, failure cases and shared starts</strong></summary>
+| Capability | Industrial | Everyday | Tasks |
+| :--- | :--- | :--- | ---: |
+| [Mounting](https://milli-project.github.io/?lang=en#tasks/mounting) | 23 · [Seat a lens](https://milli-project.github.io/?lang=en#workcells/12/1/ac/head) | 8 · [Mount a camera lens](https://milli-project.github.io/?lang=en#workcells/everyday/lens/ac) | **31** |
+| [Insertion](https://milli-project.github.io/?lang=en#tasks/insertion) | 19 · [Connect USB-C](https://milli-project.github.io/?lang=en#workcells/2/0/ac/head) | 24 · [Plug in a laptop](https://milli-project.github.io/?lang=en#workcells/everyday/mac-usb/ac) | **43** |
+| [Locking](https://milli-project.github.io/?lang=en#tasks/locking) | 19 · [Lock a ribbon cable](https://milli-project.github.io/?lang=en#workcells/6/0/ac/head) | 9 · [Tighten a bottle cap](https://milli-project.github.io/?lang=en#workcells/everyday/bottle/ac) | **28** |
+| [Loosening](https://milli-project.github.io/?lang=en#tasks/loosening) | 4 · [Loosen an M3 screw](https://milli-project.github.io/?lang=en#workcells/4/2/ac/head) | 9 · [Unlock a cabinet](https://milli-project.github.io/?lang=en#workcells/everyday/cabinet/ac) | **13** |
+| [Inspection](https://milli-project.github.io/?lang=en#tasks/inspection) | 7 · [Probe a gauge](https://milli-project.github.io/?lang=en#workcells/15/0/ac/head) | 2 · [Test a keycap](https://milli-project.github.io/?lang=en#workcells/everyday/keycap/ac) | **9** |
 
-- The 33 archived AC-One replays include 32 strict passes and the RJ45 failure. The [failure pack](diagnostics/failures) contains 33 task labels and 32 distinct command arrays, including truncated sequences.
-- The [registry](runner/data/index.csv) contains 934 runnable cases and 14 exclusions. The 688 base cases share [388 physical starts](runner/data/MILLI-starts-388.csv). The extension includes 49 layouts shared by all four robots. Case counts alone do not establish independent trials.
-- The demo applies archived commands to the current model and audits the resulting local trace. Historical results are for reference. Examples 2 and 3 used the retired 800 Hz clock. Inspect those recordings with `milli example 2 --json`.
+[AC-One](https://milli-project.github.io/?lang=en#robots/ac) runs all 63 tasks. PiPER, L5 and Panda each run 34. The other nine robots each run all 30 Everyday tasks. That gives **435 supported task–robot combinations**. The [replay collection](https://milli-project.github.io/?lang=en#workcells) shows 225 examples recorded on six robots, including unsuccessful attempts.
 
-```bash
-bash milli demo runs/both-pins --number 33
-bash milli example 1 --json
-bash milli python diagnostics/failures/failures.py compare 2 runner
-```
+## Unified scoring
 
-</details>
+[Protocol v4](docs/evaluation.md#unified-five-capability-evaluation) (`milli-63-v4`) allows retries within the time budget. For example, after a regrasp, the final [RJ45 assembly](https://milli-project.github.io/?lang=en#workcells/1/0/ac/head) must still make all eight contacts, latch and withstand the external pull. A loose connection can earn partial credit and still fail the task.
 
-## Onboard cameras
+| Result | What it measures | `evaluation.json` → `summary.scorecard.groups[]` |
+| :--- | :--- | :--- |
+| **MILLI score** | How much of each skill the robot demonstrated, on a 0–100 scale | `milli_score` |
+| **Functional success** | How often the final result passes all required capability, quality and verification checks | `functional_rate` |
+| **Safety compliance** | How often the robot satisfies the safety limits, independently of the functional outcome | `safety_rate` |
 
-[![One fixed RJ45 fixture. Head, left wrist and right wrist images for left- and right-arm control.](docs/media/rj45-mounted.webp)](https://milli-project.github.io/?lang=en#workcells/1/0/ac/left_wrist)
+$$
+S_{\mathrm{MILLI}}=\frac{1}{|\mathcal D|}\sum_{d\in\mathcal D}\frac{1}{|\mathcal T_d|}\sum_{t\in\mathcal T_d} B_{td}
+$$
 
-**AC-One · RJ45**　The case fixes the parts and seed. RGB observations include `head`, `left_wrist` and `right_wrist` together. Choose the actuator chain independently with `--hand auto|left|right`. A policy reads the resolved chain from `port.control_hand`.
+For task $t$ and skill $d$, $B_{td}$ is the mean skill score across episodes. Average the applicable tasks $\mathcal T_d$ for each skill, then give every covered skill in $\mathcal D$ equal weight. The functional success and safety compliance rates give each task equal weight.
 
-```bash
-bash milli cameras base/01-ac-n08
-bash milli render runs/rj45 --key base/01-ac-n08 --hand left
-bash milli record-info runs/rj45
-```
+A passing check earns 100 points. Measurable shortfalls earn up to 95. An unreached check earns zero. Missing evidence leaves the affected result unavailable. Each scored check contributes to one skill. A stationary or released part needs evidence of progress to earn credit.
 
-Inspect the synchronized exposures in `runs/rj45/frames/`. [Case-by-case sensor and arm map](runner/data/camera-map.csv) · [Left-arm integration](docs/guide.md#ac-one-camera-and-arm-selection) · [USB-C views](https://milli-project.github.io/?lang=en#workcells/2/0/ac/left_wrist/base)
+[Scoring formulas](https://milli-project.github.io/?lang=en#protocol) &ensp;·&ensp; [Evidence by skill](milli_eval/outcomes.py) &ensp;·&ensp; [milli.points/3](milli_eval/points.py) &ensp;·&ensp; [Scoring tests](tools/test_points.py)
 
 ## Evaluate your policy
 
-Industrial and Everyday use one robot model and control interface per embodiment. The [Python example](examples/environment.py) runs the same policy on both. Read `port.active_sides` after reset to obtain the action order. Regenerate plans and action data for `milli.robot/1`.
-
-[LeRobot ACT with AC-One RJ45](docs/lerobot.zh-CN.md) covers training, loading a checkpoint in MILLI, and running the same task from LeRobot's evaluator.
-
-**[Evaluation and video](docs/evaluation.md)** · Run `bash milli eval --plan examples/eval.json --out runs/check` from the current checkout. Open `runs/check/report.html` to review the original simulation from a fixed camera alongside the RGB views delivered to the policy. Browse `videos/global/` and `videos/inputs/` directly or load `episodes.csv` for analysis.
-
-**Three levels of scoring** · Open `runs/check/report.html` for the MILLI score, five capabilities and functional success rate. Choose a task for its mean score and select an episode bar for measurements, points and synchronized replay. All 63 tasks also export the scores to [`evaluation.json`](docs/evaluation.md#reading-evaluationjson) and `episodes.csv`.
-
-**Fresh layouts on `main`** · [Download current source](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [Layout and control guide](docs/random-layouts.md)
-
-After installing this checkout, try `bash milli test 1 runs/new --agent hold --frames 2 --record` (Windows `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`). Omit the seed to draw a new layout or add `--seed 42` to repeat one. The policy starts at the robot’s home posture for 31 tasks. `--posture ready` selects a pre-grasp comparison. Tasks 06 and 07 preserve their M3 handoffs. Fixed `run` keys use their registered starts. Archived demos retain their recorded action chains.
-
-Start with the [Python environment](examples/environment.py) or the [example agent](examples/hold_policy.py). The interface supports Gymnasium-style stepping, action chunks, skill dispatch and a [separate model process](link). Choose onboard RGB, proprioception, both, or a separately reported privileged state.
-
-[Run MILLI with XPolicyLab](docs/xpolicylab.md). Register the benchmark with `bash milli xpl setup`, then use `MILLI` as the first argument to the policy’s own `eval.sh`. Run `bash milli xpl tasks` to see compatible tasks and robots.
+Start with the [Python environment](examples/environment.py) and [example policy](examples/hold_policy.py). The commands below run a stationary policy on AC-One for one full episode per task. Replace `hold_policy:make` and `examples` with your policy factory and plugin directory.
 
 ```bash
-bash milli python examples/environment.py
-bash milli score catalog
+bash milli score plan unified runs/plan63 --arm ac --episodes 1 --seed 0 --observation proprio
+bash milli score verify runs/plan63
+bash milli eval --plan runs/plan63 --out runs/eval63 --agent hold_policy:make --plugins examples --video-renderer mujoco
+bash milli verify-export runs/eval63
+bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
 ```
+
+Read **`runs/eval63/report.html`** for the individual checks. The verified report and score table are in **`runs/scores63/report.json`** and **`runs/scores63/scores.csv`**. Compare runs with matching plans, robot, inputs, control settings and budgets. Generate a new plan when the rules change.
+
+- **Two tasks.** Append `--task 2 --task life/lens` to the plan command to evaluate USB-C and a camera lens together. Report the subset and its skill coverage.
+- **Vision policies.** Create a fresh plan with `--observation rgb_proprio`. Read `port.active_sides` after reset for the action order. See the [evaluation and video guide](docs/evaluation.md) and [random layouts](docs/random-layouts.md).
+- **Integrations.** [LeRobot ACT](docs/lerobot.zh-CN.md) · [XPolicyLab](docs/xpolicylab.md) · [Separate policy process](link/)
+
+## Environments and robots
 
 <details>
-<summary><strong>Test the interface with a three-frame recording</strong></summary>
+<summary><strong>Editable MJCF scenes and robot models</strong></summary>
 
-Choose the command for your shell. The example agent repeats its joint targets for three frames. The scorecard excludes this short test.
+Browse [210 assets](assets/), [45 editable layouts](scenes/) and [13 robot models](assets/robots/). Each robot includes a model, mesh files and camera geometry. The loader checks the corresponding HDF5 reference snapshot.
 
 ```bash
-bash milli run base/31-ac-n00 \
-  runs/probe --agent hold_policy:make \
-  --plugins examples --frames 3 --record
-bash milli audit runs/probe
+bash milli python -m tools.scene --list
+bash milli python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1
 ```
 
-```powershell
-.\milli.cmd run base/31-ac-n00 `
-  runs\probe --agent hold_policy:make `
-  --plugins examples --frames 3 --record
-.\milli.cmd audit runs\probe
-```
+[Scene example](examples/scene.py) · [Scene editing](docs/scenes.zh-CN.md) · [Robot assets](engine/milli_robots/ASSETS.zh-CN.md) · [Industrial tasks](docs/tasks.md) · [Everyday tasks](docs/everyday.md)
 
 </details>
 
-For [full evaluation](docs/guide.md#recording-and-scoring), record the commit, cases, robot, observations, command mode, rate, split, exclusions and coverage. Simulation results do not establish real-world tolerances or safety.
+<details>
+<summary><strong>Onboard cameras and arm selection</strong></summary>
+
+Single arms provide head and wrist views. Dual arms provide head and both wrists. For AC-One, `--views mounted` keeps all cameras and `--views active` selects the head and active wrist during single-arm control. Use `--hand auto|left|right` to select the arm and `port.control_hand` to read the result.
+
+[![AC-One on the same RJ45 fixture with left- and right-arm control](docs/media/rj45-mounted.webp)](https://milli-project.github.io/?lang=en#workcells/1/0/ac/left_wrist)
+
+[Camera map](runner/data/camera-map.csv) · [Camera assemblies](docs/robot-cameras.pdf) · [AC-One controls](docs/guide.md#ac-one-camera-and-arm-selection) · [Earbud contact forces](docs/airpods-pro.md)
+
+</details>
+
+<details>
+<summary><strong>Installation checks, archived cases and releases</strong></summary>
+
+Both installers accept `--physics-only`. Run the full installer again for RGB and video. See [installation](docs/guide.md#installation) and [verification](docs/guide.md#verification). The [v1.3.0 packages](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) contain earlier models. Use this checkout for v4.
+
+The [fixed Industrial registry](runner/data/index.csv) lists 934 runnable cases and 14 exclusions. Its 688 base configurations share [388 initial states](runner/data/MILLI-starts-388.csv). The 246 extensions form a separate schedule. Archived commands such as `bash milli demo runs/first` exercise the local simulator. Inspect `verdict.json` for the local replay and [failure cases](diagnostics/failures/) for examples. Keep these results separate from policy evaluations.
+
+</details>
 
 ## Citation and license
 
-[Project BibTeX](https://milli-project.github.io/?lang=en#cite) · [Metric guide](https://milli-project.github.io/data/MILLI-report.pdf) · [Optional Windows progress widget](desktop/widget)
-
-MILLI v1.3.0 retains the task keys and physical verdicts. Report versions, sensor profiles and arm settings separately. The original code and examples use the [MIT license](LICENSE). Keep the [third-party notices](THIRD_PARTY.md) when redistributing models and materials.
+[Cite MILLI](https://milli-project.github.io/?lang=en#cite) with your source commit, plan, robot, observation profile and protocol version. The original code and examples use the [MIT license](LICENSE). Retain the [third-party notices](THIRD_PARTY.md) when redistributing models and materials.

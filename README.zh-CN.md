@@ -1,198 +1,132 @@
 <p align="center">
-  <a href="https://milli-project.github.io/?lang=zh#workcells/10/0/ac/head">
+  <a href="https://milli-project.github.io/?lang=zh">
     <picture>
-      <source media="(max-width: 660px)" srcset="docs/media/readme/milli-zh-compact.webp">
-      <img src="docs/media/readme/milli-zh.webp" width="100%" alt="毫厘 MILLI · 机器人能否掌握最后一毫米？精密装配与检验基准，15 个工位、33 项任务、4 种机器人、934 个可运行配置。右侧为轴承、挡圈与立轴的分解示意图。">
+      <source media="(prefers-color-scheme: dark) and (max-width: 680px)" srcset="docs/media/readme/hero-zh-compact-dark.png">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/hero-zh-dark.png">
+      <source media="(max-width: 680px)" srcset="docs/media/readme/hero-zh-compact.png">
+      <img src="docs/media/readme/hero-zh.png" width="100%" alt="MILLI · 机器人精细操作评测基准">
     </picture>
   </a>
 </p>
+<p align="center">工业与日常场景共 <strong>63 项任务</strong>，覆盖 13 种机器人和 5 项操作能力。</p>
+<p align="center"><a href="https://milli-project.github.io/?lang=zh">项目主页</a> &emsp; <a href="https://milli-project.github.io/?lang=zh#library">任务库</a> &emsp; <a href="https://milli-project.github.io/?lang=zh#matrix">能力矩阵</a> &emsp; <a href="https://milli-project.github.io/?lang=zh#protocol">评分公式</a> &emsp; <a href="#快速开始">快速开始</a> &emsp; <a href="README.md">English</a></p>
 
-<p align="center">
-  <a href="README.md" lang="en" title="English README">English</a>&ensp;
-  <strong><a href="https://milli-project.github.io/?lang=zh#workcells" title="浏览全部 15 个工位">工位</a></strong>&ensp;
-  <a href="https://milli-project.github.io/?lang=zh#environments" title="观看仿真视频">视频</a>&ensp;
-  <a href="https://github.com/milli-project/MILLI/releases/tag/v1.3.0" title="下载 MILLI v1.3.0">下载</a>&ensp;
-  <a href="docs/guide.md" title="开发指南（英文）">指南</a>
-</p>
+[![工业与日常任务的仿真回放，点击进入任务库](docs/media/readme/wall.webp)](https://milli-project.github.io/?lang=zh#library)
 
-**毫厘（MILLI）** 在仿真中评测安装、插接、锁紧、松脱和检验五项能力。以[轴承工位](https://milli-project.github.io/?lang=zh#workcells/10/0/ac/head)为例，20&nbsp;mm 的轴承内孔套在 19.972&nbsp;mm 的立轴上，**单边间隙仅 14&nbsp;µm**。机器人要让轴承落座，装好挡圈，还要通过轴向拉力测试。
+在[轴承工位](https://milli-project.github.io/?lang=zh#workcells/10/0/ac/head)，机器人要把轴承套上立轴，单边间隙只有 **14 µm**。换到[键盘前](https://milli-project.github.io/?lang=zh#workcells/everyday/keycap/ac)，它要装好键帽，再按下去检验回弹。MILLI 在仿真中用同一套规则衡量两次操作的结果，单独报告安全合规率。
 
-<p align="center">
-  <a href="https://milli-project.github.io/?lang=zh#matrix">
-    <picture>
-      <source media="(max-width: 660px)" srcset="docs/media/readme/skills-zh-compact.webp">
-      <img src="docs/media/readme/skills-zh.webp" width="100%" alt="打开五项能力矩阵。AC-One 机载相机拍摄的光学镜片、USB-C 插头、排线锁扣、M3 螺钉和双销检具仿真画面。">
-    </picture>
-  </a>
-</p>
+## 快速开始
 
-AC-One 覆盖[全部 33 项工业任务](docs/tasks.md)。PiPER、L5 和 Panda 也能操作 RJ45、USB-C、USB-A 和 ICSP 排针，合计 [45 种任务与本体组合](runner/data/MILLI-v1.0-robots.csv)。物理仿真使用 MuJoCo，机载相机画面由 Blender 渲染。
-
-当前源码包含 [13 款独立 MJCF 机器人模型](assets/robots/)，均带相机外壳和碰撞体。MILLI 加载 `assets/robots/<id>/model.xml` 和同目录的 `asset.json`、`meshes/`，同时校验对应的 HDF5 参考快照。[原六款相机与碰撞体图册（PDF）](docs/robot-cameras.pdf) · [机器人模型与快照说明](engine/milli_robots/ASSETS.zh-CN.md)
-
-## 可编辑 MJCF 场景
-
-[分类资产库](assets/) · [场景模板](scenes/) · [场景增删、保存与导出](docs/scenes.zh-CN.md)
-
-在仓库根目录运行 `python -m tools.scene --list` 查看 9 类共 210 项资产。用 `python -m tools.scene scenes/industrial/bearing.json --view` 打开轴承工位。通过 `from milli_sim import Scene` 在 Python 中构建场景。45 个模板默认带标定机械臂和工位工具，`--unmounted` 可只加载工件和夹具。使用 `python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1` 可进入原生任务，执行一次保持动作并查看判分。
-
-## MILLI 统一五维评测
-
-[统一评测说明](docs/evaluation.zh-CN.md#63-项任务的统一五维评测) · 33 项工业任务与 30 项生活任务共用一份计划。运行 `bash milli score catalog --unified` 查看 63 项任务、支持的本体和分项判据。用 `bash milli score plan unified runs/plan63 --arm ac` 生成复现计划。[MILLI Evaluation Protocol v4](docs/protocol-v2.zh-CN.md) 按任务结果统计功能成功率，报告安装、插接、锁紧、松脱和主动检验五项能力。安全合规率单列。完整预算且五维证据齐全时给出百分制综合分。
-
-## MILLI Everyday · 生活精细操作
-
-[24 项可选扩展场景](docs/everyday-extension.zh-CN.md)覆盖接电、换芯、开锁、绿萝养护等操作。运行 `milli life expansion` 查看任务名、指令和本体。
-
-[**观看六项任务**](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head) · [切换机载视角](https://milli-project.github.io/everyday/?lang=zh#cameras/lens/dual_piper/left_wrist/operation) · [逐项结果](https://milli-project.github.io/everyday/?lang=zh#records/zipper/panda/head) · [接入评测](docs/everyday.zh-CN.md)
-
-[![六个仿真回放近景。装镜头、放回耳机、装六孔活页、补订书钉、拉合拉链、装回绒毛滤网。](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head)
-
-当前源码中的 [30 项 Everyday 任务均可选 13 款本体](docs/everyday.zh-CN.md#机器人与相机)。原版回放展示 **6 项任务与 6 款本体**，包括双臂 PiPER 和天机 Marvin Pro。单臂接收头部和腕部两路画面，双臂接收头部、左腕和右腕三路。外部机位只在评测结束后用于回放。[工程示例](docs/media/everyday/evidence.json)使用已知物体位姿，仅用于工程验证。
-
-**AirPods Pro 归盒** · [对照视频和接触力](https://milli-project.github.io/everyday/?lang=zh#replay/earbuds/tianji/head) · [标定指南](docs/airpods-pro.zh-CN.md)
-
-查看磁吸、弹片接合和推盖力矩。2 kHz 受力记录可逐点复算，默认参数尚无实物测力验证。
-
-[源码与资产](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Windows x64](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [离线预览页](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-everyday.zip)
-
-## 快速开始 · 工业任务
-
-使用独立 MJCF 资产时，请从当前源码安装。下方的 v1.3.0 压缩包保留该版原有资产。先安装 [uv](https://docs.astral.sh/uv/)，再在可写的项目根目录执行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
-
-### Linux 和 macOS
-
-[**下载源码与仿真资产**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-source.zip) · [Linux 和 macOS 安装指南](docs/platforms.zh-CN.md)
-
-Linux x86-64 和 ARM64 需安装 GCC 和 G++。Intel 和 Apple 芯片 Mac 需安装 Apple 命令行工具。
-
-```bash
-bash install.sh
-bash milli demo runs/first
-```
-
-### Windows x64
-
-[**下载 Windows 版**](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-windows-x64.zip) · [Windows 安装指南](docs/windows.zh-CN.md)
-
-请使用 PowerShell。发行包内含 28 个预编译 DLL，无需 WSL 或编译器。
-
-```powershell
-.\install.cmd
-.\milli.cmd demo runs\first
-```
-
-<details>
-<summary><strong>源码安装、纯物理模式与自检</strong></summary>
+先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，再[下载当前源码与仿真资产](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip)并解压，或克隆仓库。
 
 ```bash
 git clone --depth 1 https://github.com/milli-project/MILLI.git
 cd MILLI
 ```
 
-克隆后运行上方对应系统的安装命令。Windows 从源码编译需要 Visual Studio 2022 C++ x64 工具。Ubuntu 24.04 ARM64 可以由安装器在项目内准备 Blender。Apple 芯片 Mac 请使用原生终端。macOS 若缺少命令行工具，可执行 `xcode-select --install`。
+| [Windows · x64](docs/windows.zh-CN.md) | [Linux · x86-64 和 ARM64](docs/platforms.zh-CN.md) | [macOS · Apple Silicon 和 Intel](docs/platforms.zh-CN.md) |
+| :--- | :--- | :--- |
+| 使用 PowerShell 和 Visual Studio 2022 C++ x64 构建工具。 | 安装 GCC 和 G++。Ubuntu 24.04 ARM64 可由脚本在本地准备 Blender。 | 安装 Apple 命令行工具。Apple Silicon 请使用原生终端。 |
+| `.\install.cmd` | `bash install.sh` | `bash install.sh` |
+| `.\milli.cmd score catalog --unified` | `bash milli score catalog --unified` | `bash milli score catalog --unified` |
 
-两个安装入口都支持 `--physics-only`，之后重新完整安装即可启用 RGB。完整安装的自检让夹爪握住网线插头，保持不动两步。依次看到 `strict: false` 和 `Physics and capture OK` 属于预期结果。
-
-[系统依赖](docs/guide.md#installation) · [复核命令](docs/guide.md#verification) · [SHA-256 校验值](https://github.com/milli-project/MILLI/releases/download/v1.3.0/MILLI-v1.3.0-SHA256SUMS.txt)
-
-</details>
-
-## 读懂一次判决
-
-打开 `runs/first/verdict.json`，先看 `strict` 和 `failed`。第一次回放中，机器人提起了桥板。再试试插网线，对照当前回放结果和 `criteria` 打印的历史判据。
+**查看第一份报告**。在项目根目录运行以下短测。每次运行请使用新的输出目录。PowerShell 用户将下文的 `bash milli` 换成 `.\milli.cmd`。
 
 ```bash
-bash milli demo runs/rj45 --number 1
-bash milli criteria 1
+bash milli eval --plan examples/eval.json --out runs/check --video-width 640 --video-samples 2
+bash milli verify-export runs/check
 ```
 
-每次运行请使用新的输出目录。在 PowerShell 里，将 `bash milli` 换成 `.\milli.cmd`。
+在浏览器打开 **`runs/check/report.html`**。示例在三个工位分别保持原姿态四个控制步，用来检查采集、回放和报告。正式评分需要完整的任务时限。
 
-| AC-One 归档回放 | 原始判决依据 |
-| :--- | :--- |
-| [提起桥板](https://milli-project.github.io/?lang=zh#workcells/15/1/ac/head)<br>**通过**&nbsp;11/11 | 执行 1,963 条指令后，机器人将桥板稳定地悬在料座上方。 |
-| [插入网线](https://milli-project.github.io/?lang=zh#workcells/1/0/ac/head)<br>**失败**&nbsp;6/7 | 插头留在端口里，终局奖励为 1。但推进时一侧夹指失去接触，未通过 `control` 检查。 |
+## 任务库
 
-[原始判据表](runner/data/metrics.csv)保留归档结果。按[当前接触和保持要求](docs/evaluation.zh-CN.md#接触复测与连续保持)，归档网线轨迹的 9 次单步失力合计 0.225 毫秒，满足新夹持条件。重新回放时以当前模型实测为准。固定参考指令不能用于估计策略成功率。
+[能力矩阵](https://milli-project.github.io/?lang=zh#matrix)涵盖 **33 项工业任务**和 **30 项日常任务**。一项任务可以同时考查多种能力。点击表中的示例可逐帧查看回放，对照物理公差和评分判据。
+
+| 能力 | 工业 | 日常 | 合计 |
+| :--- | :--- | :--- | ---: |
+| [安装定位](https://milli-project.github.io/?lang=zh#tasks/mounting) | 23 · [镜片落座](https://milli-project.github.io/?lang=zh#workcells/12/1/ac/head) | 8 · [安装相机镜头](https://milli-project.github.io/?lang=zh#workcells/everyday/lens/ac) | **31** |
+| [插接](https://milli-project.github.io/?lang=zh#tasks/insertion) | 19 · [接入 USB-C 电源](https://milli-project.github.io/?lang=zh#workcells/2/0/ac/head) | 24 · [笔记本电脑接线](https://milli-project.github.io/?lang=zh#workcells/everyday/mac-usb/ac) | **43** |
+| [锁紧](https://milli-project.github.io/?lang=zh#tasks/locking) | 19 · [锁紧排线](https://milli-project.github.io/?lang=zh#workcells/6/0/ac/head) | 9 · [旋紧瓶盖](https://milli-project.github.io/?lang=zh#workcells/everyday/bottle/ac) | **28** |
+| [松脱](https://milli-project.github.io/?lang=zh#tasks/loosening) | 4 · [反拧 M3 螺钉](https://milli-project.github.io/?lang=zh#workcells/4/2/ac/head) | 9 · [钥匙开柜门](https://milli-project.github.io/?lang=zh#workcells/everyday/cabinet/ac) | **13** |
+| [主动检验](https://milli-project.github.io/?lang=zh#tasks/inspection) | 7 · [检具触测](https://milli-project.github.io/?lang=zh#workcells/15/0/ac/head) | 2 · [键帽回弹](https://milli-project.github.io/?lang=zh#workcells/everyday/keycap/ac) | **9** |
+
+[AC-One](https://milli-project.github.io/?lang=zh#robots/ac) 支持全部 63 项任务，PiPER、L5 和 Panda 各支持 34 项，其余 9 种机器人各支持全部 30 项日常任务，共 **435 个任务与机器人组合**。[回放库](https://milli-project.github.io/?lang=zh#workcells)收录了其中 6 种机器人的 225 段示例，也包含失败尝试。
+
+## 统一评分
+
+[评测协议 `milli-63-v4`](docs/protocol-v2.zh-CN.md) 允许在时限内重新抓取或重试。以 [RJ45 网线](https://milli-project.github.io/?lang=zh#workcells/1/0/ac/head)为例，重新抓取后，最终装配仍须满足八路触点导通、锁舌扣合和外部回拉要求。插到位却一拉就脱的网线可以获得部分分数，但该回合功能判定为失败。
+
+| 指标 | 含义 | `evaluation.json` 中的 `summary.scorecard.groups[]` |
+| :--- | :--- | :--- |
+| **MILLI 分数** | 按实际操作结果衡量各项能力的完成程度，取值 0–100 | `milli_score` |
+| **功能成功率** | 通过适用能力判据、必要质量条件和外部验收的比例 | `functional_rate` |
+| **安全合规率** | 满足安全限制的比例，与功能判定独立统计 | `safety_rate` |
+
+$$
+S_{\mathrm{MILLI}}=\frac{1}{|\mathcal D|}\sum_{d\in\mathcal D}\frac{1}{|\mathcal T_d|}\sum_{t\in\mathcal T_d} B_{td}
+$$
+
+$B_{td}$ 表示任务 $t$ 在能力 $d$ 上的回合均分。先对涉及该能力的任务集合 $\mathcal T_d$ 等权平均，再对覆盖的能力集合 $\mathcal D$ 等权平均。功能成功率和安全合规率都先按任务统计，再按任务等权平均。
+
+单条判据通过得 100 分，未通过但有实测进展时最高得 95 分，确认未到达得零分。缺少必要证据时，受影响的结果留空。每条计分判据只计入一项能力。静止、松手等状态必须有实际进展为证才能得分。
+
+[评分公式](https://milli-project.github.io/?lang=zh#protocol) &ensp;·&ensp; [判据归属](milli_eval/outcomes.py) &ensp;·&ensp; [milli.points/3](milli_eval/points.py) &ensp;·&ensp; [评分测试](tools/test_points.py)
+
+## 评测自己的策略
+
+从 [Python 环境](examples/environment.py)和[示例策略](examples/hold_policy.py)入手。以下命令让 AC-One 使用保持原姿态的策略，每项任务运行一个完整回合。接入自己的策略时，将 `hold_policy:make` 和 `examples` 改为对应的策略工厂和插件目录。
+
+```bash
+bash milli score plan unified runs/plan63 --arm ac --episodes 1 --seed 0 --observation proprio
+bash milli score verify runs/plan63
+bash milli eval --plan runs/plan63 --out runs/eval63 --agent hold_policy:make --plugins examples --video-renderer mujoco
+bash milli verify-export runs/eval63
+bash milli score report runs/plan63 runs/eval63 runs/scores63 --require-complete
+```
+
+在 **`runs/eval63/report.html`** 中逐条核对判据。核验后的报告和分数表保存在 **`runs/scores63/report.json`** 与 **`runs/scores63/scores.csv`**。比较策略时须使用相同的计划、机器人、输入、控制设置和时限。规则更新后请重新生成计划。
+
+- **先试两个任务**。在创建计划的命令末尾添加 `--task 2 --task life/lens`，即可同时评测 USB-C 和相机镜头。报告结果时请注明任务与能力覆盖范围。
+- **视觉策略**。用 `--observation rgb_proprio` 创建新计划。重置环境后读取 `port.active_sides` 确定动作顺序。参阅[评测与视频导出](docs/evaluation.zh-CN.md)和[随机布局](docs/random-layouts.zh-CN.md)。
+- **策略接入**。[LeRobot ACT](docs/lerobot.zh-CN.md) · [XPolicyLab](docs/xpolicylab.zh-CN.md) · [独立模型进程](link/)
+
+## 仿真环境与机器人
 
 <details>
-<summary><strong>参考回放、失败案例与共享初态</strong></summary>
+<summary><strong>可编辑 MJCF 场景与机器人模型</strong></summary>
 
-- 33 份 AC-One 原始参考回放中，32 份严格通过，RJ45 插接未通过。[失败反例包](diagnostics/failures)覆盖 33 个任务标签，包含 32 组不同的动作序列，其中部分为截段。
-- [注册表](runner/data/index.csv)列出 934 个可运行配置和 14 个排除项。688 个基础配置共用 [388 组物理初态](runner/data/MILLI-starts-388.csv)。扩展配置中有 49 个布局供四种本体共用。统计独立试验次数时需考虑初态复用。
-- 各平台均使用当前模型执行示例动作，再复核本机生成的新轨迹。原归档成绩只供查阅。02 和 03 的示例使用已停用的 800 Hz，可用 `milli example 2 --json` 查看记录。
+浏览 [210 个资产](assets/)、[45 个可编辑布局](scenes/)和 [13 种机器人模型](assets/robots/)。机器人模型包含网格和相机几何，加载时会核对对应的 HDF5 参考快照。
 
 ```bash
-bash milli demo runs/both-pins --number 33
-bash milli example 1 --json
-bash milli python diagnostics/failures/failures.py compare 2 runner
+bash milli python -m tools.scene --list
+bash milli python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1
 ```
+
+[场景示例](examples/scene.py) · [编辑场景](docs/scenes.zh-CN.md) · [机器人资产](engine/milli_robots/ASSETS.zh-CN.md) · [工业任务](docs/tasks.md) · [日常任务](docs/everyday.zh-CN.md)
 
 </details>
-
-## 查看机载相机画面
-
-[![RJ45 同一固定摆位，左臂和右臂操作时的头部、左腕与右腕视角](docs/media/rj45-mounted-zh.webp)](https://milli-project.github.io/?lang=zh#workcells/1/0/ac/left_wrist)
-
-**AC-One · RJ45**　固定的是工件摆位和种子。视觉观测同时给出 `head`、`left_wrist`、`right_wrist`。操作臂由 `--hand auto|left|right` 单独选择，策略从 `port.control_hand` 读取实际动作通道。
-
-```bash
-bash milli cameras base/01-ac-n08
-bash milli render runs/rj45 --key base/01-ac-n08 --hand left
-bash milli record-info runs/rj45
-```
-
-在 `runs/rj45/frames/` 查看三路同步画面。[按用例查相机与可选操作臂](runner/data/camera-map.csv) · [接入左臂模型](docs/guide.md#ac-one-camera-and-arm-selection) · [USB-C 三路视角](https://milli-project.github.io/?lang=zh#workcells/2/0/ac/left_wrist/base)
-
-## 接入自己的策略
-
-Industrial 和 Everyday 共用 [机器人接口 milli.robot/1](docs/robot-interface.zh-CN.md)。使用统一的任务 ID 和机器人 ID 打开环境，复位后按 `port.active_sides` 的顺序发送动作。升级后请重新生成评测计划和动作数据。
-
-[用 LeRobot ACT 训练并评测 AC-One 的 RJ45 插接](docs/lerobot.zh-CN.md)。可从 MILLI 加载检查点生成评测报告，也可从 LeRobot 调用 MILLI 环境。
-
-**[评测与视频导出](docs/evaluation.zh-CN.md)** · 在当前源码下运行 `bash milli eval --plan examples/eval.json --out runs/check`，打开 `runs/check/report.html` 即可对照全局视角与策略收到的机载画面。直接查看视频可进入 `videos/global/` 和 `videos/inputs/`，逐回合数据见 `episodes.csv`。
-
-**查看三级成绩单** · 63 项任务共用[百分制评分](docs/protocol-v2.zh-CN.md#三级百分制)。打开 `runs/check/report.html`，首页并列显示 MILLI 综合分、五维能力分与功能成功率。选择任务查看均分，点击柱条检查单回合得分、实测值和同步回放。相同成绩自动写入 [`evaluation.json`](docs/evaluation.zh-CN.md#读懂-evaluationjson) 与 `episodes.csv`。
-
-**主分支新增随机布局** · [下载当前源码](https://github.com/milli-project/MILLI/archive/refs/heads/main.zip) · [布局与控制说明](docs/random-layouts.zh-CN.md)
-
-安装当前源码后，运行 `bash milli test 1 runs/new --agent hold --frames 2 --record`，Windows 用 `.\milli.cmd test 1 runs\new --agent hold --frames 2 --record`。省略种子每轮新摆，指定 `--seed 42` 可以复测。31 个任务默认从各自本体的待机位起步，加 `--posture ready` 可在相同摆位下对照预抓取起点。06 和 07 保留 M3 接触交接。固定 `run` 按登记的工位起步。旧示范保留录制时的操作臂。
-
-先运行 [Python 环境示例](examples/environment.py)，再参照[示例策略](examples/hold_policy.py)接入自己的模型。接口支持 Gymnasium 风格的单步交互、动作序列、技能分发和[独立模型进程](link)。观测可选机载 RGB、本体感知或两者组合。使用特权状态时请单独报告成绩。
-
-[将 MILLI 接入 XPolicyLab](docs/xpolicylab.zh-CN.md)。运行 `bash milli xpl setup` 注册基准后，将策略自带的 `eval.sh` 的第一个参数设为 `MILLI`。通过 `bash milli xpl tasks` 查询可用任务和机器人。
-
-```bash
-bash milli python examples/environment.py
-bash milli score catalog
-```
 
 <details>
-<summary><strong>用三帧录制检查策略接口</strong></summary>
+<summary><strong>机载相机与控制臂选择</strong></summary>
 
-按终端选择一组命令。示例策略连续三帧保持关节目标值，用于检查接口，结果不计入正式成绩。
+单臂机器人提供头部和腕部视角，双臂机器人提供头部和双腕视角。AC-One 使用 `--views mounted` 获取全部相机画面，单臂操作时可用 `--views active` 只保留头部和操作侧腕部。用 `--hand auto|left|right` 选择控制臂，并从 `port.control_hand` 读取结果。
 
-```bash
-bash milli run base/31-ac-n00 \
-  runs/probe --agent hold_policy:make \
-  --plugins examples --frames 3 --record
-bash milli audit runs/probe
-```
+[![同一 RJ45 工位，分别用 AC-One 左臂和右臂操作时的机载画面](docs/media/rj45-mounted-zh.webp)](https://milli-project.github.io/?lang=zh#workcells/1/0/ac/left_wrist)
 
-```powershell
-.\milli.cmd run base/31-ac-n00 `
-  runs\probe --agent hold_policy:make `
-  --plugins examples --frames 3 --record
-.\milli.cmd audit runs\probe
-```
+[相机配置表](runner/data/camera-map.csv) · [相机结构](docs/robot-cameras.pdf) · [机器人接口](docs/robot-interface.zh-CN.md) · [耳机接触力](docs/airpods-pro.zh-CN.md)
 
 </details>
 
-[正式评测](docs/guide.md#recording-and-scoring)请使用完整动作预算，并报告提交版本、任务配置、本体、观测与指令模式、控制频率、数据划分、排除项和覆盖率。仿真结果不能证明真实机械公差或实机安全性。
+<details>
+<summary><strong>安装检查、固定用例与历史版本</strong></summary>
+
+两个安装脚本均支持 `--physics-only`。启用 RGB 和录像时请重新执行完整安装。参阅[安装要求](docs/guide.md#installation)和[验证命令](docs/guide.md#verification)。[v1.3.0 安装包](https://github.com/milli-project/MILLI/releases/tag/v1.3.0) 保留了当时的模型，运行 v4 请使用当前源码。
+
+[工业固定用例表](runner/data/index.csv)登记了 934 条可运行配置及 14 条排除记录。688 条基础配置对应 [388 组初态](runner/data/MILLI-starts-388.csv)，另有 246 条扩展配置。运行 `bash milli demo runs/first` 可在本机重放固定指令。查看 `verdict.json` 和[失败样例](diagnostics/failures/)时，请把历史回放与策略评测分开。
+
+</details>
 
 ## 引用与许可
 
-[项目 BibTeX](https://milli-project.github.io/?lang=zh#cite) · [指标手册](https://milli-project.github.io/data/MILLI-report.pdf) · [Windows 桌面进度组件](desktop/widget)
-
-v1.3.0 保留原任务键和物理判据。请按版本、传感器组合及操作臂设置分别报告结果。原创代码和示例采用 [MIT 许可](LICENSE)。分发模型和素材时请保留[第三方来源与许可](THIRD_PARTY.md)。
+[引用 MILLI](https://milli-project.github.io/?lang=zh#cite) 时请注明源码提交、计划、机器人、观测配置和协议版本。原创代码与示例采用 [MIT 许可](LICENSE)。再分发模型和材料时请保留[第三方声明](THIRD_PARTY.md)。
