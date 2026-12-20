@@ -25,9 +25,13 @@
   </a>
 </p>
 
-[All 33 tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
+[All 33 industrial tasks](docs/tasks.md) run on AC-One. PiPER, L5 and Panda also support RJ45, USB-C, USB-A and ICSP, for a total of [45 task–robot pairs](runner/data/MILLI-v1.0-robots.csv). MuJoCo simulates contact. Blender renders the onboard views.
 
-This checkout includes [all six robot models](engine/milli_robots/models/) with camera housings and collision geometry. MILLI loads each model from `engine/milli_robots/models/<id>/robot.h5`. [View the cameras and collision shapes (PDF)](docs/robot-cameras.pdf) · [HDF5 guide (Chinese)](engine/milli_robots/ASSETS.zh-CN.md)
+This checkout includes [13 standalone MJCF robot models](assets/robots/) with camera housings and collision geometry. MILLI loads `assets/robots/<id>/model.xml` with the adjacent `asset.json` and `meshes/` directory. It checks the corresponding HDF5 reference snapshot at load time. [Original six camera assemblies (PDF)](docs/robot-cameras.pdf) · [Robot assets and snapshots (Chinese)](engine/milli_robots/ASSETS.zh-CN.md)
+
+## Editable MJCF scenes
+
+Run `python -m tools.scene --list` to browse the [210 assets](assets/). Each of the [45 editable layouts](scenes/) includes a calibrated reference rig. Use `--unmounted` to load fixtures alone, or run `python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1` to exercise the native controller and scoring. See the [Python example](examples/scene.py) and [scene guide (Chinese)](docs/scenes.zh-CN.md).
 
 ## Unified MILLI evaluation
 
@@ -41,7 +45,7 @@ This checkout includes [all six robot models](engine/milli_robots/models/) with 
 
 [![MILLI Everyday. Mount a lens, return earbuds, thread a six-hole divider, reload a stapler, zip a denim jacket and fit a lint filter. Fixed replay cameras.](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=en#replay/lens/piper/head)
 
-The original track includes **six tasks on six robots**, including Dual PiPER and Tianji Marvin Pro. Single arms receive head and wrist images. Dual arms receive the head and both wrists. The video camera is available only after evaluation. The [examples](docs/media/everyday/evidence.json) use known poses and stay outside the industrial scorecard.
+The current checkout supports [13 robots across all 30 Everyday tasks](docs/everyday.md#robots-and-cameras). The original gallery covers **six tasks on six robots**, including Dual PiPER and Tianji Marvin Pro. Single arms receive head and wrist images. Dual arms receive the head and both wrists. The video camera is available only after evaluation. The [examples](docs/media/everyday/evidence.json) use known poses and stay outside the industrial scorecard.
 
 **Docking AirPods Pro** · [Match contact loads to the video](https://milli-project.github.io/everyday/?lang=en#replay/earbuds/tianji/head) · [Calibration guide](docs/airpods-pro.md)
 
@@ -51,7 +55,7 @@ Inspect attraction, spring contact and hinge torque. The 2 kHz log is reproducib
 
 ## Quick start · Industrial tasks
 
-For the six HDF5 models, install from this checkout. The v1.3.0 ZIPs below use the original assets. Install [uv](https://docs.astral.sh/uv/) and run the commands from a writable project folder. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
+For the standalone MJCF assets, install from this checkout. The v1.3.0 ZIPs below use the original assets. Install [uv](https://docs.astral.sh/uv/) and run the commands from a writable project folder. The first install needs internet access. Simulation and rendering run on CPU without a display, GPU, ROS, robot or model weights.
 
 ### Linux and macOS
 

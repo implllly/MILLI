@@ -4,7 +4,7 @@
 
 ## Unified five-capability evaluation
 
-`milli-63-v4` covers 33 industrial and 30 Everyday tasks in one catalog, plan, and scorecard. The domain is a reporting field. AC-One covers all 63 tasks. PiPER, L5 and Panda each cover 34. Dual PiPER and Tianji each cover 30. The 225 supported task–robot pairs retain their native start states and budgets. Protocol v4 evaluates functional success from observed task outcomes. Safety compliance appears separately. Simulator checks stay in the developer records.
+`milli-63-v4` covers 33 industrial and 30 Everyday tasks in one catalog, plan, and scorecard. The domain is a reporting field. AC-One covers all 63 tasks. PiPER, L5 and Panda each cover 34. The other nine platforms each cover all 30 Everyday tasks. The 435 supported task–robot pairs retain their native start states and budgets. Protocol v4 evaluates functional success from observed task outcomes. Safety compliance appears separately. Simulator checks stay in the developer records.
 
 | Capability | Industrial tasks | Everyday tasks | Total |
 |---|---:|---:|---:|

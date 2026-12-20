@@ -1,0 +1,6 @@
+{
+  "id": "ac_wire",
+  "category": "tooling",
+  "robot": "ac",
+  "source_name": "base_link"
+}

@@ -1,0 +1,13 @@
+<mujoco model="glass_slide">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="4.9999999999999996e-05" integrator="implicitfast" cone="elliptic" impratio="12.0" iterations="42" tolerance="1e-11" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0.0 0.0 -9.81" solver="Newton" jacobian="sparse">
+    <flag multiccd="disable" />
+  </option>
+  <worldbody>
+    <body name="glass0">
+      <freejoint name="loose0" />
+      <inertial pos="0.0 0.0 0.0" mass="0.00494" diaginertia="2.786983333333334e-07 2.3781983333333334e-06 2.6560733333333337e-06" />
+      <geom name="pane0" type="box" contype="1" conaffinity="32767" priority="2" condim="3" friction="0.209 0.00012 5e-06" solref="0.000225 1.0" solimp="0.81 0.977 3.3e-05 0.5 2" pos="0.0 0.0 0.0" size="0.038 0.013000000000000001 0.0005" />
+    </body>
+  </worldbody>
+</mujoco>

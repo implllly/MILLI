@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "tasks": [
+    "bearing-lock",
+    "bearing-seat",
+    "circlip"
+  ],
+  "timestep": 1.9999999999999998e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "20",
+    "iterations": "65",
+    "tolerance": "3e-11",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "7.e-12",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton",
+    "jacobian": "dense"
+  },
+  "mount": {
+    "asset": "ac_expander",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.0315
+      ],
+      "left_finger2": [
+        0.0315
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.01
+      ],
+      "right_finger2": [
+        0.01
+      ],
+      "gearp": [
+        0.002
+      ],
+      "gearm": [
+        0.002
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.0315,
+      "target/left_finger2": 0.0315,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.01,
+      "target/right_finger2": 0.01
+    }
+  },
+  "instances": [
+    {
+      "asset": "shaft",
+      "name": "shaft",
+      "position": [
+        0.40340993538285963,
+        0.018549274876494493,
+        0.0793990537098019
+      ],
+      "quat": [
+        0.698071160732684,
+        0.0,
+        0.0,
+        0.7160283894883801
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "bearing_pickup",
+      "name": "bearing_pickup",
+      "position": [
+        0.37898890726942586,
+        0.11856048677194232,
+        0.07405572350493374
+      ],
+      "quat": [
+        0.698071160732684,
+        0.0,
+        0.0,
+        0.7160283894883801
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "bearing_ring_tray",
+      "name": "bearing_ring_tray",
+      "position": [
+        0.37700611467344847,
+        -0.08820771583025076,
+        0.07652873073476446
+      ],
+      "quat": [
+        0.698071160732684,
+        0.0,
+        0.0,
+        0.7160283894883801
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "bearing_bench",
+      "name": "bearing_bench",
+      "position": [
+        0.38949999999999996,
+        0.01150000000000001,
+        -0.011
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "bearing_mat",
+      "name": "bearing_mat",
+      "position": [
+        0.4095,
+        -0.0005000000000000004,
+        0.001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "circlip",
+      "name": "circlip",
+      "position": [
+        0.37700611467344847,
+        -0.08820771583025074,
+        0.07653173073476445
+      ],
+      "quat": [
+        0.698071160732684,
+        0.0,
+        0.0,
+        0.7160283894883801
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "bearing",
+      "name": "bearing",
+      "position": [
+        0.37898890726942586,
+        0.1185604867719423,
+        0.07405574450493373
+      ],
+      "quat": [
+        0.698071160732684,
+        0.0,
+        0.0,
+        0.7160283894883801
+      ],
+      "fixed": false
+    }
+  ]
+}

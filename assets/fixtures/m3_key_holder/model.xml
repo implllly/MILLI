@@ -1,0 +1,16 @@
+<mujoco model="m3_key_holder">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.00025" integrator="implicitfast" cone="elliptic" impratio="10" iterations="35" tolerance="1e-10" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="key_holder">
+      <geom name="rack_base" type="box" rgba=".20 .28 .31 1" pos="0.018 0.0 -0.0035" size="0.023 0.009 0.002" quat="1.0 0.0 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+      <geom name="rack_column" type="box" rgba=".20 .28 .31 1" pos="0.018 0.0 -0.02275" size="0.019 0.007 0.01725" quat="1.0 0.0 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+      <geom name="rack_post0" type="box" rgba=".20 .28 .31 1" pos="0.0055 0.0 0.0049" size="0.0015 0.004 0.0064" quat="1.0 0.0 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+      <geom name="rack_0_-1" type="box" rgba=".20 .28 .31 1" pos="0.0055 -0.0036078838324886476 0.013907586221349279" size="0.0015 0.0033 0.0015" quat="0.9659258262890683 -0.25881904510252074 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+      <geom name="rack_0_1" type="box" rgba=".20 .28 .31 1" pos="0.0055 0.0036078838324886476 0.013907586221349279" size="0.0015 0.0033 0.0015" quat="0.9659258262890683 0.25881904510252074 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+      <geom name="rack_post1" type="box" rgba=".20 .28 .31 1" pos="0.032 0.0 0.0049" size="0.0015 0.004 0.0064" quat="1.0 0.0 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+      <geom name="rack_1_-1" type="box" rgba=".20 .28 .31 1" pos="0.032 -0.0036078838324886476 0.013907586221349279" size="0.0015 0.0033 0.0015" quat="0.9659258262890683 -0.25881904510252074 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+      <geom name="rack_1_1" type="box" rgba=".20 .28 .31 1" pos="0.032 0.0036078838324886476 0.013907586221349279" size="0.0015 0.0033 0.0015" quat="0.9659258262890683 0.25881904510252074 0.0 0.0" friction=".38 .00001 .00001" solref=".002 1" solimp=".995 .999 .00005" />
+    </body>
+  </worldbody>
+</mujoco>

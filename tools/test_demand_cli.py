@@ -1,5 +1,7 @@
 """Run real sparse CLI edge cases in a private directory with an installed MILLI."""
 import json
+import os
+import sys
 from pathlib import Path
 import subprocess
 import tempfile
@@ -43,14 +45,16 @@ def interrupted(port):
 
 
 def run(*args, expected=0):
-    p = subprocess.run(["bash", "milli", *map(str, args)], cwd=ROOT, stdout=subprocess.PIPE,
-                       stderr=subprocess.STDOUT, text=True)
+    cli = [sys.executable, str(ROOT / "tools/windows_cli.py")] if os.name == "nt" else ["bash", "milli"]
+    p = subprocess.run([*cli, *map(str, args)], cwd=ROOT, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, text=True, encoding="utf8")
     if p.returncode != expected:
         raise RuntimeError(p.stdout[-3000:])
     return p.stdout
 
 
-def test(root):
+def test_sparse_cli(tmp_path):
+    root = tmp_path
     plan = root / "cases.json"
     out = root / "batch"
     defaults = dict(frames=8, hz=20, stride=2, width=160, samples=1, render_threads=8,
@@ -92,4 +96,4 @@ def test(root):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as directory:
-        test(Path(directory))
+        test_sparse_cli(Path(directory))

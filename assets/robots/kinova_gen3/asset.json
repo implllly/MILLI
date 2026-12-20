@@ -1,0 +1,38 @@
+{
+  "id": "kinova_gen3",
+  "category": "robots",
+  "source": "engine/milli_robots/models/kinova_gen3/robot.h5",
+  "arms": {
+    "right": {
+      "wrist": "bracelet_link",
+      "gap_max": 0.085,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6",
+        "joint_7",
+        "right_slide",
+        "left_slide"
+      ],
+      "pads": [
+        "right_finger",
+        "left_finger"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "bridge",
+      "MILLI panda overview mast, fixed 53 deg vertical lens"
+    ],
+    "wrist": [
+      "bracelet_link",
+      "Kinova Gen3 bracelet with vision, source Menagerie wrist optics"
+    ]
+  }
+}

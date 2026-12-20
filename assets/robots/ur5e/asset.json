@@ -1,0 +1,37 @@
+{
+  "id": "ur5e",
+  "category": "robots",
+  "source": "engine/milli_robots/models/ur5e/robot.h5",
+  "arms": {
+    "right": {
+      "wrist": "hand",
+      "gap_max": 0.085,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint",
+        "right_slide",
+        "left_slide"
+      ],
+      "pads": [
+        "right_finger",
+        "left_finger"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "bridge",
+      "MILLI panda overview mast, fixed 53 deg vertical lens"
+    ],
+    "wrist": [
+      "hand",
+      "MILLI D435, offset bracket on 2F-85 coupling, 26 deg tilt and 64 deg vertical lens"
+    ]
+  }
+}

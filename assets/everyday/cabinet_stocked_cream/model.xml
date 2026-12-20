@@ -1,0 +1,16 @@
+<mujoco model="cabinet_stocked_cream">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="60" tolerance="1e-10" ccd_iterations="120" ccd_tolerance="1e-10" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="cream">
+      <freejoint name="free/cream" />
+      <inertial mass="0.127" pos="0 0 0.029304" diaginertia="7.8623649046e-05 7.8623649046e-05 8.4541964204e-05" />
+      <geom type="cylinder" name="c300/cream/ceramic band 0" size="0.021164 0.0013431" pos="0 0 0.0013431" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c301/cream/ceramic band 1" size="0.027676 0.0046398" pos="0 0 0.007326" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c302/cream/ceramic band 2" size="0.03118434 0.0117623" pos="0 0 0.0237281" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c303/cream/ceramic band 3" size="0.02461536 0.00612942" pos="0 0 0.04161982" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c304/cream/ceramic band 4" size="0.011396 0.00206756" pos="0 0 0.0498168" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c305/cream/ceramic band 5" size="0.0054538 0.0034188" pos="0 0 0.0551892" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+    </body>
+  </worldbody>
+</mujoco>

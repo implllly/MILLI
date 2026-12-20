@@ -1,0 +1,61 @@
+{
+  "id": "ac",
+  "category": "robots",
+  "source": "engine/milli_robots/models/ac/robot.h5",
+  "arms": {
+    "left": {
+      "wrist": "left_link6",
+      "gap_max": 0.088,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "left_j1",
+        "left_j2",
+        "left_j3",
+        "left_j4",
+        "left_j5",
+        "left_j6",
+        "left_finger1",
+        "left_finger2"
+      ],
+      "pads": [
+        "left_link7",
+        "left_link8"
+      ]
+    },
+    "right": {
+      "wrist": "right_link16",
+      "gap_max": 0.088,
+      "sign": 1,
+      "reverse": false,
+      "joints": [
+        "right_j1",
+        "right_j2",
+        "right_j3",
+        "right_j4",
+        "right_j5",
+        "right_j6",
+        "right_finger1",
+        "right_finger2"
+      ],
+      "pads": [
+        "right_link17",
+        "right_link18"
+      ]
+    }
+  },
+  "cameras": {
+    "head": [
+      "base_link",
+      "AC-One / dual.json"
+    ],
+    "left_wrist": [
+      "left_link6",
+      "AC-One / dual.json"
+    ],
+    "right_wrist": [
+      "right_link16",
+      "AC-One / dual.json"
+    ]
+  }
+}

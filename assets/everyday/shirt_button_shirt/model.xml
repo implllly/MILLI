@@ -1,0 +1,109 @@
+<mujoco model="shirt_button_shirt">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="shirt">
+      <freejoint name="shirt/free" />
+      <inertial mass="0.104" pos="0 0.026 0.0058" diaginertia="0.001103336 0.000632736 0.001703936" />
+      <geom name="shirt/back" type="box" size="0.135 0.174 0.0021" pos="0 0.016 0.0021" quat="1 0 0 0" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".135 .257 .401 1" />
+      <geom name="collar/0" type="box" size="0.00961095312301872 0.0015 0.0125" pos="0.0207772817762742 0.080179527474528 0.0267" quat="0.992045574341886 0 0 0.125879221592273" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/1" type="box" size="0.00932423487731182 0.0015 0.0125" pos="0.0382916471228241 0.087003739214747 0.0267" quat="0.969609743594149 0 0 0.244656790478597" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/2" type="box" size="0.00893809045933497 0.0015 0.016" pos="0.0530098996422674 0.0975517735019236 0.0232" quat="0.929616147527766 0 0 0.368529263771054" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/3" type="box" size="0.00855785560732124 0.0015 0.016" pos="0.0638572907208867 0.111053397238575 0.0232" quat="0.867986571603291 0 0 0.496587667503297" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/4" type="box" size="0.00830007830617859 0.0015 0.016" pos="0.0700417277845946 0.126522701847937 0.0232" quat="0.781845462415026 0 0 0.623472271156492" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/5" type="box" size="0.0082521995930961 0.0015 0.016" pos="0.0711116140726979 0.14283009577951 0.0232" quat="0.672975727775499 0 0 0.739664565749258" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/6" type="box" size="0.00843128935504418 0.0015 0.016" pos="0.066988824902701 0.158784788958307 0.0232" quat="0.549190075008171 0 0 0.83569747008862" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/7" type="box" size="0.00877485333439513 0.0015 0.016" pos="0.0579744124504141 0.173221746041067 0.0232" quat="0.420680780079556 0 0 0.907208730817587" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/8" type="box" size="0.00917267197728517 0.0015 0.016" pos="0.0447266224738695 0.185086759023784 0.0232" quat="0.294761492312644 0 0 0.955570856948674" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/9" type="box" size="0.00951098515939901 0.0015 0.016" pos="0.028212828232447 0.193513427072656 0.0232" quat="0.174004632955514 0 0 0.984744833807224" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/10" type="box" size="0.00970300384471208 0.0015 0.016" pos="0.00963889145767608 0.19788642239712 0.0232" quat="0.0574781622347534 0 0 0.998346763838154" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/11" type="box" size="0.00970300384471207 0.0015 0.016" pos="-0.00963889145767603 0.19788642239712 0.0232" quat="-0.0574781622347528 0 0 0.998346763838154" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/12" type="box" size="0.00951098515939901 0.0015 0.016" pos="-0.028212828232447 0.193513427072656 0.0232" quat="-0.174004632955514 0 0 0.984744833807224" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/13" type="box" size="0.00917267197728516 0.0015 0.016" pos="-0.0447266224738694 0.185086759023784 0.0232" quat="-0.294761492312643 0 0 0.955570856948674" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/14" type="box" size="0.00877485333439514 0.0015 0.016" pos="-0.0579744124504141 0.173221746041068 0.0232" quat="-0.420680780079555 0 0 0.907208730817587" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/15" type="box" size="0.0084312893550442 0.0015 0.016" pos="-0.066988824902701 0.158784788958307 0.0232" quat="-0.549190075008171 0 0 0.83569747008862" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/16" type="box" size="0.00825219959309609 0.0015 0.016" pos="-0.0711116140726979 0.14283009577951 0.0232" quat="-0.672975727775498 0 0 0.739664565749258" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/17" type="box" size="0.00830007830617858 0.0015 0.016" pos="-0.0700417277845946 0.126522701847937 0.0232" quat="0.781845462415026 0 0 -0.623472271156492" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/18" type="box" size="0.00855785560732126 0.0015 0.016" pos="-0.0638572907208867 0.111053397238575 0.0232" quat="0.867986571603291 0 0 -0.496587667503298" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/19" type="box" size="0.00893809045933496 0.0015 0.016" pos="-0.0530098996422674 0.0975517735019236 0.0232" quat="0.929616147527766 0 0 -0.368529263771055" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/20" type="box" size="0.00932423487731181 0.0015 0.0125" pos="-0.0382916471228241 0.087003739214747 0.0267" quat="0.969609743594149 0 0 -0.244656790478598" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/21" type="box" size="0.00961095312301875 0.0015 0.0125" pos="-0.0207772817762742 0.080179527474528 0.0267" quat="0.992045574341886 0 0 -0.125879221592273" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/tip-1" type="box" size="0.013 0.0225 0.00115" pos="-0.043 0.066 0.018" quat="0.992197667229329 0 0 0.124674733385228" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <geom name="collar/tip1" type="box" size="0.013 0.0225 0.00115" pos="0.043 0.066 0.018" quat="0.992197667229329 0 0 -0.124674733385228" contype="64" conaffinity="55" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+      <body name="band/panel" pos="0.000823025745296377 0.000528788608740143 0.004765" quat="0.999997026133645 0 0 0.00243879557706508">
+        <joint name="band/spread" type="hinge" axis="0 0 -1" pos="-0.108 0.169 0" range="-0.0751224040107627 0.434877595989237" stiffness="0.0" damping="0.0026" armature="2e-05" solreflimit="0.002 1" />
+        <inertial mass="0.022" pos="-0.094 0.008 0" diaginertia="0.000202752 1.375e-05 0.000215622" />
+        <geom name="band/outer" type="box" size="0.045 0.115 0.000525" pos="-0.09 -0.031 0" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+        <geom name="band/shoulder" type="box" size="0.032 0.04 0.000525" pos="-0.103 0.124 0" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+        <body name="band/roll" pos="0 0 0" quat="1 0 0 0">
+          <joint name="band/roll-seam" type="hinge" axis="0 -1 0" pos="-0.045 0 0" range="-0.39 1.45" stiffness="0.002" damping="0.00012" armature="8e-07" solreflimit="0.002 1" />
+          <inertial mass="0.006" pos="-0.0275 -0.031 0" diaginertia="2.645376e-05 6.157014e-07 2.70627936e-05" />
+          <geom name="band/gore" type="box" size="0.0175 0.115 0.000525" pos="-0.0275 -0.031 0" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+          <body name="band" pos="0 0 0" quat="1 0 0 0">
+            <joint name="band/seam" type="hinge" axis="0 -1 0" pos="-0.01 0 0" range="-1.46 1.46" stiffness="0.0016" damping="7.3e-05" armature="8e-07" solreflimit="0.002 1" />
+            <body name="band/neck" pos="0 0 0" quat="1 0 0 0">
+              <joint name="band/neck/crease" type="hinge" axis="1 0 0" pos="0 0.037 0" range="-1.41 1.41" stiffness="0.00096" damping="6.4e-05" armature="8e-07" solreflimit="0.002 1" />
+              <inertial mass="0.0019" pos="0 0.0605 0" diaginertia="3.5297611e-07 6.3916e-08 4.1689211e-07" />
+              <geom name="band/neck/cloth" type="box" size="0.01 0.0235 0.000525" pos="0 0.0605 0" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+            </body>
+            <body name="band/tail" pos="0 0 0" quat="1 0 0 0">
+              <joint name="band/tail/crease" type="hinge" axis="-1 0 0" pos="0 -0.037 0" range="-1.41 1.41" stiffness="0.00096" damping="6.4e-05" armature="8e-07" solreflimit="0.002 1" />
+              <inertial mass="0.0034" pos="0 -0.0915 0" diaginertia="3.39725314e-06 1.14376e-07 3.51162914e-06" />
+              <geom name="band/tail/cloth" type="box" size="0.01 0.0545 0.000525" pos="0 -0.0915 0" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+              <geom name="band/second" type="cylinder" size="0.0055 0.001" pos="0 -0.084 0.003725" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="4" solref="0.0017 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" rgba=".93 .887 .768 1" />
+            </body>
+            <inertial mass="0.005" pos="0 0 0" diaginertia="2.2898e-06 1.682e-07 2.44205e-06" />
+            <geom name="band/cloth" type="box" size="0.01 0.037 0.000525" pos="0 0 0" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="4" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.57 0.00035 2e-05" rgba=".135 .257 .401 1" />
+            <body name="button" pos="0 0 0.000525" quat="1 0 0 0">
+              <joint name="button/sewn" type="hinge" axis="0 1 0" range="-1.32 1.32" stiffness="0.00036" damping="1.3e-05" armature="1.7e-07" />
+              <inertial mass="0.00034" pos="0 0 0.0032" diaginertia="2.703816e-09 2.703816e-09 5.1714e-09" />
+              <geom name="button/thread" type="cylinder" size="0.00055 0.00114" pos="0 0 0.00114" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="4" solref="0.0017 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" rgba=".135 .257 .401 1" />
+              <geom name="button/disc" type="cylinder" size="0.0055 0.001" pos="0 0 0.0032" quat="1 0 0 0" contype="2" conaffinity="117" group="0" mass="0" condim="4" solref="0.0017 1" solimp="0.96 0.999 0.00012" friction="0.42 0.00035 2e-05" rgba=".93 .887 .768 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="facing/panel" pos="-0.000146861429971423 9.3942196123237e-05 0.004765" quat="0.999999905551842 0 0 -0.000434622027953923">
+        <joint name="facing/spread" type="hinge" axis="0 0 1" pos="0.108 0.169 0" range="-0.079130755916726 0.430869244083274" stiffness="0.0" damping="0.0026" armature="2e-05" solreflimit="0.002 1" />
+        <inertial mass="0.022" pos="0.094 0.008 0" diaginertia="0.000202752 1.375e-05 0.000215622" />
+        <geom name="facing/outer" type="box" size="0.042 0.115 0.000525" pos="0.093 -0.031 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+        <geom name="facing/shoulder" type="box" size="0.032 0.04 0.000525" pos="0.103 0.124 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+        <body name="facing/roll" pos="0 0 0" quat="1 0 0 0">
+          <joint name="facing/roll-seam" type="hinge" axis="0 1 0" pos="0.051 0 0" range="-0.39 1.45" stiffness="0.002" damping="0.00012" armature="8e-07" solreflimit="0.002 1" />
+          <inertial mass="0.006" pos="0.0335 -0.031 0" diaginertia="2.645376e-05 6.157014e-07 2.70627936e-05" />
+          <geom name="facing/gore" type="box" size="0.0175 0.115 0.000525" pos="0.0335 -0.031 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+          <body name="facing" pos="0 0 0" quat="1 0 0 0">
+            <joint name="facing/seam" type="hinge" axis="0 1 0" pos="0.016 0 0" range="-1.46 1.46" stiffness="0.0016" damping="7.3e-05" armature="8e-07" solreflimit="0.002 1" />
+            <body name="facing/neck" pos="0 0 0" quat="1 0 0 0">
+              <joint name="facing/neck/crease" type="hinge" axis="1 0 0" pos="0 0.037 0" range="-1.41 1.41" stiffness="0.00096" damping="6.4e-05" armature="8e-07" solreflimit="0.002 1" />
+              <inertial mass="0.0019" pos="0 0.0605 0" diaginertia="3.5297611e-07 1.6362496e-07 5.1660107e-07" />
+              <geom name="facing/neck/cloth" type="box" size="0.016 0.0235 0.000525" pos="0 0.0605 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+            </body>
+            <body name="facing/tail" pos="0 0 0" quat="1 0 0 0">
+              <joint name="facing/tail/crease" type="hinge" axis="-1 0 0" pos="0 -0.037 0" range="-1.41 1.41" stiffness="0.00096" damping="6.4e-05" armature="8e-07" solreflimit="0.002 1" />
+              <inertial mass="0.0034" pos="0 -0.0915 0" diaginertia="3.39725314e-06 2.9280256e-07 3.6900557e-06" />
+              <geom name="facing/tail/cloth" type="box" size="0.016 0.0545 0.000525" pos="0 -0.0915 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+            </body>
+            <inertial mass="0.006" pos="0 0 0" diaginertia="2.904e-06 5.7624e-07 3.456e-06" />
+            <geom name="facing/end-1" type="box" size="0.016 0.01475 0.000525" pos="0 -0.02225 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+            <geom name="facing/edge-1" type="box" size="0.00425 0.0075 0.000525" pos="-0.01175 0 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+            <body name="lip-1" pos="-0.0075 0 0" quat="1 0 0 0">
+              <joint name="lip-1/give" type="slide" axis="-1 0 0" range="-3.5e-05 0.00594" stiffness="12.0" damping="0.125" armature="0.00023" solreflimit="0.001 1" />
+              <joint name="lip-1/fold" type="hinge" axis="0 -1 0" range="-0.75 0.75" stiffness="0.00063" damping="2.3e-05" armature="2.2e-07" />
+              <inertial mass="0.00024" pos="0.003425 0 0" diaginertia="4.520544e-09 1.048344e-09 5.552664e-09" />
+              <geom name="lip-1/cloth" type="box" size="0.003425 0.0075 0.000525" pos="0.003425 0 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.24 0.00011 2e-05" rgba=".135 .257 .401 1" />
+            </body>
+            <geom name="facing/end1" type="box" size="0.016 0.01475 0.000525" pos="0 0.02225 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+            <geom name="facing/edge1" type="box" size="0.00425 0.0075 0.000525" pos="0.01175 0 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.52 0.00035 2e-05" rgba=".198 .362 .54 1" />
+            <body name="lip1" pos="0.0075 0 0" quat="1 0 0 0">
+              <joint name="lip1/give" type="slide" axis="1 0 0" range="-3.5e-05 0.00594" stiffness="12.0" damping="0.125" armature="0.00023" solreflimit="0.001 1" />
+              <joint name="lip1/fold" type="hinge" axis="0 1 0" range="-0.75 0.75" stiffness="0.00063" damping="2.3e-05" armature="2.2e-07" />
+              <inertial mass="0.00024" pos="-0.003425 0 0" diaginertia="4.520544e-09 1.048344e-09 5.552664e-09" />
+              <geom name="lip1/cloth" type="box" size="0.003425 0.0075 0.000525" pos="-0.003425 0 0" quat="1 0 0 0" contype="4" conaffinity="115" group="0" mass="0" condim="3" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.24 0.00011 2e-05" rgba=".135 .257 .401 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

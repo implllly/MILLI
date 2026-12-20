@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "tasks": [
+    "chest-stocked"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "60",
+    "tolerance": "1e-10",
+    "ccd_iterations": "120",
+    "ccd_tolerance": "1e-10",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.6679818242782e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.789721772896846e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "product_table",
+      "name": "product_table",
+      "position": [
+        0.0,
+        0.0,
+        -0.017
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "chest_lock",
+      "name": "chest_lock",
+      "position": [
+        0.43873789307,
+        0.020347732278,
+        0.04796
+      ],
+      "quat": [
+        0.9997389854550306,
+        0.0,
+        0.0,
+        0.02284646496388644
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "chest_key",
+      "name": "chest_key",
+      "position": [
+        0.31859506301,
+        -0.047793370102,
+        0.001404
+      ],
+      "quat": [
+        0.9766577841879639,
+        0.0,
+        0.0,
+        -0.2148012397195522
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "chest_stocked_bangle",
+      "name": "chest_stocked_bangle",
+      "position": [
+        0.54283092596,
+        -0.036383400087,
+        0.014993
+      ],
+      "quat": [
+        0.9993925590318947,
+        0.0,
+        0.0,
+        0.03484986300806607
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "chest_stocked_band",
+      "name": "chest_stocked_band",
+      "position": [
+        0.56205982843,
+        0.028656209102,
+        0.014211
+      ],
+      "quat": [
+        0.9960762507584088,
+        0.0,
+        0.0,
+        0.08849916765185863
+      ],
+      "fixed": false
+    }
+  ]
+}

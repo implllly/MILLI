@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "tasks": [
+    "seal",
+    "seal-transfer",
+    "seal-offset"
+  ],
+  "timestep": 9.999999999999999e-06,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "4",
+    "iterations": "35",
+    "tolerance": "1e-10",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0.0 0.0 -9.81",
+    "solver": "Newton",
+    "jacobian": "sparse"
+  },
+  "mount": {
+    "asset": "ac_piston",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.023
+      ],
+      "left_finger2": [
+        0.023
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.031
+      ],
+      "right_finger2": [
+        0.031
+      ],
+      "spring0": [
+        0.0
+      ],
+      "spring1": [
+        0.0
+      ],
+      "spring2": [
+        0.0
+      ],
+      "spring3": [
+        0.0
+      ],
+      "spring4": [
+        0.0
+      ],
+      "spring5": [
+        0.0
+      ],
+      "spring6": [
+        0.0
+      ],
+      "spring7": [
+        0.0
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.023,
+      "target/left_finger2": 0.023,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.031,
+      "target/right_finger2": 0.031
+    }
+  },
+  "instances": [
+    {
+      "asset": "piston_bench",
+      "name": "piston_bench",
+      "position": [
+        0.41000000000000003,
+        0.0,
+        -0.013000000000000001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "piston_sheet",
+      "name": "piston_sheet",
+      "position": [
+        0.40700000000000003,
+        0.0,
+        0.0011
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "piston_piston",
+      "name": "piston_piston",
+      "position": [
+        0.39365514777855465,
+        0.024729712437125406,
+        0.08436300427176888
+      ],
+      "quat": [
+        0.7289008210480501,
+        0.0,
+        0.0,
+        0.6846193052167595
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "o_ring",
+      "name": "o_ring",
+      "position": [
+        0.40480641379903887,
+        0.12984716005472802,
+        0.09085113844671035
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    }
+  ]
+}

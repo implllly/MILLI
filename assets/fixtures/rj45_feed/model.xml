@@ -1,0 +1,15 @@
+<mujoco model="rj45_feed">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="8" iterations="58" tolerance="1e-11" ccd_iterations="75" ccd_tolerance="1e-10" gravity="0 0 -9.81" solver="Newton" />
+  <worldbody>
+    <body name="feed">
+      <geom name="plinth" type="box" contype="128" conaffinity="122" condim="3" friction="0.36 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.004 0.0 -0.04" size="0.036500000000000005 0.0195 0.013999999999999999" />
+      <geom name="seat_0" type="box" contype="128" conaffinity="122" condim="3" friction="0.36 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0182 0.0 -0.01592" size="0.0026999999999999993 0.00634 0.010080000000000002" />
+      <geom name="cradle_0_-1" type="box" contype="128" conaffinity="122" condim="3" friction="0.36 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0182 -0.00502 -0.0046700000000000005" size="0.0026999999999999993 0.0015600000000000002 0.0013100000000000004" />
+      <geom name="cradle_0_1" type="box" contype="128" conaffinity="122" condim="3" friction="0.36 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="0.0182 0.00502 -0.0046700000000000005" size="0.0026999999999999993 0.0015600000000000002 0.0013100000000000004" />
+      <geom name="seat_1" type="box" contype="128" conaffinity="122" condim="3" friction="0.36 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.024600000000000004 0.0 -0.014463000000000002" size="0.0026999999999999993 0.00634 0.011537" />
+      <geom name="cradle_1_-1" type="box" contype="128" conaffinity="122" condim="3" friction="0.36 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.024600000000000004 -0.004730000000000001 -0.0017560000000000002" size="0.0026999999999999993 0.0015600000000000004 0.00131" />
+      <geom name="cradle_1_1" type="box" contype="128" conaffinity="122" condim="3" friction="0.36 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" pos="-0.024600000000000004 0.004730000000000001 -0.0017560000000000002" size="0.0026999999999999993 0.0015600000000000004 0.00131" />
+    </body>
+  </worldbody>
+</mujoco>

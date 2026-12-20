@@ -1,0 +1,7 @@
+{
+  "id": "refill_cartridge",
+  "category": "everyday",
+  "family": "refill",
+  "source_name": "cartridge",
+  "task_geom_group": 3
+}

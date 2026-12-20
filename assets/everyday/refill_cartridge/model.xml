@@ -1,0 +1,14 @@
+<mujoco model="refill_cartridge">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="cartridge">
+      <freejoint name="cartridge/free" />
+      <inertial mass="0.0014" pos="0.005 0 0" diaginertia="1.81944e-09 2.0216e-06 2.0216e-06" />
+      <geom name="cartridge/tube" type="cylinder" size="0.0015 0.0605" pos="-0.005 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="53" group="0" mass="0" condim="6" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 3.5e-05" rgba=".48 .62 .63 1" />
+      <geom name="cartridge/collar" type="cylinder" size="0.002 0.005" pos="0.0605 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="53" group="0" mass="0" condim="6" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 3.5e-05" rgba=".035 .043 .057 1" />
+      <geom name="cartridge/nib" type="cylinder" size="0.00115 0.0019" pos="0.0674 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="53" group="0" mass="0" condim="6" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 3.5e-05" rgba=".56 .35 .12 1" />
+      <geom name="cartridge/point" type="cylinder" size="0.00071 0.0011" pos="0.0704 0 0" quat="0.707106781186547 0 0.707106781186547 0" contype="2" conaffinity="53" group="0" mass="0" condim="6" solref="0.002 1" solimp="0.96 0.999 0.00012" friction="0.35 0.00035 3.5e-05" rgba=".55 .47 .28 1" />
+    </body>
+  </worldbody>
+</mujoco>

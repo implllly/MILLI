@@ -1,0 +1,7 @@
+{
+  "id": "lint_filter_worktop",
+  "category": "fixtures",
+  "family": "lint_filter",
+  "source_name": "worktop",
+  "task_geom_group": 3
+}

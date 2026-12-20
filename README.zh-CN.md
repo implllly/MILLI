@@ -26,9 +26,15 @@
   </a>
 </p>
 
-AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能操作 RJ45、USB-C、USB-A 和 ICSP 排针，合计 [45 种任务与本体组合](runner/data/MILLI-v1.0-robots.csv)。物理仿真使用 MuJoCo，机载相机画面由 Blender 渲染。
+AC-One 覆盖[全部 33 项工业任务](docs/tasks.md)。PiPER、L5 和 Panda 也能操作 RJ45、USB-C、USB-A 和 ICSP 排针，合计 [45 种任务与本体组合](runner/data/MILLI-v1.0-robots.csv)。物理仿真使用 MuJoCo，机载相机画面由 Blender 渲染。
 
-当前源码包含[六款机器人模型](engine/milli_robots/models/)，均带相机外壳和碰撞体。MILLI 默认从 `engine/milli_robots/models/<id>/robot.h5` 加载对应机型。[查看相机与碰撞体图册（PDF）](docs/robot-cameras.pdf) · [HDF5 使用指南](engine/milli_robots/ASSETS.zh-CN.md)
+当前源码包含 [13 款独立 MJCF 机器人模型](assets/robots/)，均带相机外壳和碰撞体。MILLI 加载 `assets/robots/<id>/model.xml` 和同目录的 `asset.json`、`meshes/`，同时校验对应的 HDF5 参考快照。[原六款相机与碰撞体图册（PDF）](docs/robot-cameras.pdf) · [机器人模型与快照说明](engine/milli_robots/ASSETS.zh-CN.md)
+
+## 可编辑 MJCF 场景
+
+[分类资产库](assets/) · [场景模板](scenes/) · [场景增删、保存与导出](docs/scenes.zh-CN.md)
+
+在仓库根目录运行 `python -m tools.scene --list` 查看 9 类共 210 项资产。用 `python -m tools.scene scenes/industrial/bearing.json --view` 打开轴承工位。通过 `from milli_sim import Scene` 在 Python 中构建场景。45 个模板默认带标定机械臂和工位工具，`--unmounted` 可只加载工件和夹具。使用 `python -m tools.scene scenes/industrial/bearing.json --task bearing-seat --steps 1` 可进入原生任务，执行一次保持动作并查看判分。
 
 ## MILLI 统一五维评测
 
@@ -42,7 +48,7 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 [![六个仿真回放近景。装镜头、放回耳机、装六孔活页、补订书钉、拉合拉链、装回绒毛滤网。](docs/media/everyday/workcells.webp)](https://milli-project.github.io/everyday/?lang=zh#replay/lens/piper/head)
 
-原版包含 **6 项任务，每项均可选 6 种本体**，包括双臂 PiPER 和天机 Marvin Pro。单臂接收头部和腕部两路画面，双臂接收头部、左腕和右腕三路。外部机位只在评测结束后用于回放。[工程示例](docs/media/everyday/evidence.json)使用已知物体位姿，仅用于工程验证。
+当前源码中的 [30 项 Everyday 任务均可选 13 款本体](docs/everyday.zh-CN.md#机器人与相机)。原版回放展示 **6 项任务与 6 款本体**，包括双臂 PiPER 和天机 Marvin Pro。单臂接收头部和腕部两路画面，双臂接收头部、左腕和右腕三路。外部机位只在评测结束后用于回放。[工程示例](docs/media/everyday/evidence.json)使用已知物体位姿，仅用于工程验证。
 
 **AirPods Pro 归盒** · [对照视频和接触力](https://milli-project.github.io/everyday/?lang=zh#replay/earbuds/tianji/head) · [标定指南](docs/airpods-pro.zh-CN.md)
 
@@ -52,7 +58,7 @@ AC-One 覆盖[全部 33 项任务](docs/tasks.md)。PiPER、L5 和 Panda 也能�
 
 ## 快速开始 · 工业任务
 
-使用六款 HDF5 模型时，请从当前源码安装。下方的 v1.3.0 压缩包保留该版原有资产。先安装 [uv](https://docs.astral.sh/uv/)，再在可写的项目根目录执行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
+使用独立 MJCF 资产时，请从当前源码安装。下方的 v1.3.0 压缩包保留该版原有资产。先安装 [uv](https://docs.astral.sh/uv/)，再在可写的项目根目录执行命令。首次安装需要联网。仿真和渲染均可在 CPU 上运行，无需显示器、GPU、ROS、实机或模型权重。
 
 ### Linux 和 macOS
 

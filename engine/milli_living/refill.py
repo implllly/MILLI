@@ -9,8 +9,8 @@ import math
 import numpy as np
 
 from .finger_contact import finger_bodies
-from .parts import add, body, cylinder, inertia, relative, table
-from .roster import DETAIL, FIXED, HANDS, PART, yaw
+from .parts import relative
+from .roster import PART, yaw
 
 # Cameron187's CustomizableTriangularPen.scad in millimetres.
 SIDE, LENGTH, FIT = 12.0, 100.0, 0.7
@@ -22,58 +22,6 @@ NIB = 6.0
 FRONT = LENGTH / 2
 R = SIDE / math.sqrt(12.0)
 AXIS_X = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]])
-
-
-def _wall(asset, barrel):
-    # Convex angular sectors keep the two nested bores open along their
-    # entire lengths. A single hull of the pen would seal both ends.
-    count = 18
-    step = 2 * math.pi / count
-    tip = COLLAR_R + FIT / 2
-    for section, radius in enumerate((TUBE_R + FIT / 2, tip)):
-        bore = radius / math.cos(step / 2)
-        for i in range(count):
-            vertices = []
-            for a in (-math.pi / 6 + i * step, -math.pi / 6 + (i + 1) * step):
-                u, v = math.cos(a), math.sin(a)
-                outer = R / max(-v, (v + math.sqrt(3) * u) / 2, (v - math.sqrt(3) * u) / 2)
-                if section == 0:
-                    profile = [
-                        (-FRONT, bore),
-                        (-FRONT, outer),
-                        (FRONT - SOCKET, outer),
-                        (FRONT - SOCKET, bore),
-                    ]
-                else:
-                    # Intersection with the conical end. Truncate the last
-                    # 0.16 mm to avoid a zero-thickness collision rim.
-                    taper = (20.0 - tip) / 20.0
-                    profile = [
-                        (FRONT - SOCKET, bore),
-                        (FRONT - SOCKET, outer),
-                        (FRONT - (outer - tip) / taper, outer),
-                        (FRONT - 0.16, tip + 0.16 * taper),
-                        (FRONT - 0.16, bore),
-                    ]
-                vertices.extend((x, r * u, r * v) for x, r in profile)
-            name = f"barrel/sector{section}/{i}"
-            add(asset, "mesh", name=name, vertex=(np.array(vertices) * 0.001).ravel())
-            add(
-                barrel,
-                "geom",
-                name=name,
-                type="mesh",
-                mesh=name,
-                group=3,
-                contype=DETAIL,
-                conaffinity=PART | FIXED | HANDS,
-                condim=4,
-                rgba=(0.038, 0.195, 0.35, 1.0),
-                mass=0,
-                solref=(0.002, 1.0),
-                solimp=(0.96, 0.999, 0.00008),
-                friction=(0.42, 0.0002, 0.00002),
-            )
 
 
 class Refill:
@@ -103,43 +51,20 @@ class Refill:
         self.stable = 0.0
 
     def assemble(self, root):
-        world = root.find("worldbody")
-        table(world)
-        asset = root.find("asset")
-        if asset is None:
-            asset = add(root, "asset")
-        b, r = [
-            body(world, key, (*xy, h + 0.018), a, free=True)
-            for key, xy, h, a in zip(
-                ("barrel", "cartridge"), self.layout["xy_mm"], (R, COLLAR_R), self.layout["yaw_rad"]
-            )
-        ]
-        inertia(b, 0.0059, (-0.5, 0, 0), (3.8, 28.8, 28.8))
-        _wall(asset, b)
-        self._stick(r, "cartridge")
-
-    def _stick(self, r, name):
-        inertia(r, 0.0014, (5.0, 0, 0), (1.14, 38.0, 38.0))
-        for key, center, radius, length, color in (
-            ("tube", -SOCKET / 2, TUBE_R, SHAFT, ".48 .62 .63 1"),
-            ("collar", SHAFT / 2, COLLAR_R, SOCKET, ".035 .043 .057 1"),
-            ("nib", HALF + 1.9, 1.15, 3.8, ".56 .35 .12 1"),
-            ("point", HALF + (3.8 + NIB) / 2, 0.71, NIB - 3.8, ".55 .47 .28 1"),
-        ):
-            cylinder(
-                r,
-                name + "/" + key,
-                (center, 0, 0),
-                radius,
-                length,
-                Q=AXIS_X,
-                category=PART,
-                mask=DETAIL | FIXED | HANDS | (PART if self.exchange else 0),
-                mu=0.35,
-                ref=0.002,
-                condim=6,
-                roll=0.000035,
-            ).set("rgba", color)
+        from .components import assemble_parts
+        angle = self.layout["yaw_rad"][0]
+        poses = {
+            "barrel": ((*self.layout["xy_mm"][0], R + .018), angle),
+            "cartridge": ((*self.layout["xy_mm"][1], COLLAR_R + .018), self.layout["yaw_rad"][1]),
+        }
+        if self.exchange:
+            start = np.array(poses["barrel"][0]) + yaw(angle) @ [FRONT - HALF, 0., 0.]
+            poses["spent"] = (start, angle)
+        assemble_parts(root, "change_refill" if self.exchange else "refill", poses)
+        if self.exchange:
+            # New and spent refills must also collide with one another.
+            for g in root.findall("worldbody/body[@name='cartridge']/geom"):
+                g.set("conaffinity", str(int(g.get("conaffinity")) | PART))
 
     def bind(self, m, d, arms):
         self.finger_bodies = finger_bodies(m, arms)
@@ -254,12 +179,6 @@ class ChangeRefill(Refill):
             self.layout["xy_mm"][1] = new.tolist()
         self.taken = self.extracted = self.parked = False
         self.rest = 0.0
-
-    def assemble(self, root):
-        super().assemble(root)
-        a = self.layout["yaw_rad"][0]
-        p = np.r_[self.layout["xy_mm"][0], R + 0.018] + yaw(a) @ [FRONT - HALF, 0.0, 0.0]
-        self._stick(body(root.find("worldbody"), "spent", p, a, free=True), "spent")
 
     def bind(self, m, d, arms):
         super().bind(m, d, arms)

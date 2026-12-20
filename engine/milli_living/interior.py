@@ -60,7 +60,10 @@ def attach_robot(cfg, folder):
             i = g["code"]
             if "box" in g:
                 xyz, half, q = g["box"]
-                slab(body, "rubber", np.array(xyz)*1000, np.array(half)*2000,
+                name = g.get("name", "")
+                finish = (_hardware_finish(name, g["rgb"])
+                          if name.endswith("_visual") else "rubber")
+                slab(body, finish, np.array(xyz)*1000, np.array(half)*2000,
                      edge=.12, rot=Quaternion(q))
                 continue
             v, f = data["v"+i], data["f"+i]

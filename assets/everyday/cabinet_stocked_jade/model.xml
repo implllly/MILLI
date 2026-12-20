@@ -1,0 +1,16 @@
+<mujoco model="cabinet_stocked_jade">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="60" tolerance="1e-10" ccd_iterations="120" ccd_tolerance="1e-10" gravity="0 0 -9.81" />
+  <worldbody>
+    <body name="jade">
+      <freejoint name="free/jade" />
+      <inertial mass="0.214" pos="0 0 0.036" diaginertia="0.0001999467912 0.0001999467912 0.0002149975824" />
+      <geom type="cylinder" name="c294/jade/ceramic band 0" size="0.026 0.00165" pos="0 0 0.00165" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c295/jade/ceramic band 1" size="0.034 0.0057" pos="0 0 0.009" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c296/jade/ceramic band 2" size="0.03831 0.01445" pos="0 0 0.02915" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c297/jade/ceramic band 3" size="0.03024 0.00753" pos="0 0 0.05113" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c298/jade/ceramic band 4" size="0.014 0.00254" pos="0 0 0.0612" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+      <geom type="cylinder" name="c299/jade/ceramic band 5" size="0.0067 0.0042" pos="0 0 0.0678" quat="-0.70710678119 7.8504622934e-17 7.8504622934e-17 0.70710678119" mass="0" friction="0.43 .000015 .000002" group="0" rgba=".64 .61 .56 1" contype="1" conaffinity="53" condim="4" solref=".0016 1" solimp=".95 .999 .00006" />
+    </body>
+  </worldbody>
+</mujoco>

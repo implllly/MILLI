@@ -23,7 +23,7 @@ class TaskTests(unittest.TestCase):
         info = task_listing(self.args())
         self.assertEqual(info["version"], protocol_v2.VERSION)
         self.assertEqual(info["by_domain"], {"industrial": 33, "everyday": 30})
-        self.assertEqual(info["robot_tasks"], 225)
+        self.assertEqual(info["robot_tasks"], 435)
         self.assertEqual({t["task"] for t in info["entries"]}, set(protocol_v2.catalog()))
         pairs = set()
         for task in info["entries"]:

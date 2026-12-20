@@ -1,0 +1,160 @@
+<mujoco model="l5 / MILLI camera assemblies v3">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" cone="elliptic" impratio="12" timestep="0.0005" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="arx_l5">
+      <joint frictionloss="0.3" armature="0.005" />
+      <position inheritrange="1" forcerange="-100 100" />
+      <default class="finger">
+        <joint frictionloss="0" type="slide" />
+        <position forcerange="-10 10" />
+      </default>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="black_mat" rgba="0.1 0.1 0.1 1" />
+    <mesh name="base_link" file="base_link.obj" />
+    <mesh name="link1" file="link1.obj" />
+    <mesh name="link2" file="link2.obj" />
+    <mesh name="link3" file="link3.obj" />
+    <mesh name="link4" file="link4.obj" />
+    <mesh name="link5" file="link5.obj" />
+    <mesh name="link6" file="link6.obj" />
+    <mesh name="link7" file="link7.obj" />
+    <mesh name="link8" file="link8.obj" />
+    <mesh name="camera" file="camera.obj" />
+    <mesh name="head_bracket0" file="head_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_housing0" file="head_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_bezel0" file="head_bezel0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_lens0" file="head_lens0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="finger_guard_link7_0" vertex="0.056 -0.0248 -0.0102207 0.056 -0.0248 0.00810726 0.056 -0.01849106 -0.01022067 0.056 -0.01849106 0.00810725 0.0664148 -0.0218982 -0.00110525 0.0664148 -0.0218982 0.00102867 0.07092001 -0.0248 -0.00475637 0.07092001 -0.0248 0.00524363 0.07092001 -0.0233982 -0.00475637 0.07092001 -0.0233982 0.00524363" />
+    <mesh name="finger_guard_link7_1" vertex="0.036 -0.02182547 -0.01750641 0.036 -0.02182547 -0.00584316 0.036 -0.02182545 0.01192543 0.036 -0.0119482 -0.0175064 0.036 -0.0119482 0.0119254 0.056 -0.0248 -0.0102207 0.056 -0.0248 0.00810726 0.056 -0.01849106 -0.01022067 0.056 -0.01849106 0.00810725" />
+    <mesh name="finger_guard_link7_2" vertex="0.016 -0.01875274 -0.02479212 0.016 -0.01875274 -0.01979358 0.016 -0.0187527 0.0157436 0.016 -0.00231962 -0.02479211 0.016 -0.00231962 0.0157436 0.016 -0.00231961 0.01065333 0.036 -0.02182547 -0.01750641 0.036 -0.02182547 -0.00584316 0.036 -0.02182545 0.01192543 0.036 -0.0119482 -0.0175064 0.036 -0.0119482 0.0119254" />
+    <mesh name="finger_guard_link7_3" vertex="0.001 -0.0164482 -0.0302564 0.001 -0.0164482 0.0307436 0.001 0.00490181 -0.0302564 0.001 0.00490181 0.0307436 0.0135519 -0.00114102 0.0111207 0.016 -0.01875274 -0.02479212 0.016 -0.01875274 -0.01979358 0.016 -0.0187527 0.0157436 0.016 -0.00231962 -0.02479211 0.016 -0.00231962 0.0157436 0.016 -0.00231961 0.01065333" />
+    <mesh name="finger_guard_link7_4" vertex="-0.006 -0.0164482 -0.0242564 -0.006 -0.0164482 0.0133436 -0.006 0.0124256 -0.0242564 -0.006 0.0124518 -0.0236693 -0.006 0.0124518 0.0133436 -0.005 -0.0164482 -0.0302564 -0.005 -0.0164482 0.0307436 -0.005 0.00586471 -0.0302564 -0.005 0.00586471 0.0307436 -0.005 0.00790023 -0.029934 -0.005 0.00790023 0.0304212 -0.005 0.00973651 -0.0289983 -0.005 0.00973651 0.0294856 -0.005 0.0111938 -0.0275411 -0.005 0.0111938 0.0280283 -0.005 0.0121294 -0.0257048 -0.005 0.0121294 0.0261921 -0.005 0.0124256 -0.0242564 -0.005 0.0124518 0.0241565 0 0.00586471 -0.0302564 0 0.00586471 0.0307436 0 0.00790023 -0.029934 -0 0.00790023 0.0304212 0 0.00973651 -0.0289983 0 0.00973651 0.0294856 0 0.0111938 -0.0275411 0 0.0111938 0.0280283 -0 0.0121294 -0.0257048 0 0.0121294 0.0261921 0 0.0124518 -0.0236693 0 0.0124518 0.0241565 0.001 -0.0164482 -0.0302564 0.001 -0.0164482 0.0307436 0.001 0.00490181 -0.0302564 0.001 0.00490181 0.0307436" />
+    <mesh name="finger_guard_link7_5" vertex="-0.01559 -0.0164482 -0.0242564 -0.01559 -0.0164482 -0.0102564 -0.01559 0.0124256 -0.0242564 -0.01559 0.0124518 -0.0236693 -0.01559 0.0124518 -0.0102564 -0.013 -0.0114482 0.0097436 -0.013 0.00745181 0.0097436 -0.0125 -0.0164482 0.0133436 -0.0125 0.0124518 0.0133436 -0.006 -0.0164482 -0.0242564 -0.006 -0.0164482 0.0133436 -0.006 0.0124256 -0.0242564 -0.006 0.0124518 -0.0236693 -0.006 0.0124518 0.0133436" />
+    <mesh name="finger_guard_link7_6" vertex="-0.0186 -0.0763582 -0.0163064 -0.0186 -0.0763582 -0.0100064 -0.0186 -0.0753345 -0.00719387 -0.0186 -0.0195731 -0.00719387 -0.0186 -0.0165 -0.019478 -0.0186 -0.0165 -0.00738703 -0.0156 -0.0763582 -0.0163064 -0.0156 -0.0763582 -0.0100064 -0.0156 -0.0753345 -0.00719387 -0.0156 -0.0195731 -0.00719387 -0.0156 -0.0165 -0.019478 -0.0156 -0.0165 -0.00738703" />
+    <mesh name="finger_guard_link7_7" vertex="-0.0186 -0.0165 -0.019478 -0.0186 -0.0165 -0.00738703 -0.0186 -0.0164297 -0.00719387 -0.0186 -0.0156461 -0.00719387 -0.0186 -0.0144321 -0.0210395 -0.0186 -0.0136701 -0.0215615 -0.0186 -0.0128632 -0.0220109 -0.0186 -0.0120183 -0.022384 -0.0186 -0.0111425 -0.0226775 -0.0186 -0.0102434 -0.0228889 -0.0186 -0.00932865 -0.0230165 -0.0186 -0.008406 -0.0230592 -0.0186 0.0124518 -0.0230592 -0.0186 0.0124518 -0.00830637 -0.0156 -0.0165 -0.019478 -0.0156 -0.0165 -0.00738703 -0.0156 -0.0164482 -0.0242564 -0.0156 -0.0164297 -0.00719387 -0.0156 -0.0156461 -0.00719387 -0.0156 0.0124256 -0.0242564 -0.0156 0.0124518 -0.0236693 -0.0156 0.0124518 -0.00830637 -0.01559 -0.0164482 -0.0242564 -0.01559 -0.0164482 -0.0102564 -0.01559 0.0124256 -0.0242564 -0.01559 0.0124518 -0.0236693 -0.01559 0.0124518 -0.0102564" />
+    <mesh name="finger_guard_link8_0" vertex="0.056 0.01849106 -0.01022067 0.056 0.01849106 0.00810725 0.056 0.0248 -0.0102207 0.056 0.0248 0.00810727 0.0664148 0.0218982 -0.00110525 0.0664148 0.0218982 0.00102868 0.07092 0.0233982 -0.00475637 0.07092 0.0233982 0.00524363 0.07092 0.0248 -0.00475637 0.07092 0.0248 0.00524363" />
+    <mesh name="finger_guard_link8_1" vertex="0.036 0.0119482 -0.0175064 0.036 0.0119482 0.0119254 0.036 0.02182545 0.01192544 0.036 0.02182547 -0.01750641 0.056 0.01849106 -0.01022067 0.056 0.01849106 0.00810725 0.056 0.0248 -0.0102207 0.056 0.0248 0.00810727" />
+    <mesh name="finger_guard_link8_2" vertex="0.016 0.00231961 0.01065334 0.016 0.00231961 0.01120846 0.016 0.00231962 -0.02479211 0.016 0.00231963 0.0157436 0.016 0.0187527 0.0157436 0.016 0.01875275 -0.02479212 0.036 0.0119482 -0.0175064 0.036 0.0119482 0.0119254 0.036 0.02182545 0.01192544 0.036 0.02182547 -0.01750641" />
+    <mesh name="finger_guard_link8_3" vertex="0.001 -0.00490181 -0.0302564 0.001 -0.00490181 -0.02493492 0.001 -0.0049018 0.0307436 0.001 0.0164482 -0.0302564 0.001 0.0164482 0.0307436 0.0135519 0.00114102 0.0111207 0.016 0.00231961 0.01065334 0.016 0.00231961 0.01120846 0.016 0.00231962 -0.02479211 0.016 0.00231963 0.0157436 0.016 0.0187527 0.0157436 0.016 0.01875275 -0.02479212" />
+    <mesh name="finger_guard_link8_4" vertex="-0.006 -0.0124518 -0.0128563 -0.006 -0.0124518 0.0241565 -0.006 -0.0124256 0.0247436 -0.006 0.0164482 -0.0128563 -0.006 0.0164482 0.0247436 -0.005 -0.0124518 -0.0236693 -0.005 -0.0124256 0.0247436 -0.005 -0.0121294 -0.0257048 -0.005 -0.0121294 0.0261921 -0.005 -0.0111938 -0.0275411 -0.005 -0.0111938 0.0280283 -0.005 -0.00973651 -0.0289983 -0.005 -0.00973651 0.0294856 -0.005 -0.00790023 -0.029934 -0.005 -0.00790023 0.0304212 -0.005 -0.00586471 -0.0302564 -0.005 -0.0058647 0.0307436 -0.005 0.0164482 -0.0302564 -0.005 0.0164482 0.0307436 -0 -0.0124518 -0.0236693 -0 -0.0124518 0.0241565 -0 -0.0121294 -0.0257048 -0 -0.0121294 0.0261921 -0 -0.0111938 -0.0275411 0 -0.0111938 0.0280283 -0 -0.00973651 -0.0289983 0 -0.00973651 0.0294856 -0 -0.00790023 -0.029934 0 -0.00790023 0.0304212 0 -0.00586471 -0.0302564 -0 -0.0058647 0.0307436 0.001 -0.00490181 -0.0302564 0.001 -0.00490181 -0.02493492 0.001 -0.0049018 0.0307436 0.001 0.0164482 -0.0302564 0.001 0.0164482 0.0307436" />
+    <mesh name="finger_guard_link8_5" vertex="-0.01559 -0.0124518 0.0107436 -0.01559 -0.0124518 0.0241565 -0.01559 -0.0124256 0.0247436 -0.01559 0.0164482 0.0107436 -0.01559 0.0164482 0.0247436 -0.013 -0.00745181 -0.00925634 -0.013 0.0114482 -0.00925634 -0.0125 -0.0124518 -0.0128563 -0.0125 0.0164482 -0.0128563 -0.006 -0.0124518 -0.0128563 -0.006 -0.0124518 0.0241565 -0.006 -0.0124256 0.0247436 -0.006 0.0164482 -0.0128563 -0.006 0.0164482 0.0247436" />
+    <mesh name="finger_guard_link8_6" vertex="-0.0186 0.0165 0.00763351 -0.0186 0.0165 0.01977077 -0.0186 0.0195914 0.00749528 -0.0186 0.0203749 0.0074967 -0.0186 0.0313723 0.00751669 -0.0186 0.0439368 0.00753953 -0.0186 0.0714257 0.0075895 -0.0186 0.0753527 0.00759664 -0.0186 0.0763598 0.016711 -0.0186 0.0763713 0.010411 -0.0156 0.0165 0.00763351 -0.0156 0.0165 0.01977077 -0.0156 0.0195914 0.00749528 -0.0156 0.0203749 0.0074967 -0.0156 0.0313723 0.00751669 -0.0156 0.0439368 0.00753953 -0.0156 0.0714257 0.0075895 -0.0156 0.0753527 0.00759664 -0.0156 0.0763598 0.016711 -0.0156 0.07637129 0.010411" />
+    <mesh name="finger_guard_link8_7" vertex="-0.0186 -0.0124623 0.0233023 -0.0186 -0.0124355 0.00854956 -0.0186 0.00839545 0.0233403 -0.0186 0.00931817 0.0232993 -0.0186 0.0102332 0.0231733 -0.0186 0.0111327 0.0229635 -0.0186 0.0120089 0.0226716 -0.0186 0.0128546 0.0223001 -0.0186 0.0136623 0.0218521 -0.0186 0.0144252 0.0213316 -0.0186 0.0156644 0.00748814 -0.0186 0.0164479 0.00748956 -0.0186 0.0165 0.00763351 -0.0186 0.0165 0.01977077 -0.0156 -0.0124623 0.0233023 -0.0156 -0.0124518 0.0107436 -0.0156 -0.0124518 0.0241565 -0.0156 -0.0124355 0.00854956 -0.0156 -0.0124256 0.0247436 -0.0156 0.0156644 0.00748814 -0.0156 0.0164479 0.00748956 -0.0156 0.0164482 0.0247436 -0.0156 0.0165 0.00763351 -0.0156 0.0165 0.01977077 -0.01559 -0.0124518 0.0107436 -0.01559 -0.0124518 0.0241565 -0.01559 -0.0124256 0.0247436 -0.01559 0.0164482 0.0107436 -0.01559 0.0164482 0.0247436" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0.0 -0.1 0.0">
+      <geom mesh="base_link" material="black_mat" class="visual" />
+      <geom mesh="base_link" class="collision" contype="0" conaffinity="0" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <body name="link1" pos="0 0 0.0565" gravcomp="1">
+        <inertial pos="0.0050395 -0.0077407 0.020897" quat="0.632157 0.714526 -0.263733 0.142391" mass="0.096804" diaginertia="0.000118945 9.40205e-05 4.70346e-05" />
+        <joint name="joint1" axis="0 0 1" range="-3.14 3.14" armature="0.012" frictionloss="0" damping=".4" />
+        <geom mesh="link1" material="black_mat" class="visual" />
+        <geom mesh="link1" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+        <body name="link2" pos="0.02 0 0.047" gravcomp="1">
+          <inertial pos="-0.12992 -0.0011822 -2.6366e-05" quat="0.501263 0.501263 0.498734 0.498734" mass="1.1988" diaginertia="0.0164704 0.01646 0.000649595" />
+          <joint name="joint2" axis="0 1 0" range="0 3.14" armature="0.012" frictionloss="0" damping=".4" />
+          <geom mesh="link2" material="black_mat" class="visual" />
+          <geom mesh="link2" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+          <body name="link3" pos="-0.264 0 0" quat="-3.67321e-06 -1 0 0" gravcomp="1">
+            <inertial pos="0.16181 0.0011723 -0.05455" quat="0.518857 0.484372 0.465704 0.52848" mass="0.84082" diaginertia="0.0084909 0.00841207 0.000747034" />
+            <joint name="joint3" axis="0 1 0" range="0 3.14" armature="0.012" frictionloss="0" damping=".4" />
+            <geom mesh="link3" material="black_mat" class="visual" />
+            <geom mesh="link3" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+            <geom type="box" size="0.062 0.001 0.01" pos="0.112 -0.025 -0.06" rgba="1 0 0 1" class="visual" />
+            <geom type="box" size="0.062 0.001 0.01" pos="0.112 0.023 -0.06" rgba="1 0 0 1" class="visual" />
+            <body name="link4" pos="0.245 -5e-05 -0.06" gravcomp="1">
+              <inertial pos="0.041751 0.0054236 -0.03337" quat="0.919386 -0.0641253 0.311071 -0.23206" mass="0.12432" diaginertia="0.000303193 0.000235316 0.000101491" />
+              <joint name="joint4" axis="0 1 0" range="-1.7 1.7" armature="0.012" frictionloss="0" damping=".4" />
+              <geom mesh="link4" material="black_mat" class="visual" />
+              <geom mesh="link4" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+              <body name="link5" pos="0.073914 5e-05 -0.083391" gravcomp="1">
+                <inertial pos="-8.3435e-05 -1.5428e-05 0.052216" quat="0.998247 0 -0.0591776 0" mass="0.63601" diaginertia="0.000848329 0.00082 0.000251671" />
+                <joint name="joint5" axis="0 0 1" range="-1.7 1.7" armature="0.012" frictionloss="0" damping=".4" />
+                <geom mesh="link5" material="black_mat" class="visual" />
+                <geom mesh="link5" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                <body name="link6" pos="0.025286 0 0.083391" quat="-3.67321e-06 1 0 0" gravcomp="1">
+                  <inertial pos="0.041697 2.4368e-05 0.00014464" quat="0.5 0.5 -0.5 0.5" mass="0.44089" diaginertia="0.0005 0.00038 0.00028" />
+                  <joint name="joint6" axis="1 0 0" range="-3.14 3.14" armature="0.012" frictionloss="0" damping=".4" />
+                  <geom mesh="link6" material="black_mat" class="visual" />
+                  <geom mesh="link6" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                  <geom mesh="camera" pos="0.06 0 -0.01" quat="-1 0 0 1" material="black_mat" class="visual" name="right_housing0_visual" />
+                  <geom mesh="camera" pos="0.06 0 -0.01" quat="-1 0 0 1" class="collision" contype="32" conaffinity="31" group="3" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="right_housing_collision" type="mesh" mass="0" rgba="1 .35 .03 .43" />
+                  <camera name="wrist" pos="0.0475 0 0.075" mode="fixed" focal="1.93e-3 1.93e-3" resolution="1280 720" sensorsize="3896e-6 2140e-6" quat="0.6028247635235479 0.3695963628162275 -0.3695950052154748 -0.6028269778266124" />
+                  <body name="link7" pos="0.08657 0.024896 -0.0002436" gravcomp="1">
+                    <inertial pos="-0.00035522 -0.007827 -0.0029883" quat="0.5 0.5 0.5 0.5" mass="0.064798" diaginertia="3e-05 3e-05 2e-05" />
+                    <joint name="joint7" axis="0 1 0" class="finger" range="0 0.044" damping="2" armature=".005" frictionloss="0" />
+                    <geom mesh="link7" material="black_mat" class="visual" />
+                    <geom type="box" size="0.020500005 0.000748 0.00525" pos="0.050500005 -0.024148 0" rgba="1 0 0 1" class="collision" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" name="link7/pad_tip" />
+                    <geom type="box" size="0.015 0.001948 0.018" pos="0.015 -0.022948 0" rgba="0 0 1 1" class="collision" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" name="link7/pad_inner" />
+                    <body name="link7/guard">
+                      <geom name="link7/guard_0" type="mesh" mesh="finger_guard_link7_0" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link7/guard_1" type="mesh" mesh="finger_guard_link7_1" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link7/guard_2" type="mesh" mesh="finger_guard_link7_2" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link7/guard_3" type="mesh" mesh="finger_guard_link7_3" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link7/guard_4" type="mesh" mesh="finger_guard_link7_4" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link7/guard_5" type="mesh" mesh="finger_guard_link7_5" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link7/guard_6" type="mesh" mesh="finger_guard_link7_6" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link7/guard_7" type="mesh" mesh="finger_guard_link7_7" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                    </body>
+                  </body>
+                  <body name="link8" pos="0.08657 -0.0249 -0.00024366" gravcomp="1">
+                    <inertial pos="-0.000355223 0.00782769 0.00242006" quat="0.5 0.5 0.5 0.5" mass="0.0647982" diaginertia="3e-05 3e-05 2e-05" />
+                    <joint name="joint8" axis="0 1 0" class="finger" range="-0.044 0" damping="2" armature=".005" frictionloss="0" />
+                    <geom mesh="link8" material="black_mat" class="visual" />
+                    <geom type="box" size="0.0205 0.00075 0.00525" pos="0.0505 0.02415 0" rgba="1 0 0 1" class="collision" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" name="link8/pad_tip" />
+                    <geom type="box" size="0.015 0.00195 0.018" pos="0.015 0.02295 0" rgba="0 0 1 1" class="collision" solref=".0014 1" solimp=".96 .999 .00025" contype="32" conaffinity="31" group="3" condim="6" friction="1.20 .002 .00012" priority="2" name="link8/pad_inner" />
+                    <body name="link8/guard">
+                      <geom name="link8/guard_0" type="mesh" mesh="finger_guard_link8_0" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link8/guard_1" type="mesh" mesh="finger_guard_link8_1" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link8/guard_2" type="mesh" mesh="finger_guard_link8_2" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link8/guard_3" type="mesh" mesh="finger_guard_link8_3" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link8/guard_4" type="mesh" mesh="finger_guard_link8_4" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link8/guard_5" type="mesh" mesh="finger_guard_link8_5" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link8/guard_6" type="mesh" mesh="finger_guard_link8_6" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom name="link8/guard_7" type="mesh" mesh="finger_guard_link8_7" group="3" mass="0" contype="32" conaffinity="31" condim="4" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                    </body>
+                  </body>
+                  <site name="right_tcp" size=".0001" pos="0.15547 -2e-06 -0.00024363" rgba="0 0 0 0" quat="-0.707106781186547 0 0.707106781186547 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <camera name="head" pos="0.08600000000000001 0.154 0.435" xyaxes="-0.19823355760216757 -0.9801548125884951 0.0 0.8114103469707119 -0.16410546343227883 0.5609658150908535" fovy="53" mode="fixed" />
+      <geom type="mesh" mesh="head_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.18 0.21 0.24 1" name="head_bracket0_visual" />
+      <geom name="head_bracket_collision" type="box" size="0.0125 0.012 0.216" pos="0.016 0.154 0.216" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="head_bracket1_collision" type="box" size="0.033 0.0125 0.015" pos="0.034 0.154 0.447" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.48 0.53 0.57 1" name="head_housing0_visual" />
+      <geom name="head_housing_collision" type="box" size="0.045 0.0155 0.012" pos="0.0792920332110211 0.155356667440468 0.445099635390148" quat="-0.605289175801767 -0.185763922374969 0.227095314661219 0.739962496928058" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_bezel0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.05 0.06 0.075 1" name="head_bezel0_visual" />
+      <geom type="mesh" mesh="head_lens0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.07 0.3 0.37 1" name="head_lens0_visual" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="target/joint1" joint="joint1" kp="2300" kv="63" forcerange="-27 27" forcelimited="true" />
+    <position name="target/joint2" joint="joint2" kp="2300" kv="63" forcerange="-30 30" forcelimited="true" />
+    <position name="target/joint3" joint="joint3" kp="2300" kv="63" forcerange="-25 25" forcelimited="true" />
+    <position name="target/joint4" joint="joint4" kp="1150" kv="21" forcerange="-12 12" forcelimited="true" />
+    <position name="target/joint5" joint="joint5" kp="1150" kv="21" forcerange="-10 10" forcelimited="true" />
+    <position name="target/joint6" joint="joint6" kp="1150" kv="21" forcerange="-7 7" forcelimited="true" />
+    <position name="target/joint7" joint="joint7" kp="5000" kv="26" forcerange="-28 28" forcelimited="true" />
+    <position name="target/joint8" joint="joint8" kp="5000" kv="26" forcerange="-28 28" forcelimited="true" />
+  </actuator>
+  <equality>
+    <joint joint1="joint7" joint2="joint8" polycoef="0 -1 0 0 0" solref=".0015 1" solimp=".98 .999 .0001" />
+  </equality>
+  <visual>
+    <global offwidth="960" offheight="720" />
+    <headlight ambient="0.44 0.44 0.44" diffuse="0.77 0.77 0.77" specular="0.25 0.25 0.25" />
+  </visual>
+</mujoco>

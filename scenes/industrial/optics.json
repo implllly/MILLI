@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "tasks": [
+    "lens-preload",
+    "lens-seat"
+  ],
+  "timestep": 2.4999999999999998e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "4",
+    "iterations": "36",
+    "tolerance": "1e-11",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton",
+    "jacobian": "sparse",
+    "flag": {
+      "multiccd": "disable"
+    }
+  },
+  "mount": {
+    "asset": "ac_optics",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.017
+      ],
+      "left_finger2": [
+        0.017
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.0095
+      ],
+      "right_finger2": [
+        0.0095
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.017,
+      "target/left_finger2": 0.017,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.0095,
+      "target/right_finger2": 0.0095
+    }
+  },
+  "instances": [
+    {
+      "asset": "optics_bench",
+      "name": "optics_bench",
+      "position": [
+        0.422,
+        0.0,
+        -0.011
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "optics_breadboard",
+      "name": "optics_breadboard",
+      "position": [
+        0.41500000000000004,
+        0.0,
+        0.009000000000000001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "optics_barrel",
+      "name": "optics_barrel",
+      "position": [
+        0.38639829159948735,
+        0.017306103813631082,
+        0.08477152587124932
+      ],
+      "quat": [
+        0.7615838011636912,
+        0.0,
+        0.0,
+        0.6480664424309157
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "optics_lens",
+      "name": "optics_lens",
+      "position": [
+        0.390741984422566,
+        0.1176036722384214,
+        0.08977202587124933
+      ],
+      "quat": [
+        0.7615838011636912,
+        0.0,
+        0.0,
+        0.6480664424309157
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "optics_collar",
+      "name": "optics_collar",
+      "position": [
+        0.3605116998517071,
+        -0.08911660596854065,
+        0.09177202587124933
+      ],
+      "quat": [
+        0.5534500157203741,
+        0.0,
+        0.0,
+        0.832882392717674
+      ],
+      "fixed": false
+    }
+  ]
+}

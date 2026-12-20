@@ -34,7 +34,8 @@ def targets(suffix):
     job('readout.c', 'precisionheader/native/readout', 'trace')
     job('milli_living/mesh_audit.cpp', 'results/native/mesh_audit',
         'mesh_create mesh_free mesh_add mesh_check')
-    assert len(specs) == len({dst for _, dst, _, _ in specs}) == 29
+    job('pistongland/test_rod.cpp', 'experiments/pistongland/test_rod', 'predict')
+    assert len(specs) == len({dst for _, dst, _, _ in specs}) == 30
     return specs
 
 

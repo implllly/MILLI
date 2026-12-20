@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "tasks": [
+    "ffc"
+  ],
+  "timestep": 9.999999999999999e-06,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "6",
+    "iterations": "70",
+    "tolerance": "1e-11",
+    "ccd_iterations": "75",
+    "ccd_tolerance": "1e-11",
+    "gravity": "0 0 -9.81",
+    "solver": "Newton"
+  },
+  "mount": {
+    "asset": "ac_ffc",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.006
+      ],
+      "left_finger2": [
+        0.006
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.011
+      ],
+      "right_finger2": [
+        0.011
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.006,
+      "target/left_finger2": 0.006,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.011,
+      "target/right_finger2": 0.011
+    }
+  },
+  "instances": [
+    {
+      "asset": "ffc_dock",
+      "name": "ffc_dock",
+      "position": [
+        0.32577857583572273,
+        0.0203287946518698,
+        0.051000000000000004
+      ],
+      "quat": [
+        0.7694092071044462,
+        0.0,
+        0.0,
+        -0.6387561913773575
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "ffc_vinyl",
+      "name": "ffc_vinyl",
+      "position": [
+        0.404,
+        0.0,
+        0.001
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "ffc_desk",
+      "name": "ffc_desk",
+      "position": [
+        0.3985,
+        0.01699999999999996,
+        -0.0125
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "ffc_ribbon",
+      "name": "ffc_ribbon",
+      "position": [
+        0.3225417645608584,
+        0.038469764536728394,
+        0.051632500000000005
+      ],
+      "quat": [
+        0.7694092071044463,
+        0.0,
+        0.0,
+        -0.6387561913773576
+      ],
+      "fixed": false
+    }
+  ]
+}

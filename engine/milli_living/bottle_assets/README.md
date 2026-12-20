@@ -42,7 +42,7 @@ In revision `pet500-pco1881-v3` the five partial foot patches are centred at the
 five measured contact vertices. Cylinders of radius 4.86 mm approximate their
 bearing surfaces, and stacked cylinders approximate the curved shoulder and
 two grooves. Reset sampling also keeps the upper bottle clear of the union
-of the six robots' home locations and inside the head cameras' fields of view.
+of the original six robots' home locations and inside their head cameras' fields of view.
 
 The petaloid bottom, body and neck form one free, unballasted assembly. The
 blue closure has its own free joint. Gravity and table friction support

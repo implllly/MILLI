@@ -1,0 +1,20 @@
+<mujoco model="ac_head">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="auto" meshdir="meshes" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="head_housing0" file="head_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_window0" file="head_window0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_lens00" file="head_lens00.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_lens10" file="head_lens10.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <camera name="head" pos="0.09236579337574145 0.012252319272352864 0.2611062388173519" xyaxes="-0.012993287008824562 -0.9998576628836083 -0.010762363385176065 0.48263961032626124 -0.015697678055427624 0.8756783595863168" fovy="62.577237297046" />
+      <geom type="mesh" mesh="head_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.31 0.34 0.37 1" name="head_housing0_visual" />
+      <geom name="head_housing_collision" type="box" size="0.0159 0.00695 0.0088" pos="0.0927785539866722 -0.000114884199565591 0.27133447947556" quat="-0.602927008884153 -0.360530690030123 0.358650502481587 0.614708435418058" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_window0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.055 0.07 0.088 1" name="head_window0_visual" />
+      <geom type="mesh" mesh="head_lens00" mass="0" contype="0" conaffinity="0" group="2" rgba="0.13 0.22 0.29 1" name="head_lens00_visual" />
+      <geom type="mesh" mesh="head_lens10" mass="0" contype="0" conaffinity="0" group="2" rgba="0.13 0.22 0.29 1" name="head_lens10_visual" />
+    </body>
+  </worldbody>
+</mujoco>

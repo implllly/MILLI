@@ -1,0 +1,191 @@
+<mujoco model="kinova_gen3">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option integrator="implicitfast" timestep="0.0005" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.75294 0.75294 0.75294 1" />
+    </default>
+    <default class="collision">
+      <geom type="mesh" group="3" />
+    </default>
+    <joint armature="0.1" />
+    <default class="large_actuator">
+      <position kp="2000" kv="100" forcerange="-105 105" />
+    </default>
+    <default class="small_actuator">
+      <position kp="500" kv="50" forcerange="-52 52" />
+    </default>
+    <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+  </default>
+  <asset>
+    <mesh name="base_link" file="base_link.stl" />
+    <mesh name="shoulder_link" file="shoulder_link.stl" />
+    <mesh name="half_arm_1_link" file="half_arm_1_link.stl" />
+    <mesh name="half_arm_2_link" file="half_arm_2_link.stl" />
+    <mesh name="forearm_link" file="forearm_link.stl" />
+    <mesh name="spherical_wrist_1_link" file="spherical_wrist_1_link.stl" />
+    <mesh name="spherical_wrist_2_link" file="spherical_wrist_2_link.stl" />
+    <mesh name="head_bracket0" file="head_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_housing0" file="head_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_bezel0" file="head_bezel0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="head_lens0" file="head_lens0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="bracelet" file="bracelet.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_housing" file="right_housing.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_window" file="right_window.stl" inertia="shell" maxhullvert="128" />
+    <mesh file="rq_base.stl" name="rq_base" scale=".001 .001 .001" />
+    <mesh file="rq_driver.stl" name="rq_driver" scale=".001 .001 .001" />
+    <mesh file="rq_coupler.stl" name="rq_coupler" scale=".001 .001 .001" />
+    <mesh file="rq_follower.stl" name="rq_follower" scale=".001 .001 .001" />
+    <mesh file="rq_pad.stl" name="rq_pad" scale=".001 .001 .001" />
+    <mesh file="rq_silicone_pad.stl" name="rq_silicone_pad" scale=".001 .001 .001" />
+    <mesh file="rq_spring_link.stl" name="rq_spring_link" scale=".001 .001 .001" />
+    <mesh name="rq_slide_rail" file="rq_slide_rail.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="bridge" pos="-0.112 -0.08700000000000001 0.0">
+      <camera name="head" pos="0.198 0.14100000000000001 0.435" xyaxes="-0.19823355760216757 -0.9801548125884951 0.0 0.8114103469707119 -0.16410546343227883 0.5609658150908535" fovy="53" mode="fixed" />
+      <geom type="mesh" mesh="head_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.18 0.21 0.24 1" name="head_bracket0_visual" />
+      <geom name="head_bracket_collision" type="box" size="0.0125 0.012 0.216" pos="0.128 0.141 0.216" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="head_bracket1_collision" type="box" size="0.033 0.0125 0.015" pos="0.146 0.141 0.447" quat="1 0 0 0" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.48 0.53 0.57 1" name="head_housing0_visual" />
+      <geom name="head_housing_collision" type="box" size="0.045 0.0155 0.012" pos="0.191292033211021 0.142356667440468 0.445099635390148" quat="-0.605289175801767 -0.185763922374969 0.227095314661219 0.739962496928058" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="head_bezel0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.05 0.06 0.075 1" name="head_bezel0_visual" />
+      <geom type="mesh" mesh="head_lens0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.07 0.3 0.37 1" name="head_lens0_visual" />
+    </body>
+    <body name="base_link" pos="-.112 -.087 0" gravcomp="1">
+      <inertial pos="-0.000648 -0.000166 0.084487" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755" />
+      <geom class="visual" mesh="base_link" group="2" mass="0" contype="0" conaffinity="0" />
+      <body name="shoulder_link" pos="0 0 0.15643" quat="0 1 0 0" gravcomp="1">
+        <inertial pos="-2.3e-05 -0.010364 -0.07336" quat="0.707051 0.0451246 -0.0453544 0.704263" mass="1.3773" diaginertia="0.00488868 0.00457 0.00135132" />
+        <joint name="joint_1" range="-6.28318530717959 6.28318530717959" armature="0.035" frictionloss="0" damping=".4" />
+        <geom class="visual" mesh="shoulder_link" group="2" mass="0" contype="0" conaffinity="0" />
+        <geom class="collision" mesh="shoulder_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+        <body name="half_arm_1_link" pos="0 0.005375 -0.12838" quat="1 1 0 0" gravcomp="1">
+          <inertial pos="-4.4e-05 -0.09958 -0.013278" quat="0.482348 0.516286 -0.516862 0.483366" mass="1.1636" diaginertia="0.0113017 0.011088 0.00102532" />
+          <joint name="joint_2" range="-2.24 2.24" armature="0.035" frictionloss="0" damping=".4" />
+          <geom class="visual" mesh="half_arm_1_link" group="2" mass="0" contype="0" conaffinity="0" />
+          <geom class="collision" mesh="half_arm_1_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+          <body name="half_arm_2_link" pos="0 -0.21038 -0.006375" quat="1 -1 0 0" gravcomp="1">
+            <inertial pos="-4.4e-05 -0.006641 -0.117892" quat="0.706144 0.0213722 -0.0209128 0.707437" mass="1.1636" diaginertia="0.0111633 0.010932 0.00100671" />
+            <joint name="joint_3" range="-6.28318530717959 6.28318530717959" armature="0.035" frictionloss="0" damping=".4" />
+            <geom class="visual" mesh="half_arm_2_link" group="2" mass="0" contype="0" conaffinity="0" />
+            <geom class="collision" mesh="half_arm_2_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+            <body name="forearm_link" pos="0 0.006375 -0.21038" quat="1 1 0 0" gravcomp="1">
+              <inertial pos="-1.8e-05 -0.075478 -0.015006" quat="0.483678 0.515961 -0.515859 0.483455" mass="0.9302" diaginertia="0.00834839 0.008147 0.000598606" />
+              <joint name="joint_4" range="-2.57 2.57" armature="0.035" frictionloss="0" damping=".4" />
+              <geom class="visual" mesh="forearm_link" group="2" mass="0" contype="0" conaffinity="0" />
+              <geom class="collision" mesh="forearm_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+              <body name="spherical_wrist_1_link" pos="0 -0.20843 -0.006375" quat="1 -1 0 0" gravcomp="1">
+                <inertial pos="1e-06 -0.009432 -0.063883" quat="0.703558 0.0707492 -0.0707492 0.703558" mass="0.6781" diaginertia="0.00165901 0.001596 0.000346988" />
+                <joint name="joint_5" range="-6.28318530717959 6.28318530717959" armature="0.035" frictionloss="0" damping=".4" />
+                <geom class="visual" mesh="spherical_wrist_1_link" group="2" mass="0" contype="0" conaffinity="0" />
+                <geom class="collision" mesh="spherical_wrist_1_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                <body name="spherical_wrist_2_link" pos="0 0.00017505 -0.10593" quat="1 1 0 0" gravcomp="1">
+                  <inertial pos="1e-06 -0.045483 -0.00965" quat="0.44426 0.550121 -0.550121 0.44426" mass="0.6781" diaginertia="0.00170087 0.001641 0.00035013" />
+                  <joint name="joint_6" range="-2.09 2.09" armature="0.035" frictionloss="0" damping=".4" />
+                  <geom class="visual" mesh="spherical_wrist_2_link" group="2" mass="0" contype="0" conaffinity="0" />
+                  <geom class="collision" mesh="spherical_wrist_2_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                  <body name="bracelet_link" pos="0 -0.10593 -0.00017505" quat="1 -1 0 0" gravcomp="1">
+                    <inertial pos="0.000281 0.011402 -0.029798" quat="0.394358 0.596779 -0.577293 0.393789" mass="0.5" diaginertia="0.000657336 0.000587019 0.000320645" />
+                    <joint name="joint_7" range="-6.28318530717959 6.28318530717959" armature="0.035" frictionloss="0" damping=".4" />
+                    <geom class="visual" mesh="bracelet" group="2" mass="0" contype="0" conaffinity="0" />
+                    <geom class="collision" mesh="bracelet" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                    <camera name="wrist" pos="0 -0.05639 -0.058475" quat="0 0 0 1" fovy="41.83792730009236" resolution="640 480" />
+                    <geom name="right_housing_visual" type="mesh" mesh="right_housing" group="2" mass="0" contype="0" conaffinity="0" rgba=".35 .39 .43 1" />
+                    <geom name="right_window_visual" type="mesh" mesh="right_window" group="2" mass="0" contype="0" conaffinity="0" rgba=".04 .07 .09 1" />
+                    <geom name="right_housing_collision" type="mesh" mesh="right_housing" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                    <body name="hand" pos="0 0 -0.06149039" quat="0 -1 1 0" gravcomp="1">
+                      <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+                      <geom type="mesh" mesh="rq_base" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                      <geom type="mesh" mesh="rq_base" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <body name="right_driver" pos="0 0.0306011 0.054904" quat="0.987426240003052 0.158080424320769 0 0" gravcomp="1">
+                        <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                        <geom type="mesh" mesh="rq_driver" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                        <geom type="mesh" mesh="rq_driver" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                        <body name="right_coupler" pos="0 0.0315 -0.0041" quat="0.999971493980689 -0.0075505778606229 0 0" gravcomp="1">
+                          <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                          <geom type="mesh" mesh="rq_coupler" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                          <geom type="mesh" mesh="rq_coupler" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                        </body>
+                      </body>
+                      <body name="right_spring_link" pos="0 0.0132 0.0609" quat="0.98725593521483 0.159140561715395 0 0" gravcomp="1">
+                        <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                        <geom type="mesh" mesh="rq_spring_link" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                        <geom type="mesh" mesh="rq_spring_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      </body>
+                      <body name="right_finger" pos="0 0.0255 0.107797659124722" quat="1 0 0 0" gravcomp="1">
+                        <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                        <body name="right_finger/liner" pos="0 -0.0189 0.01352" gravcomp="1">
+                          <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                        </body>
+                        <joint name="right_slide" type="slide" axis="0 1 0" range="0 .0425" damping="2" armature=".005" frictionloss="0" />
+                        <geom type="mesh" mesh="rq_follower" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                        <geom type="mesh" mesh="rq_follower" group="3" mass="0" contype="32" conaffinity="31" condim="6" rgba="1 .35 .03 .43" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+                        <geom type="mesh" mesh="rq_pad" pos="0 -0.0189 0.01352" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                        <geom type="mesh" mesh="rq_silicone_pad" pos="0 -0.0189 0.01352" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                        <geom name="right_finger/pad1" type="box" pos="0 -0.0215 0.041645" size="0.011 0.004 0.009375" group="3" mass="0" contype="32" conaffinity="31" condim="6" rgba="1 .35 .03 .43" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+                        <geom name="right_finger/pad2" type="box" pos="0 -0.0215 0.022895" size="0.011 0.004 0.009375" group="3" mass="0" contype="32" conaffinity="31" condim="6" rgba="1 .35 .03 .43" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+                      </body>
+                      <geom type="mesh" mesh="rq_slide_rail" pos="-0.009 0.04675 0.107797659124722" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                      <geom type="box" pos="-0.009 0.04675 0.107797659124722" size="0.0015 0.0245 0.0035" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom type="mesh" mesh="rq_slide_rail" pos="0.009 0.04675 0.107797659124722" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                      <geom type="box" pos="0.009 0.04675 0.107797659124722" size="0.0015 0.0245 0.0035" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <body name="left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0.158080424320769 0.987426240003052" gravcomp="1">
+                        <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                        <geom type="mesh" mesh="rq_driver" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                        <geom type="mesh" mesh="rq_driver" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                        <body name="left_coupler" pos="0 0.0315 -0.0041" quat="0.999971493980689 -0.0075505778606229 0 0" gravcomp="1">
+                          <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                          <geom type="mesh" mesh="rq_coupler" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                          <geom type="mesh" mesh="rq_coupler" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                        </body>
+                      </body>
+                      <body name="left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0.159140561715395 0.98725593521483" gravcomp="1">
+                        <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                        <geom type="mesh" mesh="rq_spring_link" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                        <geom type="mesh" mesh="rq_spring_link" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      </body>
+                      <body name="left_finger" pos="0 -0.0255 0.107797659124722" quat="0 0 0 1" gravcomp="1">
+                        <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                        <body name="left_finger/liner" pos="0 -0.0189 0.01352" gravcomp="1">
+                          <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="1 0 0 1" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                        </body>
+                        <joint name="left_slide" type="slide" axis="0 1 0" range="0 .0425" damping="2" armature=".005" frictionloss="0" />
+                        <geom type="mesh" mesh="rq_follower" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                        <geom type="mesh" mesh="rq_follower" group="3" mass="0" contype="32" conaffinity="31" condim="6" rgba="1 .35 .03 .43" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+                        <geom type="mesh" mesh="rq_pad" pos="0 -0.0189 0.01352" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                        <geom type="mesh" mesh="rq_silicone_pad" pos="0 -0.0189 0.01352" group="2" mass="0" contype="0" conaffinity="0" rgba="0.149 0.149 0.149 1" />
+                        <geom name="left_finger/pad1" type="box" pos="0 -0.0215 0.041645" size="0.011 0.004 0.009375" group="3" mass="0" contype="32" conaffinity="31" condim="6" rgba="1 .35 .03 .43" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+                        <geom name="left_finger/pad2" type="box" pos="0 -0.0215 0.022895" size="0.011 0.004 0.009375" group="3" mass="0" contype="32" conaffinity="31" condim="6" rgba="1 .35 .03 .43" friction="1.20 .002 .00012" solref=".0014 1" solimp=".96 .999 .00025" priority="2" />
+                      </body>
+                      <geom type="mesh" mesh="rq_slide_rail" pos="-0.009 -0.04675 0.107797659124722" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                      <geom type="box" pos="-0.009 -0.04675 0.107797659124722" size="0.0015 0.0245 0.0035" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                      <geom type="mesh" mesh="rq_slide_rail" pos="0.009 -0.04675 0.107797659124722" group="2" mass="0" contype="0" conaffinity="0" rgba="0.4627 0.4627 0.4627 1" />
+                      <geom type="box" pos="0.009 -0.04675 0.107797659124722" size="0.0015 0.0245 0.0035" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+                    </body>
+                    <site name="right_tcp" pos="0 0 -0.201558049124722" quat="-0.707106781186547 0 0 0.707106781186547" rgba="0 0 0 0" size=".0001" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <geom type="cylinder" pos="0 0 .079" size=".046 .079" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="target/joint_1" joint="joint_1" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-105 105" forcelimited="true" />
+    <position name="target/joint_2" joint="joint_2" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-105 105" forcelimited="true" />
+    <position name="target/joint_3" joint="joint_3" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-105 105" forcelimited="true" />
+    <position name="target/joint_4" joint="joint_4" kp="3400" kv="105" inheritrange="1" ctrllimited="true" forcerange="-105 105" forcelimited="true" />
+    <position name="target/joint_5" joint="joint_5" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-52 52" forcelimited="true" />
+    <position name="target/joint_6" joint="joint_6" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-52 52" forcelimited="true" />
+    <position name="target/joint_7" joint="joint_7" kp="1400" kv="29" inheritrange="1" ctrllimited="true" forcerange="-52 52" forcelimited="true" />
+    <position name="target/right_slide" joint="right_slide" kp="5000" kv="26" inheritrange="1" ctrllimited="true" forcerange="-28 28" forcelimited="true" />
+    <position name="target/left_slide" joint="left_slide" kp="5000" kv="26" inheritrange="1" ctrllimited="true" forcerange="-28 28" forcelimited="true" />
+  </actuator>
+  <equality>
+    <joint joint1="right_slide" joint2="left_slide" polycoef="0 1 0 0 0" solref=".0015 1" solimp=".98 .999 .0001" />
+  </equality>
+</mujoco>

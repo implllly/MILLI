@@ -1,0 +1,35 @@
+<mujoco model="ac_right_wrist">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="auto" meshdir="meshes" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" ccd_iterations="80" ccd_tolerance="1e-09" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="right_housing0" file="right_housing0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_bracket0" file="right_bracket0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_saddle0" file="right_saddle0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_window0" file="right_window0.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_lens00" file="right_lens00.stl" inertia="shell" maxhullvert="128" />
+    <mesh name="right_lens10" file="right_lens10.stl" inertia="shell" maxhullvert="128" />
+  </asset>
+  <worldbody>
+    <body name="right_link16">
+      <camera name="right_wrist" pos="0.07188489214153417 0.00971863395150411 0.0679569117810746" xyaxes="0.004489373869825484 -0.9998335965956657 -0.01768119455330632 0.48891132013454736 -0.013229420096370955 0.8722331703668506" fovy="62.70186528960963" />
+      <geom type="mesh" mesh="right_housing0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.52 0.54 0.56 1" name="right_housing0_visual" />
+      <geom name="right_housing_collision" type="box" size="0.0211 0.021 0.0117" pos="0.065382881958249 0.000625929204837725 0.0714635603186966" quat="-0.608282525966968 -0.363644133100147 0.35125156021726 0.611864081728964" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="right_bracket0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.19 0.22 0.25 1" name="right_bracket0_visual" />
+      <geom name="right_bracket_collision" type="box" size="0.021 0.02356 0.0025" pos="0.0512602752273429 0.000494537145148293 0.0753076746836469" quat="-0.608282525966968 -0.363644133100147 0.35125156021726 0.611864081728964" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket1_collision" type="box" size="0.00301 0.01446 0.02101" pos="0.0401183808790239 0.00106093128735708 0.0404503000993163" quat="0.00297497972725645 -0.00606954789374147 0.700801372224479 0.713324433040307" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket2_collision" type="box" size="0.00626 0.005 0.021" pos="0.0435587165238468 0.0013399562557315 0.0255455613992255" quat="0.00297497972725645 -0.00606954789374147 0.700801372224479 0.713324433040307" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket3_collision" type="box" size="0.00626 0.00525 0.00476" pos="0.043694029682745 -0.022366183025588 0.0228761699472817" quat="0.00297497972725645 -0.00606954789374147 0.700801372224479 0.713324433040307" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket4_collision" type="box" size="0.00251 0.00776 0.00476" pos="0.039778604853396 -0.0226127519296106 0.0358249595502247" quat="0.00297497972725645 -0.00606954789374147 0.700801372224479 0.713324433040307" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket5_collision" type="box" size="0.00626 0.00525 0.00476" pos="0.0434807844239283 0.0251259128127062 0.0237160266885637" quat="0.00297497972725645 -0.00606954789374147 0.700801372224479 0.713324433040307" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_bracket6_collision" type="box" size="0.00251 0.00776 0.00476" pos="0.0395653595945793 0.0248793439086835 0.0366648162915067" quat="0.00297497972725645 -0.00606954789374147 0.700801372224479 0.713324433040307" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="right_saddle0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.26 0.29 0.32 1" name="right_saddle0_visual" />
+      <geom name="right_saddle_collision" type="box" size="0.0049 0.0035 0.00346115731495464" pos="0.0435497905813389 -0.0105 0.0215272461487727" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_saddle1_collision" type="box" size="0.0049 0.0035 0.00226691162508189" pos="0.0435497905813389 -0.0035 0.024008297702847" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_saddle2_collision" type="box" size="0.0049 0.0035 0.0023143992371369" pos="0.0435497905813389 0.0035 0.0240859982135789" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom name="right_saddle3_collision" type="box" size="0.0049 0.0035 0.00388836787341266" pos="0.0435497905813389 0.0105 0.0219914874032894" quat="1 0 0 0" group="3" mass="0" contype="32" conaffinity="31" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" />
+      <geom type="mesh" mesh="right_window0" mass="0" contype="0" conaffinity="0" group="2" rgba="0.045 0.058 0.069 1" name="right_window0_visual" />
+      <geom type="mesh" mesh="right_lens00" mass="0" contype="0" conaffinity="0" group="2" rgba="0.11 0.19 0.235 1" name="right_lens00_visual" />
+      <geom type="mesh" mesh="right_lens10" mass="0" contype="0" conaffinity="0" group="2" rgba="0.11 0.19 0.235 1" name="right_lens10_visual" />
+    </body>
+  </worldbody>
+</mujoco>

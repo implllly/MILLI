@@ -1,0 +1,14 @@
+<mujoco model="tianji_head">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="12" iterations="42" tolerance="1e-10" gravity="0 0 -9.81" />
+  <asset>
+    <mesh name="mv_Head_depth_Link" file="mv_Head_depth_Link.stl" inertia="shell" maxhullvert="112" />
+  </asset>
+  <worldbody>
+    <body name="Head depth_Link">
+      <geom mesh="mv_Head_depth_Link" type="mesh" group="2" rgba=".11 .12 .14 1" mass="0" contype="0" conaffinity="0" name="head_housing0_visual" />
+      <camera name="head" pos="0 -.002 0" xyaxes="-1 0 0 0 0 1" fovy="55" />
+      <geom type="mesh" mesh="mv_Head_depth_Link" group="3" mass="0" contype="1" conaffinity="62" condim="4" rgba="1 .35 .03 .43" friction="1.1 .001 .00005" solref=".0018 1" solimp=".98 .999 .00015" name="head_housing_collision" />
+    </body>
+  </worldbody>
+</mujoco>

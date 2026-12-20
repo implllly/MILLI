@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "tasks": [
+    "earbuds"
+  ],
+  "timestep": 0.0005,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "12",
+    "iterations": "42",
+    "tolerance": "1e-10",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0 0 -9.81"
+  },
+  "mount": {
+    "asset": "ac_everyday",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        6.648991342389797e-19
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.027
+      ],
+      "left_finger2": [
+        0.027
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        -3.7671920514424325e-19
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.027
+      ],
+      "right_finger2": [
+        0.027
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.027,
+      "target/left_finger2": 0.027,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.027,
+      "target/right_finger2": 0.027
+    }
+  },
+  "instances": [
+    {
+      "asset": "workbench",
+      "name": "workbench",
+      "position": [
+        0.481,
+        0.0,
+        -0.015
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_tray",
+      "name": "earbuds_tray",
+      "position": [
+        0.58,
+        0.155,
+        0.015
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_device",
+      "name": "earbuds_device",
+      "position": [
+        0.521,
+        -0.141,
+        0.0045
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_phone_cameras",
+      "name": "earbuds_phone_cameras",
+      "position": [
+        0.527,
+        -0.086,
+        0.0113
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_lamp",
+      "name": "earbuds_lamp",
+      "position": [
+        0.632,
+        -0.319,
+        0.009
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_lamp_stand",
+      "name": "earbuds_lamp_stand",
+      "position": [
+        0.632,
+        -0.319,
+        0.149
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_books",
+      "name": "earbuds_books",
+      "position": [
+        0.673,
+        -0.017,
+        0.018
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_dock",
+      "name": "earbuds_dock",
+      "position": [
+        0.342702381096889,
+        0.00288722736828461,
+        0.0
+      ],
+      "quat": [
+        0.9974989459183633,
+        0.0,
+        0.0,
+        0.07068134755191183
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_case",
+      "name": "earbuds_case",
+      "position": [
+        0.342702381096889,
+        0.00288722736828461,
+        0.003
+      ],
+      "quat": [
+        0.9974989459183633,
+        0.0,
+        0.0,
+        0.07068134755191183
+      ],
+      "fixed": false,
+      "initial": {
+        "lid/hinge": [
+          2.006128639793479
+        ]
+      }
+    },
+    {
+      "asset": "earbuds_rest_l",
+      "name": "earbuds_rest_l",
+      "position": [
+        0.353737910688224,
+        0.105834498029817,
+        0.0
+      ],
+      "quat": [
+        0.9994540857912675,
+        0.0,
+        0.0,
+        -0.03303831707490421
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_bud_l",
+      "name": "earbuds_bud_l",
+      "position": [
+        0.353737910688224,
+        0.105834498029817,
+        0.00241
+      ],
+      "quat": [
+        0.9994540857912675,
+        0.0,
+        0.0,
+        -0.03303831707490421
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_rest_r",
+      "name": "earbuds_rest_r",
+      "position": [
+        0.368008351905963,
+        -0.124764837007717,
+        0.0
+      ],
+      "quat": [
+        0.9752457210556468,
+        0.0,
+        0.0,
+        -0.22112390997504494
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "earbuds_bud_r",
+      "name": "earbuds_bud_r",
+      "position": [
+        0.368008351905963,
+        -0.124764837007717,
+        0.00241
+      ],
+      "quat": [
+        0.9752457210556468,
+        0.0,
+        0.0,
+        -0.22112390997504494
+      ],
+      "fixed": false
+    }
+  ]
+}

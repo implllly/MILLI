@@ -1,122 +1,14 @@
 """Fit the soft sleeve onto a loose, oval-nozzle OpenEarable earpiece."""
 
 import math
-from functools import lru_cache
-from pathlib import Path
 
 import numpy as np
-from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 
 from .finger_contact import finger_bodies
 from .ear_section import AXES, CENTER, LENGTH, ORIGIN
-from .parts import add, body, box, cylinder, inertia, relative, table
-from .roster import DETAIL, FIXED, HANDS, PART, quat, yaw
-
-
-def _contact(role):
-    return dict(
-        category=role,
-        mask=HANDS | FIXED | (PART if role == DETAIL else DETAIL),
-        mu=0.32,
-        ref=0.001,
-        condim=4,
-        spin=0.00009,
-        roll=0.000004,
-    )
-
-
-@lru_cache(maxsize=1)
-def sections():
-    """Convex exterior contact patches cut from the actual tessellation."""
-    with np.load(
-        Path(__file__).with_name("ear_assets") / "housing.npz", allow_pickle=False
-    ) as data:
-        v = np.vstack((data["front"], data["back"])).astype(float)
-    x, y, z = ((v - ORIGIN) @ AXES).T
-    result = {}
-    for name, mask in (
-        ("back", v[:, 2] <= 3.46),
-        ("shell", (v[:, 2] > 2.7) & (v[:, 1] > 14.0) & (z <= -4.16)),
-        ("neck", (z >= -4.13) & (z <= -1.50) & (np.abs(y) < 2.55) & (np.abs(x) < 3.39)),
-        ("lip", (z >= -1.52) & (abs(y) < 2.42) & (abs(x) < 3.8)),
-    ):
-        points = np.unique((v[mask] - CENTER).round(4), axis=0)
-        # Sample support points around the rounded lip. Raw CAD tessellates
-        # the edge fillet extremely densely, at negligible contact benefit.
-        if name in {"lip", "neck"}:
-            t = np.arange(52) * (2 * np.pi / 52)
-            rays = np.column_stack((np.cos(t), np.sin(t)))
-            local = (points + CENTER - ORIGIN) @ AXES
-            keep = []
-            for sign in (-1.0, 1.0):
-                for slope in (0.012, 0.52, 3.6):
-                    keep.extend(
-                        (local[:, :2] @ rays.T + local[:, 2, None] * sign * slope).argmax(0)
-                    )
-            points = points[np.unique(keep)]
-        else:
-            points = np.unique(points.round(2), axis=0)
-        result[name] = points[ConvexHull(points).vertices]
-    return result
-
-
-def _mesh(root, parent, label, points, role):
-    asset = root.find("asset")
-    if asset is None:
-        asset = add(root, "asset")
-    add(asset, "mesh", name=label, vertex=points.ravel() * 0.001)
-    options = _contact(role)
-    add(
-        parent,
-        "geom",
-        type="mesh",
-        name=label,
-        mesh=label,
-        group=3,
-        mass=0,
-        contype=role,
-        conaffinity=options["mask"],
-        friction=(0.265, 0.00008, 0.000003),
-        solref=(0.001, 1.0),
-        solimp=(0.982, 0.999, 0.00005),
-        condim=4,
-    )
-
-
-def _sleeve(root, w, scene):
-    cap = body(w, "sleeve", scene.start, free=True)
-    cap.set("quat", quat(scene.R))
-    inertia(cap, 0.00038, (0.0, 0.0, 3.97), (3.65, 3.65, 4.08))
-    # The skirt remains hollow. The two inner lips move independently.
-    for j in range(24):
-        a = 2.0 * math.pi * j / 24
-        p = yaw(a) @ np.array([4.40, 0.0, 2.48])
-        box(cap, f"sleeve/wall{j}", p, (0.59, 1.23, 4.96), a=a, **_contact(PART))
-    for s in (-1, 1):
-        box(cap, f"sleeve/flank{s}", (0.0, s * 3.19, 1.93), (4.26, 1.51, 3.84), **_contact(PART))
-        tab = body(cap, f"skirt/{s}", (0.0, 0.0, 0.0))
-        add(
-            tab,
-            "joint",
-            name=f"skirt/travel{s}",
-            type="slide",
-            axis=(s, 0, 0),
-            range=(-0.000045, 0.00075),
-            stiffness=196.0,
-            damping=0.15,
-            armature=0.000092,
-            solreflimit=(0.001, 1.0),
-            solimplimit=(0.988, 0.999, 0.00005),
-        )
-        inertia(tab, 0.000014, (s * 3.64, 0.0, 1.15), (0.82, 0.57, 0.73))
-        shape = [(3.96, 0.02), (3.99, 1.98), (3.365, 1.98), (3.365, 0.66), (3.83, 0.02)]
-        points = np.array([(s * x, y, z) for y in (-1.08, 1.08) for x, z in shape])
-        _mesh(root, tab, f"skirt/ridge{s}", points, PART)
-    # Top collision rim spans the outlet. Sound transmission is not scored.
-    cylinder(cap, "sleeve/end", (0.0, 0.0, 4.94), 4.47, 1.63, **_contact(PART))
-    cylinder(cap, "sleeve/round", (0.0, 0.0, 6.24), 4.03, 1.48, **_contact(PART))
-    cylinder(cap, "sleeve/crown", (0.0, 0.0, 7.42), 3.18, 1.60, **_contact(PART))
+from .parts import relative
+from .roster import yaw
 
 
 class EarTip:
@@ -161,13 +53,11 @@ class EarTip:
         self.stable = 0.0
 
     def assemble(self, root):
-        w = root.find("worldbody")
-        table(w)
-        bud = body(w, "earpiece", self.bud, self.heading, free=True)
-        inertia(bud, 0.0088, (0.0, 3.62, 6.4), (10.4, 6.42, 10.64))
-        for key, v in sections().items():
-            _mesh(root, bud, "earpiece/" + key, v, DETAIL)
-        _sleeve(root, w, self)
+        from .components import assemble_parts
+        assemble_parts(root, "ear_tip", {
+            "earpiece": (self.bud, self.heading),
+            "sleeve": (self.start, self.R),
+        })
 
     def bind(self, m, d, arms):
         self.finger_bodies = finger_bodies(m, arms)

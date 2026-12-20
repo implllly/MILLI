@@ -1,0 +1,9 @@
+<mujoco model="rj45_table">
+  <compiler angle="radian" autolimits="true" fusestatic="false" />
+  <option timestep="2.4999999999999998e-05" integrator="implicitfast" cone="elliptic" impratio="8" iterations="58" tolerance="1e-11" ccd_iterations="75" ccd_tolerance="1e-10" gravity="0 0 -9.81" solver="Newton" />
+  <worldbody>
+    <body name="table">
+      <geom name="table" type="box" contype="128" conaffinity="122" condim="3" friction="0.45 2e-05 1e-06" mass="0" solref="6.2e-05 1.0" solimp="0.959 0.9985 3.4e-05 0.5 2" size="0.825 0.75 0.0125" />
+    </body>
+  </worldbody>
+</mujoco>

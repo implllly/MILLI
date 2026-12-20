@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "tasks": [
+    "wire-pull",
+    "wire-clips",
+    "wire-ordered"
+  ],
+  "timestep": 2.4999999999999998e-05,
+  "option": {
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": "3",
+    "iterations": "40",
+    "tolerance": "1e-11",
+    "ccd_iterations": "80",
+    "ccd_tolerance": "1e-09",
+    "gravity": "0.0 0.0 -9.81",
+    "solver": "Newton",
+    "jacobian": "sparse",
+    "flag": {
+      "multiccd": "disable"
+    }
+  },
+  "mount": {
+    "asset": "ac_wire",
+    "name": "arm",
+    "initial": {
+      "left_j1": [
+        -0.13045
+      ],
+      "left_j2": [
+        1.64421
+      ],
+      "left_j3": [
+        1.45883
+      ],
+      "left_j4": [
+        -1.38541
+      ],
+      "left_j5": [
+        0.0
+      ],
+      "left_j6": [
+        -0.13045
+      ],
+      "left_finger1": [
+        0.0085
+      ],
+      "left_finger2": [
+        0.0085
+      ],
+      "right_j1": [
+        0.11824
+      ],
+      "right_j2": [
+        1.64252
+      ],
+      "right_j3": [
+        1.45701
+      ],
+      "right_j4": [
+        -1.38528
+      ],
+      "right_j5": [
+        0.0
+      ],
+      "right_j6": [
+        0.11824
+      ],
+      "right_finger1": [
+        0.005
+      ],
+      "right_finger2": [
+        0.005
+      ]
+    },
+    "controls": {
+      "target/left_j1": -0.13045,
+      "target/left_j2": 1.64421,
+      "target/left_j3": 1.45883,
+      "target/left_j4": -1.38541,
+      "target/left_j5": 0.0,
+      "target/left_j6": -0.13045,
+      "target/left_finger1": 0.0085,
+      "target/left_finger2": 0.0085,
+      "target/right_j1": 0.11824,
+      "target/right_j2": 1.64252,
+      "target/right_j3": 1.45701,
+      "target/right_j4": -1.38528,
+      "target/right_j5": 0.0,
+      "target/right_j6": 0.11824,
+      "target/right_finger1": 0.005,
+      "target/right_finger2": 0.005
+    }
+  },
+  "instances": [
+    {
+      "asset": "wire_cell",
+      "name": "wire_cell",
+      "position": [
+        0.3735849878955451,
+        0.03337513727268291,
+        0.055671625931197385
+      ],
+      "quat": [
+        0.6368104348128242,
+        0.0,
+        0.0,
+        0.7710204083638135
+      ],
+      "fixed": false
+    },
+    {
+      "asset": "wire_bench",
+      "name": "wire_bench",
+      "position": [
+        0.41000000000000003,
+        0.0,
+        -0.011
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": false
+    }
+  ]
+}
